@@ -257,7 +257,37 @@ final class FieldsSmokeTests: XCTestCase {
     /// #972, the CI failure without the app: the first read of the line's label takes 4.2 s and still finds the
     /// old value, the next one the chosen value. The wait has to outlast that one slow query.
     func testLineWaitOutlastsOneSlowQuery() {
-        XCTAssertEqual(waitUntil(SlowLine(), says: "Low"), .completed, "One slow query must not use up the budget")
+        let line = SlowLine([(4.2, "Urgency, High"), (0.3, "Urgency, Low")])
+        let wait = waitUntil(line.read, says: "Low", budget: 5, now: line.now, pause: line.pause)
+        XCTAssertTrue(wait.met, "One slow query must not use up the budget")
+    }
+
+    /// #972, run 45341924477: the first read takes 14 s against the 15 s budget and already shows the value.
+    func testFourteenSecondReadWithinTheBudgetCompletes() {
+        let line = SlowLine([(14, "Urgency, Low")])
+        let wait = waitUntil(line.read, says: "Low", budget: 15, now: line.now, pause: line.pause)
+        XCTAssertTrue(wait.met)
+        XCTAssertEqual(line.reads, 1, "The value was there, no second read needed")
+    }
+
+    /// #972, run 45341924477: the only read inside the budget stalls past the deadline and fails; the read after
+    /// the deadline finds the chosen value, as the failure message's own read did ("Urgency, Low").
+    func testReadAfterTheDeadlineCounts() {
+        let line = SlowLine([(16, "Urgency, High"), (0.2, "Urgency, Low")])
+        let wait = waitUntil(line.read, says: "Low", budget: 15, now: line.now, pause: line.pause)
+        XCTAssertTrue(wait.met, "The read after the deadline shows Low")
+        XCTAssertEqual(wait.label, "Urgency, Low")
+        XCTAssertEqual(line.reads, 2, "Exactly one read after the deadline")
+    }
+
+    /// A line that keeps its old value still fails: no false green, exactly one read after the deadline.
+    func testStuckLineFailsAfterOneFinalRead() {
+        let line = SlowLine([(1, "Urgency, High")])
+        let wait = waitUntil(line.read, says: "Low", budget: 15, now: line.now, pause: line.pause)
+        XCTAssertFalse(wait.met, "A line stuck on High must fail")
+        XCTAssertEqual(wait.label, "Urgency, High")
+        XCTAssertGreaterThanOrEqual(line.now(), 15, "It waited the whole budget")
+        XCTAssertEqual(line.readsAfter(15), 1, "Exactly one read starts after the deadline")
     }
 
     /// #972: captured at 23:59:58, read at 00:00:04, "morgen" is today by the time the row is read.
@@ -271,17 +301,29 @@ final class FieldsSmokeTests: XCTestCase {
     }
 }
 
-/// Stands in for a register line on a loaded CI simulator (#972, run 44814947423): the first read of its label
-/// takes 4.2 s and still finds the old value, every later read the chosen one.
-private final class SlowLine: NSObject {
-    private var reads = 0
+/// Stands in for a register line on a loaded CI simulator (#972, runs 44814947423 and 45341924477): each read takes
+/// its own time on an injected clock and returns its own label; the last entry repeats. Nothing really sleeps.
+private final class SlowLine {
+    private let script: [(seconds: TimeInterval, label: String)]
+    private var clock: TimeInterval = 0
+    private var starts: [TimeInterval] = []
 
-    @objc var label: String {
-        reads += 1
-        guard reads > 1 else {
-            Thread.sleep(forTimeInterval: 4.2)
-            return "Urgency, High"
-        }
-        return "Urgency, Low"
+    init(_ script: [(TimeInterval, String)]) {
+        self.script = script.map { (seconds: $0.0, label: $0.1) }
+    }
+
+    var reads: Int { starts.count }
+
+    func readsAfter(_ deadline: TimeInterval) -> Int { starts.filter { $0 >= deadline }.count }
+
+    func now() -> TimeInterval { clock }
+
+    func pause(_ seconds: TimeInterval) { clock += seconds }
+
+    func read() -> String {
+        let step = script[min(starts.count, script.count - 1)]
+        starts.append(clock)
+        clock += step.seconds
+        return step.label
     }
 }
