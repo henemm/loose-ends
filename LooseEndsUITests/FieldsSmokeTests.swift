@@ -236,16 +236,30 @@ final class FieldsSmokeTests: XCTestCase {
         option.tap()
         // A single choice closes the editor by itself (#482); its going tells a lost tap from a late label (#972).
         XCTAssertTrue(option.waitForNonExistence(timeout: Self.lineBudget), "Editor did not close after tapping \(level)")
-        XCTAssertEqual(waitUntil(line, says: level), .completed, "Line label was \(line.label)")
+        let wait = waitUntil({ line.label }, says: level)
+        XCTAssertTrue(wait.met, "Line label was \(wait.label)")
     }
 
     /// How long a register line may take to say its new value (#972: one query on a loaded CI simulator took 4.2 s).
     static let lineBudget: TimeInterval = 15
 
-    /// Waits until `object`'s label contains `text`, within `lineBudget`.
-    private func waitUntil(_ object: Any, says text: String) -> XCTWaiter.Result {
-        let shows = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", text), object: object)
-        return XCTWaiter().wait(for: [shows], timeout: Self.lineBudget)
+    /// Reads the label until it contains `text`, pausing 0.25 s between reads, until `budget` has passed; then reads
+    /// exactly once more and decides on that read (#972: one read may stall past the deadline). Returns the last label.
+    private func waitUntil(
+        _ read: () -> String,
+        says text: String,
+        budget: TimeInterval = FieldsSmokeTests.lineBudget,
+        now: () -> TimeInterval = { Date().timeIntervalSinceReferenceDate },
+        pause: (TimeInterval) -> Void = { Thread.sleep(forTimeInterval: $0) }
+    ) -> (met: Bool, label: String) {
+        let deadline = now() + budget
+        while now() < deadline {
+            let label = read()
+            if label.contains(text) { return (true, label) }
+            pause(0.25)
+        }
+        let label = read()
+        return (label.contains(text), label)
     }
 
     /// The word the due line shows for "morgen" captured at `capturedOn` and read at `readAt` (#972: a run across

@@ -1,7 +1,7 @@
 ---
 spec_file: docs/specs/fix-972-fields-smoke-v2.md
-spec_sha256: d78049186b0d3c19c18b0111725375e8b61df9380a22f9f34c9507ab3e887ef9
-spec_frozen_sha256: d699a4a50b947ec3642643abc725d2e9fddbfd585bcde23fae9f8404766436a5
+spec_sha256: c3c91300c508d95f704ef130c729af6b535175088e11759f029386e77108ac81
+spec_frozen_sha256: 47b4453dbb756f72db609671c1fba3eb7221045288a7b166a5dec33f0b871ee0
 ---
 
 # PO-Briefing: fix-972-fields-smoke-v2
@@ -24,7 +24,7 @@ Drei Schutztests mit simulierter Uhr belegen Warten, Bestehen und echtes Scheite
 
 ## Kritische Anmerkungen
 
-- Das Issue selbst war nicht lesbar; geprüft wurde gegen das Kontext-Dokument zur Wiederaufnahme.
+- Das Issue selbst war nicht lesbar; geprüft wurde gegen die Angaben in der Spec.
 - Gleiches Warte-Muster steckt in zwei weiteren Tests; sie bleiben ungeändert und werden nur als Notiz vermerkt.
 
 ## Freigabe-Frage

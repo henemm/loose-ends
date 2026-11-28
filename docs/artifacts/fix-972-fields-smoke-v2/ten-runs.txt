@@ -1,0 +1,10 @@
+Lauf 1 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (95.792 seconds) Executed 1 test, with 0 failures (0 unexpected) in 95.792 (95.852) seconds 
+Lauf 2 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (66.323 seconds) Executed 1 test, with 0 failures (0 unexpected) in 66.323 (66.345) seconds 
+Lauf 3 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (51.723 seconds) Executed 1 test, with 0 failures (0 unexpected) in 51.723 (51.738) seconds 
+Lauf 4 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (51.171 seconds) Executed 1 test, with 0 failures (0 unexpected) in 51.171 (51.173) seconds 
+Lauf 5 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (52.197 seconds) Executed 1 test, with 0 failures (0 unexpected) in 52.197 (52.204) seconds 
+Lauf 6 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (50.185 seconds) Executed 1 test, with 0 failures (0 unexpected) in 50.185 (50.189) seconds 
+Lauf 7 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (50.407 seconds) Executed 1 test, with 0 failures (0 unexpected) in 50.407 (50.412) seconds 
+Lauf 8 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (88.608 seconds) Executed 1 test, with 0 failures (0 unexpected) in 88.608 (88.630) seconds 
+Lauf 9 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (132.386 seconds) Executed 1 test, with 0 failures (0 unexpected) in 132.386 (132.407) seconds 
+Lauf 10 rc=0     ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (132.094 seconds) Executed 1 test, with 0 failures (0 unexpected) in 132.094 (132.197) seconds 

@@ -74,10 +74,10 @@ Analyse mit Belegen: `docs/context/fix-972-fields-smoke-v2.md`, Abschnitt „Ana
 - **AC-3:** Eine Zeile, die auf dem alten Wert stehen bleibt, scheitert nach genau einer letzten Lesung (kein falsches Grün).
 - **AC-4:** `testLineWaitOutlastsOneSlowQuery` und `testDueWordFollowsMidnight` bleiben grün.
 - **AC-5:** `./scripts/sim.sh test-proof FieldsSmokeTests` ist grün, und `testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail` läuft zehnmal hintereinander grün.
-- **AC-6:** Der CI-Job „UI Smoke (iOS Simulator)“ ist auf dem PR grün.
 
 ## Definition of Done (außerhalb der ACs)
 
+- [ ] Der CI-Job „UI Smoke (iOS Simulator)“ ist auf dem PR grün (vor dem Merge; nicht als AC, weil der PR erst nach dem Adversary-Verdict entsteht).
 - [ ] Kein Fehlschlag dieses Tests in den nächsten fünf `main`-Läufen von „UI Smoke (iOS Simulator)“; Claude prüft das selbst und schließt #972 danach (Beobachtung im CI, kein Workflow-AC).
 - [ ] Gerätestufe: „Kein Pfad der Geräteliste berührt.“
 
@@ -89,3 +89,4 @@ Analyse mit Belegen: `docs/context/fix-972-fields-smoke-v2.md`, Abschnitt „Ana
 ## Changelog
 
 - 2026-11-28: Initial spec created
+- 2026-11-28: AC-6 (CI auf dem PR) in die Definition of Done verschoben: vor dem Commit nicht belegbar, das Gate kennt keinen Aufschub
