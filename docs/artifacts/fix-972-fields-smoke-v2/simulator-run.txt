@@ -1,0 +1,18 @@
+# Simulator-Beleg
+erzeugt: 2026-11-28T19:53:50+0100
+befehl: scripts/sim.sh test-proof FieldsSmokeTests
+workflow: fix-972-fields-smoke-v2
+head: ced574f64ad4c69358d45d0497fa0965e99d38a8
+basis: 97f1e0a516c8ab3079d9bc8ee141d1473c34868c (merge-base origin/main HEAD)
+testklasse: FieldsSmokeTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 10 gesamt, 10 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1795891753.631  ende: 1795892028.846
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/fix-972-fields-smoke-v2/simulator-run/summary.json  sha256:48a02874383368d77281dba771660c29c67276291be155b9cccdca6d84a0a87b
+xcresult: docs/artifacts/fix-972-fields-smoke-v2/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/fix-972-fields-smoke-v2/simulator-run/*.png (10 Stück)
+
+## Geprüfte Dateien
+- sha256:be3c8fbbdadb28e06fbc13e80b8c5bd7acc52d81d4fe650198c93bed18bde4da  LooseEndsUITests/FieldsSmokeTests.swift

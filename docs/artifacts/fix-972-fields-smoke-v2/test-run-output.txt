@@ -1,0 +1,58 @@
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEnds.xcodeproj
+[sim] Projekt erzeugt.
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[sim] Simulator bereit (iPhone 17).
+[sim] UI-Test mit Beleg: FieldsSmokeTests → docs/artifacts/fix-972-fields-smoke-v2/simulator-run.txt
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+note: Building targets in dependency order
+note: Target dependency graph (7 targets)
+[LooseEndsWatchWidgets] Processing Info.plist
+[LooseEndsWatch] Processing Info.plist
+[LooseEndsWidgets] Processing Info.plist
+[LooseEndsShare] Processing Info.plist
+[LooseEnds] Processing Info.plist
+[LooseEndsTests] Processing empty-LooseEndsTests.plist
+[LooseEndsUITests] Processing empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-11-28 19:49:32.543.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-11-28 19:49:32.548.
+Test Suite 'FieldsSmokeTests' started at 2026-11-28 19:49:32.549.
+⚠️  <unknown>:0: -[LooseEndsUITests.FieldsSmokeTests testCalendarWaitsForADate] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    24.67s Waiting 5.0s for "captureTextField" Any to exist
+    t =    25.73s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`
+    ✔ testCalendarWaitsForADate (45.701 seconds)
+    ✔ testDueWordFollowsMidnight (0.099 seconds)
+⚠️  <unknown>:0: -[LooseEndsUITests.FieldsSmokeTests testFieldsSettingSwitchesWordAndStartPageGroup] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    40.55s Waiting 5.0s for "captureTextField" Any to exist
+    t =    41.57s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`
+    ✔ testFieldsSettingSwitchesWordAndStartPageGroup (55.932 seconds)
+    ✔ testFourteenSecondReadWithinTheBudgetCompletes (0.190 seconds)
+    ✔ testLineWaitOutlastsOneSlowQuery (0.098 seconds)
+⚠️  <unknown>:0: -[LooseEndsUITests.FieldsSmokeTests testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    14.85s Waiting 5.0s for "captureTextField" Any to exist
+    t =    15.90s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`
+    ✔ testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail (60.001 seconds)
+⚠️  <unknown>:0: -[LooseEndsUITests.FieldsSmokeTests testNewTaskShowsOnlyTheStandardWordsAndNoEmptySection] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    18.93s Waiting 5.0s for "captureTextField" Any to exist
+    t =    19.97s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`
+    ✔ testNewTaskShowsOnlyTheStandardWordsAndNoEmptySection (47.276 seconds)
+    ✔ testReadAfterTheDeadlineCounts (0.071 seconds)
+⚠️  <unknown>:0: -[LooseEndsUITests.FieldsSmokeTests testSignsStandInTheRowAndBehindTheValuesInTheDetail] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    10.38s Waiting 5.0s for "captureTextField" Any to exist
+    t =    11.42s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`
+    ✔ testSignsStandInTheRowAndBehindTheValuesInTheDetail (46.293 seconds)
+    ✔ testStuckLineFailsAfterOneFinalRead (0.075 seconds)
+Executed 10 tests, with 0 failures (0 unexpected) in 255.735 (255.763) seconds
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-11-28 19:53:48.325.
+Executed 10 tests, with 0 failures (0 unexpected) in 255.735 (255.777) seconds
+Executed 10 tests, with 0 failures (0 unexpected) in 255.735 (255.782) seconds
+Test session results: /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/docs/artifacts/fix-972-fields-smoke-v2/simulator-run/run.xcresult
+Test Succeeded
+Testing started
+[sim] UI-Test bestanden, Beleg: docs/artifacts/fix-972-fields-smoke-v2/simulator-run.txt
