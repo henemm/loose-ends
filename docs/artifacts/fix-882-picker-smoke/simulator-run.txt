@@ -1,0 +1,21 @@
+# Simulator-Beleg
+erzeugt: 2026-11-29T09:02:04+0100
+befehl: scripts/sim.sh test-proof FieldsSmokeTests
+workflow: fix-882-picker-smoke
+head: 9a7c62f5964d47132a20a07377dfca445be4cb45
+basis: 64a3ce83dbfad56c8fc4ca7a779806a9d591a52d (merge-base origin/main HEAD)
+testklasse: FieldsSmokeTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 10 gesamt, 10 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1795938964.366  ende: 1795939322.367
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/fix-882-picker-smoke/simulator-run/summary.json  sha256:4471e482eaf78dc1ace615390d6b7a1f17f1f2b6b2c1e4e08995251ac13fb63f
+xcresult: docs/artifacts/fix-882-picker-smoke/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/fix-882-picker-smoke/simulator-run/*.png (10 Stück)
+
+## Geprüfte Dateien
+- sha256:e1e07ef6e33624b58ab9358002b68392262f515cc9addfd3499e0ff2e89cd569  LooseEnds/App/LooseEndsApp.swift
+- sha256:7f675823ceb1b31734e26e2af8ca59b4ed81cc4a9a3870e59f783d0e2db73fe8  LooseEndsUITests/CalendarTargetTests.swift
+- sha256:807fd9229323d894a5d1383e69062a5ef3c868d0fa4b03eff413f9864d741d90  LooseEndsUITests/CaptureSmokeTests.swift
+- sha256:f7b57ec56ababd68aa54ce20995249abcff1ef9953d8095476eb8ab75bdcc19b  LooseEndsUITests/UIWait.swift

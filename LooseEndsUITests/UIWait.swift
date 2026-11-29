@@ -3,7 +3,6 @@ import XCTest
 /// Reads `read()` until `satisfies` holds, pausing 0.25 s between reads, until `budget` has passed; then reads exactly
 /// once more and decides on that read (#972, #882: one accessibility query may stall past the deadline although the
 /// value is right). Returns whether it held and the last value read, so a failure message never queries again.
-/// RED (#882): not built yet, decides on a single read.
 func waitUntil<Value>(
     read: () -> Value,
     satisfies: (Value) -> Bool,
@@ -11,16 +10,22 @@ func waitUntil<Value>(
     now: () -> TimeInterval = { Date().timeIntervalSinceReferenceDate },
     pause: (TimeInterval) -> Void = { Thread.sleep(forTimeInterval: $0) }
 ) -> (met: Bool, last: Value) {
+    let deadline = now() + budget
+    while now() < deadline {
+        let value = read()
+        if satisfies(value) { return (true, value) }
+        pause(0.25)
+    }
     let value = read()
-    return (false, value)
+    return (satisfies(value), value)
 }
 
 /// The calendar name a row's combined label carries after its own caption, "Calendar, Loose Ends" → "Loose Ends";
 /// nil when the label does not start with the caption (#882: `label CONTAINS "Calendar"` was always true, the row
 /// itself is called "Calendar").
-/// RED (#882): not built yet.
 func calendarName(in label: String, after caption: String = "Calendar, ") -> String? {
-    label
+    guard label.hasPrefix(caption) else { return nil }
+    return String(label.dropFirst(caption.count))
 }
 
 /// Guards of the read loop and the name check, without the app (#882).
