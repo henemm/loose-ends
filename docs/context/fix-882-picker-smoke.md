@@ -133,3 +133,16 @@ DoD). Rejected: hides real failures; contradicts #972/#172 ("green on the first 
 ### Open Questions
 
 None for the PO; the sync-failure follow-up becomes its own issue.
+
+### Strategic assessment (Plan agent) and decision
+
+Variants: (a) reset via the settings UI at the start of each calendar test — 0 app LoC, ~40 test LoC, +15–25 s per test,
+can itself flake and cannot run in `testSettingsShowDefaultCalendarRow` (launched without `--ui-testing-calendar`, row
+disabled); (b) clear `calendarDefaultAccount`/`calendarDefaultName` once at app launch under `--ui-testing` — ~6 app LoC
+(`LooseEnds/App`, no path of the device list), 0 s, deterministic. A launch argument `-calendarDefaultAccount ""` does
+NOT work (argument domain masks the test's own writes, `string(forKey:)` returns ""). Shared `LooseEndsUITests/UIWait.swift`
+over a copy per class; `FieldsSmokeTests` stays byte-equal (dedupe later).
+**Decision: (b) + `UIWait.swift`**; the "Clean up" block of `testDefaultCalendar…` goes; `pickDefault`'s single waits and
+the enabled state of `defaultCalendarRow` go through the read loop; the name is compared after "Calendar, ".
+Scope: 4 files (`UIWait.swift` new, `CalendarTargetTests.swift`, `CaptureSmokeTests.swift`, one app file), ~6 app LoC.
+Residual risk: the sync failure of #1022 (1/~200 runs) can still turn a run red.
