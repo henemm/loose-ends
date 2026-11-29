@@ -123,7 +123,7 @@ App code: none. Scope ≈ 80–120 LoC test code.
 3. **Settings row ready:** before tapping `defaultCalendarRow`, wait (read loop) until it is enabled.
 4. **File/Photo picker:** same read loop on `cancel.exists`, budgets unchanged.
 5. **Sync failure (run 44076601507):** not solvable in the test; app-side robustness question (retry the sync once, or
-   keep the row and show the hint). New issue with the evidence above, not in this scope.
+   keep the row and show the hint). Filed as #1022, not in this scope.
 
 ### Alternative
 
