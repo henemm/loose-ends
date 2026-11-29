@@ -1,0 +1,32 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test: UIWaitTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-11-29 09:08:22.429.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-11-29 09:08:22.431.
+Test Suite 'UIWaitTests' started at 2026-11-29 09:08:22.431.
+    [32m✔[0m testFourteenSecondReadWithinTheBudgetSucceeds ([31m0.356[0m seconds)
+    [32m✔[0m testNamePartGuardsAgainstTheRowCaption ([31m0.157[0m seconds)
+    [32m✔[0m testReadPastTheDeadlineWithTheRightValueCounts ([31m0.191[0m seconds)
+    [32m✔[0m testWrongValueFailsAfterExactlyOneReadPastTheDeadline ([31m0.113[0m seconds)
+Executed 4 tests, with 0 failures (0 unexpected) in 0.817 (0.836) seconds
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-11-29 09:08:23.278.
+Executed 4 tests, with 0 failures (0 unexpected) in 0.817 (0.847) seconds
+Executed 4 tests, with 0 failures (0 unexpected) in 0.817 (0.851) seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-curried-inventing-pancake/Logs/Test/Test-LooseEnds-2026.11.29_09-07-55-+0100.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m UI-Test bestanden.

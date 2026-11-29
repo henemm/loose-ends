@@ -1159,17 +1159,22 @@ final class CaptureSmokeTests: XCTestCase {
         XCTAssertFalse(cancel.exists, "Nothing to cancel before the tap")
         file.tap()
         // #939: on a CI runner the picker's first start took 17 s (green) and about 23 s (red, blank sheet until then).
-        XCTAssertTrue(cancel.waitForExistence(timeout: 60), "File should open the document picker")
+        // #882: decided on the one read after the budget, a stalled query does not eat it.
+        let filePicker = waitUntil(read: { cancel.exists }, satisfies: { $0 }, budget: 60)
+        XCTAssertTrue(filePicker.met, "File should open the document picker, last read: Cancel exists \(filePicker.last)")
         attachScreenshot(app, "544-datei-auswahl")
         cancel.tap()
-        XCTAssertTrue(cancel.waitForNonExistence(timeout: 10), "Cancel should close the document picker")
+        let fileClosed = waitUntil(read: { cancel.exists }, satisfies: { !$0 }, budget: 10)
+        XCTAssertTrue(fileClosed.met, "Cancel should close the document picker, last read: Cancel exists \(fileClosed.last)")
 
         let photo = element("addPhotoButton", in: app)
         XCTAssertTrue(photo.waitForExistence(timeout: 5), "The detail should offer Photo")
         photo.tap()
-        XCTAssertTrue(cancel.waitForExistence(timeout: 20), "Photo should open the photo picker")
+        let photoPicker = waitUntil(read: { cancel.exists }, satisfies: { $0 }, budget: 20)
+        XCTAssertTrue(photoPicker.met, "Photo should open the photo picker, last read: Cancel exists \(photoPicker.last)")
         attachScreenshot(app, "544-foto-auswahl")
         cancel.tap()
-        XCTAssertTrue(cancel.waitForNonExistence(timeout: 10), "Cancel should close the photo picker")
+        let photoClosed = waitUntil(read: { cancel.exists }, satisfies: { !$0 }, budget: 10)
+        XCTAssertTrue(photoClosed.met, "Cancel should close the photo picker, last read: Cancel exists \(photoClosed.last)")
     }
 }

@@ -62,7 +62,8 @@ final class CalendarTargetTests: XCTestCase {
 
         scrollUntilVisible(target, named: "calendarTargetRow", in: app, firstWait: 10)
         XCTAssertTrue(target.waitForExistence(timeout: 5), "The detail should name the calendar the event goes to")
-        XCTAssertTrue(target.label.contains("Loose Ends"), "Target calendar label was \(target.label)")
+        let initial = waitForName("Loose Ends", in: target)
+        XCTAssertTrue(initial.met, "Target calendar label was \(initial.last)")
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "detail-target-calendar"
         shot.lifetime = .keepAlways
@@ -83,9 +84,8 @@ final class CalendarTargetTests: XCTestCase {
         other.tap()
 
         XCTAssertTrue(target.waitForExistence(timeout: 5))
-        let moved = NSPredicate(format: "label CONTAINS %@", otherName)
-        expectation(for: moved, evaluatedWith: target)
-        waitForExpectations(timeout: 10)
+        let moved = waitForName(otherName, in: target)
+        XCTAssertTrue(moved.met, "Target calendar should be \(otherName), label was \(moved.last)")
         let chosen = XCTAttachment(screenshot: app.screenshot())
         chosen.name = "detail-chosen-calendar"
         chosen.lifetime = .keepAlways
@@ -105,7 +105,8 @@ final class CalendarTargetTests: XCTestCase {
         gear.tap()
         let row = app.descendants(matching: .any).matching(identifier: "defaultCalendarRow").firstMatch
         scrollUntilVisible(row, named: "defaultCalendarRow", in: app, firstWait: 5)
-        XCTAssertTrue(row.label.contains("Loose Ends"), "Row label was \(row.label)")
+        let shown = waitForName("Loose Ends", in: row, after: Self.defaultCaption)
+        XCTAssertTrue(shown.met, "Row label was \(shown.last)")
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "settings-default-calendar"
         shot.lifetime = .keepAlways
@@ -114,7 +115,8 @@ final class CalendarTargetTests: XCTestCase {
 
     /// The real path of #203 Teil C2: access is granted on a first task, the settings pick another
     /// calendar as this device's default, a second task switched on lands there, the first one stays
-    /// in "Loose Ends" (AC-1, AC-2, AC-3, AC-4). At the end the default goes back to "Loose Ends".
+    /// in "Loose Ends" (AC-1, AC-2, AC-3, AC-4). No clean-up: every launch under `--ui-testing` starts with the
+    /// default empty (#882).
     @MainActor
     func testDefaultCalendarIsStampedOnSwitchOn() throws {
         addUIInterruptionMonitor(withDescription: "Calendar access") { alert in
@@ -130,7 +132,8 @@ final class CalendarTargetTests: XCTestCase {
 
         // 1. A first task switched on: access granted, the calendar list is filled.
         let first = switchOnNewTask("Zahnarzt morgen um 14 Uhr", titled: "Zahnarzt", in: app)
-        XCTAssertTrue(first.label.contains("Loose Ends"), "First task's calendar was \(first.label)")
+        let firstTarget = waitForName("Loose Ends", in: first)
+        XCTAssertTrue(firstTarget.met, "First task's calendar was \(firstTarget.last)")
         backToStart(in: app)
 
         // 2. The settings pick another calendar as this device's default.
@@ -145,10 +148,8 @@ final class CalendarTargetTests: XCTestCase {
 
         // 3. A second task switched on goes to the default, not to "Loose Ends".
         let second = switchOnNewTask("Steuer morgen um 16 Uhr", titled: "Steuer", in: app)
-        let stamped = NSPredicate(format: "label CONTAINS %@", otherName)
-        expectation(for: stamped, evaluatedWith: second)
-        waitForExpectations(timeout: 10)
-        XCTAssertFalse(second.label.contains("Loose Ends"), "Second task's calendar was \(second.label)")
+        let stamped = waitForName(otherName, in: second)
+        XCTAssertTrue(stamped.met, "Second task's calendar should be \(otherName), was \(stamped.last)")
         let secondShot = XCTAttachment(screenshot: app.screenshot())
         secondShot.name = "detail-default-stamped"
         secondShot.lifetime = .keepAlways
@@ -163,18 +164,43 @@ final class CalendarTargetTests: XCTestCase {
         let firstAgain = app.descendants(matching: .any).matching(identifier: "calendarTargetRow").firstMatch
         scrollUntilVisible(firstAgain, named: "calendarTargetRow", in: app, firstWait: 5)
         XCTAssertTrue(firstAgain.waitForExistence(timeout: 5))
-        XCTAssertTrue(firstAgain.label.contains("Loose Ends"), "First task moved to \(firstAgain.label)")
+        let stays = waitForName("Loose Ends", in: firstAgain)
+        XCTAssertTrue(stays.met, "First task moved to \(stays.last)")
         let firstShot = XCTAttachment(screenshot: app.screenshot())
         firstShot.name = "detail-first-stays"
         firstShot.lifetime = .keepAlways
         add(firstShot)
+    }
 
-        // Clean up: the default goes back to "Loose Ends" for the next run.
+    /// #882, the cascade of run 45086485011: a test that picks another default and then fails never resets it, and
+    /// the default lived on in the simulator into the next launch. Every launch under `--ui-testing` starts with the
+    /// default empty, so the settings name "Loose Ends" again after a relaunch (AC-4).
+    @MainActor
+    func testDefaultIsEmptyAfterRelaunch() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-calendar", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        _ = switchOnNewTask("Zahnarzt morgen um 14 Uhr", titled: "Zahnarzt", in: app)
         backToStart(in: app)
-        _ = pickDefault(in: app) { picks in
-            picks.matching(NSPredicate(format: "identifier ENDSWITH 'Loose Ends'")).firstMatch
+        let otherName = pickDefault(in: app) { picks in
+            picks.matching(NSPredicate(format: "NOT identifier ENDSWITH 'Loose Ends'")).firstMatch
         }
         app.buttons["settingsDoneButton"].tap()
+
+        app.terminate()
+        app.launch()
+        let gear = app.buttons["settingsButton"]
+        XCTAssertTrue(gear.waitForExistence(timeout: 10))
+        gear.tap()
+        let row = app.descendants(matching: .any).matching(identifier: "defaultCalendarRow").firstMatch
+        scrollUntilVisible(row, named: "defaultCalendarRow", in: app, firstWait: 5)
+        let shown = waitForName("Loose Ends", in: row, after: Self.defaultCaption)
+        XCTAssertTrue(shown.met,
+                      "After a relaunch the default should be empty again, not \(otherName); row label was \(shown.last)")
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "settings-default-after-relaunch"
+        shot.lifetime = .keepAlways
+        add(shot)
     }
 
     /// Captures `text`, opens it from "Loose ends", switches on "Show in calendar" and returns the target row.
@@ -238,17 +264,32 @@ final class CalendarTargetTests: XCTestCase {
         let row = app.descendants(matching: .any).matching(identifier: "defaultCalendarRow").firstMatch
         // Since the "Claude" group (#615) the row sits below the sheet's first screen.
         scrollUntilVisible(row, named: "defaultCalendarRow", in: app, firstWait: 5)
+        // The row stays disabled until the first sync has read the calendars (#882).
+        let enabled = waitUntil(read: { row.isEnabled }, satisfies: { $0 }, budget: 10)
+        XCTAssertTrue(enabled.met, "The default row should be enabled once the calendars are read")
         row.tap()
         let picks = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'calendarPick_'"))
         let pick = choose(picks)
-        XCTAssertTrue(pick.waitForExistence(timeout: 5), "The picker should list the calendar to choose")
+        let listed = waitUntil(read: { pick.exists }, satisfies: { $0 }, budget: 5)
+        XCTAssertTrue(listed.met, "The picker should list the calendar to choose")
         let name = String(pick.identifier.dropFirst("calendarPick_".count))
         pick.tap()
         XCTAssertTrue(row.waitForExistence(timeout: 5))
-        expectation(for: NSPredicate(format: "label CONTAINS %@", name), evaluatedWith: row)
-        waitForExpectations(timeout: 10)
+        let shown = waitForName(name, in: row, after: Self.defaultCaption)
+        XCTAssertTrue(shown.met, "The default row should name \(name), label was \(shown.last)")
         return name
+    }
+
+    /// The settings row's own caption before the calendar name.
+    private static let defaultCaption = "New events in, "
+
+    /// Reads `element`'s label until the name after `caption` is `name` (#882: a read may stall, and
+    /// `label CONTAINS "Calendar"` was always true). Hands back the last label for the message.
+    @MainActor
+    private func waitForName(_ name: String, in element: XCUIElement, after caption: String = "Calendar, ",
+                             budget: TimeInterval = 10) -> (met: Bool, last: String) {
+        waitUntil(read: { element.label }, satisfies: { calendarName(in: $0, after: caption) == name }, budget: budget)
     }
 
     @MainActor

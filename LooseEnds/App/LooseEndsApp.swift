@@ -57,6 +57,8 @@ struct LooseEndsApp: App {
         // The plan holds without an app start (#553): registered before launch ends, as the system requires.
         BackgroundRefresh.register(notifications)
         #endif
+        // #882: every UI-test launch starts with "Loose Ends" as the default; a failed test never hands its pick on.
+        if ModelContainerFactory.isUITesting { CalendarSync.setDeviceDefault(nil) }
         calendar = CalendarBridge(container: container)
         fieldSettings = FieldSettingsStore.forApp()
         fieldSettings.activate()
