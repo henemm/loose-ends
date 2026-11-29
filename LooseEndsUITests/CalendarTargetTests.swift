@@ -177,6 +177,37 @@ final class CalendarTargetTests: XCTestCase {
         app.buttons["settingsDoneButton"].tap()
     }
 
+    /// #882, the cascade of run 45086485011: a test that picks another default and then fails never resets it, and
+    /// the default lived on in the simulator into the next launch. Every launch under `--ui-testing` starts with the
+    /// default empty, so the settings name "Loose Ends" again after a relaunch (AC-4).
+    @MainActor
+    func testDefaultIsEmptyAfterRelaunch() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-calendar", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        _ = switchOnNewTask("Zahnarzt morgen um 14 Uhr", titled: "Zahnarzt", in: app)
+        backToStart(in: app)
+        let otherName = pickDefault(in: app) { picks in
+            picks.matching(NSPredicate(format: "NOT identifier ENDSWITH 'Loose Ends'")).firstMatch
+        }
+        app.buttons["settingsDoneButton"].tap()
+
+        app.terminate()
+        app.launch()
+        let gear = app.buttons["settingsButton"]
+        XCTAssertTrue(gear.waitForExistence(timeout: 10))
+        gear.tap()
+        let row = app.descendants(matching: .any).matching(identifier: "defaultCalendarRow").firstMatch
+        scrollUntilVisible(row, named: "defaultCalendarRow", in: app, firstWait: 5)
+        let label = row.label
+        XCTAssertTrue(label.hasSuffix(", Loose Ends"),
+                      "After a relaunch the default should be empty again, not \(otherName); row label was \(label)")
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "settings-default-after-relaunch"
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     /// Captures `text`, opens it from "Loose ends", switches on "Show in calendar" and returns the target row.
     @MainActor
     private func switchOnNewTask(_ text: String, titled title: String, in app: XCUIApplication) -> XCUIElement {

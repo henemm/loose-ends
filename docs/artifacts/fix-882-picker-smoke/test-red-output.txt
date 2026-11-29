@@ -1,0 +1,80 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test: UIWaitTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsUITests[0m] [1mWrite Auxiliary File[0m LooseEndsUITests.SwiftFileList
+[[36mLooseEndsUITests[0m] [1mWrite Auxiliary File[0m LooseEndsUITests.LinkFileList
+[[36mLooseEndsUITests[0m] [1mWrite Auxiliary File[0m LooseEndsUITests.SwiftConstValuesFileList
+[[36mLooseEndsUITests[0m] [1mWrite Auxiliary File[0m LooseEndsUITests-OutputFileMap.json
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+[[36mLooseEndsUITests[0m] [1mCompiling[0m UIWait.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:299:87: [33mmain actor-isolated property 'firstMatch' can not be referenced from a nonisolated context[0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:299:80: [33mmain actor-isolated property 'alerts' can not be referenced from a nonisolated context[0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:299:21: [33mcall to main actor-isolated initializer 'init(bundleIdentifier:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:300:21: [33mcall to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:301:98: [33mmain actor-isolated property 'exists' can not be referenced from a nonisolated context[0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+[[36mLooseEndsUITests[0m] [1mCompiling[0m CalendarTargetTests.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:301:90: [33mmain actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context[0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:301:83: [33mmain actor-isolated property 'buttons' can not be referenced from a nonisolated context[0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:302:34: [33mcall to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:302:26: [33mmain actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context[0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:302:19: [33mmain actor-isolated property 'buttons' can not be referenced from a nonisolated context[0m
+296 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m297 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsUITests.swiftmodule
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEndsUITests.swiftdoc
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsUITests.abi.json
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsUITests.swiftsourceinfo
+[[36mLooseEndsUITests[0m] [1mCompiling[0m FieldsSmokeTests.swift
+[[36mLooseEndsUITests[0m] [1mLinking[0m LooseEndsUITests
+[[36mLooseEndsUITests[0m] [1mExtract App Intents Metadata[0m
+Test Suite 'Selected tests' started at 2026-11-29 07:51:44.642.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-11-29 07:51:44.649.
+Test Suite 'UIWaitTests' started at 2026-11-29 07:51:44.650.
+    [31m✖[0m testFourteenSecondReadWithinTheBudgetSucceeds, XCTAssertTrue failed - One slow read with the right value must succeed
+    [31m✖[0m testNamePartGuardsAgainstTheRowCaption, XCTAssertEqual failed: ("Optional("Calendar, Calendar")") is not equal to ("Optional("Calendar")")
+    [31m✖[0m testNamePartGuardsAgainstTheRowCaption, XCTAssertEqual failed: ("Optional("Calendar, Loose Ends")") is not equal to ("Optional("Loose Ends")")
+    [31m✖[0m testNamePartGuardsAgainstTheRowCaption, XCTAssertEqual failed: ("Optional("Calendar, Work, Home")") is not equal to ("Optional("Work, Home")") - Only the caption is cut off
+    [31m✖[0m testNamePartGuardsAgainstTheRowCaption, XCTAssertNil failed: "Calendar" - A row without a name names no calendar
+    [31m✖[0m testNamePartGuardsAgainstTheRowCaption, XCTAssertEqual failed: ("Optional("New events in, Work")") is not equal to ("Optional("Work")")
+    [31m✖[0m testNamePartGuardsAgainstTheRowCaption, XCTAssertNil failed: "Calendar, Work"
+    [31m✖[0m testReadPastTheDeadlineWithTheRightValueCounts, XCTAssertTrue failed - The read that ends past the deadline shows the name
+    [31m✖[0m testReadPastTheDeadlineWithTheRightValueCounts, XCTAssertEqual failed: ("Calendar, Loose Ends") is not equal to ("Calendar, Work")
+    [31m✖[0m testWrongValueFailsAfterExactlyOneReadPastTheDeadline, XCTAssertGreaterThanOrEqual failed: ("1.0") is less than ("15.0") - It waited the whole budget
+    [31m✖[0m testWrongValueFailsAfterExactlyOneReadPastTheDeadline, XCTAssertEqual failed: ("0") is not equal to ("1") - Exactly one read starts after the deadline
+Executed 4 tests, with 11 failures (0 unexpected) in 2.801 (2.820) seconds
+Test Suite 'LooseEndsUITests.xctest' failed at 2026-11-29 07:51:47.471.
+Executed 4 tests, with 11 failures (0 unexpected) in 2.801 (2.821) seconds
+Executed 4 tests, with 11 failures (0 unexpected) in 2.801 (2.829) seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-curried-inventing-pancake/Logs/Test/Test-LooseEnds-2026.11.29_07-50-08-+0100.xcresult
+[36;1mTesting started[0m
