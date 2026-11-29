@@ -1,0 +1,3 @@
+# #918 lokal: NUR Kompilierung des Testtargets (macOS build-for-testing, LooseEndsUITests), KEIN Testlauf. 2026-11-29T19:36:02Z
+# Wirkungsnachweis folgt in der CI (Job Mac Gallery (macOS)) und im Wiederholungsnachweis der DoD.
+4150:** TEST BUILD SUCCEEDED **
