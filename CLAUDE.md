@@ -9,6 +9,8 @@ Say it. Clear your head. Task capture with on-device Apple Intelligence for iPho
 - **Git ist allein Claudes Sache:** Branch, Commit, Push, PR, CI abwarten, Merge, Deploy, Issues, ohne Rückfrage und ohne Bericht darüber. Das hebt die Standardvorsicht („Commit/Push nur auf Nachfrage") und jede Vorlage „Merge bleibt beim PO" für dieses Repo ausdrücklich auf. Andere Sitzungen/Instanzen sind ebenfalls Claude Code; nie Arbeit an den PO abgeben.
 - **Den PO fragen nur zu Produktentscheidungen** (Freigabe von Anforderungen, fachliche Zielkonflikte), per `AskUserQuestion`, nie als Freitext. Tooling, Git, Hooks, Server-Mechanik klärt Claude selbst.
 - **Aufgaben nur als GitHub-Issues** in diesem Repo; ein Issue erst schließen, wenn es end-to-end erledigt ist.
+  Neue Issues ordnet ein stündlicher Cloud-Auftrag nach `.github/einordnung.md` ein (Ort `cloud`/`imac`/`server`, Art,
+  Meilenstein, Epic, Kennzeichen `eingeordnet`; #1008).
 - **Form der Antworten an den Product Owner** (jede Antwort, auch nach langer Arbeit): Das Ergebnis steht zuerst, in ein bis zwei Sätzen, danach nur, was er entscheiden oder tun muss. Keine Dateinamen, Commit- oder PR-Nummern, Testzahlen, Werkzeug- oder Funktionsnamen, außer er fragt danach. Was nicht geklappt hat, in einem Satz mit dem nächsten Schritt. Kurze Absätze, keine langen Listen und Tabellen; Fachwörter, die sich nicht vermeiden lassen, in einem Halbsatz erklären. Technische Einzelheiten gehören in das Issue oder den Pull Request, nicht in den Chat.
 - **Uhrzeiten immer mit Zeitzone** (Henning, 2026-11-24): jede Uhrzeit an ihn in seiner Ortszeit mit Kürzel („07:45 Uhr MEZ“,
   im Sommer „MESZ“), nie nackt und nie nur UTC/„Weltzeit“; Zeiten aus GitHub oder Logs vorher umrechnen.
