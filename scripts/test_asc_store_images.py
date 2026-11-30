@@ -19,6 +19,7 @@ Aufruf: python3 -m unittest scripts/test_asc_store_images.py
 """
 import contextlib
 import copy
+import hashlib
 import io
 import json
 import re
@@ -27,7 +28,9 @@ import struct
 import sys
 import tempfile
 import unittest
+import urllib.error
 import urllib.parse
+import urllib.request
 import zlib
 from pathlib import Path
 from unittest import mock
@@ -46,9 +49,33 @@ except ModuleNotFoundError:
 APP, LIBRARY = "APP1", "LIB1"
 IPHONE, IPAD, WATCH = "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE", "IPAD_13_PROFILE", "WATCH_SERIES_10_PROFILE"
 SHOT, CATEGORY = "APP_SCREENSHOT", "APP_SCREENSHOTS_AND_PREVIEWS"
-EN_NAMES = ([f"en-iphone-{n}" for n in ("01-start", "02-erfassen", "03-neu", "04-detail", "05-erledigt")]
+SIZES = {"iphone": (1206, 2622), "ipad": (2064, 2752), "watch": (416, 496), "mac": (1280, 800)}
+
+
+def png(width, height):
+    """Kleinste PNG mit echtem Dateikopf (IHDR) im gewünschten Maß; Bildinhalt egal."""
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+            + chunk(b"IEND", b""))
+
+
+def digest(data):
+    """#996: die ersten 8 Hex von SHA-256 der Dateibytes."""
+    return hashlib.sha256(data).hexdigest()[:8]
+
+
+def hashed(name):
+    """#996: Bildname mit Prüfsumme, so wie ihn das Testverzeichnis ergibt (Bytes hängen nur vom Gerätemaß ab)."""
+    return f"{name}-{digest(png(*SIZES[name.split('-')[1]]))}"
+
+
+EN_PLAIN = ([f"en-iphone-{n}" for n in ("01-start", "02-erfassen", "03-neu", "04-detail", "05-erledigt")]
             + [f"en-ipad-{n}" for n in ("01-start", "02-erfassen", "03-neu", "04-detail", "05-erledigt")]
             + ["en-watch-01-jetzt", "en-watch-02-gespeichert"])
+EN_NAMES = [hashed(name) for name in EN_PLAIN]
+DE_PLAIN = ["de" + name[2:] for name in EN_PLAIN]
+DE_NAMES = [hashed(name) for name in DE_PLAIN]
 IOS = {"id": "V101", "attributes": {"platform": "IOS", "versionString": "1.0.1", "appStoreState": "PREPARE_FOR_SUBMISSION"}}
 IOS_OLD = {"id": "V100", "attributes": {"platform": "IOS", "versionString": "1.0", "appStoreState": "READY_FOR_SALE"}}
 MAC_OLD = {"id": "M100", "attributes": {"platform": "MAC_OS", "versionString": "1.0", "appStoreState": "READY_FOR_SALE"}}
@@ -79,20 +106,12 @@ def refdata(limits=None, groups=(IPHONE, IPAD, WATCH, "MAC_PROFILE")):
             "placementProfileGroups": [{"placementProfileGroupId": g, "platform": "IOS"} for g in groups]}
 
 
-def png(width, height):
-    """Kleinste PNG mit echtem Dateikopf (IHDR) im gewünschten Maß; Bildinhalt egal."""
-    def chunk(kind, body):
-        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
-            + chunk(b"IEND", b""))
-
-
 class FakeClient:
     """Nachbau in Apples Form, mit Zustand: Anlegen vergibt eine Kennung, `uploaded: true` führt über UPLOAD_COMPLETE zu
     PREPARE_FOR_SUBMISSION (oder, für `fail`, zu FAILED). Jeder Pfad außerhalb der dokumentierten bricht den Test."""
 
     def __init__(self, ref=None, images=(), placements=None, fail=(), slots=(), reverse_new=False,
-                 ignore_ordering=False, lose=(), placement_fail=(), processing=2):
+                 ignore_ordering=False, lose=(), placement_fail=(), processing=2, tamper=None):
         self.refdata = ref or refdata()
         self.images = {item["id"]: copy.deepcopy(item) for item in images}
         self.placements = placements or {}
@@ -104,6 +123,13 @@ class FakeClient:
         self.reverse_new, self.ignore_ordering = reverse_new, ignore_ordering
         self.lose, self.placement_fail, self.processing = set(lose), set(placement_fail), processing
         self.next_id = 0
+        # #996: `tamper(self)` läuft einmal beim ersten Schreibaufruf (fremde Änderung mitten im Lauf).
+        self.tamper = tamper
+
+    def written(self):
+        if self.tamper is not None:
+            tamper, self.tamper = self.tamper, None
+            tamper(self)
 
     def get(self, path):
         self.calls.append(("GET", path))
@@ -200,6 +226,7 @@ class FakeClient:
 
     def post(self, path, attributes, relationships):
         self.calls.append(("POST", path, attributes, relationships))
+        self.written()
         if path == PLACEMENTS:
             return self.place(attributes, relationships)
         if path == ORDERING:
@@ -222,8 +249,17 @@ class FakeClient:
         return copy.deepcopy(item)
 
     def delete(self, path):
+        """#996: nur Platzierungen; True = gelöscht, False = schon weg (404). Ein Bibliotheksbild bricht den Test."""
         self.calls.append(("DELETE", path))
-        raise AssertionError("dieses Skript löscht nie")
+        self.written()
+        parts = path.split("/")
+        assert len(parts) == 4 and parts[:3] == ["", "v1", "appAssetLibraryPlacements"], path
+        before = len(self.slots)
+        self.slots = [slot for slot in self.slots if slot["id"] != parts[3]]
+        return len(self.slots) < before
+
+    def deletes(self):
+        return [call[1] for call in self.calls if call[0] == "DELETE"]
 
     def writes(self):
         return [call for call in self.calls if call[0] != "GET"]
@@ -248,9 +284,10 @@ class NeedsModule(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root)
         self.manifest = json.loads((ROOT / "docs/store/screenshots/en/manifest.json").read_text())
         self.write_tree(self.manifest)
+        self.write_tree(json.loads((ROOT / "docs/store/screenshots/de/manifest.json").read_text()), sprache="de")
 
-    def write_tree(self, manifest, skip=(), sizes=None):
-        base = self.root / "en"
+    def write_tree(self, manifest, skip=(), sizes=None, sprache="en"):
+        base = self.root / sprache
         if base.exists():
             shutil.rmtree(base)
         base.mkdir(parents=True)
@@ -264,9 +301,12 @@ class NeedsModule(unittest.TestCase):
                     (folder / name).write_bytes(png(width, height))
 
     def localizations(self, locales=("de-DE", "en-US")):
+        """Lokalisierungen je Version mit eigenen Kennungen: bearbeitbare iOS `L-…`, bearbeitbare Mac `ML-…`, jede andere
+        Version `L<Version>-…` (#996: die veröffentlichte Version hat eigene Platzierungen)."""
         def lookup(version_id):
             self.asked.append(version_id)
-            return {locale: {"id": f"L-{locale}", "attributes": {"locale": locale}} for locale in locales}
+            prefix = {"V101": "L-", "M101": "ML-"}.get(version_id, f"L{version_id}-")
+            return {locale: {"id": f"{prefix}{locale}", "attributes": {"locale": locale}} for locale in locales}
         self.asked = []
         return lookup
 
@@ -283,15 +323,17 @@ class NeedsModule(unittest.TestCase):
             si.lesen(client, APP, "en", versions, self.localizations(), root=self.root)
         return out.getvalue()
 
-    def run_place(self, client, versions=VERSIONS, locales=("de-DE", "en-US")):
+    def run_place(self, client, versions=VERSIONS, locales=("de-DE", "en-US"), sprache="en", ersetzen=False, **kwargs):
         out, sleeps = io.StringIO(), []
+        extra = {"ersetzen": True} if ersetzen else {}
         with contextlib.redirect_stdout(out):
-            si.platzieren(client, APP, "en", versions, self.localizations(locales), sleep=sleeps.append, root=self.root)
+            si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+                          root=self.root, **extra, **kwargs)
         return out.getvalue(), sleeps
 
 
-def ready_library(names=EN_NAMES):
-    return [{"id": f"R{i}", "referenceName": name, "state": "PREPARE_FOR_SUBMISSION"} for i, name in enumerate(names)]
+def ready_library(names=EN_NAMES, prefix="R", state="PREPARE_FOR_SUBMISSION"):
+    return [{"id": f"{prefix}{i}", "referenceName": name, "state": state} for i, name in enumerate(names)]
 
 
 def german_page():
@@ -321,15 +363,15 @@ def place_client(library=None, en=(), **kwargs):
 
 class PlanTests(NeedsModule):
     def test_plan_names_and_groups(self):
-        entries = si.plan("en")
-        self.assertEqual([e["reference"] for e in entries], EN_NAMES)
+        entries = si.plan("en", hashed=True)
         groups = {"iphone": IPHONE, "ipad": IPAD, "watch": WATCH}
-        for entry in entries:
+        for entry, plain in zip(entries, EN_PLAIN, strict=True):
+            path = Path(entry["path"]).resolve()
+            self.assertEqual(entry["reference"], f"{plain}-{digest(path.read_bytes())}")
             device = entry["reference"].split("-")[1]
             self.assertEqual(entry["group"], groups[device], entry["reference"])
-            path = Path(entry["path"]).resolve()
             self.assertEqual(path.parent.parent, (ROOT / "docs/store/screenshots/en").resolve())
-            self.assertEqual(path.name, entry["reference"].split("-", 2)[2] + ".png")
+            self.assertEqual(path.name, plain.split("-", 2)[2] + ".png")
             self.assertTrue(path.exists(), path)
         self.assertFalse([e for e in entries if "mac" in e["reference"]])
         self.assertEqual([(e["width"], e["height"]) for e in entries[:1] + entries[5:6] + entries[10:11]],
@@ -339,7 +381,7 @@ class PlanTests(NeedsModule):
 class LesenTests(NeedsModule):
     def test_read_only_never_writes(self):
         images = [{"id": "H1", "referenceName": "hell-16x9", "state": "PREPARE_FOR_SUBMISSION"},
-                  {"id": "R0", "referenceName": "en-iphone-01-start", "state": "AWAITING_UPLOAD"}]
+                  {"id": "R0", "referenceName": EN_NAMES[0], "state": "AWAITING_UPLOAD"}]
         client = FakeClient(images=images, placements={"H1": [{"id": "P1"}]})
         text = self.run_lesen(client)
         self.assertEqual(client.writes(), [])
@@ -349,8 +391,8 @@ class LesenTests(NeedsModule):
         for group in (IPHONE, IPAD, WATCH):
             self.assertRegex(text, rf"{group}\b.*maxCount=10")
         self.assertRegex(text, r"hell-16x9.*PREPARE_FOR_SUBMISSION.*platzierungen=1")
-        self.assertRegex(text, r"en-iphone-01-start.*vorhanden")
-        self.assertRegex(text, r"en-watch-02-gespeichert.*fehlt")
+        self.assertRegex(text, rf"plan {EN_NAMES[0]} vorhanden")
+        self.assertRegex(text, rf"plan {EN_NAMES[-1]} fehlt")
         self.assertRegex(text, r"(?m)^::warning::.*Mac")
 
 
@@ -363,7 +405,7 @@ class UploadTests(NeedsModule):
         for call in client.posts():
             self.assertEqual(call[2]["category"], CATEGORY)
             self.assertEqual(call[3], {"assetLibrary": {"data": {"type": "appAssetLibraries", "id": LIBRARY}}})
-            self.assertEqual(call[2]["fileName"], call[2]["referenceName"].split("-", 2)[2] + ".png")
+            self.assertEqual(call[2]["fileName"], "-".join(call[2]["referenceName"].split("-")[2:-1]) + ".png")
             self.assertGreater(call[2]["fileSize"], 0)
         self.assertEqual(len([c for c in client.calls if c[0] == "PUT"]), len(EN_NAMES))
         patches = [c for c in client.calls if c[0] == "PATCH"]
@@ -374,9 +416,8 @@ class UploadTests(NeedsModule):
         paths = " ".join(str(c[1]) for c in client.calls)
         for forbidden in ("appAssetLibraryPlacements", "OrderingRequests", "Submission"):
             self.assertNotIn(forbidden, paths)
-        source = Path(si.__file__).read_text()
-        for forbidden in ("Submission", "DELETE", ".delete("):
-            self.assertNotIn(forbidden, source)
+        self.assertEqual(client.deletes(), [])
+        self.assertNotIn("Submission", Path(si.__file__).read_text())
 
     def test_second_run_creates_nothing(self):
         client = FakeClient()
@@ -390,12 +431,14 @@ class UploadTests(NeedsModule):
 
     def test_existing_names_of_other_language_are_untouched(self):
         others = [{"id": "D1", "referenceName": "01-start", "state": "PREPARE_FOR_SUBMISSION"},
-                  {"id": "D2", "referenceName": "de-iphone-01-start", "state": "PREPARE_FOR_SUBMISSION"}]
+                  {"id": "D2", "referenceName": "de-iphone-01-start", "state": "PREPARE_FOR_SUBMISSION"},
+                  {"id": "D3", "referenceName": "en-iphone-01-start", "state": "APPROVED"},
+                  {"id": "D4", "referenceName": DE_NAMES[0], "state": "PREPARE_FOR_SUBMISSION"}]
         client = FakeClient(images=others)
         self.run_upload(client)
-        self.assertEqual(client.images["D1"], others[0])
-        self.assertEqual(client.images["D2"], others[1])
-        touched = [c for c in client.writes() if c[0] == "PATCH" and c[1].rsplit("/", 1)[1] in ("D1", "D2")]
+        for other in others:
+            self.assertEqual(client.images[other["id"]], other)
+        touched = [c for c in client.writes() if c[0] == "PATCH" and c[1].rsplit("/", 1)[1] in ("D1", "D2", "D3", "D4")]
         self.assertEqual(touched, [])
         self.assertTrue(all(c[2]["referenceName"].startswith("en-") for c in client.posts()))
         self.assertEqual(len(client.posts()), len(EN_NAMES))
@@ -443,11 +486,11 @@ class MacTests(NeedsModule):
 
 class StateTests(NeedsModule):
     def test_failed_processing_is_an_error(self):
-        client = FakeClient(fail=["en-ipad-04-detail"])
+        client = FakeClient(fail=[EN_NAMES[8]])
         with self.assertRaises(Fatal) as caught:
             self.run_upload(client)
         self.assertIn("Bild entspricht keiner Spec", str(caught.exception))
-        self.assertIn("en-ipad-04-detail", str(caught.exception))
+        self.assertIn(EN_NAMES[8], str(caught.exception))
 
     def test_ready_check_requires_ready_and_allows_placement(self):
         images = ready_library()
@@ -465,12 +508,12 @@ class StateTests(NeedsModule):
         self.assertIn(EN_NAMES[-1], str(caught.exception))
 
     def test_waiting_image_from_broken_run_fails_second_run(self):
-        stuck = [{"id": "S1", "referenceName": "en-watch-01-jetzt", "state": "AWAITING_UPLOAD"}]
+        stuck = [{"id": "S1", "referenceName": EN_NAMES[10], "state": "AWAITING_UPLOAD"}]
         client = FakeClient(images=stuck)
         with self.assertRaises(Fatal) as caught:
             self.run_upload(client)
-        self.assertIn("en-watch-01-jetzt", str(caught.exception))
-        self.assertNotIn("en-watch-01-jetzt", [c[2]["referenceName"] for c in client.posts()])
+        self.assertIn(EN_NAMES[10], str(caught.exception))
+        self.assertNotIn(EN_NAMES[10], [c[2]["referenceName"] for c in client.posts()])
 
 
 class MainTests(unittest.TestCase):
@@ -685,25 +728,6 @@ class PlaceReadTests(NeedsModule):
             self.assertIn(f"bild {name} schon vorhanden, übersprungen", out)
 
 
-class PlaceMainTests(unittest.TestCase):
-    def setUp(self):
-        if si is None:
-            self.fail("scripts/asc_store_images.py fehlt")
-
-    def test_german_is_refused_without_any_call(self):
-        with mock.patch.object(si, "read_config") as config, mock.patch.object(si, "find_app_id") as find, \
-                mock.patch.object(si, "Client") as client, mock.patch.object(si, "app_versions") as versions:
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-                code = si.main(["asc_store_images.py", "platzieren", "de"])
-        self.assertEqual(code, 1)
-        self.assertRegex(out.getvalue(), r"(?m)^::error::.*de")
-        config.assert_not_called()
-        find.assert_not_called()
-        client.assert_not_called()
-        versions.assert_not_called()
-
-
 class PlaceWorkflowTests(unittest.TestCase):
     def test_workflow_offers_platzieren_and_serializes(self):
         text = (ROOT / ".github/workflows/asc-store-images.yml").read_text()
@@ -720,7 +744,7 @@ class PlaceWorkflowTests(unittest.TestCase):
 
 MAC = {"id": "M101", "attributes": {"platform": "MAC_OS", "versionString": "1.0.1", "appStoreState": "PREPARE_FOR_SUBMISSION"}}
 MAC_GROUP = "MAC_PROFILE"
-MAC_NAMES = [f"en-mac-{n}" for n in ("01-start", "03-neu", "04-detail", "05-erledigt")]
+MAC_NAMES = [hashed(f"en-mac-{n}") for n in ("01-start", "03-neu", "04-detail", "05-erledigt")]
 MLOC_EN, MLOC_DE = "ML-en-US", "ML-de-DE"
 MAC_VERSIONS = [IOS, IOS_OLD, MAC, MAC_OLD]
 
@@ -748,15 +772,7 @@ def mac_client(library=None, en=(), **kwargs):
 
 
 class MacNeeds(NeedsModule):
-    """Wie NeedsModule, aber Lokalisierungen der Mac-Version tragen eigene Kennungen (`ML-…`)."""
-
-    def localizations(self, locales=("de-DE", "en-US")):
-        def lookup(version_id):
-            self.asked.append(version_id)
-            prefix = "ML" if version_id.startswith("M") else "L"
-            return {locale: {"id": f"{prefix}-{locale}", "attributes": {"locale": locale}} for locale in locales}
-        self.asked = []
-        return lookup
+    """Wie NeedsModule; die Lokalisierungen der bearbeitbaren Mac-Version tragen eigene Kennungen (`ML-…`)."""
 
     def run_mac(self, action, client, versions=MAC_VERSIONS, locales=("de-DE", "en-US"), plattform="mac"):
         out, sleeps = io.StringIO(), []
@@ -774,13 +790,15 @@ class MacNeeds(NeedsModule):
 
 class MacPlanTests(MacNeeds):
     def test_mac_plan_is_only_mac_and_ios_plan_unchanged(self):
-        entries = si.plan("en", ROOT / "docs/store/screenshots", "mac")
-        self.assertEqual([e["reference"] for e in entries], MAC_NAMES)
+        entries = si.plan("en", ROOT / "docs/store/screenshots", "mac", hashed=True)
+        self.assertEqual([e["reference"].rsplit("-", 1)[0] for e in entries], [n.rsplit("-", 1)[0] for n in MAC_NAMES])
+        for entry in entries:
+            self.assertEqual(entry["reference"].rsplit("-", 1)[1], digest(Path(entry["path"]).read_bytes()))
         for entry in entries:
             self.assertEqual((entry["group"], entry["width"], entry["height"]), (MAC_GROUP, 1280, 800))
             self.assertTrue(Path(entry["path"]).exists(), entry["path"])
-        ios = si.plan("en")
-        self.assertEqual([e["reference"] for e in ios], EN_NAMES)
+        ios = si.plan("en", hashed=True)
+        self.assertEqual([e["reference"].rsplit("-", 1)[0] for e in ios], EN_PLAIN)
         self.assertEqual(len(ios), 12)
         self.assertFalse([e for e in ios if "mac" in e["reference"]])
 
@@ -798,7 +816,8 @@ class MacPlaceTests(MacNeeds):
                              {"type": "appStoreVersionLocalizations", "id": MLOC_EN})
         self.assertEqual(client.names(MLOC_EN, MAC_GROUP), MAC_NAMES)
         self.assertEqual(client.names(MLOC_DE, MAC_GROUP), [f"de-mac-{n}" for n in range(4)])
-        self.assertEqual(self.asked, ["M101"])
+        self.assertEqual(self.asked[0], "M101")
+        self.assertLessEqual(set(self.asked), {"M101", "M100"})
         for call in client.calls:
             for foreign in (IPHONE, IPAD, WATCH, LOC_EN, LOC_DE):
                 self.assertNotRegex(" ".join(str(part) for part in call), rf"(?<![A-Za-z]){re.escape(foreign)}", call)
@@ -904,7 +923,8 @@ class MacUploadReadTests(MacNeeds):
         self.assertEqual(len(client.placement_posts()), 12)
         for _, _, _, relationships in client.placement_posts():
             self.assertEqual(relationships["appStoreVersionLocalization"]["data"]["id"], LOC_EN)
-        self.assertEqual(self.asked, ["V101"])
+        self.assertEqual(self.asked[0], "V101")
+        self.assertLessEqual(set(self.asked), {"V101", "V100"})
         self.assertFalse([c for c in client.calls if MAC_GROUP in str(c) or MLOC_EN in str(c)])
         self.assertRegex(out, r"(?m)^::warning::.*Mac")
 
@@ -915,10 +935,10 @@ class MacUploadReadTests(MacNeeds):
         self.assertIn("en-US vorhanden", text)
         self.assertRegex(text, rf"{MAC_GROUP}\b.*maxCount=10")
         self.assertRegex(text, rf"kategorie {SHOT}={CATEGORY}")
-        self.assertRegex(text, r"plan en-mac-01-start vorhanden")
-        self.assertRegex(text, r"plan en-mac-05-erledigt vorhanden")
-        self.assertRegex(text, rf"(?m)^platzierung {MAC_GROUP} 1 en-mac-01-start zustand=ACTIVE$")
-        self.assertRegex(text, rf"(?m)^platzierung {MAC_GROUP} 2 en-mac-03-neu zustand=ACTIVE$")
+        self.assertRegex(text, rf"plan {MAC_NAMES[0]} vorhanden")
+        self.assertRegex(text, rf"plan {MAC_NAMES[3]} vorhanden")
+        self.assertRegex(text, rf"(?m)^platzierung {MAC_GROUP} 1 {MAC_NAMES[0]} zustand=ACTIVE$")
+        self.assertRegex(text, rf"(?m)^platzierung {MAC_GROUP} 2 {MAC_NAMES[1]} zustand=ACTIVE$")
         for group in (IPHONE, IPAD, WATCH):
             self.assertNotIn(group, text)
         empty = self.run_mac("lesen", mac_client())
@@ -960,10 +980,6 @@ class MacMainTests(unittest.TestCase):
                 self.assertEqual(code, 2)
                 called.assert_not_called()
                 self.assertTrue(err.strip())
-        code, called, out, _ = self.run_main("platzieren", "de", "mac")
-        self.assertEqual(code, 1)
-        self.assertRegex(out, r"(?m)^::error::.*de")
-        called.assert_not_called()
 
 
 class MacWorkflowTests(unittest.TestCase):
@@ -983,6 +999,332 @@ class MacWorkflowTests(unittest.TestCase):
         for line in text.splitlines():
             if "echo" in line or "cat " in line:
                 self.assertNotIn("ASC_PRIVATE_KEY", line)
+
+
+# --- #996: ersetzen, Prüfsumme, APPROVED, Wächter -------------------------------------------------------------------
+
+LIVE_EN = "LV100-en-US"
+OTHER_STATES = ("AWAITING_UPLOAD", "IN_REVIEW", "FAILED", "ARCHIVED")
+
+
+def old_page(loc, names=EN_PLAIN, image_prefix="O", slot_prefix="OE"):
+    """Die alten Bilder ohne Prüfsumme (von Apple als APPROVED übernommen) und ihre Platzierungen in `loc`."""
+    group_of = {name: group for group, members in EN_GROUPS.items() for name in members}
+    images = [{"id": f"{image_prefix}{i}", "referenceName": name, "state": "APPROVED"} for i, name in enumerate(names)]
+    slots = [{"id": f"{slot_prefix}{i}", "image": f"{image_prefix}{i}", "loc": loc,
+              "group": group_of[EN_NAMES[i]], "state": "ACTIVE"} for i in range(len(names))]
+    return images, slots
+
+
+def replace_client(**kwargs):
+    """en-US der bearbeitbaren Version trägt die alten Bilder (OE…), die veröffentlichte 1.0 dieselben Bilder (LE…),
+    de-DE seine Seite; die neuen Bilder mit Prüfsumme liegen bereit in der Bibliothek."""
+    old_images, old_slots = old_page(LOC_EN)
+    live_slots = [{**slot, "id": slot["id"].replace("OE", "LE"), "loc": LIVE_EN} for slot in old_slots]
+    german_images, german_slots = german_page()
+    return FakeClient(images=ready_library() + old_images + german_images,
+                      slots=german_slots + old_slots + live_slots, **kwargs)
+
+
+def ids(client, loc, groups=EN_GROUPS):
+    return {group: [slot["id"] for slot in client.visible(loc, group)] for group in groups}
+
+
+class ReadyStateTests(NeedsModule):
+    def test_ready_states_are_prepare_and_approved(self):
+        for state in ("PREPARE_FOR_SUBMISSION", "APPROVED"):
+            with self.subTest(state=state):
+                client = place_client(library=ready_library(state=state))
+                self.run_place(client)
+                self.assertEqual(len(client.placement_posts()), 12)
+        for state in OTHER_STATES:
+            with self.subTest(state=state):
+                library = ready_library()
+                library[4]["state"] = state
+                client = place_client(library=library)
+                with self.assertRaises(Fatal) as caught:
+                    self.run_place(client, ersetzen=True)
+                self.assertIn(state, str(caught.exception))
+                self.assertIn(EN_NAMES[4], str(caught.exception))
+                self.assertEqual(client.writes(), [])
+        with self.subTest("frisch hochgeladen wartet nur auf PREPARE_FOR_SUBMISSION"):
+            from asc_header_upload import wait_ready
+            client = FakeClient(images=[{"id": "A1", "referenceName": EN_NAMES[0], "state": "APPROVED"}])
+            with self.assertRaises(Fatal):
+                wait_ready(client, "A1", lambda seconds: None)
+
+
+class HashedNameTests(NeedsModule):
+    def test_reference_name_carries_sha256_prefix(self):
+        first = si.plan("en", self.root, hashed=True)
+        path = Path(first[0]["path"])
+        self.assertEqual(first[0]["reference"], f"{EN_PLAIN[0]}-{digest(path.read_bytes())}")
+        self.assertRegex(first[0]["reference"], r"-[0-9a-f]{8}$")
+        path.write_bytes(path.read_bytes() + b"andere Bytes")
+        second = si.plan("en", self.root, hashed=True)
+        self.assertNotEqual(first[0]["reference"], second[0]["reference"])
+        self.assertEqual(second[0]["reference"], f"{EN_PLAIN[0]}-{digest(path.read_bytes())}")
+        self.assertEqual([e["reference"] for e in first[1:]], [e["reference"] for e in second[1:]])
+        old = [{"id": "Q1", "referenceName": EN_PLAIN[0], "state": "APPROVED"},
+               {"id": "Q2", "referenceName": f"{EN_PLAIN[0]} (1)", "state": "PREPARE_FOR_SUBMISSION"},
+               {"id": "Q3", "referenceName": EN_NAMES[0], "state": "PREPARE_FOR_SUBMISSION"}]
+        client = FakeClient(images=old)
+        self.run_upload(client)
+        created = [call[2]["referenceName"] for call in client.posts()]
+        self.assertIn(second[0]["reference"], created)
+        self.assertEqual(len(created), len(EN_NAMES))
+        for item in old:
+            self.assertEqual(client.images[item["id"]], item)
+        self.assertFalse([c for c in client.writes() if c[0] != "POST" and c[1].rsplit("/", 1)[-1] in ("Q1", "Q2", "Q3")])
+        self.assertEqual(client.deletes(), [])
+
+
+class MissingFileTests(NeedsModule):
+    def test_lesen_tolerates_missing_files(self):
+        self.write_tree(self.manifest, skip=("ipad/03-neu.png",))
+        client = place_client()
+        text = self.run_lesen(client)
+        self.assertTrue(all(call[0] == "GET" for call in client.calls))
+        self.assertRegex(text, r"(?m)^plan en-ipad-03-neu datei fehlt$")
+        self.assertRegex(text, rf"(?m)^plan {EN_NAMES[0]} vorhanden$")
+        for action in ("hochladen", "platzieren"):
+            with self.subTest(action):
+                client = place_client()
+                with self.assertRaises(Fatal) as caught:
+                    if action == "hochladen":
+                        self.run_upload(client)
+                    else:
+                        self.run_place(client, ersetzen=True)
+                self.assertIn("03-neu.png", str(caught.exception))
+                self.assertEqual(client.writes(), [])
+
+
+class ClientDeleteTests(unittest.TestCase):
+    def test_client_delete_handles_404_and_errors(self):
+        import asc_header_upload as hu
+        config = {"base": "https://api.test", "key_id": "K", "issuer": "I", "key_file": "f"}
+        path = "/v1/appAssetLibraryPlacements/P9"
+        bearer = "TOK-" + "geheim"
+
+        class Answer(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        seen = []
+
+        def ok(request, timeout):
+            seen.append((request.get_method(), request.full_url, request.get_header("Authorization")))
+            return Answer(b"")
+        with mock.patch.object(hu, "make_token", return_value=bearer), \
+                mock.patch.object(urllib.request, "urlopen", side_effect=ok):
+            self.assertIs(hu.Client(config, APP).delete(path), True)
+        self.assertEqual(seen, [("DELETE", "https://api.test" + path, f"Bearer {bearer}")])
+        for code, expected in ((404, False), (500, Fatal)):
+            body = json.dumps({"errors": [{"code": "X", "detail": "vertraulicher Antworttext"}]}).encode()
+            error = urllib.error.HTTPError("https://api.test" + path + "?q=privat-abfrage", code, "x", {},
+                                           io.BytesIO(body))
+            with self.subTest(code=code), mock.patch.object(hu, "make_token", return_value=bearer), \
+                    mock.patch.object(urllib.request, "urlopen", side_effect=error):
+                if expected is Fatal:
+                    with self.assertRaises(Fatal) as caught:
+                        hu.Client(config, APP).delete(path + "?q=privat-abfrage")
+                    text = str(caught.exception)
+                    for needle in ("500", "DELETE", path):
+                        self.assertIn(needle, text)
+                    for hidden in (bearer, "vertraulicher Antworttext", "privat-abfrage"):
+                        self.assertNotIn(hidden, text)
+                else:
+                    self.assertIs(hu.Client(config, APP).delete(path), False)
+
+
+class ErsetzenMainTests(MacMainTests):
+    def test_ersetzen_argument_only_for_platzieren(self):
+        for args, action in ((("lesen", "en", "ios", "ersetzen"), "lesen"),
+                             (("hochladen", "de", "mac", "ersetzen"), "upload"),
+                             (("platzieren", "en", "foo", "ersetzen"), "platzieren"),
+                             (("platzieren", "en", "ersetzen", "extra"), "platzieren")):
+            with self.subTest(args=args):
+                code, called, _, err = self.run_main(*args, action=action)
+                self.assertEqual(code, 2)
+                called.assert_not_called()
+                self.assertTrue(err.strip())
+        for args, plattform, sprache, ersetzen in ((("platzieren", "en", "ersetzen"), "ios", "en", True),
+                                                   (("platzieren", "de", "mac", "ersetzen"), "mac", "de", True),
+                                                   (("platzieren", "de"), "ios", "de", False)):
+            with self.subTest(args=args):
+                code, called, _, _ = self.run_main(*args)
+                self.assertEqual(code, 0)
+                called.assert_called_once()
+                self.assertEqual(self.platform_of(called), plattform)
+                self.assertIn(sprache, called.call_args.args)
+                self.assertEqual(called.call_args.kwargs.get("ersetzen", False), ersetzen)
+
+
+class ReplaceGuardTests(NeedsModule):
+    def test_without_switch_foreign_aborts_naming_all_and_never_deletes(self):
+        client = replace_client()
+        with self.assertRaises(Fatal) as caught:
+            self.run_place(client)
+        text = str(caught.exception)
+        for slot in [slot for slot in client.slots if slot["loc"] == LOC_EN]:
+            name = client.images[slot["image"]]["referenceName"]
+            self.assertTrue(slot["id"] in text or name in text, slot["id"])
+        self.assertIn("ersetzen", text)
+        self.assertEqual(client.writes(), [])
+        twice = en_slots([EN_NAMES[1]], prefix="A") + en_slots([EN_NAMES[1]], prefix="B")
+        client = place_client(en=twice)
+        with self.assertRaises(Fatal) as caught:
+            self.run_place(client, ersetzen=True)
+        self.assertIn(EN_NAMES[1], str(caught.exception))
+        self.assertEqual(client.writes(), [])
+
+    def test_capacity_aborts_before_any_write(self):
+        client = replace_client(ref=refdata(limits={IPHONE: 7, IPAD: 10, WATCH: 10}))
+        with self.assertRaises(Fatal) as caught:
+            self.run_place(client, ersetzen=True)
+        text = str(caught.exception)
+        for needle in (IPHONE, "10", "7"):
+            self.assertIn(needle, text)
+        self.assertEqual(client.writes(), [])
+
+
+class ReplaceTests(NeedsModule):
+    def test_replace_order_and_scope_of_deletes(self):
+        client = replace_client(reverse_new=True)
+        live_before, german_before = ids(client, LIVE_EN), ids(client, LOC_DE, DE_COUNTS)
+        old = {slot["id"] for slot in client.slots if slot["loc"] == LOC_EN}
+        self.run_place(client, ersetzen=True)
+        calls = client.calls
+        first_write = next(i for i, c in enumerate(calls) if c[0] != "GET")
+        kinds = [("place" if c[1] == PLACEMENTS else "order" if c[1] == ORDERING else "delete" if c[0] == "DELETE"
+                  else "other") for c in calls if c[0] != "GET"]
+        self.assertNotIn("other", kinds)
+        self.assertEqual(kinds, sorted(kinds, key=["place", "delete", "order"].index))
+        self.assertEqual(sorted(client.deletes()), sorted(f"{PLACEMENTS}/{i}" for i in old))
+        last_poll = max(i for i, c in enumerate(calls) if c[0] == "GET" and re.fullmatch(rf"{PLACEMENTS}/P\d+", c[1]))
+        first_delete = next(i for i, c in enumerate(calls) if c[0] == "DELETE")
+        self.assertLess(last_poll, first_delete)
+        self.assertTrue(any(LIVE_EN in str(c[1]) for c in calls[:first_write]))
+        self.assertTrue(any(LIVE_EN in str(c[1]) for c in calls[first_delete:]))
+        orders = [c[2]["placementGroup"] for c in client.ordering_posts()]
+        self.assertEqual(len(orders), len(set(orders)))
+        for group, names in EN_GROUPS.items():
+            self.assertEqual(client.names(LOC_EN, group), names, group)
+        self.assertEqual(ids(client, LIVE_EN), live_before)
+        self.assertEqual(ids(client, LOC_DE, DE_COUNTS), german_before)
+        self.assertFalse([p for p in client.deletes() if "appAssetLibraryImages" in p])
+        for call in client.writes():
+            if call[0] == "POST":
+                self.assertEqual(call[3]["appStoreVersionLocalization"]["data"]["id"], LOC_EN, call[:2])
+
+    def test_second_run_with_switch_changes_nothing(self):
+        client = replace_client(reverse_new=True)
+        self.run_place(client, ersetzen=True)
+        before = len(client.writes())
+        out, _ = self.run_place(client, ersetzen=True)
+        self.assertEqual(len(client.writes()), before)
+        self.assertRegex(out, r"(?m)^gegenprobe ")
+        with self.subTest("Teilabbruch nach dem Anlegen"):
+            client = replace_client()
+            client.slots += en_slots(EN_NAMES, prefix="N")
+            self.run_place(client, ersetzen=True)
+            self.assertEqual(client.placement_posts(), [])
+            self.assertEqual(sorted(client.deletes()), sorted(f"{PLACEMENTS}/OE{i}" for i in range(12)))
+            for group, names in EN_GROUPS.items():
+                self.assertEqual(client.names(LOC_EN, group), names, group)
+
+
+class GermanReplaceTests(NeedsModule):
+    def german_client(self, **kwargs):
+        """de-DE trägt die alte deutsche Seite (fremd), en-US die fertigen englischen Platzierungen."""
+        german_images, german_slots = german_page()
+        library = ready_library() + ready_library(DE_NAMES, prefix="RD") + german_images
+        return FakeClient(images=library, slots=german_slots + en_slots(EN_NAMES), **kwargs)
+
+    def test_place_de_and_other_language_unchanged(self):
+        client = self.german_client(reverse_new=True)
+        english_before = ids(client, LOC_EN)
+        old = {slot["id"] for slot in client.slots if slot["loc"] == LOC_DE}
+        self.run_place(client, sprache="de", ersetzen=True)
+        de_groups = {IPHONE: DE_NAMES[:5], IPAD: DE_NAMES[5:10], WATCH: DE_NAMES[10:]}
+        for group, names in de_groups.items():
+            self.assertEqual(client.names(LOC_DE, group), names, group)
+        self.assertEqual(ids(client, LOC_EN), english_before)
+        self.assertEqual(sorted(client.deletes()), sorted(f"{PLACEMENTS}/{i}" for i in old))
+        for call in client.writes():
+            if call[0] == "POST":
+                self.assertEqual(call[3]["appStoreVersionLocalization"]["data"]["id"], LOC_DE, call[:2])
+        with self.subTest("en ersetzen lässt de-DE gleich"):
+            client = replace_client()
+            german_before = ids(client, LOC_DE, DE_COUNTS)
+            self.run_place(client, ersetzen=True)
+            self.assertEqual(ids(client, LOC_DE, DE_COUNTS), german_before)
+        for sprache, factory, loc in (("de", self.german_client, LOC_EN), ("en", replace_client, LOC_DE)):
+            with self.subTest(f"andere Sprache ändert sich während {sprache}"):
+                def tamper(fake, loc=loc):
+                    victim = next(slot for slot in fake.slots if slot["loc"] == loc)
+                    fake.slots.remove(victim)
+                client = factory(tamper=tamper)
+                with self.assertRaises(Fatal) as caught:
+                    self.run_place(client, sprache=sprache, ersetzen=True)
+                self.assertIn("en-US" if sprache == "de" else "de-DE", str(caught.exception))
+
+
+class LiveGuardTests(NeedsModule):
+    def test_live_guard_reads_before_and_after_and_aborts_on_difference(self):
+        older = {"id": "V099", "attributes": {"platform": "IOS", "versionString": "0.9",
+                                              "appStoreState": "READY_FOR_SALE"}}
+        client = replace_client()
+        self.run_place(client, ersetzen=True, versions=[IOS, older, IOS_OLD, MAC_OLD])
+        live = [i for i, c in enumerate(client.calls) if c[0] == "GET" and LIVE_EN in c[1]]
+        writes = [i for i, c in enumerate(client.calls) if c[0] != "GET"]
+        self.assertTrue(live and writes)
+        self.assertLess(live[0], writes[0])
+        self.assertGreater(live[-1], writes[-1])
+        self.assertFalse([c for c in client.calls if "LV099" in str(c)])
+        self.assertNotIn("V099", self.asked)
+
+        def tamper(fake):
+            fake.slots = [slot for slot in fake.slots if slot["id"] != "LE3"]
+        client = replace_client(tamper=tamper)
+        with self.assertRaises(Fatal) as caught:
+            self.run_place(client, ersetzen=True)
+        self.assertIn("veröffentlichte Version verändert", str(caught.exception))
+        self.assertIn(IPHONE, str(caught.exception))
+
+        client = place_client()
+        out, _ = self.run_place(client, versions=[IOS, MAC_OLD])
+        self.assertIn("keine veröffentlichte Version", out)
+        self.assertEqual(len(client.placement_posts()), 12)
+
+
+class ReplaceWorkflowTests(unittest.TestCase):
+    def test_workflow_offers_ersetzen(self):
+        text = (ROOT / ".github/workflows/asc-store-images.yml").read_text()
+        start = text.find("      ersetzen:")
+        self.assertGreater(start, -1)
+        block = text[start:text.find("pull_request:")]
+        self.assertRegex(block, r"type:\s*boolean")
+        self.assertRegex(block, r"default:\s*false")
+        self.assertIn("ERSETZEN: ${{ inputs.ersetzen }}", text)
+        self.assertRegex(text, r'"\$ERSETZEN" = "true"')
+        self.assertIn('scripts/asc_store_images.py "$AKTION" "$SPRACHE" "$PLATTFORM"', text)
+        options = text[text.find("sprache:"):text.find("plattform:")]
+        self.assertIn("- de", options)
+        self.assertNotIn("nur en", text)
+        self.assertLess(text.find("python3 -m unittest scripts/test_asc_store_images.py"),
+                        text.find("python3 scripts/asc_store_images.py"))
+        self.assertRegex(text, r"cancel-in-progress:\s*false")
+        head = text[:text.find("name:")]
+        self.assertNotIn("nie löschen", head)
+        self.assertIn("ersetzen", head)
+        key = "ASC_PRIVATE" + "_KEY"
+        for line in text.splitlines():
+            if "echo" in line or "cat " in line:
+                self.assertNotIn(key, line)
 
 
 if __name__ == "__main__":

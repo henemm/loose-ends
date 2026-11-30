@@ -1,0 +1,725 @@
+.EFFF.EEFE.FFEEEFFEEE.EFF..FFFEFFEFFE.FEEEEE.EEEEEEEEFEEFF.FEFF.
+======================================================================
+ERROR: test_client_delete_handles_404_and_errors (scripts.test_asc_store_images.ClientDeleteTests.test_client_delete_handles_404_and_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1123, in test_client_delete_handles_404_and_errors
+    self.assertIs(hu.Client(config, APP).delete(path), True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Client' object has no attribute 'delete'
+
+======================================================================
+ERROR: test_place_de_and_other_language_unchanged (scripts.test_asc_store_images.GermanReplaceTests.test_place_de_and_other_language_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1251, in test_place_de_and_other_language_unchanged
+    self.run_place(client, sprache="de", ersetzen=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_reference_name_carries_sha256_prefix (scripts.test_asc_store_images.HashedNameTests.test_reference_name_carries_sha256_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1059, in test_reference_name_carries_sha256_prefix
+    first = si.plan("en", self.root, hashed=True)
+TypeError: plan() got an unexpected keyword argument 'hashed'
+
+======================================================================
+ERROR: test_live_guard_reads_before_and_after_and_aborts_on_difference (scripts.test_asc_store_images.LiveGuardTests.test_live_guard_reads_before_and_after_and_aborts_on_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1281, in test_live_guard_reads_before_and_after_and_aborts_on_difference
+    self.run_place(client, ersetzen=True, versions=[IOS, older, IOS_OLD, MAC_OLD])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_mac_orders_only_on_difference (scripts.test_asc_store_images.MacPlaceTests.test_mac_orders_only_on_difference) [Reihenfolge stimmt schon]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 839, in test_mac_orders_only_on_difference
+    self.run_mac("platzieren", client)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 786, in run_mac
+    si.platzieren(client, APP, "en", versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, plattform=plattform)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-mac-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_mac_orders_only_on_difference (scripts.test_asc_store_images.MacPlaceTests.test_mac_orders_only_on_difference) [Apple liefert die neuen Platzierungen umgekehrt]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 843, in test_mac_orders_only_on_difference
+    self.run_mac("platzieren", client)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 786, in run_mac
+    si.platzieren(client, APP, "en", versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, plattform=plattform)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-mac-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_mac_place_creates_four_on_mac_localization_only (scripts.test_asc_store_images.MacPlaceTests.test_mac_place_creates_four_on_mac_localization_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 809, in test_mac_place_creates_four_on_mac_localization_only
+    out = self.run_mac("platzieren", client)
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 786, in run_mac
+    si.platzieren(client, APP, "en", versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, plattform=plattform)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-mac-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_mac_second_run_places_nothing (scripts.test_asc_store_images.MacPlaceTests.test_mac_second_run_places_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 829, in test_mac_second_run_places_nothing
+    self.run_mac("platzieren", client)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 786, in run_mac
+    si.platzieren(client, APP, "en", versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, plattform=plattform)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-mac-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_never_deletes_submits_or_writes_german_on_mac (scripts.test_asc_store_images.MacPlaceTests.test_never_deletes_submits_or_writes_german_on_mac)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 893, in test_never_deletes_submits_or_writes_german_on_mac
+    self.run_mac("platzieren", client)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 786, in run_mac
+    si.platzieren(client, APP, "en", versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, plattform=plattform)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-mac-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_mac_plan_is_only_mac_and_ios_plan_unchanged (scripts.test_asc_store_images.MacPlanTests.test_mac_plan_is_only_mac_and_ios_plan_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 793, in test_mac_plan_is_only_mac_and_ios_plan_unchanged
+    entries = si.plan("en", ROOT / "docs/store/screenshots", "mac", hashed=True)
+TypeError: plan() got an unexpected keyword argument 'hashed'
+
+======================================================================
+ERROR: test_ios_run_untouched_by_mac_images (scripts.test_asc_store_images.MacUploadReadTests.test_ios_run_untouched_by_mac_images)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 922, in test_ios_run_untouched_by_mac_images
+    out = self.run_mac("platzieren", client, plattform="ios")
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 786, in run_mac
+    si.platzieren(client, APP, "en", versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, plattform=plattform)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_never_deletes_submits_or_writes_german (scripts.test_asc_store_images.PlaceGuardTests.test_never_deletes_submits_or_writes_german)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 666, in test_never_deletes_submits_or_writes_german
+    self.run_place(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_processing_waits_and_failure_is_an_error (scripts.test_asc_store_images.PlaceGuardTests.test_processing_waits_and_failure_is_an_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 684, in test_processing_waits_and_failure_is_an_error
+    _, sleeps = self.run_place(client)
+                ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_verification_detects_wrong_order_or_count (scripts.test_asc_store_images.PlaceGuardTests.test_verification_detects_wrong_order_or_count) [richtiger Stand]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 707, in test_verification_detects_wrong_order_or_count
+    out, _ = self.run_place(place_client())
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_place_creates_all_in_manifest_order (scripts.test_asc_store_images.PlaceTests.test_place_creates_all_in_manifest_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 568, in test_place_creates_all_in_manifest_order
+    self.run_place(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_place_orders_only_on_difference (scripts.test_asc_store_images.PlaceTests.test_place_orders_only_on_difference) [Reihenfolge stimmt schon]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 585, in test_place_orders_only_on_difference
+    self.run_place(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_place_orders_only_on_difference (scripts.test_asc_store_images.PlaceTests.test_place_orders_only_on_difference) [Apple liefert die neuen Platzierungen umgekehrt]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 589, in test_place_orders_only_on_difference
+    self.run_place(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_resume_after_partial_run_places_only_missing (scripts.test_asc_store_images.PlaceTests.test_resume_after_partial_run_places_only_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 611, in test_resume_after_partial_run_places_only_missing
+    self.run_place(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_second_run_places_nothing (scripts.test_asc_store_images.PlaceTests.test_second_run_places_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 601, in test_second_run_places_nothing
+    self.run_place(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_plan_names_and_groups (scripts.test_asc_store_images.PlanTests.test_plan_names_and_groups)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 366, in test_plan_names_and_groups
+    entries = si.plan("en", hashed=True)
+TypeError: plan() got an unexpected keyword argument 'hashed'
+
+======================================================================
+ERROR: test_ready_states_are_prepare_and_approved (scripts.test_asc_store_images.ReadyStateTests.test_ready_states_are_prepare_and_approved) (state='PREPARE_FOR_SUBMISSION')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1038, in test_ready_states_are_prepare_and_approved
+    self.run_place(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_ready_states_are_prepare_and_approved (scripts.test_asc_store_images.ReadyStateTests.test_ready_states_are_prepare_and_approved) (state='APPROVED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1038, in test_ready_states_are_prepare_and_approved
+    self.run_place(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 303, in platzieren
+    images = ready_images(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 148, in ready_images
+    raise Fatal(f"Bild {name} fehlt in der Bibliothek")
+asc_wait_build.Fatal: Bild en-iphone-01-start fehlt in der Bibliothek
+
+======================================================================
+ERROR: test_ready_states_are_prepare_and_approved (scripts.test_asc_store_images.ReadyStateTests.test_ready_states_are_prepare_and_approved) (state='AWAITING_UPLOAD')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1046, in test_ready_states_are_prepare_and_approved
+    self.run_place(client, ersetzen=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_ready_states_are_prepare_and_approved (scripts.test_asc_store_images.ReadyStateTests.test_ready_states_are_prepare_and_approved) (state='IN_REVIEW')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1046, in test_ready_states_are_prepare_and_approved
+    self.run_place(client, ersetzen=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_ready_states_are_prepare_and_approved (scripts.test_asc_store_images.ReadyStateTests.test_ready_states_are_prepare_and_approved) (state='FAILED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1046, in test_ready_states_are_prepare_and_approved
+    self.run_place(client, ersetzen=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_ready_states_are_prepare_and_approved (scripts.test_asc_store_images.ReadyStateTests.test_ready_states_are_prepare_and_approved) (state='ARCHIVED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1046, in test_ready_states_are_prepare_and_approved
+    self.run_place(client, ersetzen=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_capacity_aborts_before_any_write (scripts.test_asc_store_images.ReplaceGuardTests.test_capacity_aborts_before_any_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1187, in test_capacity_aborts_before_any_write
+    self.run_place(client, ersetzen=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_replace_order_and_scope_of_deletes (scripts.test_asc_store_images.ReplaceTests.test_replace_order_and_scope_of_deletes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1199, in test_replace_order_and_scope_of_deletes
+    self.run_place(client, ersetzen=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_second_run_with_switch_changes_nothing (scripts.test_asc_store_images.ReplaceTests.test_second_run_with_switch_changes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1225, in test_second_run_with_switch_changes_nothing
+    self.run_place(client, ersetzen=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 330, in run_place
+    si.platzieren(client, APP, sprache, versions, self.localizations(locales), sleep=sleeps.append,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  root=self.root, **extra, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: platzieren() got an unexpected keyword argument 'ersetzen'
+
+======================================================================
+ERROR: test_existing_names_of_other_language_are_untouched (scripts.test_asc_store_images.UploadTests.test_existing_names_of_other_language_are_untouched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 438, in test_existing_names_of_other_language_are_untouched
+    self.run_upload(client)
+    ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 316, in run_upload
+    state = si.upload(client, APP, "en", versions, self.localizations(locales), sleep=lambda seconds: None,
+                      root=self.root)
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 140, in upload
+    return check_ready(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 155, in check_ready
+    ready_images(client, library_id, names)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 150, in ready_images
+    raise Fatal(f"Bild {name} ist {images[name].get('state')}, nicht {READY}")
+asc_wait_build.Fatal: Bild en-iphone-01-start ist APPROVED, nicht PREPARE_FOR_SUBMISSION
+
+======================================================================
+FAIL: test_ersetzen_argument_only_for_platzieren (scripts.test_asc_store_images.ErsetzenMainTests.test_ersetzen_argument_only_for_platzieren) (args=('platzieren', 'en', 'ersetzen'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1159, in test_ersetzen_argument_only_for_platzieren
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_ersetzen_argument_only_for_platzieren (scripts.test_asc_store_images.ErsetzenMainTests.test_ersetzen_argument_only_for_platzieren) (args=('platzieren', 'de', 'mac', 'ersetzen'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1159, in test_ersetzen_argument_only_for_platzieren
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_ersetzen_argument_only_for_platzieren (scripts.test_asc_store_images.ErsetzenMainTests.test_ersetzen_argument_only_for_platzieren) (args=('platzieren', 'de'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1159, in test_ersetzen_argument_only_for_platzieren
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_read_only_never_writes (scripts.test_asc_store_images.LesenTests.test_read_only_never_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 394, in test_read_only_never_writes
+    self.assertRegex(text, rf"plan {EN_NAMES[0]} vorhanden")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'plan en-iphone-01-start-141feab2 vorhanden' not found in 'version IOS 1.0.1 id=V101 state=PREPARE_FOR_SUBMISSION\nlokalisierung en-US vorhanden\nkategorie APP_SCREENSHOT=APP_SCREENSHOTS_AND_PREVIEWS\ngruppe IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE vorhanden maxCount=10\ngruppe IPAD_13_PROFILE vorhanden maxCount=10\ngruppe WATCH_SERIES_10_PROFILE vorhanden maxCount=10\nbild name=hell-16x9 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=en-iphone-01-start-141feab2 zustand=AWAITING_UPLOAD platzierungen=0\nplan en-iphone-01-start fehlt\nplan en-iphone-02-erfassen fehlt\nplan en-iphone-03-neu fehlt\nplan en-iphone-04-detail fehlt\nplan en-iphone-05-erledigt fehlt\nplan en-ipad-01-start fehlt\nplan en-ipad-02-erfassen fehlt\nplan en-ipad-03-neu fehlt\nplan en-ipad-04-detail fehlt\nplan en-ipad-05-erledigt fehlt\nplan en-watch-01-jetzt fehlt\nplan en-watch-02-gespeichert fehlt\nplatzierung IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE keine\nplatzierung IPAD_13_PROFILE keine\nplatzierung WATCH_SERIES_10_PROFILE keine\nkeine bearbeitbare Version MAC_OS (Zustände READY_FOR_SALE), nichts geschrieben\n::warning::keine bearbeitbare Mac-Version, Mac-Bilder nicht hochgeladen\n'
+
+======================================================================
+FAIL: test_mac_foreign_or_duplicate_aborts_without_write (scripts.test_asc_store_images.MacPlaceTests.test_mac_foreign_or_duplicate_aborts_without_write) [fremd]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 861, in test_mac_foreign_or_duplicate_aborts_without_write
+    self.assertIn(needle, str(caught.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fremde' not found in 'Bild en-mac-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_mac_foreign_or_duplicate_aborts_without_write (scripts.test_asc_store_images.MacPlaceTests.test_mac_foreign_or_duplicate_aborts_without_write) [doppelt]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 861, in test_mac_foreign_or_duplicate_aborts_without_write
+    self.assertIn(needle, str(caught.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2x' not found in 'Bild en-mac-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_mac_preflight_aborts_before_any_write (scripts.test_asc_store_images.MacPlaceTests.test_mac_preflight_aborts_before_any_write) [Mac-Bild fehlt]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 878, in test_mac_preflight_aborts_before_any_write
+    aborts("en-mac-05-erledigt", client=mac_client(library=mac_ready(MAC_NAMES[:3])))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 869, in aborts
+    self.assertIn(needle, str(caught.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'en-mac-05-erledigt' not found in 'Bild en-mac-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_mac_preflight_aborts_before_any_write (scripts.test_asc_store_images.MacPlaceTests.test_mac_preflight_aborts_before_any_write) [Mac-Bild nicht bereit]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 882, in test_mac_preflight_aborts_before_any_write
+    aborts("AWAITING_UPLOAD", client=mac_client(library=library))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 869, in aborts
+    self.assertIn(needle, str(caught.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'AWAITING_UPLOAD' not found in 'Bild en-mac-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_mac_lesen_shows_group_and_placements_and_never_writes (scripts.test_asc_store_images.MacUploadReadTests.test_mac_lesen_shows_group_and_placements_and_never_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 938, in test_mac_lesen_shows_group_and_placements_and_never_writes
+    self.assertRegex(text, rf"plan {MAC_NAMES[0]} vorhanden")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'plan en-mac-01-start-9d8c71ba vorhanden' not found in 'version MAC_OS 1.0.1 id=M101 state=PREPARE_FOR_SUBMISSION\nlokalisierung en-US vorhanden\nkategorie APP_SCREENSHOT=APP_SCREENSHOTS_AND_PREVIEWS\ngruppe MAC_PROFILE vorhanden maxCount=10\nbild name=en-mac-01-start-9d8c71ba zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=en-mac-03-neu-9d8c71ba zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=en-mac-04-detail-9d8c71ba zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-mac-05-erledigt-9d8c71ba zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=de-mac-0 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-mac-1 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-mac-2 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-mac-3 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nplan en-mac-01-start fehlt\nplan en-mac-03-neu fehlt\nplan en-mac-04-detail fehlt\nplan en-mac-05-erledigt fehlt\nplatzierung MAC_PROFILE 1 en-mac-01-start-9d8c71ba zustand=ACTIVE\nplatzierung MAC_PROFILE 2 en-mac-03-neu-9d8c71ba zustand=ACTIVE\n'
+
+======================================================================
+FAIL: test_mac_upload_creates_only_missing_mac_images (scripts.test_asc_store_images.MacUploadReadTests.test_mac_upload_creates_only_missing_mac_images)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 910, in test_mac_upload_creates_only_missing_mac_images
+    self.assertEqual([c[2]["referenceName"] for c in posts], MAC_NAMES)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['en-mac-01-start', 'en-mac-03-neu', 'en-mac-04-detail', '[15 chars]igt'] != ['en-mac-01-start-9d8c71ba', 'en-mac-03-neu-9d8c71ba', 'en[51 chars]1ba']
+
+First differing element 0:
+'en-mac-01-start'
+'en-mac-01-start-9d8c71ba'
+
+- ['en-mac-01-start', 'en-mac-03-neu', 'en-mac-04-detail', 'en-mac-05-erledigt']
++ ['en-mac-01-start-9d8c71ba',
++  'en-mac-03-neu-9d8c71ba',
++  'en-mac-04-detail-9d8c71ba',
++  'en-mac-05-erledigt-9d8c71ba']
+
+======================================================================
+FAIL: test_lesen_tolerates_missing_files (scripts.test_asc_store_images.MissingFileTests.test_lesen_tolerates_missing_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1088, in test_lesen_tolerates_missing_files
+    self.assertRegex(text, r"(?m)^plan en-ipad-03-neu datei fehlt$")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?m)^plan en-ipad-03-neu datei fehlt$' not found in 'version IOS 1.0.1 id=V101 state=PREPARE_FOR_SUBMISSION\nlokalisierung en-US vorhanden\nkategorie APP_SCREENSHOT=APP_SCREENSHOTS_AND_PREVIEWS\ngruppe IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE vorhanden maxCount=10\ngruppe IPAD_13_PROFILE vorhanden maxCount=10\ngruppe WATCH_SERIES_10_PROFILE vorhanden maxCount=10\nbild name=en-iphone-01-start-141feab2 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-iphone-02-erfassen-141feab2 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-iphone-03-neu-141feab2 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-iphone-04-detail-141feab2 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-iphone-05-erledigt-141feab2 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-ipad-01-start-fa436eb8 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-ipad-02-erfassen-fa436eb8 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-ipad-03-neu-fa436eb8 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-ipad-04-detail-fa436eb8 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-ipad-05-erledigt-fa436eb8 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-watch-01-jetzt-c8acd5b6 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=en-watch-02-gespeichert-c8acd5b6 zustand=PREPARE_FOR_SUBMISSION platzierungen=0\nbild name=de-iphone_dynamic_island_medium_profile-0 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-iphone_dynamic_island_medium_profile-1 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-iphone_dynamic_island_medium_profile-2 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-iphone_dynamic_island_medium_profile-3 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-iphone_dynamic_island_medium_profile-4 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-ipad_13_profile-0 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-ipad_13_profile-1 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-ipad_13_profile-2 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-ipad_13_profile-3 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-ipad_13_profile-4 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-watch_series_10_profile-0 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nbild name=de-watch_series_10_profile-1 zustand=PREPARE_FOR_SUBMISSION platzierungen=1\nplan en-iphone-01-start fehlt\nplan en-iphone-02-erfassen fehlt\nplan en-iphone-03-neu fehlt\nplan en-iphone-04-detail fehlt\nplan en-iphone-05-erledigt fehlt\nplan en-ipad-01-start fehlt\nplan en-ipad-02-erfassen fehlt\nplan en-ipad-03-neu fehlt\nplan en-ipad-04-detail fehlt\nplan en-ipad-05-erledigt fehlt\nplan en-watch-01-jetzt fehlt\nplan en-watch-02-gespeichert fehlt\nplatzierung IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE keine\nplatzierung IPAD_13_PROFILE keine\nplatzierung WATCH_SERIES_10_PROFILE keine\nkeine bearbeitbare Version MAC_OS (Zustände READY_FOR_SALE), nichts geschrieben\n::warning::keine bearbeitbare Mac-Version, Mac-Bilder nicht hochgeladen\n'
+
+======================================================================
+FAIL: test_duplicate_placement_of_same_image_aborts (scripts.test_asc_store_images.PlaceGuardTests.test_duplicate_placement_of_same_image_aborts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 638, in test_duplicate_placement_of_same_image_aborts
+    self.assert_aborts((EN_NAMES[1],), client=place_client(en=twice))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 629, in assert_aborts
+    self.assertIn(needle, str(caught.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'en-iphone-02-erfassen-141feab2' not found in 'Bild en-iphone-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_foreign_placement_aborts_without_write (scripts.test_asc_store_images.PlaceGuardTests.test_foreign_placement_aborts_without_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 634, in test_foreign_placement_aborts_without_write
+    self.assert_aborts((IPAD, "fremd-von-hand"), client=place_client(library=ready_library() + [foreign], en=[slot]))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 629, in assert_aborts
+    self.assertIn(needle, str(caught.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'IPAD_13_PROFILE' not found in 'Bild en-iphone-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_preflight_aborts_before_any_write (scripts.test_asc_store_images.PlaceGuardTests.test_preflight_aborts_before_any_write) [Plan-Bild fehlt in der Bibliothek]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 649, in test_preflight_aborts_before_any_write
+    self.assert_aborts((EN_NAMES[-1],), client=place_client(library=ready_library(EN_NAMES[:-1])))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 629, in assert_aborts
+    self.assertIn(needle, str(caught.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'en-watch-02-gespeichert-c8acd5b6' not found in 'Bild en-iphone-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_preflight_aborts_before_any_write (scripts.test_asc_store_images.PlaceGuardTests.test_preflight_aborts_before_any_write) [Plan-Bild wartet noch auf den Upload]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 653, in test_preflight_aborts_before_any_write
+    self.assert_aborts((EN_NAMES[6], "AWAITING_UPLOAD"), client=place_client(library=waiting))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 629, in assert_aborts
+    self.assertIn(needle, str(caught.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'en-ipad-02-erfassen-fa436eb8' not found in 'Bild en-iphone-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_verification_detects_wrong_order_or_count (scripts.test_asc_store_images.PlaceGuardTests.test_verification_detects_wrong_order_or_count) [Ordnen wirkt nicht]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 698, in test_verification_detects_wrong_order_or_count
+    self.assertRegex(str(caught.exception), f"{IPHONE}|{IPAD}|{WATCH}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE|IPAD_13_PROFILE|WATCH_SERIES_10_PROFILE' not found in 'Bild en-iphone-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_verification_detects_wrong_order_or_count (scripts.test_asc_store_images.PlaceGuardTests.test_verification_detects_wrong_order_or_count) [eine Platzierung fehlt nach dem Anlegen]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 704, in test_verification_detects_wrong_order_or_count
+    self.assertIn(IPHONE, text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 'IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE' not found in 'Bild en-iphone-01-start fehlt in der Bibliothek'
+
+======================================================================
+FAIL: test_upload_ready_check_allows_placement (scripts.test_asc_store_images.PlaceReadTests.test_upload_ready_check_allows_placement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 726, in test_upload_ready_check_allows_placement
+    self.assertEqual(client.writes(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('POST', '/v1/appAssetLibraryImages', {'f[4089 chars]ue})] != []
+
+First list contains 36 additional elements.
+First extra element 0:
+('POST', '/v1/appAssetLibraryImages', {'fileName': '01-start.png', 'fileSize': 45, 'category': 'APP_SCREENSHOTS_AND_PREVIEWS', 'referenceName': 'en-iphone-01-start'}, {'assetLibrary': {'data': {'type': 'appAssetLibraries', 'id': 'LIB1'}}})
+
+Diff is 4573 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_without_switch_foreign_aborts_naming_all_and_never_deletes (scripts.test_asc_store_images.ReplaceGuardTests.test_without_switch_foreign_aborts_naming_all_and_never_deletes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1174, in test_without_switch_foreign_aborts_naming_all_and_never_deletes
+    self.assertTrue(slot["id"] in text or name in text, slot["id"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : OE1
+
+======================================================================
+FAIL: test_workflow_offers_ersetzen (scripts.test_asc_store_images.ReplaceWorkflowTests.test_workflow_offers_ersetzen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 1308, in test_workflow_offers_ersetzen
+    self.assertGreater(start, -1)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: -1 not greater than -1
+
+======================================================================
+FAIL: test_failed_processing_is_an_error (scripts.test_asc_store_images.StateTests.test_failed_processing_is_an_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 490, in test_failed_processing_is_an_error
+    with self.assertRaises(Fatal) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: Fatal not raised
+
+======================================================================
+FAIL: test_waiting_image_from_broken_run_fails_second_run (scripts.test_asc_store_images.StateTests.test_waiting_image_from_broken_run_fails_second_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 513, in test_waiting_image_from_broken_run_fails_second_run
+    with self.assertRaises(Fatal) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: Fatal not raised
+
+======================================================================
+FAIL: test_second_run_creates_nothing (scripts.test_asc_store_images.UploadTests.test_second_run_creates_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 430, in test_second_run_creates_nothing
+    self.assertIn(f"bild {name} schon vorhanden, übersprungen", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'bild en-iphone-01-start-141feab2 schon vorhanden, übersprungen' not found in 'version IOS 1.0.1 id=V101 state=PREPARE_FOR_SUBMISSION\nkeine bearbeitbare Version MAC_OS (Zustände READY_FOR_SALE), nichts geschrieben\n::warning::keine bearbeitbare Mac-Version, Mac-Bilder nicht hochgeladen\nbild en-iphone-01-start schon vorhanden, übersprungen\nbild en-iphone-02-erfassen schon vorhanden, übersprungen\nbild en-iphone-03-neu schon vorhanden, übersprungen\nbild en-iphone-04-detail schon vorhanden, übersprungen\nbild en-iphone-05-erledigt schon vorhanden, übersprungen\nbild en-ipad-01-start schon vorhanden, übersprungen\nbild en-ipad-02-erfassen schon vorhanden, übersprungen\nbild en-ipad-03-neu schon vorhanden, übersprungen\nbild en-ipad-04-detail schon vorhanden, übersprungen\nbild en-ipad-05-erledigt schon vorhanden, übersprungen\nbild en-watch-01-jetzt schon vorhanden, übersprungen\nbild en-watch-02-gespeichert schon vorhanden, übersprungen\n'
+
+======================================================================
+FAIL: test_upload_creates_all_and_never_places (scripts.test_asc_store_images.UploadTests.test_upload_creates_all_and_never_places)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 404, in test_upload_creates_all_and_never_places
+    self.assertEqual(sorted(call[2]["referenceName"] for call in client.posts()), sorted(EN_NAMES))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['en-ipad-01-start', 'en-ipad-02-erfassen', 'en-ipad-03-neu[204 chars]ert'] != ['en-ipad-01-start-fa436eb8', 'en-ipad-02-erfassen-fa436eb8[312 chars]5b6']
+
+First differing element 0:
+'en-ipad-01-start'
+'en-ipad-01-start-fa436eb8'
+
+Diff is 1116 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.644s
+
+FAILED (failures=24, errors=30)
