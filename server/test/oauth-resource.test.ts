@@ -369,6 +369,9 @@ function child(env: Record<string, string>) {
   const exited = new Promise<number | null>((done) => proc.on("exit", (code) => done(code)));
   return { proc, exited, output: () => output };
 }
+// How long a child process may take to end before the test calls it hung. Unloaded it ends in ~0.3 s; with load
+// 150–250 on 10 cores 5 s were not enough (#959). It only detects a hang, it asserts no speed.
+const EXIT_DEADLINE_MS = 30_000;
 async function within<V>(promise: Promise<V>, ms: number, onLate: () => void): Promise<V | "late"> {
   let timer: NodeJS.Timeout | undefined;
   const late = new Promise<"late">((done) => { timer = setTimeout(() => { onLate(); done("late"); }, ms); });
@@ -382,7 +385,7 @@ test("oauth-resource: prozess bricht bei falscher public url ab", async (t) => {
   t.after(() => new Promise<void>((done) => fakeDb.close(() => done())));
   const dbUrl = `postgres://postgres@127.0.0.1:${(fakeDb.address() as { port: number }).port}/postgres`;
   const wrong = child({ DATABASE_URL: dbUrl, PORT: String(await freePort()), PUBLIC_URL: "http://example.org" });
-  assert.equal(await within(wrong.exited, 5000, () => wrong.proc.kill("SIGKILL")), 1, wrong.output());
+  assert.equal(await within(wrong.exited, EXIT_DEADLINE_MS, () => wrong.proc.kill("SIGKILL")), 1, wrong.output());
   assert.doesNotMatch(wrong.output(), /listening/);
   assert.equal(dbHits.length, 0, "Pool geöffnet");
   assert.match(wrong.output(), /public url invalid/);
@@ -403,7 +406,7 @@ test("oauth-resource: prozess bricht bei falscher public url ab", async (t) => {
   run.proc.kill("SIGTERM");
   assert.equal(meta?.status, 200, `ohne PUBLIC_URL kein Dokument: ${run.output()}`);
   assert.deepEqual(JSON.parse(meta!.body), DOCUMENT);
-  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
+  assert.equal(await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL")), 0);
 });
 
 test("oauth-resource: nicht ueberschreibbar", async (t) => {

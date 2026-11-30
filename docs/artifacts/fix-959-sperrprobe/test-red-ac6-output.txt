@@ -1,0 +1,8 @@
+# RED AC-6, 2026-11-30 12:4x CET (Basis f7a4a3a + Grenze 30 s aus AC-1/2)
+## AC-4-Lauf, ./server/scripts/test-local.sh, Lauf 7 von 10 (siehe ten-runs-output.txt)
+run 7 exit=1 ℹ pass 511 ℹ fail 1  load=309,64 252,37 173,82
+✖ hinweg: ttl folgt der restlaufzeit (399.085833ms)
+## Wegwerf-Messung (Instrumentierung danach zurückgenommen): AppleLogin.expires_at − Interaction.expires_at, Grenze |x| <= 1000
+ohne Zusatzlast: -987 -991 -989 -991 -992
+mit 120x yes:    -991 -994 -780 -994 -988
+Abstand zur Grenze 6–220 ms; Ursache Math.floor in src/oauth-interaction.ts:86 plus zweites Uhr-Lesen in PgAdapter.upsert.

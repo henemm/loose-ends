@@ -452,6 +452,9 @@ function child(env: Record<string, string>) {
   const exited = new Promise<number | null>((done) => proc.on("exit", (code) => done(code)));
   return { proc, exited, output: () => output };
 }
+// How long a child process may take to end before the test calls it hung. Unloaded it ends in ~0.3 s; with load
+// 150–250 on 10 cores 5 s were not enough (#959). It only detects a hang, it asserts no speed.
+const EXIT_DEADLINE_MS = 30_000;
 async function within<V>(promise: Promise<V>, ms: number, onLate: () => void): Promise<V | "late"> {
   let timer: NodeJS.Timeout | undefined;
   const late = new Promise<"late">((done) => { timer = setTimeout(() => { onLate(); done("late"); }, ms); });
@@ -474,7 +477,7 @@ test("einhaengen: prozess bricht bei falscher config ab", async (t) => {
   for (const [name, env, line] of cases) {
     dbHits.length = 0;
     const run = child({ ...env, DATABASE_URL: dbUrl, PORT: String(await freePort()) });
-    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+    const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
     assert.equal(code, 1, `${name}: Exit-Code`);
     assert.doesNotMatch(run.output(), /listening/, `${name}: hat gelauscht`);
     assert.equal(dbHits.length, 0, `${name}: Pool geöffnet`);
@@ -496,7 +499,7 @@ test("einhaengen: prozess bricht bei falscher config ab", async (t) => {
   }
   run.proc.kill("SIGTERM");
   assert.equal(status, 200, `ohne APPLE_* kein /health 200: ${run.output()}`);
-  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
+  assert.equal(await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL")), 0);
 });
 
 // #621 S4a, AC-4: a web client id alone counts as partly set and stops the start, naming a required variable.
@@ -510,7 +513,7 @@ test("einhaengen: allein gesetzte web-id bricht start ab", async (t) => {
   t.after(() => new Promise<void>((done) => fakeDb.close(() => done())));
   const dbUrl = `postgres://postgres@127.0.0.1:${(fakeDb.address() as { port: number }).port}/postgres`;
   const run = child({ APPLE_WEB_CLIENT_ID: web, DATABASE_URL: dbUrl, PORT: String(await freePort()) });
-  const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+  const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
   assert.equal(code, 1, `Exit-Code: ${run.output()}`);
   assert.match(run.output(), /apple config invalid: .*APPLE_(TEAM_ID|KEY_ID|CLIENT_IDS|PRIVATE_KEY|TOKEN_KEY)/);
   assert.ok(!run.output().includes(web), "Wert in der Ausgabe");
@@ -535,7 +538,7 @@ test("main: ungueltige oauth schluessel brechen start ab", async (t) => {
   for (const [name, env, variable] of cases) {
     dbHits.length = 0;
     const run = child({ ...env, DATABASE_URL: dbUrl, PORT: String(await freePort()) });
-    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+    const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
     assert.equal(code, 1, `${name}: Exit-Code`);
     assert.doesNotMatch(run.output(), /listening/, `${name}: hat gelauscht`);
     assert.equal(dbHits.length, 0, `${name}: Pool geöffnet`);
@@ -559,7 +562,7 @@ test("start: ungueltige tuer stoppt vor pool und port, ohne den wert zu nennen",
   ];
   for (const [vars, line, secrets] of cases) {
     const run = child({ ...vars, DATABASE_URL: dbUrl, PORT: String(await freePort()) });
-    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+    const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
     assert.equal(code, 1, `Exit-Code: ${run.output()}`);
     assert.ok(run.output().includes(line), run.output());
     for (const value of secrets) assert.ok(!run.output().includes(value), `Wert in der Ausgabe: ${value}`);
@@ -755,7 +758,7 @@ test("main: halbe apns-konfiguration bricht ab", async (t) => {
   for (const [name, env, variable] of cases) {
     dbHits.length = 0;
     const run = child({ ...env, DATABASE_URL: dbUrl, PORT: String(await freePort()) });
-    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+    const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
     assert.equal(code, 1, `${name}: Exit-Code: ${run.output()}`);
     assert.match(run.output(), new RegExp(`apns config invalid: .*${variable}`), name);
     assert.doesNotMatch(run.output(), /listening/, `${name}: hat gelauscht`);
@@ -804,7 +807,7 @@ test("main: keine apns-variablen startet wie bisher", async (t) => {
   }
   run.proc.kill("SIGTERM");
   assert.equal(status, 200, `ohne APNS_* kein /health 200: ${run.output()}`);
-  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
+  assert.equal(await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL")), 0);
   assert.doesNotMatch(run.output(), /apns/);
   // In process: without apns an order is stored and no wake-up is tried, so no apns line ever appears.
   const lines = capturedLines(t);

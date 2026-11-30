@@ -1,0 +1,35 @@
+# GREEN 2026-11-30 12:33 CET base e1e584f + Arbeitsstand
+## AC-2: Fundstellen 5000 an Prozessende (leer = erfüllt)
+## AC-3: geänderte Zeilen (nur EXIT_DEADLINE_MS)
++// How long a child process may take to end before the test calls it hung. Unloaded it ends in ~0.3 s; with load
++// 150–250 on 10 cores 5 s were not enough (#959). It only detects a hang, it asserts no speed.
++const EXIT_DEADLINE_MS = 30_000;
+-    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
++    const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
+-  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
++  assert.equal(await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL")), 0);
+-  const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
++  const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
+-    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
++    const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
+-    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
++    const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
+-    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
++    const code = await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL"));
+-  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
++  assert.equal(await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL")), 0);
++// How long a child process may take to end before the test calls it hung. Unloaded it ends in ~0.3 s; with load
++// 150–250 on 10 cores 5 s were not enough (#959). It only detects a hang, it asserts no speed.
++const EXIT_DEADLINE_MS = 30_000;
+-  assert.equal(await within(wrong.exited, 5000, () => wrong.proc.kill("SIGKILL")), 1, wrong.output());
++  assert.equal(await within(wrong.exited, EXIT_DEADLINE_MS, () => wrong.proc.kill("SIGKILL")), 1, wrong.output());
+-  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
++  assert.equal(await within(run.exited, EXIT_DEADLINE_MS, () => run.proc.kill("SIGKILL")), 0);
+## AC-1: main.test.ts unter Last
+load before: 156,03 124,57 106,66
+load at start: 170,66 129,97 109,02
+ℹ tests 30
+ℹ pass 30
+ℹ fail 0
+load at end: 394,17 211,95 142,82
+EXIT=0
