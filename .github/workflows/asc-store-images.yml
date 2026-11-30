@@ -1,7 +1,9 @@
-# Handlauf (#842, 4c-1/4c-2): Store-Bilder einer Sprache aus docs/store/screenshots/ in Apples Asset-Bibliothek. `lesen`
-# schreibt nichts bei Apple, `hochladen` legt nur Bilder in der Bibliothek an, `platzieren` (nur en) setzt die englischen
-# Bilder auf die en-US-Seite der bearbeitbaren iOS-Version und ordnet sie. `plattform` mac (5b) bedient stattdessen die
-# Mac-Bilder und die bearbeitbare Mac-Version. Nie einreichen, nie löschen, de-DE nie schreiben.
+# Handlauf (#842, 4c-1/4c-2, #996): Store-Bilder einer Sprache aus docs/store/screenshots/ in Apples
+# Asset-Bibliothek. `lesen` schreibt nichts bei Apple, `hochladen` legt nur Bilder in der Bibliothek an, `platzieren`
+# (de oder en) setzt sie auf die Seite der Sprache in der bearbeitbaren iOS-Version und ordnet sie. `plattform` mac
+# (5b) bedient stattdessen die Mac-Bilder und die bearbeitbare Mac-Version. Nur mit `ersetzen` löscht `platzieren`
+# fremde Platzierungen, und nur die der bearbeitbaren Version in dieser Sprache. Nie einreichen, nie Bibliotheksbilder
+# löschen.
 # concurrency hält zwei Läufe auseinander, ohne einen laufenden Schreiblauf abzubrechen.
 # Der Auslöser pull_request führt nur die Tests aus und registriert die Datei für den Handlauf vom Zweig (--ref).
 name: ASC Store Images
@@ -10,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       aktion:
-        description: "lesen (nur GET), hochladen (Bilder in die Bibliothek) oder platzieren (nur en, auf die en-US-Seite)"
+        description: "lesen (nur GET), hochladen (Bilder in die Bibliothek) oder platzieren (auf die Seite der Sprache)"
         required: true
         default: lesen
         type: choice
@@ -34,6 +36,11 @@ on:
         options:
           - ios
           - mac
+      ersetzen:
+        description: "nur platzieren: fremde Platzierungen der bearbeitbaren Version in dieser Sprache löschen"
+        required: false
+        default: false
+        type: boolean
   pull_request:
     paths:
       - scripts/asc_store_images.py
@@ -64,8 +71,12 @@ jobs:
           AKTION: ${{ inputs.aktion }}
           SPRACHE: ${{ inputs.sprache }}
           PLATTFORM: ${{ inputs.plattform }}
+          ERSETZEN: ${{ inputs.ersetzen }}
         run: |
           trap 'rm -f "$RUNNER_TEMP/asc_key.p8"' EXIT
           umask 077
           printf '%s\n' "${{ secrets.ASC_PRIVATE_KEY }}" > "$RUNNER_TEMP/asc_key.p8"
-          ASC_KEY_FILE="$RUNNER_TEMP/asc_key.p8" python3 scripts/asc_store_images.py "$AKTION" "$SPRACHE" "$PLATTFORM"
+          set --
+          if [ "$ERSETZEN" = "true" ]; then set -- ersetzen; fi
+          export ASC_KEY_FILE="$RUNNER_TEMP/asc_key.p8"
+          python3 scripts/asc_store_images.py "$AKTION" "$SPRACHE" "$PLATTFORM" "$@"

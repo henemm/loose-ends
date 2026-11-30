@@ -1,4 +1,5 @@
-"""Legt die Kopfbilder in Apples Asset-Bibliothek der App (#772, Teil B). Platziert nie, reicht nie ein.
+"""Legt die Kopfbilder in Apples Asset-Bibliothek der App (#772, Teil B). Platziert nie, reicht nie ein, löscht nie
+(`Client.delete` nutzt nur asc_store_images.py für Platzierungen, #996).
 
 Aufruf: asc_header_upload.py lesen|hochladen
 Umgebung wie asc_wait_build.py. `lesen` holt nur Referenzdaten und Bibliothek (GET). `hochladen` nimmt die Bilder aus
@@ -193,6 +194,16 @@ class Client:
         kind, image_id = path.rsplit("/", 2)[1:]
         return flat(self.api("PATCH", path, {"data": {"type": kind, "id": image_id, "attributes": attributes}})
                     .get("data"))
+
+    def delete(self, path):
+        """DELETE (#996): True = gelöscht, False = schon weg (404); jeder andere Fehler wird Fatal."""
+        try:
+            self.api("DELETE", path)
+        except Fatal as error:
+            if isinstance(error.__cause__, urllib.error.HTTPError) and error.__cause__.code == 404:
+                return False
+            raise
+        return True
 
 
 def header_files():

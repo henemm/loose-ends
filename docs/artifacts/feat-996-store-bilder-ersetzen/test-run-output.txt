@@ -1,0 +1,182 @@
+2026-11-30T08:40:48Z
+976351b
++ python3 -m unittest scripts/test_asc_store_images.py scripts/test_asc_header_upload.py scripts/test_asc_version_texts.py scripts/test_asc_store_probe.py
+test_aborts_before_any_write (scripts.test_asc_store_images.AbortTests.test_aborts_before_any_write) ... ok
+test_client_delete_handles_404_and_errors (scripts.test_asc_store_images.ClientDeleteTests.test_client_delete_handles_404_and_errors) ... ok
+ok
+test_main_platform_argument (scripts.test_asc_store_images.ErsetzenMainTests.test_main_platform_argument) ... ok
+test_place_de_and_other_language_unchanged (scripts.test_asc_store_images.GermanReplaceTests.test_place_de_and_other_language_unchanged) ... ok
+test_reference_name_carries_sha256_prefix (scripts.test_asc_store_images.HashedNameTests.test_reference_name_carries_sha256_prefix) ... ok
+test_read_only_never_writes (scripts.test_asc_store_images.LesenTests.test_read_only_never_writes) ... ok
+test_live_guard_reads_before_and_after_and_aborts_on_difference (scripts.test_asc_store_images.LiveGuardTests.test_live_guard_reads_before_and_after_and_aborts_on_difference) ... ok
+test_main_platform_argument (scripts.test_asc_store_images.MacMainTests.test_main_platform_argument) ... ok
+test_mac_foreign_or_duplicate_aborts_without_write (scripts.test_asc_store_images.MacPlaceTests.test_mac_foreign_or_duplicate_aborts_without_write) ... ok
+test_mac_orders_only_on_difference (scripts.test_asc_store_images.MacPlaceTests.test_mac_orders_only_on_difference) ... ok
+test_mac_place_creates_four_on_mac_localization_only (scripts.test_asc_store_images.MacPlaceTests.test_mac_place_creates_four_on_mac_localization_only) ... ok
+test_mac_preflight_aborts_before_any_write (scripts.test_asc_store_images.MacPlaceTests.test_mac_preflight_aborts_before_any_write) ... ok
+test_mac_second_run_places_nothing (scripts.test_asc_store_images.MacPlaceTests.test_mac_second_run_places_nothing) ... ok
+test_never_deletes_submits_or_writes_german_on_mac (scripts.test_asc_store_images.MacPlaceTests.test_never_deletes_submits_or_writes_german_on_mac) ... ok
+test_mac_plan_is_only_mac_and_ios_plan_unchanged (scripts.test_asc_store_images.MacPlanTests.test_mac_plan_is_only_mac_and_ios_plan_unchanged) ... ok
+test_mac_without_editable_version_is_skipped_with_warning (scripts.test_asc_store_images.MacTests.test_mac_without_editable_version_is_skipped_with_warning) ... ok
+test_ios_run_untouched_by_mac_images (scripts.test_asc_store_images.MacUploadReadTests.test_ios_run_untouched_by_mac_images) ... ok
+test_mac_lesen_shows_group_and_placements_and_never_writes (scripts.test_asc_store_images.MacUploadReadTests.test_mac_lesen_shows_group_and_placements_and_never_writes) ... ok
+test_mac_upload_creates_only_missing_mac_images (scripts.test_asc_store_images.MacUploadReadTests.test_mac_upload_creates_only_missing_mac_images) ... ok
+test_workflow_offers_plattform (scripts.test_asc_store_images.MacWorkflowTests.test_workflow_offers_plattform) ... ok
+test_language_input_is_checked (scripts.test_asc_store_images.MainTests.test_language_input_is_checked) ... ok
+test_lesen_tolerates_missing_files (scripts.test_asc_store_images.MissingFileTests.test_lesen_tolerates_missing_files) ... ok
+test_duplicate_placement_of_same_image_aborts (scripts.test_asc_store_images.PlaceGuardTests.test_duplicate_placement_of_same_image_aborts) ... ok
+test_foreign_placement_aborts_without_write (scripts.test_asc_store_images.PlaceGuardTests.test_foreign_placement_aborts_without_write) ... ok
+test_never_deletes_submits_or_writes_german (scripts.test_asc_store_images.PlaceGuardTests.test_never_deletes_submits_or_writes_german) ... ok
+test_preflight_aborts_before_any_write (scripts.test_asc_store_images.PlaceGuardTests.test_preflight_aborts_before_any_write) ... ok
+test_processing_waits_and_failure_is_an_error (scripts.test_asc_store_images.PlaceGuardTests.test_processing_waits_and_failure_is_an_error) ... ok
+test_verification_detects_wrong_order_or_count (scripts.test_asc_store_images.PlaceGuardTests.test_verification_detects_wrong_order_or_count) ... ok
+test_lesen_shows_en_placements_and_never_writes (scripts.test_asc_store_images.PlaceReadTests.test_lesen_shows_en_placements_and_never_writes) ... ok
+test_upload_ready_check_allows_placement (scripts.test_asc_store_images.PlaceReadTests.test_upload_ready_check_allows_placement) ... ok
+test_place_creates_all_in_manifest_order (scripts.test_asc_store_images.PlaceTests.test_place_creates_all_in_manifest_order) ... ok
+test_place_orders_only_on_difference (scripts.test_asc_store_images.PlaceTests.test_place_orders_only_on_difference) ... ok
+test_resume_after_partial_run_places_only_missing (scripts.test_asc_store_images.PlaceTests.test_resume_after_partial_run_places_only_missing) ... ok
+test_second_run_places_nothing (scripts.test_asc_store_images.PlaceTests.test_second_run_places_nothing) ... ok
+test_workflow_offers_platzieren_and_serializes (scripts.test_asc_store_images.PlaceWorkflowTests.test_workflow_offers_platzieren_and_serializes) ... ok
+test_plan_names_and_groups (scripts.test_asc_store_images.PlanTests.test_plan_names_and_groups) ... ok
+test_ready_states_are_prepare_and_approved (scripts.test_asc_store_images.ReadyStateTests.test_ready_states_are_prepare_and_approved) ... ok
+test_capacity_aborts_before_any_write (scripts.test_asc_store_images.ReplaceGuardTests.test_capacity_aborts_before_any_write) ... ok
+test_without_switch_foreign_aborts_naming_all_and_never_deletes (scripts.test_asc_store_images.ReplaceGuardTests.test_without_switch_foreign_aborts_naming_all_and_never_deletes) ... ok
+test_replace_order_and_scope_of_deletes (scripts.test_asc_store_images.ReplaceTests.test_replace_order_and_scope_of_deletes) ... ok
+test_second_run_with_switch_changes_nothing (scripts.test_asc_store_images.ReplaceTests.test_second_run_with_switch_changes_nothing) ... ok
+test_workflow_offers_ersetzen (scripts.test_asc_store_images.ReplaceWorkflowTests.test_workflow_offers_ersetzen) ... ok
+test_failed_processing_is_an_error (scripts.test_asc_store_images.StateTests.test_failed_processing_is_an_error) ... ok
+test_ready_check_requires_ready_and_allows_placement (scripts.test_asc_store_images.StateTests.test_ready_check_requires_ready_and_allows_placement) ... ok
+test_waiting_image_from_broken_run_fails_second_run (scripts.test_asc_store_images.StateTests.test_waiting_image_from_broken_run_fails_second_run) ... ok
+test_existing_names_of_other_language_are_untouched (scripts.test_asc_store_images.UploadTests.test_existing_names_of_other_language_are_untouched) ... ok
+test_second_run_creates_nothing (scripts.test_asc_store_images.UploadTests.test_second_run_creates_nothing) ... ok
+test_upload_creates_all_and_never_places (scripts.test_asc_store_images.UploadTests.test_upload_creates_all_and_never_places) ... ok
+test_workflow_runs_tests_first_and_hides_the_key (scripts.test_asc_store_images.WorkflowFileTests.test_workflow_runs_tests_first_and_hides_the_key) ... ok
+test_client_error_reports_api_code (scripts.test_asc_header_upload.ClientErrorTests.test_client_error_reports_api_code) ... ok
+test_lesen_prints_raw_specs_and_never_writes (scripts.test_asc_header_upload.LesenTests.test_lesen_prints_raw_specs_and_never_writes) ... ok
+test_match_by_dimension_range_and_placement (scripts.test_asc_header_upload.MatchTests.test_match_by_dimension_range_and_placement) ... ok
+test_partial_match_uploads_fitting_and_reports_rest (scripts.test_asc_header_upload.MatchTests.test_partial_match_uploads_fitting_and_reports_rest) ... ok
+test_refdata_read_as_single_record (scripts.test_asc_header_upload.MatchTests.test_refdata_read_as_single_record) ... ok
+test_stops_without_matching_spec (scripts.test_asc_header_upload.MatchTests.test_stops_without_matching_spec) ... ok
+test_state_check_reads_ready_state (scripts.test_asc_header_upload.StateTests.test_state_check_reads_ready_state) ... ok
+test_wait_reaches_ready_and_stops_on_failed (scripts.test_asc_header_upload.StateTests.test_wait_reaches_ready_and_stops_on_failed) ... ok
+test_never_places_or_submits (scripts.test_asc_header_upload.UploadTests.test_never_places_or_submits) ... ok
+test_skips_existing_reference_name (scripts.test_asc_header_upload.UploadTests.test_skips_existing_reference_name) ... ok
+test_uses_library_id_and_relationship (scripts.test_asc_header_upload.UploadTests.test_uses_library_id_and_relationship) ... ok
+test_403_and_409_give_clear_message (scripts.test_asc_version_texts.VersionTextsTests.test_403_and_409_give_clear_message) ... ok
+test_de_section_patches_only_promo_and_whats_new (scripts.test_asc_version_texts.VersionTextsTests.test_de_section_patches_only_promo_and_whats_new) ... ok
+test_different_text_patches_once_with_changed_fields_only (scripts.test_asc_version_texts.VersionTextsTests.test_different_text_patches_once_with_changed_fields_only) ... ok
+  for ateof in reversed(self._eofstack):
+  for ateof in reversed(self._eofstack):
+  for ateof in reversed(self._eofstack):
+  for ateof in reversed(self._eofstack):
+ok
+test_equal_values_write_nothing (scripts.test_asc_version_texts.VersionTextsTests.test_equal_values_write_nothing) ... ok
+test_invalid_text_file_aborts_before_any_request (scripts.test_asc_version_texts.VersionTextsTests.test_invalid_text_file_aborts_before_any_request) ... ok
+test_lesen_never_writes_and_prints_values (scripts.test_asc_version_texts.VersionTextsTests.test_lesen_never_writes_and_prints_values) ... ok
+test_lesen_shows_published_promotional_text_and_never_writes (scripts.test_asc_version_texts.VersionTextsTests.test_lesen_shows_published_promotional_text_and_never_writes) ... ok
+test_marketing_url_is_optional (scripts.test_asc_version_texts.VersionTextsTests.test_marketing_url_is_optional) ... ok
+test_marketing_url_line_is_parsed_and_written (scripts.test_asc_version_texts.VersionTextsTests.test_marketing_url_line_is_parsed_and_written) ... ok
+test_marketing_url_must_be_https_with_host (scripts.test_asc_version_texts.VersionTextsTests.test_marketing_url_must_be_https_with_host) ... ok
+test_missing_locale_on_mac_only_writes_nothing_on_ios_either (scripts.test_asc_version_texts.VersionTextsTests.test_missing_locale_on_mac_only_writes_nothing_on_ios_either) ... ok
+test_missing_mac_en_us_is_posted_with_all_fields_including_whats_new (scripts.test_asc_version_texts.VersionTextsTests.test_missing_mac_en_us_is_posted_with_all_fields_including_whats_new) ... ok
+test_missing_record_posts_with_locale_fields_and_relationship (scripts.test_asc_version_texts.VersionTextsTests.test_missing_record_posts_with_locale_fields_and_relationship) ... ok
+test_no_editable_version_prints_message_and_exits_zero (scripts.test_asc_version_texts.VersionTextsTests.test_no_editable_version_prints_message_and_exits_zero) ... ok
+test_only_locales_from_file_are_touched (scripts.test_asc_version_texts.VersionTextsTests.test_only_locales_from_file_are_touched) ... ok
+test_output_has_no_secrets (scripts.test_asc_version_texts.VersionTextsTests.test_output_has_no_secrets) ... ok
+test_placeholder_aborts_texte_before_any_request (scripts.test_asc_version_texts.VersionTextsTests.test_placeholder_aborts_texte_before_any_request) ... ok
+test_promotional_text_is_optional (scripts.test_asc_version_texts.VersionTextsTests.test_promotional_text_is_optional) ... ok
+test_real_file_has_marketing_url_in_both_locales (scripts.test_asc_version_texts.VersionTextsTests.test_real_file_has_marketing_url_in_both_locales) ... ok
+test_repo_text_file_parses_and_fits_limits (scripts.test_asc_version_texts.VersionTextsTests.test_repo_text_file_parses_and_fits_limits) ... ok
+test_second_run_writes_nothing (scripts.test_asc_version_texts.VersionTextsTests.test_second_run_writes_nothing) ... ok
+test_section_with_description_still_requires_all_three (scripts.test_asc_version_texts.VersionTextsTests.test_section_with_description_still_requires_all_three) ... ok
+test_section_without_description_for_missing_locale_is_fatal_and_writes_nothing (scripts.test_asc_version_texts.VersionTextsTests.test_section_without_description_for_missing_locale_is_fatal_and_writes_nothing) ... ok
+test_section_without_description_may_carry_only_promo_and_whats_new (scripts.test_asc_version_texts.VersionTextsTests.test_section_without_description_may_carry_only_promo_and_whats_new) ... ok
+test_selects_only_editable_version_per_platform (scripts.test_asc_version_texts.VersionTextsTests.test_selects_only_editable_version_per_platform) ... ok
+test_several_editable_versions_of_one_platform_abort (scripts.test_asc_version_texts.VersionTextsTests.test_several_editable_versions_of_one_platform_abort) ... ok
+test_text_file_parses_description_block_and_fields (scripts.test_asc_version_texts.VersionTextsTests.test_text_file_parses_description_block_and_fields) ... ok
+test_unknown_action_aborts_before_any_request (scripts.test_asc_version_texts.VersionTextsTests.test_unknown_action_aborts_before_any_request) ... ok
+test_verification_mismatch_is_error (scripts.test_asc_version_texts.VersionTextsTests.test_verification_mismatch_is_error) ... ok
+test_whats_new_line_is_parsed_and_limited (scripts.test_asc_version_texts.VersionTextsTests.test_whats_new_line_is_parsed_and_limited) ... ok
+test_writes_only_localization_paths_and_submits_nothing (scripts.test_asc_version_texts.VersionTextsTests.test_writes_only_localization_paths_and_submits_nothing) ... ok
+test_workflow_has_choice_unit_tests_and_secrets (scripts.test_asc_version_texts.WorkflowTests.test_workflow_has_choice_unit_tests_and_secrets) ... ok
+test_appinfo_line_has_both_states_separately (scripts.test_asc_store_probe.StoreProbeTests.test_appinfo_line_has_both_states_separately) ... ok
+test_appinfo_line_lists_attribute_and_relationship_names_sorted (scripts.test_asc_store_probe.StoreProbeTests.test_appinfo_line_lists_attribute_and_relationship_names_sorted) ... ok
+test_appinfo_without_localization_says_keine (scripts.test_asc_store_probe.StoreProbeTests.test_appinfo_without_localization_says_keine) ... ok
+test_empty_subtitle_says_keiner (scripts.test_asc_store_probe.StoreProbeTests.test_empty_subtitle_says_keiner) ... ok
+test_failed_localization_query_says_fehler_not_keine (scripts.test_asc_store_probe.StoreProbeTests.test_failed_localization_query_says_fehler_not_keine) ... ok
+test_no_appinfo_says_appinfo_keine (scripts.test_asc_store_probe.StoreProbeTests.test_no_appinfo_says_appinfo_keine) ... ok
+test_probe_never_writes (scripts.test_asc_store_probe.StoreProbeTests.test_probe_never_writes) ... ok
+test_subtitle_lines_carry_appinfo_number (scripts.test_asc_store_probe.StoreProbeTests.test_subtitle_lines_carry_appinfo_number) ... ok
+test_summary_line_still_present (scripts.test_asc_store_probe.StoreProbeTests.test_summary_line_still_present) ... ok
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+  for lineno, line in enumerate(lines):
+ok
+test_empty_en_us_localization_says_keiner (scripts.test_asc_store_probe.StoreTextTests.test_empty_en_us_localization_says_keiner) ... ok
+test_placement_error_shows_reason_and_does_not_abort (scripts.test_asc_store_probe.StoreTextTests.test_placement_error_shows_reason_and_does_not_abort) ... ok
+test_placement_line_prints_attribute_keys (scripts.test_asc_store_probe.StoreTextTests.test_placement_line_prints_attribute_keys) ... ok
+test_placement_lines_per_localization (scripts.test_asc_store_probe.StoreTextTests.test_placement_lines_per_localization) ... ok
+test_placement_path_is_placements_and_old_path_is_404 (scripts.test_asc_store_probe.StoreTextTests.test_placement_path_is_placements_and_old_path_is_404) ... ok
+test_probe_never_writes_and_keeps_old_lines (scripts.test_asc_store_probe.StoreTextTests.test_probe_never_writes_and_keeps_old_lines) ... ok
+test_refdata_group_entries_read_defensively (scripts.test_asc_store_probe.StoreTextTests.test_refdata_group_entries_read_defensively) ... ok
+test_refdata_groups_from_placement_profile_groups (scripts.test_asc_store_probe.StoreTextTests.test_refdata_groups_from_placement_profile_groups) ... ok
+test_refdata_none_and_error (scripts.test_asc_store_probe.StoreTextTests.test_refdata_none_and_error) ... ok
+test_text_line_counts_each_field (scripts.test_asc_store_probe.StoreTextTests.test_text_line_counts_each_field) ... ok
+
+----------------------------------------------------------------------
+Ran 114 tests in 49.176s
+
+OK
