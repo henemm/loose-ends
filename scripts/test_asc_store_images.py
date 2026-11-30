@@ -1139,6 +1139,42 @@ class ClientDeleteTests(unittest.TestCase):
                 else:
                     self.assertIs(hu.Client(config, APP).delete(path), False)
 
+    def test_client_get_follows_next_links(self):
+        """#996: Listen über mehr als eine Seite (Apple liefert ohne limit nur die erste Seite)."""
+        import asc_header_upload as hu
+        config = {"base": "https://api.test", "key_id": "K", "issuer": "I", "key_file": "f"}
+        path = "/v1/appAssetLibraries/L1/images"
+        pages = {
+            "https://api.test" + path: {"data": [{"id": "A", "attributes": {"referenceName": "a"}}],
+                                                       "links": {"next": "https://api.test" + path + "?cursor=2"}},
+            "https://api.test" + path + "?cursor=2": {"data": [{"id": "B", "attributes": {"referenceName": "b"}}],
+                                                      "links": {"next": "https://api.test" + path + "?cursor=3"}},
+            "https://api.test" + path + "?cursor=3": {"data": [], "links": {"next": "https://api.test" + path + "?cursor=4"}},
+        }
+        seen = []
+
+        class Answer(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def answer(request, timeout):
+            seen.append((request.get_method(), request.full_url))
+            return Answer(json.dumps(pages[request.full_url]).encode())
+        with mock.patch.object(hu, "make_token", return_value="T"), \
+                mock.patch.object(urllib.request, "urlopen", side_effect=answer):
+            items = hu.Client(config, APP).get(path)["items"]
+        self.assertEqual([i["id"] for i in items], ["A", "B"])
+        self.assertEqual([m for m, _ in seen], ["GET"] * 3)
+        pages["https://api.test/v1/apps/X"] = {"data": {"id": "X", "attributes": {}}}
+        with mock.patch.object(hu, "make_token", return_value="T"), \
+                mock.patch.object(urllib.request, "urlopen", side_effect=answer):
+            single = hu.Client(config, APP).get("/v1/apps/X")
+        self.assertEqual(single["id"], "X")
+        self.assertEqual(seen[-1], ("GET", "https://api.test/v1/apps/X"))
+
 
 class ErsetzenMainTests(MacMainTests):
     def test_ersetzen_argument_only_for_platzieren(self):
