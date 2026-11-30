@@ -1,0 +1,7 @@
+test_diagnosis_collects_the_calendar_category (test_ci_calendar_log.CalendarLog.test_diagnosis_collects_the_calendar_category) ... ok
+test_upload_carries_calendar_log (test_ci_calendar_log.CalendarLog.test_upload_carries_calendar_log) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.042s
+
+OK

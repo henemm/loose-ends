@@ -282,6 +282,10 @@ jobs:
           xcrun simctl spawn "$SIM_UDID" log show --style compact --last 3h \
             --predicate 'subsystem == "com.henning.looseends" AND category == "Watchdog"' \
             > watchdog.log 2>&1 || true
+          # The calendar bridge (#1022): a failed sync logs its error domain and code.
+          xcrun simctl spawn "$SIM_UDID" log show --style compact --last 3h \
+            --predicate 'subsystem == "com.henning.looseends" AND category == "Calendar"' \
+            > calendar.log 2>&1 || true
           echo "Watchdog starts: $(grep -c 'Watchdog started' watchdog.log || true)," \
             "blocks over 1 s: $(grep -c 'blocked for more than' watchdog.log || true)"
           grep -E "Main thread blocked for [0-9]" watchdog.log | tail -60 || true
@@ -377,6 +381,7 @@ jobs:
             UITestResults.xcresult
             ui-smoke.log
             watchdog.log
+            calendar.log
             system-ui.log
             host-load.log
             hang-reports

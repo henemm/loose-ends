@@ -3,6 +3,11 @@ import EventKit
 import Foundation
 import OSLog
 import SwiftData
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// EventKit for `CalendarSync`: one event per task, in the app's own "Loose Ends" calendar (created
 /// in the first account that allows it, #203) or in the calendar the task chose (#203 Teil C). In a
@@ -32,6 +37,10 @@ final class CalendarBridge {
     @ObservationIgnored private let store = EKEventStore()
     @ObservationIgnored private var debounce: Task<Void, Never>?
     @ObservationIgnored private var storeChanges: Task<Void, Never>?
+    /// The waiting retry after a failed sync (#1022) and how many this failure series already had.
+    @ObservationIgnored private var retry: Task<Void, Never>?
+    @ObservationIgnored private var retryAttempt = 0
+    @ObservationIgnored private var foreground: Task<Void, Never>?
     /// `--ui-testing-calendar-fail-once` (#1022): the first sync of this process that writes an event fails
     /// before it touches the store or the tasks, so nothing is saved that could start another sync.
     @ObservationIgnored private var failsNextCommit = CalendarSync.injectsFailure(arguments: ProcessInfo.processInfo.arguments)
@@ -58,6 +67,28 @@ final class CalendarBridge {
                 self?.syncSoon()
             }
         }
+        // Back in the foreground with the failure still standing: one more try, a new series (#1022).
+        foreground = Task { [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: Self.becameActive) {
+                guard let self else { return }
+                guard self.problem == .syncFailed, Self.hasFullAccess else { continue }
+                self.retryAttempt = 0
+                await self.sync()
+            }
+        }
+    }
+
+    /// The process-wide signal that the app became active.
+    private static var becameActive: Notification.Name {
+        #if canImport(UIKit)
+        UIApplication.didBecomeActiveNotification
+        #else
+        NSApplication.didBecomeActiveNotification
+        #endif
+    }
+
+    private static var hasFullAccess: Bool {
+        EKEventStore.authorizationStatus(for: .event) == .fullAccess
     }
 
     /// Where the task's event goes on this device: its chosen calendar, else the app's own. Nil before
@@ -110,6 +141,7 @@ final class CalendarBridge {
     /// Saves come in bursts; one sync shortly after the last.
     func syncSoon() {
         guard !Self.suppressed else { return }
+        retry?.cancel()
         debounce?.cancel()
         debounce = Task { [weak self] in
             do {
@@ -127,6 +159,9 @@ final class CalendarBridge {
     /// without ever requesting access on their account alone.
     func sync() async {
         guard !Self.suppressed else { return }
+        // A new sync replaces the waiting retry; the retry clears itself before it calls in.
+        retry?.cancel()
+        retry = nil
         let context = container.mainContext
         do {
             let tasks = try context.fetch(FetchDescriptor<TaskItem>())
@@ -152,11 +187,31 @@ final class CalendarBridge {
                 try context.save()
             }
             problem = nil
+            retryAttempt = 0
         } catch {
-            Self.logger.error("Calendar sync failed: \(error, privacy: .public)")
+            let failure = error as NSError
+            Self.logger.error("Calendar sync failed: \(failure.domain, privacy: .public) \(failure.code, privacy: .public)")
             problem = (error as? CalendarError) == .noWritableSource ? .noWritableSource : .syncFailed
             // No stale calendar row next to the note (#203).
             forgetCalendars()
+            scheduleRetry()
+        }
+    }
+
+    /// A failed sync tries again by itself, twice at most per series (#1022), and never asks for access.
+    private func scheduleRetry() {
+        let delay = CalendarSync.retryDelay(after: problem, attempt: retryAttempt, fullAccess: Self.hasFullAccess)
+        guard let delay else { return }
+        retryAttempt += 1
+        retry = Task { [weak self] in
+            do {
+                try await Task.sleep(for: delay)
+            } catch {
+                return
+            }
+            guard let self, self.problem == .syncFailed, Self.hasFullAccess else { return }
+            self.retry = nil
+            await self.sync()
         }
     }
 

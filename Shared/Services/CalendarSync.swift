@@ -221,6 +221,17 @@ enum CalendarSync {
         ["--ui-testing", "--ui-testing-calendar", "--ui-testing-calendar-fail-once"].allSatisfy(arguments.contains)
     }
 
+    /// How long to wait before the bridge tries a failed sync again (#1022): only after `.syncFailed`
+    /// with full access, at most twice per series (2 s, then 10 s), never a prompt for access.
+    static func retryDelay(after problem: Problem?, attempt: Int, fullAccess: Bool) -> Duration? {
+        guard problem == .syncFailed, fullAccess else { return nil }
+        switch attempt {
+        case 0: return .seconds(2)
+        case 1: return .seconds(10)
+        default: return nil
+        }
+    }
+
     /// The note under the switch.
     enum Note: Equatable { case needsDueDate, accessOff, noWritableSource, syncFailed, calendarMissing(String) }
 
