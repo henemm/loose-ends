@@ -77,3 +77,9 @@ Alternative mit anderem Ansatz: Grenze aus der gemessenen Startdauer ableiten �
 `./server/scripts/test-local.sh` grün (DoD des Issues).
 
 **Open Questions:** keine (reiner Testcode, keine Produktentscheidung).
+
+## Nachtrag 2026-11-30 (AC-4-Lauf)
+
+Lauf 7 von 10 rot: `hinweg: ttl folgt der restlaufzeit` (`server/test/oauth-interaction.test.ts`). Wegwerf-Messung der
+Differenz AppleLogin- gegen Interaction-Ablauf: −780 bis −994 ms bei Grenze 1000 ms (`Math.floor` in
+`src/oauth-interaction.ts:86` plus zweites Lesen der Uhr in `PgAdapter.upsert`). Toleranz → 2000 ms, Spec AC-6.

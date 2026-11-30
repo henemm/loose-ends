@@ -254,7 +254,9 @@ test("hinweg: ttl folgt der restlaufzeit", async (t) => {
   assert.equal(answer.status, 303, `${answer.status} ${answer.body.slice(0, 160)}`);
   const interaction = (await running.pool.query("SELECT expires_at FROM oauth_records WHERE model = 'Interaction'")).rows[0];
   const [row] = await appleRows(running.pool);
-  assert.ok(Math.abs(row.expires_at.getTime() - interaction.expires_at.getTime()) <= 1000, "Ablauf ≠ Ablauf der Interaktion");
+  // The way there floors the rest to whole seconds and reads the clock twice; measured gap -780…-994 ms (#959).
+  // 2 s still tells the 60 s rest from the 600 s cap.
+  assert.ok(Math.abs(row.expires_at.getTime() - interaction.expires_at.getTime()) <= 2000, "Ablauf ≠ Ablauf der Interaktion");
   await running.pool.query("DELETE FROM oauth_records WHERE model = 'AppleLogin'");
   c.offset = 0;
   const expired = await begin(running.url);

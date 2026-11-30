@@ -1,7 +1,7 @@
 ---
 spec_file: docs/specs/fix-959-sperrprobe.md
-spec_sha256: e675c3fe1b1bf50ae94788a39e92ac18d36642d80920a580ad0308b9de7c23a5
-spec_frozen_sha256: 17e083553e94e945469c32600a327707ec65a13beb34daf4e3430fcf49f35177
+spec_sha256: 2c258ea17f9a4ebb3d6b597392928e66400019422b959832583f87154d4ac439
+spec_frozen_sha256: 7571cbaff11ebcad721f46507b396e5d0e0342999448034f8fb444ce50eb6bdc
 ---
 
 # PO-Briefing: fix-959-sperrprobe
@@ -12,20 +12,20 @@ spec_frozen_sha256: 17e083553e94e945469c32600a327707ec65a13beb34daf4e3430fcf49f3
 
 ## Was gebaut wird
 
-Die Tests des Claude-Dienstes laufen auf dem Mac auch unter Last stabil grün, ohne zufällige Fehlschläge.
+Die Dienst-Tests laufen auf dem Mac auch unter hoher Last zuverlässig grün.
 
 ## Definition of Done
 
-Zehn volle Testläufe hintereinander sind auf dem Mac grün, ebenso ein Lauf unter künstlicher Last, und die Prüfung auf GitHub ist grün.
+Zehn volle Testläufe hintereinander auf dem Mac sind grün, die Prüfung auf dem Pull Request ist grün, das Ticket ist geschlossen.
 
 ## Wie geprüft wird
 
-Die Tests laufen vorher rot und nachher grün unter künstlicher Last; sie beweisen Stabilität, nicht, dass der Dienst schneller startet.
+Ein Test unter künstlicher Last ist vorher rot und nachher grün, zehn volle Läufe belegen die Stabilität; Produktcode und Geschwindigkeit werden nicht geprüft.
 
 ## Kritische Anmerkungen
 
-- Abweichung: Die im Ticket vermutete Sperrprobe wird nicht geändert, da sie seit #963 behoben ist; stattdessen wird eine andere Zeitgrenze erhöht.
-- Die Zeitgrenze für das Prozessende steigt von 5 auf 30 Sekunden; echte Hänger werden später erkannt.
+- Die im Ticket vermutete Sperrprobe wurde nicht angefasst; sie war bereits durch frühere Arbeit behoben.
+- Zusätzlich gelockert: eine Zeittoleranz in einem dritten Test, nach einem roten Lauf; nur Testcode, ohne Wirkung auf die App.
 
 ## Freigabe-Frage
 
