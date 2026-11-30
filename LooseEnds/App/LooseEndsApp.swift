@@ -40,6 +40,7 @@ struct LooseEndsApp: App {
         }
         LaunchTimings.mark(.containerEnd)
         Self.seedLeftoversIfAsked(in: container)
+        Self.seedOldSeriesIfAsked(in: container)
         Self.seedClaudeChangeIfAsked(in: container)
         // Rules only, no on-device model in the product path (ADR-22, #982).
         enrichment = EnrichmentCoordinator(container: container, savedPlaces: { SavedPlacesStore.shared.places })
@@ -146,6 +147,44 @@ struct LooseEndsApp: App {
         } catch {
             Logger(subsystem: "com.henning.looseends", category: "App")
                 .error("Seeding the leftover test tasks failed: \(error, privacy: .public)")
+        }
+    }
+
+    /// Two monthly series for `OldSeriesTests` (#1014), only under `--ui-testing-old-series` and only in the
+    /// in-memory store: "Tabletten bestellen" completed 35 days ago, its round due yesterday (not old), and
+    /// "Fenster putzen", its round due 40 days ago, never completed, only moved to tomorrow (old).
+    private static func seedOldSeriesIfAsked(in container: ModelContainer) {
+        guard ModelContainerFactory.isUITesting,
+              ProcessInfo.processInfo.arguments.contains("--ui-testing-old-series") else { return }
+        let calendar = Calendar.current
+        let now = Date()
+        let today = calendar.startOfDay(for: now)
+        func day(_ offset: Int) -> Date { calendar.date(byAdding: .day, value: offset, to: today) ?? today }
+        let seeds: [(title: String, anchor: Int, due: Int, completedDaysAgo: Int?)] = [
+            ("Tabletten bestellen", -1, -1, 35),
+            ("Fenster putzen", -40, 1, nil),
+        ]
+        for seed in seeds {
+            let task = TaskItem(rawText: seed.title)
+            task.title = seed.title
+            task.status = .active
+            task.capturedAt = day(-100)
+            task.repeatRule = RepeatRule(frequency: .monthly, anchor: day(seed.anchor))
+            task.dueDate = day(seed.due)
+            // Enriched already, so the rule step leaves the seeded fields alone.
+            task.processedAt = now
+            task.rulesAppliedAt = now
+            if let daysAgo = seed.completedDaysAgo {
+                task.completions = [CompletionRecord(task: task, completedAt: day(-daysAgo),
+                                                     dueDateAtCompletion: day(-daysAgo - 1))]
+            }
+            container.mainContext.insert(task)
+        }
+        do {
+            try container.mainContext.save()
+        } catch {
+            Logger(subsystem: "com.henning.looseends", category: "App")
+                .error("Seeding the old series test tasks failed: \(error, privacy: .public)")
         }
     }
 

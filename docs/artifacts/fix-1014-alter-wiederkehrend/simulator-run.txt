@@ -1,0 +1,25 @@
+# Simulator-Beleg
+erzeugt: 2026-11-30T15:20:36+0100
+befehl: scripts/sim.sh test-proof OldSeriesTests
+workflow: fix-1014-alter-wiederkehrend
+head: 236f9b1c140e709bd4188f6a3f666f83fdc5b880
+basis: cb06355ba3c96cfb5f66e019858e943f2295edab (merge-base origin/main HEAD)
+testklasse: OldSeriesTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 1 gesamt, 1 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796048093.921  ende: 1796048415.669
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/fix-1014-alter-wiederkehrend/simulator-run/summary.json  sha256:ac23001f7fef51bb32a746b2d35f608955a43fd52815bdcba667119e4b365f9d
+xcresult: docs/artifacts/fix-1014-alter-wiederkehrend/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/fix-1014-alter-wiederkehrend/simulator-run/*.png (1 Stück)
+
+## Geprüfte Dateien
+- sha256:47e985e1b233e56ed032d9efad9bbdfa4b1acb64794b4d593c8ca428bc898384  LooseEnds/App/LooseEndsApp.swift
+- sha256:9415422f0f7eeb5a559f5acc7bec99268e06e164340fb3ff6e5730385715d673  LooseEnds/Views/TaskListView.swift
+- sha256:b516c79b7a8e062c4208bde78c995559083a910723c98dd8998e0e0330997437  LooseEndsTests/CarryRemindersTests.swift
+- sha256:9b78a47598751168a969be5a4a1978e7517e63a7776db4dacaa13c98cc766a9a  LooseEndsTests/ListPolishTests.swift
+- sha256:20b61061ffc4d4b69b66ecdd645278441533172e59af5182210db2d0d26e706d  LooseEndsUITests/OldSeriesTests.swift
+- sha256:e1e98a1f140af78ef4f55fde9b17bfee5eda09ded5acb5b212078b2633ba3c55  Shared/Models/StartHeadline.swift
+- sha256:027562b00a1b2a7245794eac72b54daff3697d13311ba02c22aa253a5c4aadb9  Shared/Models/ViewRules.swift
+- sha256:cc6fb5963d95961ecf9de760b5a90968c11a6be5d16f520a9ec2d35433b9a2ed  Shared/Notifications/CarryReminders.swift

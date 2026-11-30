@@ -137,13 +137,17 @@ enum ViewRules {
         return (now.knaeuel.map { [$0] } ?? []) + now.all
     }
 
-    /// Since when the task is open (#701): a repeating one since its last round was completed, not
-    /// since the series was captured; everything else since capture. "Old", "longest open" and the
-    /// headline's old count all read this.
-    static func openSince(_ task: TaskItem) -> Date {
-        guard task.repeatRule != nil, let last = task.completions?.map(\.completedAt).max() else {
-            return task.capturedAt
+    /// Since when the task is open: everything without a rule since capture. A repeating one since its
+    /// round came back (#1014, overrides #701's "since the last completion"): the round's due date before
+    /// any move (`anchor`, #552), else its due date, never after `now` and never before capture. A series
+    /// with neither counts from its last completion as before. "Old", "longest open" and the headline's
+    /// old count all read this.
+    static func openSince(_ task: TaskItem, now: Date = Date()) -> Date {
+        guard let rule = task.repeatRule else { return task.capturedAt }
+        if let roundDue = rule.anchor ?? task.dueDate {
+            return max(task.capturedAt, min(now, roundDue))
         }
+        guard let last = task.completions?.map(\.completedAt).max() else { return task.capturedAt }
         return max(last, task.capturedAt)
     }
 
@@ -350,8 +354,8 @@ enum ViewRules {
                 .sorted(by: byPressureThenWeight(now: now, calendar: calendar))
         case .old:
             let cutoff = calendar.date(byAdding: .day, value: -oldAfterDays, to: now) ?? now
-            return topLevel.filter { $0.isOpen && openSince($0) < cutoff }
-                .sorted { openSince($0) < openSince($1) }
+            return topLevel.filter { $0.isOpen && openSince($0, now: now) < cutoff }
+                .sorted { openSince($0, now: now) < openSince($1, now: now) }
         case .waiting:
             return topLevel.filter { $0.isOpen && $0.isBlocked }
         case .repeating:
@@ -420,11 +424,14 @@ enum ViewRules {
     }
 
     /// How often the user pushed the due date to a later day. The first due date, pulling a task
-    /// forward and the AI's guesses do not count (design briefing, screen 11).
+    /// forward and the AI's guesses do not count (design briefing, screen 11). A series counts only the
+    /// current round: moves since its last completion (#1014).
     static func postponeCount(_ task: TaskItem) -> Int {
         let formatter = ISO8601DateFormatter()
+        let roundStart = task.repeatRule == nil ? nil : task.completions?.map(\.completedAt).max()
         return (task.revisions ?? []).filter { revision in
             guard revision.field == .dueDate, revision.author == .user,
+                  roundStart.map({ revision.createdAt >= $0 }) ?? true,
                   let old = revision.oldValue.flatMap(formatter.date(from:)),
                   let new = revision.newValue.flatMap(formatter.date(from:)) else { return false }
             return new > old

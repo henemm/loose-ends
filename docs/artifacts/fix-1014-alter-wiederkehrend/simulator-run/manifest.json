@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "0B4EA309-B6EB-4DAA-B020-F24B95C97E40.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "old-series_0_00E310D4-6B6B-4595-9296-352E59D9F6D9.png",
+        "timestamp" : 1796048408.702
+      }
+    ],
+    "testIdentifier" : "OldSeriesTests/testOldShowsTheLongMovedRoundButNotTheReturnedOne()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/OldSeriesTests/testOldShowsTheLongMovedRoundButNotTheReturnedOne"
+  }
+]
