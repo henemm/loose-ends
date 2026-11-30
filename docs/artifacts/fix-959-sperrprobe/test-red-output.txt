@@ -1,0 +1,28 @@
+# RED 2026-11-30 12:30 CET commit f7a4a3a
+## AC-2: Fundstellen 5000 an Prozessende
+server/test/oauth-resource.test.ts:385:  assert.equal(await within(wrong.exited, 5000, () => wrong.proc.kill("SIGKILL")), 1, wrong.output());
+server/test/oauth-resource.test.ts:406:  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
+server/test/main.test.ts:477:    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+server/test/main.test.ts:499:  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
+server/test/main.test.ts:513:  const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+server/test/main.test.ts:538:    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+server/test/main.test.ts:562:    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+server/test/main.test.ts:758:    const code = await within(run.exited, 5000, () => run.proc.kill("SIGKILL"));
+server/test/main.test.ts:807:  assert.equal(await within(run.exited, 5000, () => run.proc.kill("SIGKILL")), 0);
+## AC-1: main.test.ts unter Last
+load before: 9,71 58,96 82,53
+load at start: 54,00 65,77 84,42
+✖ einhaengen: prozess bricht bei falscher config ab (8043.918917ms)
+✖ einhaengen: allein gesetzte web-id bricht start ab (5008.507ms)
+ℹ tests 30
+ℹ pass 28
+ℹ fail 2
+✖ failing tests:
+✖ einhaengen: prozess bricht bei falscher config ab (8043.918917ms)
+  'late' !== 1
+    actual: 'late',
+✖ einhaengen: allein gesetzte web-id bricht start ab (5008.507ms)
+  'late' !== 1
+    actual: 'late',
+load at end: 312,19 141,58 111,34
+EXIT=1
