@@ -1,0 +1,35 @@
+Passed Morning: every day at the morning time, an invitation only: the count, never what needs a new date (#551)
+Passed Morning counts what one can act on: parked and waiting tasks neither count nor are named (#551)
+Failed Longest open: a series counts from its last round, a task with a date ahead is not named (#701)
+   -> Expectation failed: ViewRules.openSince(series) == Self.day(0, hour: 8)
+ViewRules.openSince(series) → 2026-03-04 23:00:00 +0000
+Self.day(0, hour: 8) → 2026-03-12 07:00:00 +0000: // #1014 overrides #701 here: the round begins with its due date, not at the last completion.
+the round since it came back
+Failed A round that came back yesterday is not old, though its last completion was 35 days ago (#1014, AC-1)
+   -> Expectation failed: !old.contains { $0.id == series.id }
+old.contains { $0.id == series.id } → <not evaluated>: the round began yesterday, it is one day open
+Failed The headline's old count leaves a round that came back yesterday out (#1014, AC-2)
+   -> Expectation failed: StartHeadline.of(plain + [series], now: Self.day(0, hour: 10), calendar: Self.calendar) == .old(count: 3)
+StartHeadline.of(plain + [series], now: Self.day(0, hour: 10), calendar: Self.calendar) → .old(count: 4): three plain old tasks; the returned round does not count
+Failed Longest open: a round that came back yesterday does not stand before a task ten days open (#1014, AC-3)
+   -> Expectation failed: first.longestOpen.first == "Fotos sortieren"
+first.longestOpen.first → "Tabletten bestellen": the plain task is open longer than the round
+Passed Moving the date does not make a round young: never completed, anchor 40 days ago, due tomorrow (#1014, AC-4)
+Failed A round's start lies never in the future nor before capture (#1014, AC-5)
+   -> Expectation failed: since > real.addingTimeInterval(-86_400)
+since → 2026-11-10 12:57:12 +0000
+real.addingTimeInterval(-86_400) → 2026-11-29 12:57:12 +0000: a round whose date lies ahead is fresh, not 20 days open
+Passed A series without anchor and date counts from its last completion, as before (#1014, AC-6)
+Passed Same minute, one notification: the morning at the reminder time names today's day-only tasks (#551)
+Passed Evening: due that day, then the three evenings after, then Mondays, until a new date
+Passed Evening: an older one comes back on Monday only; a passed evening time skips today
+Passed A set evening time is used
+Passed Done, parked, blocked and undated tasks never need a new date; a subtask does, like a task (#550)
+Passed Evening: a due time counts after it passed, a later one comes the next evening (#550)
+Passed Evening: a day-only date counts after the reminder time; one later than the evening waits a day (#550)
+Passed Switched off plans nothing; each switch plans only its own
+Passed The stored choice falls back to both; the switches map onto it
+Passed Today again makes every listed open task due today, as a user revision without a time
+Passed Anything from before today stays in Now, Due and the badge until it has a new date (#518, #584, #637)
+Passed Henning's case: the morning's icon number is the number of rows in Now, 5 (#637, one number everywhere)
+Passed All to tomorrow moves what still needs a date; one given a new date meanwhile stays (#550)

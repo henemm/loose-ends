@@ -1,0 +1,8 @@
+Passed Dragging a row renumbers every rank in the new order
+Passed Postponed counts only the user's moves to a later date
+Failed A series counts only this round's postponements, since its last completion (#1014, AC-7)
+   -> Expectation failed: ViewRules.postponeCount(task) == 1
+ViewRules.postponeCount(task) → 4: only the current round's postponement
+Passed A task without a rule keeps its age and every postponement (#1014, AC-8)
+Passed Completed tasks group by day, newest day first, newest task first within a day
+Passed Completed by weeks (#646): Monday to Sunday, newest first, the days inside, the week's beads, the current week marked

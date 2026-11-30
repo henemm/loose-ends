@@ -101,7 +101,8 @@ import Testing
         let plain = Self.task("Fotos sortieren", due: nil, in: store)
         plain.capturedAt = Self.day(-10)
 
-        #expect(ViewRules.openSince(series) == Self.day(-7), "the round, not the series")
+        // #1014 overrides #701 here: the round begins with its due date, not at the last completion.
+        #expect(ViewRules.openSince(series) == Self.day(0, hour: 8), "the round since it came back, not the series")
         #expect(ViewRules.openSince(plain) == Self.day(-10))
         let first = try #require(Self.mornings([series, planned, missed, plain]).first)
         #expect(first.openCount == 4, "the number stays: every loose end counts")
@@ -109,6 +110,87 @@ import Testing
                 "a missed date is loose again (#548); the planned one and this week's round are not the longest")
         #expect(!ViewRules.tasks(for: .old, in: [series], now: Self.now, calendar: Self.calendar).contains { $0.id == series.id },
                 "a series done last week is not old")
+    }
+
+    /// #1014: a monthly series completed 35 days ago whose new round came back yesterday.
+    @MainActor static func returnedSeries(in store: TestStore, due: Date = day(-1)) -> TaskItem {
+        let series = task("Tabletten bestellen", due: due, in: store)
+        series.capturedAt = day(-100)
+        series.repeatRule = RepeatRule(frequency: .monthly, anchor: day(-1))
+        series.completions = [CompletionRecord(task: series, completedAt: day(-35), dueDateAtCompletion: day(-36))]
+        return series
+    }
+
+    @Test("A round that came back yesterday is not old, though its last completion was 35 days ago (#1014, AC-1)")
+    @MainActor func returnedRoundIsNotOld() async throws {
+        let store = try TestStore()
+        let series = Self.returnedSeries(in: store)
+        let old = ViewRules.tasks(for: .old, in: [series], now: Self.now, calendar: Self.calendar)
+        #expect(!old.contains { $0.id == series.id }, "the round began yesterday, it is one day open")
+    }
+
+    @Test("The headline's old count leaves a round that came back yesterday out (#1014, AC-2)")
+    @MainActor func headlineLeavesReturnedRoundOut() async throws {
+        let store = try TestStore()
+        // Its date moved to tomorrow, so no rung above the quiet ones speaks; the round still began yesterday (anchor).
+        let series = Self.returnedSeries(in: store, due: Self.day(1))
+        let plain = (1...3).map { index -> TaskItem in
+            let item = Self.task("Alt \(index)", due: nil, in: store)
+            item.capturedAt = Self.day(-40)
+            return item
+        }
+        #expect(StartHeadline.of(plain + [series], now: Self.day(0, hour: 10), calendar: Self.calendar) == .old(count: 3),
+                "three plain old tasks; the returned round does not count")
+    }
+
+    @Test("Longest open: a round that came back yesterday does not stand before a task ten days open (#1014, AC-3)")
+    @MainActor func longestOpenPutsReturnedRoundBehind() async throws {
+        let store = try TestStore()
+        let series = Self.returnedSeries(in: store)
+        let plain = Self.task("Fotos sortieren", due: nil, in: store)
+        plain.capturedAt = Self.day(-10)
+        let first = try #require(Self.mornings([series, plain]).first)
+        #expect(first.longestOpen.first == "Fotos sortieren", "the plain task is open longer than the round")
+    }
+
+    @Test("Moving the date does not make a round young: never completed, anchor 40 days ago, due tomorrow (#1014, AC-4)")
+    @MainActor func postponedRoundStaysOld() async throws {
+        let store = try TestStore()
+        let series = Self.task("Fenster putzen", due: Self.day(1), in: store)
+        series.capturedAt = Self.day(-100)
+        series.repeatRule = RepeatRule(frequency: .monthly, anchor: Self.day(-40))
+        let old = ViewRules.tasks(for: .old, in: [series], now: Self.now, calendar: Self.calendar)
+        #expect(old.contains { $0.id == series.id }, "the round is 40 days open, moving it does not reset that")
+    }
+
+    @Test("A round's start lies never in the future nor before capture (#1014, AC-5)")
+    @MainActor func roundStartIsBounded() async throws {
+        let store = try TestStore()
+        let real = Date()
+        let ahead = Self.task("Steuer", due: real.addingTimeInterval(5 * 86_400), in: store)
+        ahead.capturedAt = real.addingTimeInterval(-50 * 86_400)
+        ahead.repeatRule = RepeatRule(frequency: .monthly, anchor: real.addingTimeInterval(3 * 86_400))
+        ahead.completions = [CompletionRecord(task: ahead, completedAt: real.addingTimeInterval(-20 * 86_400), dueDateAtCompletion: nil)]
+        let since = ViewRules.openSince(ahead)
+        #expect(since <= Date(), "never an age in the future")
+        #expect(since >= ahead.capturedAt)
+        #expect(since > real.addingTimeInterval(-86_400), "a round whose date lies ahead is fresh, not 20 days open")
+
+        let early = Self.task("Zähler ablesen", due: real.addingTimeInterval(-2 * 86_400), in: store)
+        early.capturedAt = real.addingTimeInterval(-1 * 86_400)
+        early.repeatRule = RepeatRule(frequency: .monthly, anchor: real.addingTimeInterval(-60 * 86_400))
+        #expect(ViewRules.openSince(early) == early.capturedAt, "never before capture")
+    }
+
+    @Test("A series without anchor and date counts from its last completion, as before (#1014, AC-6)")
+    @MainActor func seriesWithoutDateKeepsCompletion() async throws {
+        let store = try TestStore()
+        let series = Self.task("Pflanzen gießen", due: nil, in: store)
+        series.capturedAt = Self.day(-50)
+        series.repeatRule = RepeatRule(frequency: .weekly)
+        #expect(ViewRules.openSince(series) == Self.day(-50), "never completed: since capture")
+        series.completions = [CompletionRecord(task: series, completedAt: Self.day(-12), dueDateAtCompletion: nil)]
+        #expect(ViewRules.openSince(series) == Self.day(-12))
     }
 
     @Test("Same minute, one notification: the morning at the reminder time names today's day-only tasks (#551)")
