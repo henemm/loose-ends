@@ -290,7 +290,7 @@ UI Smoke and Speech Stress run only on an iPhone 17 simulator with iOS 27.0 (oth
 UI Smoke runs as a matrix of six parts (#910, #939): `ui-smoke-plan` splits the classes of `LooseEndsUITests` (not `Watch/`) with
 `scripts/ui_smoke_shards.py` (weight = number of tests, the two photo classes 4 and never in one part, Mac classes 0, greedy,
 deterministic; a class heavier than total weight / N, rounded up, is split into `Class/test` units, #939), each `ui-smoke-shard`
-runs its units on its own runner and simulator (job 70 min, test step 55, artifacts `UITestResults-<n>` and `DesignGallery-<n>`,
+runs its units on its own runner and simulator (job 70 min, test step 55, artifacts `UITestResults-<n>` (with `calendar.log`, the log category „Calendar“, #1022) and `DesignGallery-<n>`,
 a failed upload never turns a part red), and the job `ui-smoke` keeps the protected check name „UI Smoke (iOS Simulator)“:
 it runs always and is red unless every part is green. A new class is placed automatically; the part count is the argument `6`.
 The job `ui-smoke-lang` runs `InboxDrawerSmokeTests` and `StartNumberTests` once per shipped language (matrix from `LanguagePacks.shipped`, `LOOSEENDS_UI_LANG`, `LooseEndsUITests/LaunchLanguage.swift`, #761).
