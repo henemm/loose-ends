@@ -19,7 +19,7 @@ Abschnitte „Build“ und „Ship“).
 | Kennzeichen | Wann |
 |---|---|
 | `cloud` | Ohne Xcode und ohne Server fertig, Nachweis per CI: der Dienst in `server/` bis zum Merge (Linux-CI mit Postgres), Skripte in `scripts/` und ihre Tests, CI-Workflows, Doku, ADRs, Store- und TestFlight-Texte, Läufe der App-Store-Connect-Workflows per `gh workflow run`, Issue- und Board-Pflege. |
-| `imac` | Braucht einen Mac mit Xcode 27 und Simulator (die Sitzung läuft lokal auf dem MacBook Air oder dem iMac): jede Änderung an App, Watch, Widgets, Share-Erweiterung, `Shared/`, `project.yml`, Datenmodell und Texten der App, denn die Abnahme verlangt Stufe 2 im Simulator (`sim.sh test-proof`); ebenso Store-Bilder aus dem Simulator, Messungen gegen das Modell auf dem Mac, der CloudKit-Schritt in Hennings Browser und alles, was die Stufe 3 über TestFlight vorbereitet. |
+| `imac` | Braucht einen Mac mit Xcode 27 und Simulator (die Sitzung läuft lokal auf dem MacBook Air oder dem iMac): jede Änderung an App, Watch, Widgets, Share-Erweiterung, `Shared/`, Projekt-Einstellungen, Datenmodell und Texten der App, denn die Abnahme verlangt Stufe 2 im Simulator (`sim.sh test-proof`); ebenso Store-Bilder aus dem Simulator, Messungen gegen das Modell auf dem Mac, der CloudKit-Schritt in Hennings Browser und alles, was die Stufe 3 über TestFlight vorbereitet. |
 | `server` | Braucht `rennwienix`: Ausrollen des Dienstes (`deploy-loose-ends.sh`), nginx, Umgebungswerte und Schlüssel (Apple, OAuth, APNs), Daten der Live-Datenbank, Sicherung und Wiederherstellung, alles in `henemm-infra`. Eine Dienständerung samt Ausrollen ist `server`. |
 
 Im Zweifel das stärkere: `cloud` < `imac` < `server`. Hennings Geräte sind nie ein Ort: was nur sein iPhone zeigt,
