@@ -215,6 +215,12 @@ enum CalendarSync {
     /// What went wrong on the last sync, as `CalendarBridge` saw it.
     enum Problem: Equatable { case accessDenied, noWritableSource, syncFailed }
 
+    /// The UI test's stand-in for a failed commit (#1022): only under `--ui-testing` with the real
+    /// calendar path (`--ui-testing-calendar`) and the switch `--ui-testing-calendar-fail-once`.
+    static func injectsFailure(arguments: [String]) -> Bool {
+        ["--ui-testing", "--ui-testing-calendar", "--ui-testing-calendar-fail-once"].allSatisfy(arguments.contains)
+    }
+
     /// The note under the switch.
     enum Note: Equatable { case needsDueDate, accessOff, noWritableSource, syncFailed, calendarMissing(String) }
 

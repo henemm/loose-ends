@@ -32,6 +32,9 @@ final class CalendarBridge {
     @ObservationIgnored private let store = EKEventStore()
     @ObservationIgnored private var debounce: Task<Void, Never>?
     @ObservationIgnored private var storeChanges: Task<Void, Never>?
+    /// `--ui-testing-calendar-fail-once` (#1022): the first sync of this process that writes an event fails
+    /// before it touches the store or the tasks, so nothing is saved that could start another sync.
+    @ObservationIgnored private var failsNextCommit = CalendarSync.injectsFailure(arguments: ProcessInfo.processInfo.arguments)
     private static let calendarKey = "calendarIdentifier"
     /// The calendars this device ever wrote an event into: where a deleted task's event is looked for.
     private static let writtenCalendarsKey = "calendarIdentifiersWritten"
@@ -139,6 +142,10 @@ final class CalendarBridge {
             let appCalendar = try appCalendar()
             calendars = Self.targets(store.calendars(for: .event).filter(Self.isWritable) + [appCalendar])
             appCalendarID = appCalendar.calendarIdentifier
+            if failsNextCommit, !quickChanges.isEmpty {
+                failsNextCommit = false
+                throw CalendarError.injectedFailure
+            }
             try apply(to: tasks, appCalendar: appCalendar)
             try store.commit()
             if context.hasChanges {
@@ -402,5 +409,7 @@ final class CalendarBridge {
 
     enum CalendarError: Error, Equatable {
         case noWritableSource
+        /// Only under `--ui-testing-calendar-fail-once` (#1022).
+        case injectedFailure
     }
 }

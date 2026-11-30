@@ -158,6 +158,58 @@ import Testing
         #expect(CalendarSync.note(for: task, problem: .syncFailed) == .syncFailed)
     }
 
+    // MARK: #1022 — the page recovers after a failed sync
+
+    @Test("A failed sync is tried again after 2 s, then 10 s, then no more (#1022 AC-1)")
+    func retryDelayAfterFailure() {
+        #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 0, fullAccess: true) == .seconds(2))
+        #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 1, fullAccess: true) == .seconds(10))
+        #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 2, fullAccess: true) == nil)
+        #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 5, fullAccess: true) == nil)
+    }
+
+    @Test("Access off, no writable account or no problem never retries (#1022 AC-1, AC-3)")
+    func noRetryWithoutFailure() {
+        for problem: CalendarSync.Problem? in [.accessDenied, .noWritableSource, nil] {
+            for attempt in [0, 1] {
+                #expect(CalendarSync.retryDelay(after: problem, attempt: attempt, fullAccess: true) == nil,
+                        "\(String(describing: problem)) attempt \(attempt)")
+            }
+        }
+    }
+
+    @Test("Without full access a failed sync never retries, so no access prompt; at most two retries (#1022 AC-3)")
+    func retryNeedsFullAccessAndStopsAfterTwo() {
+        #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 0, fullAccess: false) == nil)
+        #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 1, fullAccess: false) == nil)
+        let series = (0..<3).map { CalendarSync.retryDelay(after: .syncFailed, attempt: $0, fullAccess: true) }
+        #expect(series.compactMap { $0 }.count == 2)
+        #expect(series.last == .some(nil))
+    }
+
+    @Test("The fail-once hook only works under the UI test with the real calendar path (#1022 AC-7)")
+    func injectsFailureNeedsAllThreeArguments() {
+        let all = ["--ui-testing", "--ui-testing-calendar", "--ui-testing-calendar-fail-once"]
+        #expect(CalendarSync.injectsFailure(arguments: all))
+        #expect(CalendarSync.injectsFailure(arguments: ["/path/app"] + all + ["-AppleLanguages", "(en)"]))
+        #expect(!CalendarSync.injectsFailure(arguments: ["--ui-testing-calendar", "--ui-testing-calendar-fail-once"]))
+        #expect(!CalendarSync.injectsFailure(arguments: ["--ui-testing", "--ui-testing-calendar-fail-once"]))
+        #expect(!CalendarSync.injectsFailure(arguments: ["--ui-testing", "--ui-testing-calendar"]))
+        #expect(!CalendarSync.injectsFailure(arguments: []))
+    }
+
+    @Test("While the failure stands the note says so (#1022 AC-4, AC-8 of #203 Teil C unchanged)")
+    @MainActor func failureNoteStaysWhileFailed() async throws {
+        let store = try TestStore()
+        let task = TaskItem(rawText: "Zahnarzt anrufen")
+        task.status = .active
+        task.showInCalendar = true
+        task.dueDate = Date(timeIntervalSince1970: 1_800_000_000)
+        store.context.insert(task)
+        #expect(CalendarSync.note(for: task, problem: .syncFailed) == .syncFailed)
+        #expect(CalendarSync.note(for: task, problem: .syncFailed, missing: true) == .syncFailed)
+    }
+
     @Test("A task's calendar choice needs both names, and choosing nil goes back to the default (#203 Teil C)")
     @MainActor func choiceRoundTrip() async throws {
         let store = try TestStore()
