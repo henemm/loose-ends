@@ -1,0 +1,77 @@
+# GREEN #918: echte Testläufe in der CI, Commit abf5c5d (Fix) auf PR #1024
+# Mac Gallery (macOS) auf PR #1024: SUCCESS (https://github.com/henemm/loose-ends/actions/runs/46302332432/job/141469931524)
+# Wiederholungsnachweis: Lauf 46302537778 (Zweig diag-918-fix = abf5c5d + diag-918.yml), 8 Maschinen x 3 volle Klassenläufe MacDetailClickTests
+# Grundrate vorher: 1 Field kept in 84 Durchgängen (Läufe 46290500497, 46294412601)
+# Ergebnis: 'Field kept' in Testausgaben: 0, 'Field shows': 0
+# Zählung: 24 Klassenläufe (8 Maschinen x 3) x 11 Tests = 264 Testdurchgänge, 0 Fehlschläge; je Lauf druckt xcodebuild die Zeile mehrfach (Suite, Bundle, gesamt).
+
+Diag 918 full class (1) | Executed 11 tests, with 0 failures (0 unexpected) in 276.346 (276.355) seconds
+Diag 918 full class (1) | Executed 11 tests, with 0 failures (0 unexpected) in 276.346 (276.357) seconds
+Diag 918 full class (1) | Executed 11 tests, with 0 failures (0 unexpected) in 283.397 (283.408) seconds
+Diag 918 full class (1) | Executed 11 tests, with 0 failures (0 unexpected) in 283.397 (283.409) seconds
+Diag 918 full class (1) | Executed 11 tests, with 0 failures (0 unexpected) in 283.397 (283.410) seconds
+Diag 918 full class (1) | Executed 11 tests, with 0 failures (0 unexpected) in 328.971 (328.982) seconds
+Diag 918 full class (1) | Executed 11 tests, with 0 failures (0 unexpected) in 328.971 (328.983) seconds
+Diag 918 full class (1) | Executed 11 tests, with 0 failures (0 unexpected) in 328.971 (328.988) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 290.760 (290.771) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 290.760 (290.773) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 290.760 (290.774) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 315.174 (315.186) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 315.174 (315.187) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 315.174 (315.189) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 337.875 (337.885) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 337.875 (337.886) seconds
+Diag 918 full class (2) | Executed 11 tests, with 0 failures (0 unexpected) in 337.875 (337.891) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 321.798 (321.808) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 321.798 (321.809) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 321.798 (321.810) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 352.821 (352.832) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 352.821 (352.834) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 352.821 (352.835) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 358.281 (358.293) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 358.281 (358.294) seconds
+Diag 918 full class (3) | Executed 11 tests, with 0 failures (0 unexpected) in 358.281 (358.295) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 276.357 (276.368) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 276.357 (276.369) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 276.357 (276.371) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 293.113 (293.121) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 293.113 (293.123) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 293.113 (293.126) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 327.971 (327.985) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 327.971 (327.987) seconds
+Diag 918 full class (4) | Executed 11 tests, with 0 failures (0 unexpected) in 327.971 (327.992) seconds
+Diag 918 full class (5) | Executed 11 tests, with 0 failures (0 unexpected) in 263.926 (263.938) seconds
+Diag 918 full class (5) | Executed 11 tests, with 0 failures (0 unexpected) in 263.926 (263.940) seconds
+Diag 918 full class (5) | Executed 11 tests, with 0 failures (0 unexpected) in 263.926 (263.942) seconds
+Diag 918 full class (5) | Executed 11 tests, with 0 failures (0 unexpected) in 265.044 (265.052) seconds
+Diag 918 full class (5) | Executed 11 tests, with 0 failures (0 unexpected) in 265.044 (265.053) seconds
+Diag 918 full class (5) | Executed 11 tests, with 0 failures (0 unexpected) in 265.044 (265.055) seconds
+Diag 918 full class (5) | Executed 11 tests, with 0 failures (0 unexpected) in 367.223 (367.231) seconds
+Diag 918 full class (5) | Executed 11 tests, with 0 failures (0 unexpected) in 367.223 (367.234) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 262.632 (262.641) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 262.632 (262.642) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 262.632 (262.644) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 275.940 (275.954) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 275.940 (275.955) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 275.940 (275.956) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 306.406 (306.414) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 306.406 (306.416) seconds
+Diag 918 full class (6) | Executed 11 tests, with 0 failures (0 unexpected) in 306.406 (306.418) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 270.655 (270.665) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 270.655 (270.668) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 270.655 (270.669) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 284.827 (284.838) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 284.827 (284.839) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 284.827 (284.841) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 331.239 (331.254) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 331.239 (331.255) seconds
+Diag 918 full class (7) | Executed 11 tests, with 0 failures (0 unexpected) in 331.239 (331.258) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 270.424 (270.431) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 270.424 (270.433) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 270.424 (270.434) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 282.156 (282.163) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 282.156 (282.165) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 282.156 (282.167) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 305.858 (305.868) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 305.858 (305.870) seconds
+Diag 918 full class (8) | Executed 11 tests, with 0 failures (0 unexpected) in 305.858 (305.871) seconds

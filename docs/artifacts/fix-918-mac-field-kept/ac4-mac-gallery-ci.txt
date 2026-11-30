@@ -1,0 +1,36 @@
+# #918 AC-4: Job „Mac Gallery (macOS)“ auf PR #1024
+# Lauf 46302332432, Job 141469931524, Zweig fix-918-mac-field-kept, Commit abf5c5de (Fix-Commit; danach nur Doku-Commit 0d28b38)
+# Gefilterter Auszug aus dem Joblog (gh api …/actions/jobs/141469931524/logs), Zeitstempel UTC
+
+  -only-testing:LooseEndsUITests/MacGalleryTests
+  -only-testing:LooseEndsUITests/MacDetailClickTests
+  -only-testing:LooseEndsUITests/MacKeyboardTests
+
+2026-11-29T19:57:37.1143020Z Test Suite 'MacGalleryTests' started at 2026-11-29 19:46:32.793.
+2026-11-29T19:57:37.1167060Z ##[notice]Skipped LooseEndsUITests.MacGalleryTests.testHoldDurationProbe
+2026-11-29T19:57:37.1170230Z ##[notice]Skipped LooseEndsUITests.MacGalleryTests.testMenuBarReopensAfterReturnWithControlClick
+2026-11-29T19:57:37.1177260Z Executed 20 tests, with 2 tests skipped and 0 failures (0 unexpected) in 662.781 (662.797) seconds
+2026-11-29T19:57:37.1177800Z Test Suite 'LooseEndsUITests.xctest' passed at 2026-11-29 19:57:35.591.
+2026-11-29T19:57:37.1178280Z Executed 20 tests, with 2 tests skipped and 0 failures (0 unexpected) in 662.781 (662.798) seconds
+2026-11-29T19:57:37.1178930Z Executed 20 tests, with 2 tests skipped and 0 failures (0 unexpected) in 662.781 (662.800) seconds
+2026-11-29T20:06:19.2040870Z Test Suite 'MacDetailClickTests' started at 2026-11-29 20:01:10.933.
+2026-11-29T20:06:19.2125310Z Executed 11 tests, with 0 failures (0 unexpected) in 307.131 (307.140) seconds
+2026-11-29T20:06:19.2126070Z Test Suite 'LooseEndsUITests.xctest' passed at 2026-11-29 20:06:18.073.
+2026-11-29T20:06:19.2126890Z Executed 11 tests, with 0 failures (0 unexpected) in 307.131 (307.141) seconds
+2026-11-29T20:06:19.2127900Z Executed 11 tests, with 0 failures (0 unexpected) in 307.131 (307.142) seconds
+2026-11-29T20:14:50.8025420Z Test Suite 'MacKeyboardTests' started at 2026-11-29 20:06:23.141.
+2026-11-29T20:14:50.8105680Z Executed 18 tests, with 0 failures (0 unexpected) in 506.533 (506.548) seconds
+2026-11-29T20:14:50.8106880Z Test Suite 'LooseEndsUITests.xctest' passed at 2026-11-29 20:14:49.691.
+2026-11-29T20:14:50.8107570Z Executed 18 tests, with 0 failures (0 unexpected) in 506.533 (506.550) seconds
+2026-11-29T20:14:50.8108730Z Executed 18 tests, with 0 failures (0 unexpected) in 506.533 (506.553) seconds
+
+# Ergebnis: MacGalleryTests 20 Tests (2 übersprungen: testHoldDurationProbe und
+# testMenuBarReopensAfterReturnWithControlClick, beides Diagnoseproben hinter LE_PANEL_HOLD_PROBE/LE_PANEL_CONTROL_ARM),
+# MacDetailClickTests 11, MacKeyboardTests 18, jeweils 0 Fehlschläge. Die vierte Aufruferklasse,
+# MacStoreScreenshotsTests, läuft nicht in diesem Job, sondern nur in store-mac.yml; Beleg dafür unten.
+
+# MacStoreScreenshotsTests: store-mac.yml, Lauf 46313035531, Job 141503556817, Zweig fix-918-mac-field-kept, Commit 0d28b389, Sprache de
+Test Suite 'MacStoreScreenshotsTests' started at 2026-11-29 22:33:53.170.
+Executed 1 test, with 0 failures (0 unexpected) in 69.854 (69.856) seconds
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-11-29 22:35:03.028.
+# Ergebnis: alle vier Aufruferklassen von macCapture grün, ohne Änderung an ihrem Code.

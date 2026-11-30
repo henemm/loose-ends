@@ -116,20 +116,31 @@ extension XCTestCase {
         add(attachment)
     }
 
+    /// Types the text, waits until the field shows it, then sends Return on its own (#918): text and Return
+    /// in one burst left the field filled in rare runs under load.
     @MainActor
     func macCapture(_ text: String, in app: XCUIApplication) {
         // Only the start page has this field; the menu bar panel's is `captureTextField`.
         let field = macElement("startCaptureField", in: app)
         XCTAssertTrue(field.waitForExistence(timeout: 10), "Start page shows no capture field")
         field.click()
-        field.typeText(text + "\n")
-        // XCUITest reports an empty text field with its placeholder as value (Apple forum 86653).
-        let emptied = NSPredicate(
-            format: "value == nil OR value == '' OR value == placeholderValue OR value == %@",
-            "What should I remember?"
-        )
-        let wait = expectation(for: emptied, evaluatedWith: field)
-        XCTAssertEqual(XCTWaiter.wait(for: [wait], timeout: 5), .completed, "Field kept \(text)")
+        field.typeText(text)
+        guard macWait(timeout: 10, until: { (field.value as? String) == text }) else {
+            XCTFail("Field shows \((field.value as? String) ?? "nil") instead of \(text)")
+            return
+        }
+        field.typeKey(.return, modifierFlags: [])
+        if macWait(timeout: 10, until: { macFieldIsEmpty(field) }) { return }
+        macShot(macMainWindow(of: app), "mac-capture-field-kept")
+        let focus = (field.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
+        XCTFail("Field kept \(text): value=\((field.value as? String) ?? "nil") focus=\(focus)")
+    }
+
+    /// XCUITest reports an empty text field with its placeholder as value (Apple forum 86653).
+    @MainActor
+    private func macFieldIsEmpty(_ field: XCUIElement) -> Bool {
+        guard let value = field.value as? String else { return true }
+        return value.isEmpty || value == field.placeholderValue || value == "What should I remember?"
     }
 
     /// Captures one task on the start page, opens a list (Loose ends unless named; #1000: no New) and the
