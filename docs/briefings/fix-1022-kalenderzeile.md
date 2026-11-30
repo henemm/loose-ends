@@ -1,7 +1,7 @@
 ---
 spec_file: docs/specs/fix-1022-kalenderzeile.md
-spec_sha256: dfe875093272e31eb43f97afee2161d02a4f86b609989ef4dfec83d224e3ef54
-spec_frozen_sha256: af4542702f4bcb96739c6e99f10c934dea86b56ae9b4c85d6630d994f305e07d
+spec_sha256: be4d9a6f3e87c10dec4736abb2da6d4200267fa4ae3d2a566a40cb0625338d0c
+spec_frozen_sha256: 6da21febdeafe24b868917c8b4b59be463d887362b7bd42cab4b1239f18a368c
 ---
 
 # PO-Briefing: fix-1022-kalenderzeile
@@ -12,7 +12,7 @@ spec_frozen_sha256: af4542702f4bcb96739c6e99f10c934dea86b56ae9b4c85d6630d994f305
 
 ## Was gebaut wird
 
-Nach einem einmal fehlgeschlagenen Kalenderabgleich kehrt die Kalenderzeile in der Aufgabe von selbst zurück, ohne erneutes Speichern.
+Nach einem fehlgeschlagenen Kalenderabgleich kehrt die Kalenderzeile der Aufgabe von selbst zurück, ohne erneutes Speichern.
 
 ## Definition of Done
 
@@ -20,16 +20,16 @@ Bei künstlich ausgelöstem Abgleichfehler erscheint die Kalenderzeile nach weni
 
 ## Wie geprüft wird
 
-Unit-Tests prüfen die Wiederholungsregeln, ein Oberflächentest den künstlichen Fehler; die echte Fehlerursache und die Fehleraufzeichnung sind nicht getestet.
+Unit-Tests prüfen die Wiederholungsregeln, ein Oberflächentest den künstlichen Fehler, ein Skript-Test die Log-Sammlung; echte Fehlerursache und Log-Inhalt bleiben ungetestet.
 
 ## Kritische Anmerkungen
 
-- Ticket-Ziel „Ursache mit Log belegt“ entfällt: Ursache nicht mehr belegbar, nur künftige Sammlung der Fehleraufzeichnung in den automatischen Testläufen.
-- Anforderung Fehleraufzeichnung samt Sammlung in den Testläufen hat keinen eigenen Test, nur eine Sichtprüfung im Testlauf.
+- Ticket-Ziel „Ursache mit Log belegt“ entfällt, Ursache nicht mehr belegbar; nur künftige Log-Sammlung. Du hast das nicht entschieden.
+- Dass das Log Fehlerart und Code nennt, hat keinen Test.
 
 ## Freigabe-Frage
 
-Genügt es, dass die Ursache vorerst unbelegt bleibt und erst beim nächsten Auftreten über die neue Aufzeichnung geklärt wird?
+Genügt es, dass die Ursache unbelegt bleibt und erst beim nächsten Auftreten über die neue Aufzeichnung geklärt wird?
 
 ## Ampel
 
