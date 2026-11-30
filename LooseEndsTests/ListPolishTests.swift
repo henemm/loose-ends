@@ -48,6 +48,46 @@ import Testing
         #expect(ViewRules.postponeCount(task) == 2, "the AI's guesses do not count against the user")
     }
 
+    @Test("A series counts only this round's postponements, since its last completion (#1014, AC-7)")
+    @MainActor func postponeCountPerRound() async throws {
+        let store = try TestStore()
+        let task = TaskItem(rawText: "Tabletten bestellen")
+        task.status = .active
+        task.repeatRule = RepeatRule(frequency: .monthly)
+        store.context.insert(task)
+        let base = Date(timeIntervalSince1970: 1_800_000_000)
+        func day(_ n: Double) -> Date { base.addingTimeInterval(n * 86_400) }
+        func moved(_ from: Double, _ to: Double, at: Double) -> Revision {
+            let revision = Revision(task: task, field: .dueDate, oldValue: day(from).ISO8601Format(),
+                                    newValue: day(to).ISO8601Format(), author: .user)
+            revision.createdAt = day(at)
+            return revision
+        }
+        // Round 1: moved three times, then completed on day 10. Round 2: moved once on day 40.
+        task.revisions = [moved(0, 1, at: 0), moved(1, 2, at: 1), moved(2, 3, at: 2), moved(30, 31, at: 40)]
+        #expect(ViewRules.postponeCount(task) == 4, "never completed: every postponement counts")
+        task.completions = [CompletionRecord(task: task, completedAt: day(10), dueDateAtCompletion: day(3))]
+        try store.context.save()
+        #expect(ViewRules.postponeCount(task) == 1, "only the current round's postponement")
+    }
+
+    @Test("A task without a rule keeps its age and every postponement (#1014, AC-8)")
+    @MainActor func plainTaskUnchanged() async throws {
+        let store = try TestStore()
+        let task = TaskItem(rawText: "Steuer")
+        task.status = .active
+        store.context.insert(task)
+        let captured = Date(timeIntervalSince1970: 1_800_000_000)
+        task.capturedAt = captured
+        let base = captured.addingTimeInterval(86_400)
+        RevisionService.set(.dueDate, to: base.ISO8601Format(), on: task, contexts: [], projects: [])
+        RevisionService.set(.dueDate, to: base.addingTimeInterval(86_400).ISO8601Format(), on: task, contexts: [], projects: [])
+        RevisionService.set(.dueDate, to: base.addingTimeInterval(2 * 86_400).ISO8601Format(), on: task, contexts: [], projects: [])
+        task.completions = [CompletionRecord(task: task, completedAt: Date(), dueDateAtCompletion: nil)]
+        #expect(ViewRules.openSince(task) == captured)
+        #expect(ViewRules.postponeCount(task) == 2, "without a rule a completion record changes nothing")
+    }
+
     @Test("Completed tasks group by day, newest day first, newest task first within a day")
     @MainActor func groupedByDay() async throws {
         let store = try TestStore()

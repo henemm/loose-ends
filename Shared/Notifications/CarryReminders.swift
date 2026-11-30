@@ -125,7 +125,7 @@ enum CarryReminders {
         // The morning counts what one can act on (#551): "Loose ends" holds parked tasks too, the number does not.
         let loose = ViewRules.tasks(for: .open, in: tasks, now: now, calendar: calendar)
             .filter { $0.status != .parked && !$0.isBlocked }
-        let byAge = loose.sorted { ViewRules.openSince($0) < ViewRules.openSince($1) }
+        let byAge = loose.sorted { ViewRules.openSince($0, now: now) < ViewRules.openSince($1, now: now) }
         let merges = mergesReminders(mode: mode, time: time, reminderTime: reminderTime)
         let today = calendar.startOfDay(for: now)
         var reminders: [Reminder] = []

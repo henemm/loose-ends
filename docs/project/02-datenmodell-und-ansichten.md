@@ -153,7 +153,7 @@ blockierte, "Geparkt" zeigt nur `parked`, "Erledigt" zeigt nur `done`, "Alle off
 | (Vermerk) | „Neu“ entfällt seit #1000 (S1 Startseite, S2 „Passt“, S3a Ansicht und Regeln, 2026-11-27; ADR-22): eine erfasste Aufgabe steht sofort in ihrer Liste | – |
 | Fällig | `dueDate <= heute` (Henning, 2026-10-15: morgen ist noch nicht fällig) | dueDate aufsteigend, überfällig zuerst |
 | Schnell | `duration in (minutes5, minutes15)` | urgency, importance |
-| Alt | `capturedAt < heute − 30 Tage` | capturedAt aufsteigend |
+| Alt | `ViewRules.openSince(_:now:) < heute − 30 Tage`: `capturedAt`; bei Serien der Beginn der laufenden Runde (`RepeatRule.anchor`, sonst `dueDate`, nie nach `now`, nie vor `capturedAt`; ohne beides letztes Abhaken), #1014 (überholt #701); derselbe Wert gilt für den Kopfsatz „N liegen schon lange“ und „am längsten offen“ der Morgen-Erinnerung; `postponeCount` zählt bei Serien nur Verschiebungen seit dem letzten Abhaken | openSince aufsteigend |
 | Wartet | `blockedBy` enthält mindestens eine offene Aufgabe | blockierende Aufgabe zuerst |
 | Wiederkehrend | `repeatRule != nil` | dueDate aufsteigend |
 | Geparkt | `status == parked` | parkedAt absteigend |

@@ -1,0 +1,41 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/ListPolishTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-11-30 15:12:50.743.
+Test Suite 'LooseEndsTests.xctest' started at 2026-11-30 15:12:50.750.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-11-30 15:12:50.750.
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.010) seconds
+[1mTest run started.[0m
+Suite "Next up order, Old and Completed details" started
+    [32m✔[0m "Dragging a row renumbers every rank in the new order" ([31m0.144[0m seconds)
+    [32m✔[0m "Postponed counts only the user's moves to a later date" ([33m0.080[0m seconds)
+    [32m✔[0m "A series counts only this round's postponements, since its last completion (#1014, AC-7)" ([33m0.059[0m seconds)
+    [32m✔[0m "A task without a rule keeps its age and every postponement (#1014, AC-8)" (0.014 seconds)
+    [32m✔[0m "Completed tasks group by day, newest day first, newest task first within a day" (0.008 seconds)
+    [32m✔[0m "Completed by weeks (#646): Monday to Sunday, newest first, the days inside, the week's beads, the current week marked" ([33m0.046[0m seconds)
+Suite "Next up order, Old and Completed details" passed after 0.356 seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-curried-inventing-pancake/Logs/Test/Test-LooseEnds-2026.11.30_15-08-54-+0100.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m Unit-Tests bestanden.
+[sim] Messstrecken: 2 von 6 übersprungen (nicht gemessen, nicht bestanden):
+[sim]   SelfConsistencyReportTests – fehlt: selfconsistency-run.json
+[sim]   TextFormModelReportTests – fehlt: textform-run.json
+[sim] Latenzschutz (#274):
+[sim]   The first word arrives within 3 s of speech start – NICHT gemessen: nicht im Log
+[sim]   The final text keeps the key words – NICHT gemessen: nicht im Log

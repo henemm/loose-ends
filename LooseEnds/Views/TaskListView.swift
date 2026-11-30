@@ -604,7 +604,7 @@ struct TaskListView: View {
             return String(localized: "Subtask of \(parent.displayTitle)")
         }
         guard kind == .old else { return nil }
-        var parts = [ViewRules.openSince(task).formatted(.relative(presentation: .named))]
+        var parts = [ViewRules.openSince(task, now: Date()).formatted(.relative(presentation: .named))]
         let postponed = ViewRules.postponeCount(task)
         if postponed > 0 {
             parts.append(String(localized: "postponed \(postponed) times"))

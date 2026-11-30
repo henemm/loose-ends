@@ -1,0 +1,46 @@
+Test Suite 'Selected tests' started at 2026-11-30 15:12:50.743.
+Test Suite 'LooseEndsTests.xctest' started at 2026-11-30 15:12:50.750.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-11-30 15:12:50.750.
+Suite "Next up order, Old and Completed details" started
+    ✔ "Dragging a row renumbers every rank in the new order" (0.144 seconds)
+    ✔ "Postponed counts only the user's moves to a later date" (0.080 seconds)
+    ✔ "A series counts only this round's postponements, since its last completion (#1014, AC-7)" (0.059 seconds)
+    ✔ "A task without a rule keeps its age and every postponement (#1014, AC-8)" (0.014 seconds)
+    ✔ "Completed tasks group by day, newest day first, newest task first within a day" (0.008 seconds)
+    ✔ "Completed by weeks (#646): Monday to Sunday, newest first, the days inside, the week's beads, the current week marked" (0.046 seconds)
+Suite "Next up order, Old and Completed details" passed after 0.356 seconds
+[sim] Unit-Tests bestanden.
+Test Suite 'Selected tests' started at 2026-11-30 14:54:19.322.
+Test Suite 'LooseEndsTests.xctest' started at 2026-11-30 14:54:19.337.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-11-30 14:54:19.337.
+Suite "CarryReminders" started
+    ✔ "Morning: every day at the morning time, an invitation only: the count, never what needs a new date (#551)" (0.196 seconds)
+    ✔ "Morning counts what one can act on: parked and waiting tasks neither count nor are named (#551)" (0.040 seconds)
+    ✔ "Longest open: a series counts from its last round, a task with a date ahead is not named (#701)" (0.070 seconds)
+    ✔ "A round that came back yesterday is not old, though its last completion was 35 days ago (#1014, AC-1)" (0.009 seconds)
+    ✔ "The headline's old count leaves a round that came back yesterday out (#1014, AC-2)" (0.013 seconds)
+    ✔ "Longest open: a round that came back yesterday does not stand before a task ten days open (#1014, AC-3)" (0.041 seconds)
+    ✔ "Moving the date does not make a round young: never completed, anchor 40 days ago, due tomorrow (#1014, AC-4)" (0.262 seconds)
+    ✔ "A round's start lies never in the future nor before capture (#1014, AC-5)" (0.008 seconds)
+    ✔ "A series without anchor and date counts from its last completion, as before (#1014, AC-6)" (0.009 seconds)
+    ✔ "Same minute, one notification: the morning at the reminder time names today's day-only tasks (#551)" (0.015 seconds)
+    ✔ "Evening: due that day, then the three evenings after, then Mondays, until a new date" (0.011 seconds)
+    ✔ "Evening: an older one comes back on Monday only; a passed evening time skips today" (0.011 seconds)
+    ✔ "A set evening time is used" (0.011 seconds)
+    ✔ "Done, parked, blocked and undated tasks never need a new date; a subtask does, like a task (#550)" (0.013 seconds)
+    ✔ "Evening: a due time counts after it passed, a later one comes the next evening (#550)" (0.010 seconds)
+    ✔ "Evening: a day-only date counts after the reminder time; one later than the evening waits a day (#550)" (0.008 seconds)
+    ✔ "Switched off plans nothing; each switch plans only its own" (0.014 seconds)
+    ✔ "The stored choice falls back to both; the switches map onto it" (0.001 seconds)
+    ✔ "Today again makes every listed open task due today, as a user revision without a time" (0.016 seconds)
+    ✔ "Anything from before today stays in Now, Due and the badge until it has a new date (#518, #584, #637)" (0.011 seconds)
+    ✔ "Henning's case: the morning's icon number is the number of rows in Now, 5 (#637, one number everywhere)" (0.024 seconds)
+    ✔ "All to tomorrow moves what still needs a date; one given a new date meanwhile stays (#550)" (0.014 seconds)
+Suite "CarryReminders" passed after 4.742 seconds
+[sim] Unit-Tests bestanden.
+Test Suite 'Selected tests' started at 2026-11-30 15:18:22.865.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-11-30 15:18:22.872.
+Test Suite 'OldSeriesTests' started at 2026-11-30 15:18:22.873.
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-11-30 15:20:12.687.
+Test Succeeded
+[sim] UI-Test bestanden, Beleg: docs/artifacts/fix-1014-alter-wiederkehrend/simulator-run.txt
