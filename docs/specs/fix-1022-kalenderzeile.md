@@ -74,6 +74,7 @@ AC-8 bleibt: Während der Fehler steht, gibt es keine Kalenderzeile neben dem Hi
 | LooseEndsTests/CalendarSyncTests.swift | MODIFY | Unit-Tests der Regel |
 | LooseEndsUITests/CalendarTargetTests.swift | MODIFY | UI-Test mit fail-once (Erholung, genau eine Zeile) |
 | .github/workflows/ci.yml | MODIFY | Log-Kategorie `Calendar` sammeln und hochladen |
+| scripts/test_ci_calendar_log.py | CREATE | Skript-Test für AC-5 (Testcode) |
 
 ### Estimated Changes
 - Files: 5
@@ -92,8 +93,9 @@ Abnahme: Stufe 1 (Tests) und Stufe 2 (Simulator, Fehlerfall mit `--ui-testing-ca
 - [ ] Test 2 (Unit): GIVEN Problem `.accessDenied`, `.noWritableSource` oder nil WHEN `retryDelay` mit attempt 0 und 1 THEN immer nil.
 - [ ] Test 2b (Unit, AC-3): GIVEN `.syncFailed` und `fullAccess == false` WHEN `retryDelay` mit attempt 0 THEN nil (kein Abgleich ohne vollen Zugriff, also nie ein Zugriffsdialog); GIVEN `.syncFailed`, voller Zugriff WHEN attempt 0, 1, 2 der Reihe nach THEN genau zwei Werte, danach nil (höchstens zwei Wiederholungen).
 - [ ] Test 2c (Unit, AC-7): GIVEN Startargumente WHEN `injectsFailure` THEN true nur mit allen drei Argumenten; false bei fehlendem `--ui-testing`, fehlendem `--ui-testing-calendar`, fehlendem Schalter und leerer Liste.
-- [ ] Test 3 (UI, `CalendarTargetTests`): GIVEN Start mit `--ui-testing --ui-testing-calendar --ui-testing-calendar-fail-once` WHEN der erste Abgleich vor `store.commit()` scheitert und nichts mehr gespeichert wird THEN erscheint die Zeile „Kalender“ in der Detailseite wieder (Wartezeit über der 2-s-Wiederholung); vor dem Fix rot. Dass die Zeile zurückkommt, belegt zugleich „genau einmal je Prozess“ (AC-7): würfe der Schalter bei jedem Lauf, bliebe sie weg.
+- [ ] Test 3 (UI, `CalendarTargetTests`): GIVEN Start mit `--ui-testing --ui-testing-calendar --ui-testing-calendar-fail-once` WHEN der erste Abgleich, der einen Termin schreiben will, vor `apply` scheitert und nichts mehr gespeichert wird THEN erscheint die Zeile „Kalender“ in der Detailseite wieder (Wartezeit über der 2-s-Wiederholung); vor dem Fix rot. Dass die Zeile zurückkommt, belegt zugleich „genau einmal je Prozess“ (AC-7): würfe der Schalter bei jedem Lauf, bliebe sie weg.
 - [ ] Test 4 (UI): GIVEN derselbe Ablauf WHEN die Zeile zurück ist THEN zeigt sie „Loose Ends“, und es gibt genau eine Kalenderzeile.
+- [ ] Test 6 (Skript, AC-5): GIVEN `.github/workflows/ci.yml` WHEN `scripts/test_ci_calendar_log.py` läuft THEN sammelt der Schritt „Diagnose UI query timeouts (#228)“ im Job `ui-smoke-shard` die Kategorie `Calendar` nach `calendar.log`, und „Upload UI test results“ lädt `calendar.log` hoch; vor der Änderung rot.
 - [ ] Test 5 (Unit): GIVEN `problem == .syncFailed` WHEN `CalendarSync.note` für eine eingeschaltete Aufgabe mit Fälligkeit THEN `.syncFailed` (AC-8 unverändert; der kurze Fehlerzustand vor der 2-s-Wiederholung wird im UI-Test bewusst nicht abgefragt, weil das auf einem ausgelasteten Simulator ein Wettlauf wäre — die Bedingung `appCalendarID != nil` der Zeile bleibt unverändert).
 
 ## Acceptance Criteria
@@ -102,7 +104,7 @@ Abnahme: Stufe 1 (Tests) und Stufe 2 (Simulator, Fehlerfall mit `--ui-testing-ca
 - **AC-2:** Given eine eingeschaltete Aufgabe mit Fälligkeit und ein Abgleich, der vor dem Festschreiben scheitert (`--ui-testing-calendar-fail-once`) / When danach nichts mehr gespeichert wird / Then erscheint die Zeile „Kalender“ in der Detailseite von selbst wieder (UI-Test 3; vor dem Fix rot, danach grün).
 - **AC-3:** Given eine Fehlerserie / When die Regel ohne vollen Zugriff oder bei Zugriff aus bzw. fehlendem schreibbaren Konto gefragt wird / Then gibt es keine Wiederholung und nie einen Zugriffsdialog; mit vollem Zugriff höchstens zwei Wiederholungen (Unit-Test 2b).
 - **AC-4:** Given der Fehler steht noch / When die Detailseite gezeigt wird / Then zeigt sie den Hinweis „The calendar couldn't be updated.“ und keine Kalenderzeile — AC-8 aus #203 Teil C bleibt unverändert (Unit-Test 5).
-- **AC-5:** Given ein Abgleich scheitert / When der Fehler geloggt wird / Then nennt das Log Domain und Code (`privacy: .public`), und die CI sammelt die Kategorie `Calendar` in `calendar.log` im Artefakt `UITestResults-<n>`.
+- **AC-5:** Given ein Abgleich scheitert / When der Fehler geloggt wird / Then nennt das Log Domain und Code (`privacy: .public`), und die CI sammelt die Kategorie `Calendar` in `calendar.log` im Artefakt `UITestResults-<n>` (Skript-Test 6).
 - **AC-6:** Given der Wiederholungslauf war erfolgreich / When die Detailseite die Zeile wieder zeigt / Then nennt sie „Loose Ends“, und es gibt genau eine Kalenderzeile — kein doppelter Termin, kein zweiter „Loose Ends“-Kalender (UI-Test 4).
 - **AC-7:** Given Startargumente / When `CalendarSync.injectsFailure(arguments:)` gefragt wird / Then ist sie nur mit `--ui-testing`, `--ui-testing-calendar` und `--ui-testing-calendar-fail-once` zusammen wahr (Unit-Test 2c), und der Hook wirft genau einmal je Prozess (UI-Test 3); ohne ihn ändert sich nichts.
 
@@ -124,4 +126,5 @@ Abnahme: Stufe 1 (Tests) und Stufe 2 (Simulator, Fehlerfall mit `--ui-testing-ca
 
 - 2026-11-30: Initial spec created
 - 2026-11-30: AC-3 und AC-7 über reine Regeln unit-testbar gemacht (PO-Briefing Ampel rot)
+- 2026-11-30: Skript-Test 6 für AC-5 (Fehlerlog-Sammlung in der CI)
 - 2026-11-30: Test-Hook wirft vor `apply` statt vor `commit` (Autosave hätte den Fehler sonst selbst geheilt; RED-Befund)

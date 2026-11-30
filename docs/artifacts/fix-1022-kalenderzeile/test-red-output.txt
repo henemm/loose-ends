@@ -15,3 +15,6 @@ UI (./scripts/sim.sh test CalendarTargetTests/testRowRecoversAfterFailedSync, Lo
 Vorläufe (Befund für die Spec): Hook vor store.commit() → UI-Test zweimal GRÜN ohne Fix (19:56, 20:01 MEZ),
   weil die in apply gesetzte calendarEventID per Autosave gespeichert wurde und didSave einen neuen Abgleich auslöste.
   Ein Lauf davor (19:49 MEZ) scheiterte an der Infrastruktur ("Timed out while loading Accessibility", Last ~350), kein Testergebnis.
+
+Skript (python3 -m unittest test_ci_calendar_log, Log test-red-ci.txt): FAILED (failures=2)
+  ci.yml sammelt die Kategorie Calendar noch nicht und lädt calendar.log nicht hoch (AC-5).
