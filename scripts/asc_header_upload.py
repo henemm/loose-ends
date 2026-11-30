@@ -22,6 +22,7 @@ READY = "PREPARE_FOR_SUBMISSION"
 POLLS = 40
 REFDATA = "/v1/appAssetLibraryRefData/1"
 IMAGES = "/v1/appAssetLibraryImages"
+MAX_PAGES = 50  # Schutz gegen ein endloses links.next (Apple-Forum 804360)
 HEADER_TYPE = "PRODUCT_PAGE_HEADER_ASSET"
 
 
@@ -177,10 +178,20 @@ class Client:
         return self.send(method, self.config["base"] + path, data, headers)
 
     def get(self, path):
-        data = self.api("GET", path).get("data")
-        if isinstance(data, list):
-            return {"items": [flat(r) for r in data]}
-        return flat(data) if isinstance(data, dict) else {}
+        """Listen folgen `links.next` bis zur leeren oder letzten Seite (#996: sonst nur die erste Seite)."""
+        body = self.api("GET", path)
+        data = body.get("data")
+        if not isinstance(data, list):
+            return flat(data) if isinstance(data, dict) else {}
+        items = [flat(r) for r in data]
+        for _ in range(MAX_PAGES):
+            following = (body.get("links") or {}).get("next")
+            if not following or not body.get("data") or not following.startswith(self.config["base"] + "/"):
+                break
+            token = make_token(self.config["key_id"], self.config["issuer"], self.config["key_file"])
+            body = self.send("GET", following, None, {"Authorization": f"Bearer {token}"})
+            items += [flat(r) for r in body.get("data") or []]
+        return {"items": items}
 
     def post(self, path, attributes, relationships):
         kind = path.rsplit("/", 1)[1]
