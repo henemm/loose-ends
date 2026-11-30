@@ -1,0 +1,18 @@
+# Simulator-Beleg
+erzeugt: 2026-11-30T07:36:47+0100
+befehl: scripts/sim.sh test-proof StoreScreenshotsTests
+workflow: store-de
+head: a68aa9d18609ff677b9203f00ebfd64d331c9f5f
+basis: a68aa9d18609ff677b9203f00ebfd64d331c9f5f (merge-base origin/main HEAD)
+testklasse: StoreScreenshotsTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 1 gesamt, 1 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796020266.736  ende: 1796020597.787
+geraet: iPad Pro 13-inch (M5), iOS 27.2
+summary: docs/artifacts/store-de/simulator-run/summary.json  sha256:436c6b0638945e31350496994ea426d2b8629b91e81c31a16d89508c68024688
+xcresult: docs/artifacts/store-de/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/store-de/simulator-run/*.png (5 Stück)
+
+## Geprüfte Dateien
+(keine Code-Dateien geändert)

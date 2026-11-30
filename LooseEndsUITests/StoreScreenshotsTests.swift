@@ -195,6 +195,10 @@ final class StoreScreenshotsTests: XCTestCase {
             // A press taken as a tap opens the detail and the row is gone: back to the start first.
             if !row.exists, element("detailRawTextMarker", in: app).exists {
                 backToStart(in: app)
+                // iPad (#870): back may leave the sidebar on screen with the start page behind it; choose it again.
+                if UIDevice.current.userInterfaceIdiom == .pad, !row.waitForExistence(timeout: 3) {
+                    element("viewRow_start", in: app).tap()
+                }
                 XCTAssertTrue(row.waitForExistence(timeout: 10), "Jetzt shows no \(text) after the detail")
             }
             row.press(forDuration: duration)

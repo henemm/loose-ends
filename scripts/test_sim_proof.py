@@ -153,6 +153,17 @@ class TestProofCommandErrorTests(unittest.TestCase):
         self.assertIn("Kein aktiver Workflow", r.stderr)
         self.assertFalse(self.marker.exists(), "Werkzeug lief trotz fehlendem Workflow")
 
+    def test_proof_name_stands_in_for_a_missing_workflow(self):
+        """#870: ohne Workflow nennt LOOSEENDS_PROOF_NAME den Ablageort, mit derselben Namensprüfung."""
+        self.env["LOOSEENDS_PROOF_NAME"] = "store-de"
+        r = self.run_sim("StoreScreenshotsTests")
+        self.assertNotIn("Kein aktiver Workflow", r.stderr)
+        self.assertNotIn("Workflow-Name", r.stderr)
+        self.env["LOOSEENDS_PROOF_NAME"] = "../x"
+        r = self.run_sim("StoreScreenshotsTests")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Workflow-Name", r.stderr)
+
     def test_workflow_name_with_path_parts_is_refused_before_anything_is_touched(self):
         """#166: `../x` oder `a/b` dürfen nichts außerhalb von docs/artifacts/ löschen oder anlegen."""
         victim = self.root / "docs" / "x"            # was `docs/artifacts/../x` träfe
