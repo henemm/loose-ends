@@ -654,7 +654,9 @@ cmd_test_proof() {
     [ -z "${1:-}" ] && { error "Usage: [LOOSEENDS_DEBUG_SERVICE=<url> LOOSEENDS_DEBUG_SESSION=<token>] ./scripts/sim.sh test-proof <Testklasse>[/<test>] (Variablen nur gegen local-service.sh, nie Live-Token)"; return 1; }
     local wf="" wf_file="$PROJECT_DIR/.claude/active_workflow"
     [ -f "$wf_file" ] && wf=$(tr -d '[:space:]' < "$wf_file")
-    [ -z "$wf" ] && { error "Kein aktiver Workflow (.claude/active_workflow), Beleg hätte keinen Ablageort"; return 1; }
+    # Arbeit ohne Workflow (Store-Bilder, #870): LOOSEENDS_PROOF_NAME nennt den Ablageordner, gleiche Namensprüfung.
+    [ -z "$wf" ] && wf="${LOOSEENDS_PROOF_NAME:-}"
+    [ -z "$wf" ] && { error "Kein aktiver Workflow (.claude/active_workflow) und kein LOOSEENDS_PROOF_NAME, Beleg hätte keinen Ablageort"; return 1; }
     # Der Name wird Pfadbestandteil und landet in `rm -rf`: nur ein einzelner Ordnername ist erlaubt (#166).
     if ! [[ "$wf" =~ ^[A-Za-z0-9._-]+$ ]] || [[ "$wf" == "." || "$wf" == ".." || "$wf" == *..* ]]; then
         error "Ungültiger Workflow-Name '$wf' (.claude/active_workflow): erlaubt sind Buchstaben, Ziffern, . _ -, ohne '..'"
@@ -1246,6 +1248,8 @@ cmd_store_screenshots() {
     trap 'store_clear_bars; store_restore_lang; release_testlock' EXIT
     trap 'exit 130' INT TERM
     local wf; wf=$(tr -d '[:space:]' < .claude/active_workflow 2>/dev/null || true)
+    # Store-Bilder laufen ohne Workflow (#870): dann liegt der Beleg unter docs/artifacts/store-<Sprache>/.
+    if [ -z "$wf" ]; then wf="${LOOSEENDS_PROOF_NAME:-store-$lang}"; export LOOSEENDS_PROOF_NAME="$wf"; fi
     local tmp; tmp=$(mktemp -d); local exports=() entry device id
     for entry in "iphone:iPhone 17:iPhone" "ipad:iPad Pro 13-inch (M5):iPad"; do
         IFS=: read -r device SIM_NAME SIM_FAMILY <<< "$entry"

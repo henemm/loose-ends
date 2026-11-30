@@ -1,0 +1,53 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "3EA5D870-2F85-4279-B7CC-FC9A5C208846",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "AFABF1BB-5D85-438D-B49D-80568AB682F4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "store-05-erledigt_0_C135420B-076E-4F3A-974C-53F2ACCC5000.png",
+        "timestamp" : 1796020595.258
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "3EA5D870-2F85-4279-B7CC-FC9A5C208846",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "F1822C4B-E788-4CC1-ABBC-42313711828F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "store-04-detail_0_4158B737-16BE-4A4A-BBDB-6075805AC7F9.png",
+        "timestamp" : 1796020585.167
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "3EA5D870-2F85-4279-B7CC-FC9A5C208846",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "DCC7B640-395C-449F-99D5-AABFD9E46636.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "store-03-neu_0_122CE12A-CE48-4475-99E9-C3424893D9B8.png",
+        "timestamp" : 1796020566.482
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "3EA5D870-2F85-4279-B7CC-FC9A5C208846",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "FCA7EBB2-7EFC-439C-AFD7-55680321EA42.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "store-02-erfassen_0_D4926369-7095-48F9-9096-14B89C2C5C96.png",
+        "timestamp" : 1796020555.79
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "3EA5D870-2F85-4279-B7CC-FC9A5C208846",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "4B62BF94-F968-4A4A-9788-592C4C34E261.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "store-01-start_0_4113940C-0609-4F51-8BC9-13787DC9D1F0.png",
+        "timestamp" : 1796020544.373
+      }
+    ],
+    "testIdentifier" : "StoreScreenshotsTests/testPhotographStoreScreens()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/StoreScreenshotsTests/testPhotographStoreScreens"
+  }
+]
