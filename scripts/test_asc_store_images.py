@@ -111,9 +111,12 @@ class FakeClient:
     PREPARE_FOR_SUBMISSION (oder, für `fail`, zu FAILED). Jeder Pfad außerhalb der dokumentierten bricht den Test."""
 
     def __init__(self, ref=None, images=(), placements=None, fail=(), slots=(), reverse_new=False,
-                 ignore_ordering=False, lose=(), placement_fail=(), processing=2, tamper=None):
+                 ignore_ordering=False, lose=(), placement_fail=(), processing=2, tamper=None, delete_answers=None):
         self.refdata = ref or refdata()
         self.images = {item["id"]: copy.deepcopy(item) for item in images}
+        self.image_seq = len(self.images)
+        # #810: Antwort je Bild-id auf DELETE: 404 = schon weg, 409 = Platzierung (STATE_ERROR.ASSET_HAS_PLACEMENTS).
+        self.delete_answers = delete_answers or {}
         self.placements = placements or {}
         self.fail = set(fail)
         self.calls = []
@@ -232,7 +235,8 @@ class FakeClient:
         if path == ORDERING:
             return self.order(attributes, relationships)
         assert path == "/v1/appAssetLibraryImages", path
-        new = {"id": f"I{len(self.images) + 1}", "referenceName": attributes["referenceName"], "state": "AWAITING_UPLOAD",
+        self.image_seq += 1
+        new = {"id": f"I{self.image_seq}", "referenceName": attributes["referenceName"], "state": "AWAITING_UPLOAD",
                "uploadOperations": [{"method": "PUT", "url": "https://upload.test/x", "offset": 0,
                                      "length": attributes["fileSize"], "requestHeaders": []}]}
         self.images[new["id"]] = new
@@ -249,10 +253,21 @@ class FakeClient:
         return copy.deepcopy(item)
 
     def delete(self, path):
-        """#996: nur Platzierungen; True = gelöscht, False = schon weg (404). Ein Bibliotheksbild bricht den Test."""
+        """#996: Platzierungen; #810: ein Bibliotheksbild nur in AWAITING_UPLOAD, jeder andere Zustand bricht den Test
+        (AC-11). True = gelöscht, False = schon weg (404), 409 wie Client.delete als Fatal."""
         self.calls.append(("DELETE", path))
         self.written()
         parts = path.split("/")
+        if len(parts) == 4 and parts[:3] == ["", "v1", "appAssetLibraryImages"]:
+            answer = self.delete_answers.get(parts[3])
+            if answer == 404:
+                self.images.pop(parts[3], None)
+                return False
+            assert self.images[parts[3]]["state"] == "AWAITING_UPLOAD", (path, self.images[parts[3]]["state"])
+            if answer == 409:
+                raise Fatal(f"ASC answered HTTP 409 for DELETE {path} (STATE_ERROR.ASSET_HAS_PLACEMENTS)")
+            del self.images[parts[3]]
+            return True
         assert len(parts) == 4 and parts[:3] == ["", "v1", "appAssetLibraryPlacements"], path
         before = len(self.slots)
         self.slots = [slot for slot in self.slots if slot["id"] != parts[3]]
@@ -507,13 +522,52 @@ class StateTests(NeedsModule):
             si.check_ready(FakeClient(images=images[:-1]), LIBRARY, EN_NAMES)
         self.assertIn(EN_NAMES[-1], str(caught.exception))
 
-    def test_waiting_image_from_broken_run_fails_second_run(self):
+    def test_waiting_image_from_broken_run_heals_on_second_run(self):
+        """#810 AC-10: Lauf 1 brach nach dem Anlegen ab (S1 in AWAITING_UPLOAD); Lauf 2 löscht die Reservierung, legt neu an
+        und endet bereit; ein weiterer Lauf schreibt nichts mehr."""
         stuck = [{"id": "S1", "referenceName": EN_NAMES[10], "state": "AWAITING_UPLOAD"}]
         client = FakeClient(images=stuck)
-        with self.assertRaises(Fatal) as caught:
-            self.run_upload(client)
-        self.assertIn(EN_NAMES[10], str(caught.exception))
-        self.assertNotIn(EN_NAMES[10], [c[2]["referenceName"] for c in client.posts()])
+        state, out = self.run_upload(client)
+        self.assertEqual(state, "bereit")
+        self.assertEqual(client.deletes(), ["/v1/appAssetLibraryImages/S1"])
+        self.assertNotIn("S1", client.images)
+        self.assertEqual(len([c for c in client.posts() if c[2]["referenceName"] == EN_NAMES[10]]), 1)
+        self.assertIn(f"bild {EN_NAMES[10]} war AWAITING_UPLOAD, Reservierung gelöscht, neu angelegt", out)
+        self.assertEqual(sorted(item["referenceName"] for item in client.images.values()), sorted(EN_NAMES))
+        self.assertTrue(all(item["state"] == "PREPARE_FOR_SUBMISSION" for item in client.images.values()))
+        before = len(client.writes())
+        state, _ = self.run_upload(client)
+        self.assertEqual(state, "bereit")
+        self.assertEqual(len(client.writes()), before)
+
+    def test_errors_from_existing_images_carry_the_name(self):
+        """#810 AC-10: Fehler der gemeinsamen Funktion tragen `{name}: ` vorn, Vorprüfung ohne Schreibaufruf."""
+        with self.subTest("DELETE 409"):
+            stuck = [{"id": "S1", "referenceName": EN_NAMES[10], "state": "AWAITING_UPLOAD"}]
+            client = FakeClient(images=stuck, delete_answers={"S1": 409})
+            with self.assertRaises(Fatal) as caught:
+                self.run_upload(client)
+            self.assertTrue(str(caught.exception).startswith(f"{EN_NAMES[10]}: "), str(caught.exception))
+            self.assertEqual(client.deletes(), ["/v1/appAssetLibraryImages/S1"])
+        with self.subTest("FAILED vor jedem Schreiben"):
+            broken = [{"id": "S2", "referenceName": EN_NAMES[7], "state": "FAILED"}]
+            client = FakeClient(images=broken)
+            with self.assertRaises(Fatal) as caught:
+                self.run_upload(client)
+            self.assertTrue(str(caught.exception).startswith(f"{EN_NAMES[7]}: "), str(caught.exception))
+            self.assertIn("FAILED", str(caught.exception))
+            self.assertEqual(client.writes(), [])
+
+    def test_fake_client_rejects_delete_outside_awaiting_upload(self):
+        """#810 AC-11: die Attrappe lässt ein Löschen anderer Zustände nie durch; Platzierungen bleiben löschbar (#996)."""
+        for state in ("PREPARE_FOR_SUBMISSION", "APPROVED", "UPLOAD_COMPLETE", "FAILED", "ARCHIVED"):
+            with self.subTest(state):
+                client = FakeClient(images=[{"id": "S1", "referenceName": EN_NAMES[0], "state": state}])
+                with self.assertRaises(AssertionError):
+                    client.delete("/v1/appAssetLibraryImages/S1")
+                self.assertIn("S1", client.images)
+        placed = FakeClient(slots=[{"id": "P1", "image": "S1", "loc": "L-en-US", "group": IPHONE, "state": "ACTIVE"}])
+        self.assertTrue(placed.delete("/v1/appAssetLibraryPlacements/P1"))
 
 
 class MainTests(unittest.TestCase):

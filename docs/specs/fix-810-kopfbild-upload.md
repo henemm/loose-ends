@@ -115,6 +115,9 @@ Namen aus unserem Manifest geprüft. Fatal (kein Schreibaufruf, auch nicht für 
 | `AWAITING_UPLOAD`, mit Platzierung | Fatal vor jedem Schreiben |
 | `FAILED`, `ARCHIVED`, unbekannt | Fatal vor jedem Schreiben mit Name und Zustand (gleiche Bytes würden wieder scheitern) |
 
+**Schlussprüfung.** `check_state` im Kopfbild-Skript nimmt `APPROVED` wie `PREPARE_FOR_SUBMISSION` als bereit (wie
+`READY_STATES` im Store-Bilder-Skript); sonst endete ein Lauf mit übersprungenem `APPROVED`-Bild entgegen AC-1 mit Fatal.
+
 **DELETE.** `Client.delete` macht bei 409 schon Fatal ohne Wiederholung; der Aufrufer stellt den Bildnamen voran. Schreibaufrufe
 werden nie wiederholt (Regel bleibt).
 
@@ -213,3 +216,4 @@ scripts/test_asc_store_images.py`, dazu der Regressionslauf aller Skript-Tests. 
 ## Changelog
 
 - 2026-12-01: Initial spec created
+- 2026-12-01 (RED): Schlussprüfung nimmt `APPROVED` als bereit (folgt aus AC-1); Store-Test `test_errors_from_existing_images_carry_the_name` für das Präfix aus AC-10

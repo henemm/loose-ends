@@ -47,13 +47,19 @@ class FakeClient:
     """Nachbau in Apples Form, mit Zustand: Anlegen vergibt eine Kennung, `uploaded: true` führt über UPLOAD_COMPLETE zu
     PREPARE_FOR_SUBMISSION (oder, für `fail`, zu FAILED). Jeder Pfad außerhalb der dokumentierten bricht den Test."""
 
-    def __init__(self, specs=(WIDE, ULTRA, OTHER), images=(), placements=None, fail=()):
-        self.refdata = {"id": "1", "imageSpecs": copy.deepcopy(list(specs)), "placementTypes": copy.deepcopy(PLACEMENT_TYPES)}
+    def __init__(self, specs=(WIDE, ULTRA, OTHER), images=(), placements=None, fail=(), delete_answers=None,
+                 placement_types=None):
+        self.refdata = {"id": "1", "imageSpecs": copy.deepcopy(list(specs)),
+                        "placementTypes": copy.deepcopy(PLACEMENT_TYPES if placement_types is None else placement_types)}
+        # Gleiche Bildnamen sind möglich (#810, AC-6): die Bibliothek ist eine Liste, keine Abbildung nach Namen.
         self.images = {item["id"]: copy.deepcopy(item) for item in images}
         self.placements = placements or {}
         self.fail = set(fail)
+        # #810: Antwort je Bild-id auf DELETE: 404 = schon weg, 409 = Platzierung (Apple: STATE_ERROR.ASSET_HAS_PLACEMENTS).
+        self.delete_answers = delete_answers or {}
         self.calls = []
         self.polls = {}
+        self.image_seq = len(self.images)
 
     def get(self, path):
         self.calls.append(("GET", path))
@@ -84,7 +90,8 @@ class FakeClient:
     def post(self, path, attributes, relationships):
         self.calls.append(("POST", path, attributes, relationships))
         assert path == "/v1/appAssetLibraryImages", path
-        new = {"id": f"I{len(self.images) + 1}", "referenceName": attributes["referenceName"], "state": "AWAITING_UPLOAD",
+        self.image_seq += 1
+        new = {"id": f"I{self.image_seq}", "referenceName": attributes["referenceName"], "state": "AWAITING_UPLOAD",
                "uploadOperations": [{"method": "PUT", "url": "https://upload.test/x", "offset": 0,
                                      "length": attributes["fileSize"], "requestHeaders": []}]}
         self.images[new["id"]] = new
@@ -99,6 +106,26 @@ class FakeClient:
         if attributes.get("uploaded"):
             item["state"] = "UPLOAD_COMPLETE"
         return copy.deepcopy(item)
+
+    def delete(self, path):
+        """#810: nur Bibliotheksbilder in AWAITING_UPLOAD; jeder andere Zustand oder Pfad bricht den Test (AC-11).
+        True = gelöscht, False = schon weg (404), 409 wie Client.delete als Fatal."""
+        self.calls.append(("DELETE", path))
+        parts = path.split("/")
+        assert len(parts) == 4 and parts[:3] == ["", "v1", "appAssetLibraryImages"], path
+        image_id = parts[3]
+        answer = self.delete_answers.get(image_id)
+        if answer == 404:
+            self.images.pop(image_id, None)
+            return False
+        assert self.images[image_id]["state"] == "AWAITING_UPLOAD", (path, self.images[image_id]["state"])
+        if answer == 409:
+            raise Fatal(f"ASC answered HTTP 409 for DELETE {path} (STATE_ERROR.ASSET_HAS_PLACEMENTS)")
+        del self.images[image_id]
+        return True
+
+    def deletes(self):
+        return [call[1] for call in self.calls if call[0] == "DELETE"]
 
     def writes(self):
         return [call for call in self.calls if call[0] != "GET"]
@@ -232,6 +259,154 @@ class StateTests(NeedsModule):
             hu.check_state(FakeClient(images=images, placements={"I1": [{"id": "P1"}]}), LIBRARY, names)
         with self.assertRaises(Fatal):
             hu.check_state(FakeClient(images=images[:-1]), LIBRARY, names)
+
+
+class ExistingImageTests(NeedsModule):
+    """#810: ein vorhandenes Bild gleichen Namens wird nach Zustand behandelt (Apple: AWAITING_UPLOAD → UPLOAD_COMPLETE →
+    PREPARE_FOR_SUBMISSION, sonst FAILED; APPROVED, ARCHIVED). Halbfertige Reservierungen heilen beim nächsten Lauf."""
+
+    def touching(self, client, image_id):
+        return [call for call in client.writes() if image_id in str(call[1])]
+
+    def test_ready_and_approved_images_are_skipped(self):
+        existing = [{"id": "X1", "referenceName": "hell-16x9", "state": "PREPARE_FOR_SUBMISSION"},
+                    {"id": "X2", "referenceName": "dunkel-16x9", "state": "APPROVED"}]
+        client = FakeClient(images=existing)
+        state, out = self.run_upload(client)
+        self.assertEqual(state, "bereit")
+        self.assertEqual(client.deletes(), [])
+        self.assertEqual(self.touching(client, "X1"), [])
+        self.assertEqual(self.touching(client, "X2"), [])
+        created = sorted(call[2]["referenceName"] for call in client.posts())
+        self.assertEqual(created, ["dunkel-21x9", "hell-21x9"])
+        for name in ("hell-16x9", "dunkel-16x9"):
+            self.assertIn(f"bild {name} schon vorhanden, übersprungen", out)
+
+    def test_upload_complete_image_is_waited_for(self):
+        existing = [{"id": "X1", "referenceName": "hell-16x9", "state": "UPLOAD_COMPLETE"}]
+        client = FakeClient(images=existing)
+        state, _ = self.run_upload(client)
+        self.assertEqual(state, "bereit")
+        self.assertEqual(client.deletes(), [])
+        self.assertNotIn("hell-16x9", [call[2]["referenceName"] for call in client.posts()])
+        self.assertIn(("GET", "/v1/appAssetLibraryImages/X1"), client.calls)
+        self.assertEqual(client.images["X1"]["state"], "PREPARE_FOR_SUBMISSION")
+
+    def test_awaiting_upload_image_is_deleted_and_recreated(self):
+        existing = [{"id": "X1", "referenceName": "hell-16x9", "state": "AWAITING_UPLOAD"}]
+        client = FakeClient(images=existing)
+        state, out = self.run_upload(client)
+        self.assertEqual(state, "bereit")
+        self.assertNotIn("X1", client.images)
+        self.assertEqual(client.deletes(), ["/v1/appAssetLibraryImages/X1"])
+        post = next(i for i, c in enumerate(client.calls) if c[0] == "POST" and c[2]["referenceName"] == "hell-16x9")
+        new_id = next(item["id"] for item in client.images.values() if item["referenceName"] == "hell-16x9")
+        order = [client.calls.index(("GET", "/v1/appAssetLibraryImages/X1/placements")),
+                 client.calls.index(("DELETE", "/v1/appAssetLibraryImages/X1")),
+                 post,
+                 post + 1,  # Bytes direkt nach dem Anlegen
+                 next(i for i, c in enumerate(client.calls) if c[0] == "PATCH" and c[1].endswith(f"/{new_id}")),
+                 max(i for i, c in enumerate(client.calls) if c == ("GET", f"/v1/appAssetLibraryImages/{new_id}"))]
+        self.assertEqual(order, sorted(order), client.calls)
+        self.assertEqual(client.calls[post + 1][0], "PUT")
+        self.assertEqual(client.calls[order[4]][2], {"uploaded": True})
+        self.assertEqual(len([c for c in client.posts() if c[2]["referenceName"] == "hell-16x9"]), 1)
+        self.assertIn("bild hell-16x9 war AWAITING_UPLOAD, Reservierung gelöscht, neu angelegt", out)
+        self.assertTrue(all(item["state"] == "PREPARE_FOR_SUBMISSION" for item in client.images.values()))
+        before = len(client.writes())
+        state, out = self.run_upload(client)
+        self.assertEqual(state, "bereit")
+        self.assertEqual(len(client.writes()), before)
+        for name, _, _ in NAMES:
+            self.assertIn(f"bild {name} schon vorhanden, übersprungen", out)
+
+    def assert_fatal_before_any_write(self, client, *needles):
+        with self.assertRaises(Fatal) as caught:
+            self.run_upload(client)
+        self.assertEqual(client.writes(), [])
+        for needle in needles:
+            self.assertIn(needle, str(caught.exception))
+        return str(caught.exception)
+
+    def test_awaiting_upload_with_placements_is_fatal_before_any_write(self):
+        # dunkel-16x9 steht im Manifest an zweiter Stelle: hell-16x9 darf trotzdem nicht vorher angelegt werden.
+        existing = [{"id": "X2", "referenceName": "dunkel-16x9", "state": "AWAITING_UPLOAD"}]
+        client = FakeClient(images=existing, placements={"X2": [{"id": "P1"}]})
+        self.assert_fatal_before_any_write(client, "dunkel-16x9")
+        self.assertIn(("GET", "/v1/appAssetLibraryImages/X2/placements"), client.calls)
+
+    def test_failed_archived_unknown_state_is_fatal_before_any_write(self):
+        for state in ("FAILED", "ARCHIVED", "IRGENDWAS_NEUES"):
+            with self.subTest(state):
+                existing = [{"id": "X3", "referenceName": "hell-21x9", "state": state}]
+                self.assert_fatal_before_any_write(FakeClient(images=existing), "hell-21x9", state)
+
+    def test_duplicate_reference_name_is_fatal_before_any_write(self):
+        existing = [{"id": "X4", "referenceName": "dunkel-21x9", "state": "PREPARE_FOR_SUBMISSION"},
+                    {"id": "X5", "referenceName": "dunkel-21x9", "state": "AWAITING_UPLOAD"}]
+        self.assert_fatal_before_any_write(FakeClient(images=existing), "dunkel-21x9", "PREPARE_FOR_SUBMISSION",
+                                           "AWAITING_UPLOAD")
+
+    def test_delete_404_means_already_gone(self):
+        existing = [{"id": "X1", "referenceName": "hell-16x9", "state": "AWAITING_UPLOAD"}]
+        client = FakeClient(images=existing, delete_answers={"X1": 404})
+        state, _ = self.run_upload(client)
+        self.assertEqual(state, "bereit")
+        self.assertEqual(client.deletes(), ["/v1/appAssetLibraryImages/X1"])
+        self.assertEqual(len([c for c in client.posts() if c[2]["referenceName"] == "hell-16x9"]), 1)
+        self.assertEqual(len(client.posts()), 4)
+
+    def test_delete_409_is_fatal_with_image_name_and_no_retry(self):
+        existing = [{"id": "X1", "referenceName": "hell-16x9", "state": "AWAITING_UPLOAD"}]
+        client = FakeClient(images=existing, delete_answers={"X1": 409})
+        with self.assertRaises(Fatal) as caught:
+            self.run_upload(client)
+        self.assertTrue(str(caught.exception).startswith("hell-16x9"), str(caught.exception))
+        self.assertIn("409", str(caught.exception))
+        self.assertEqual(client.deletes(), ["/v1/appAssetLibraryImages/X1"])
+        self.assertNotIn("hell-16x9", [call[2]["referenceName"] for call in client.posts()])
+
+    def test_fake_client_rejects_delete_outside_awaiting_upload(self):
+        for state in ("PREPARE_FOR_SUBMISSION", "APPROVED", "UPLOAD_COMPLETE", "FAILED", "ARCHIVED"):
+            with self.subTest(state):
+                client = FakeClient(images=[{"id": "X1", "referenceName": "hell-16x9", "state": state}])
+                with self.assertRaises(AssertionError):
+                    client.delete("/v1/appAssetLibraryImages/X1")
+                self.assertIn("X1", client.images)
+        with self.assertRaises(AssertionError):
+            FakeClient().delete("/v1/appAssetLibraryPlacements/P1")
+
+
+class CategoryTests(NeedsModule):
+    def test_missing_category_gets_its_own_message(self):
+        variants = {"leer": [{"placementTypeId": HEADER_TYPE, "acceptsAssetCategories": []}],
+                    "fehlt": [{"placementTypeId": HEADER_TYPE}]}
+        for label, types in variants.items():
+            with self.subTest(label):
+                client = FakeClient(placement_types=types)
+                with self.assertRaises(Fatal) as caught:
+                    self.run_upload(client)
+                text = str(caught.exception)
+                self.assertIn("Platzierungstyp PRODUCT_PAGE_HEADER_ASSET nennt keine akzeptierte Kategorie", text)
+                self.assertNotIn("Keine Spec", text)
+                self.assertEqual(client.writes(), [])
+
+
+class DocsTests(unittest.TestCase):
+    def test_docs_name_the_delete_exception(self):
+        """#810 AC-12: die eine Ausnahme vom Nie-Löschen steht in beiden Doku-Köpfen und in CLAUDE.md."""
+        if hu is None:
+            self.fail("scripts/asc_header_upload.py fehlt")
+        import asc_store_images as si
+        claude = [line for line in (SCRIPTS.parent / "CLAUDE.md").read_text().splitlines()
+                  if "AWAITING_UPLOAD" in line and "ohne Platzierung" in line]
+        texts = {"asc_header_upload.py": hu.__doc__ or "", "asc_store_images.py": si.__doc__ or "",
+                 "CLAUDE.md": "\n".join(claude)}
+        for label, text in texts.items():
+            with self.subTest(label):
+                flat = " ".join(text.split())
+                self.assertIn("AWAITING_UPLOAD", flat)
+                self.assertIn("ohne Platzierung", flat)
 
 
 class LesenTests(NeedsModule):

@@ -1,0 +1,260 @@
+FF.FFFE/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+FEFFFFF.EE............./opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'x'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 500: 'x'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.........................................FF...E....
+======================================================================
+ERROR: test_awaiting_upload_image_is_deleted_and_recreated (scripts.test_asc_header_upload.ExistingImageTests.test_awaiting_upload_image_is_deleted_and_recreated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 298, in test_awaiting_upload_image_is_deleted_and_recreated
+    state, out = self.run_upload(client)
+                 ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 152, in run_upload
+    state = hu.upload(client, APP, files or self.files, sleep=lambda seconds: None)
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_header_upload.py", line 106, in upload
+    return check_state(client, library_id, [item["reference"] for item in fitting])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_header_upload.py", line 116, in check_state
+    raise Fatal(f"Bild {name} ist {images[name].get('state')}, nicht {READY}")
+asc_wait_build.Fatal: Bild hell-16x9 ist AWAITING_UPLOAD, nicht PREPARE_FOR_SUBMISSION
+
+======================================================================
+ERROR: test_delete_404_means_already_gone (scripts.test_asc_header_upload.ExistingImageTests.test_delete_404_means_already_gone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 353, in test_delete_404_means_already_gone
+    state, _ = self.run_upload(client)
+               ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 152, in run_upload
+    state = hu.upload(client, APP, files or self.files, sleep=lambda seconds: None)
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_header_upload.py", line 106, in upload
+    return check_state(client, library_id, [item["reference"] for item in fitting])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_header_upload.py", line 116, in check_state
+    raise Fatal(f"Bild {name} ist {images[name].get('state')}, nicht {READY}")
+asc_wait_build.Fatal: Bild hell-16x9 ist AWAITING_UPLOAD, nicht PREPARE_FOR_SUBMISSION
+
+======================================================================
+ERROR: test_ready_and_approved_images_are_skipped (scripts.test_asc_header_upload.ExistingImageTests.test_ready_and_approved_images_are_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 275, in test_ready_and_approved_images_are_skipped
+    state, out = self.run_upload(client)
+                 ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 152, in run_upload
+    state = hu.upload(client, APP, files or self.files, sleep=lambda seconds: None)
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_header_upload.py", line 106, in upload
+    return check_state(client, library_id, [item["reference"] for item in fitting])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_header_upload.py", line 116, in check_state
+    raise Fatal(f"Bild {name} ist {images[name].get('state')}, nicht {READY}")
+asc_wait_build.Fatal: Bild dunkel-16x9 ist APPROVED, nicht PREPARE_FOR_SUBMISSION
+
+======================================================================
+ERROR: test_upload_complete_image_is_waited_for (scripts.test_asc_header_upload.ExistingImageTests.test_upload_complete_image_is_waited_for)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 288, in test_upload_complete_image_is_waited_for
+    state, _ = self.run_upload(client)
+               ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 152, in run_upload
+    state = hu.upload(client, APP, files or self.files, sleep=lambda seconds: None)
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_header_upload.py", line 106, in upload
+    return check_state(client, library_id, [item["reference"] for item in fitting])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_header_upload.py", line 116, in check_state
+    raise Fatal(f"Bild {name} ist {images[name].get('state')}, nicht {READY}")
+asc_wait_build.Fatal: Bild hell-16x9 ist UPLOAD_COMPLETE, nicht PREPARE_FOR_SUBMISSION
+
+======================================================================
+ERROR: test_waiting_image_from_broken_run_heals_on_second_run (scripts.test_asc_store_images.StateTests.test_waiting_image_from_broken_run_heals_on_second_run)
+#810 AC-10: Lauf 1 brach nach dem Anlegen ab (S1 in AWAITING_UPLOAD); Lauf 2 löscht die Reservierung, legt neu an
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 530, in test_waiting_image_from_broken_run_heals_on_second_run
+    state, out = self.run_upload(client)
+                 ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 331, in run_upload
+    state = si.upload(client, APP, "en", versions, self.localizations(locales), sleep=lambda seconds: None,
+                      root=self.root)
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 155, in upload
+    return check_ready(client, library_id, [entry["reference"] for entry in entries])
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 170, in check_ready
+    ready_images(client, library_id, names)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/asc_store_images.py", line 165, in ready_images
+    raise Fatal(f"Bild {name} ist {images[name].get('state')}, nicht {' oder '.join(READY_STATES)}")
+asc_wait_build.Fatal: Bild en-watch-01-jetzt-c8acd5b6 ist AWAITING_UPLOAD, nicht PREPARE_FOR_SUBMISSION oder APPROVED
+
+======================================================================
+FAIL: test_missing_category_gets_its_own_message (scripts.test_asc_header_upload.CategoryTests.test_missing_category_gets_its_own_message) [leer]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 390, in test_missing_category_gets_its_own_message
+    self.assertIn("Platzierungstyp PRODUCT_PAGE_HEADER_ASSET nennt keine akzeptierte Kategorie", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Platzierungstyp PRODUCT_PAGE_HEADER_ASSET nennt keine akzeptierte Kategorie' not found in 'Keine Spec für hell-16x9 (5244x2950), dunkel-16x9 (5244x2950), hell-21x9 (3840x1646), dunkel-21x9 (3840x1646); vorhanden: S169 5000-5300x2900-3000 PRODUCT_PAGE_HEADER_ASSET; S219 3840-3840x1600-1700 PRODUCT_PAGE_HEADER_ASSET; SX 5000-5300x2900-3000 SEARCH_RESULT_ASSET'
+
+======================================================================
+FAIL: test_missing_category_gets_its_own_message (scripts.test_asc_header_upload.CategoryTests.test_missing_category_gets_its_own_message) [fehlt]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 390, in test_missing_category_gets_its_own_message
+    self.assertIn("Platzierungstyp PRODUCT_PAGE_HEADER_ASSET nennt keine akzeptierte Kategorie", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Platzierungstyp PRODUCT_PAGE_HEADER_ASSET nennt keine akzeptierte Kategorie' not found in 'Keine Spec für hell-16x9 (5244x2950), dunkel-16x9 (5244x2950), hell-21x9 (3840x1646), dunkel-21x9 (3840x1646); vorhanden: S169 5000-5300x2900-3000 PRODUCT_PAGE_HEADER_ASSET; S219 3840-3840x1600-1700 PRODUCT_PAGE_HEADER_ASSET; SX 5000-5300x2900-3000 SEARCH_RESULT_ASSET'
+
+======================================================================
+FAIL: test_docs_name_the_delete_exception (scripts.test_asc_header_upload.DocsTests.test_docs_name_the_delete_exception) [asc_header_upload.py]
+#810 AC-12: die eine Ausnahme vom Nie-Löschen steht in beiden Doku-Köpfen und in CLAUDE.md.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 408, in test_docs_name_the_delete_exception
+    self.assertIn("AWAITING_UPLOAD", flat)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'AWAITING_UPLOAD' not found in 'Legt die Kopfbilder in Apples Asset-Bibliothek der App (#772, Teil B). Platziert nie, reicht nie ein, löscht nie (`Client.delete` nutzt nur asc_store_images.py für Platzierungen, #996). Aufruf: asc_header_upload.py lesen|hochladen Umgebung wie asc_wait_build.py. `lesen` holt nur Referenzdaten und Bibliothek (GET). `hochladen` nimmt die Bilder aus docs/store/header/manifest.json, sucht je Bild eine Kopf-Spec, in deren Maßspannen es liegt (passt keines, Abbruch vor jedem Schreiben; übrige als ::warning::), legt fehlende an (POST, Bytes, `uploaded: true`) und wartet auf PREPARE_FOR_SUBMISSION. Form nach App Store Connect API 4.5.0. Schlüssel und Token werden nie ausgegeben.'
+
+======================================================================
+FAIL: test_docs_name_the_delete_exception (scripts.test_asc_header_upload.DocsTests.test_docs_name_the_delete_exception) [asc_store_images.py]
+#810 AC-12: die eine Ausnahme vom Nie-Löschen steht in beiden Doku-Köpfen und in CLAUDE.md.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 408, in test_docs_name_the_delete_exception
+    self.assertIn("AWAITING_UPLOAD", flat)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'AWAITING_UPLOAD' not found in 'Legt die Store-Bilder einer Sprache in Apples Asset-Bibliothek der App (#842, 4c-1) und platziert sie auf der Seite der Sprache in der bearbeitbaren iOS-Version (4c-2), mit `mac` die Mac-Bilder auf die der Mac-Version (5b). Reicht nie ein, löscht nie ein Bibliotheksbild; `platzieren … ersetzen` löscht nur fremde Platzierungen der bearbeiteten Lokalisierung der bearbeitbaren Version (#996). Aufruf: asc_store_images.py lesen|hochladen de|en [ios|mac], asc_store_images.py platzieren de|en [ios|mac] [ersetzen] Umgebung wie asc_wait_build.py. Quelle ist docs/store/screenshots/<sprache>/manifest.json; jedes Bild heißt `<sprache>-<gerät>-<datei ohne .png>-<sha256 der Bytes, erste 8 Hex>` (#996). Ein Lauf bedient genau eine Plattform (ohne Angabe iOS) und liest und beschreibt nur deren Gruppen. Vor jedem Schreiben geprüft: genau eine bearbeitbare Version der Plattform, deren Lokalisierung der Sprache, Datei und Pixelmaß laut Manifest, Gruppe und maxCount in den Referenzdaten. `lesen` ruft nur GET; `hochladen` legt fehlende Bilder an (POST, Bytes, `uploaded: true`) und wartet auf PREPARE_FOR_SUBMISSION. Der iOS-Lauf nennt den Mac mit ::warning::. `platzieren` prüft erst nur mit GET (Bilder PREPARE_FOR_SUBMISSION oder APPROVED, Bestand nur aus Plan-Bildern oder mit `ersetzen` fremd, jedes Plan-Bild höchstens einmal, maxCount), legt fehlende Platzierungen an, wartet, löscht mit `ersetzen` die fremden, ordnet nur bei Abweichung und prüft gegen. Die andere Sprache und die veröffentlichte Version werden nur gelesen und müssen gleich bleiben. Schlüssel und Token werden nie ausgegeben.'
+
+======================================================================
+FAIL: test_docs_name_the_delete_exception (scripts.test_asc_header_upload.DocsTests.test_docs_name_the_delete_exception) [CLAUDE.md]
+#810 AC-12: die eine Ausnahme vom Nie-Löschen steht in beiden Doku-Köpfen und in CLAUDE.md.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 408, in test_docs_name_the_delete_exception
+    self.assertIn("AWAITING_UPLOAD", flat)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'AWAITING_UPLOAD' not found in ''
+
+======================================================================
+FAIL: test_awaiting_upload_with_placements_is_fatal_before_any_write (scripts.test_asc_header_upload.ExistingImageTests.test_awaiting_upload_with_placements_is_fatal_before_any_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 335, in test_awaiting_upload_with_placements_is_fatal_before_any_write
+    self.assert_fatal_before_any_write(client, "dunkel-16x9")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 326, in assert_fatal_before_any_write
+    self.assertEqual(client.writes(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('POST', '/v1/appAssetLibraryImages', {'f[920 chars]ue})] != []
+
+First list contains 9 additional elements.
+First extra element 0:
+('POST', '/v1/appAssetLibraryImages', {'fileName': 'hell-16x9.png', 'fileSize': 13, 'category': 'CREATIVE_ASSETS', 'referenceName': 'hell-16x9'}, {'assetLibrary': {'data': {'type': 'appAssetLibraries', 'id': 'LIB1'}}})
+
+Diff is 1080 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_delete_409_is_fatal_with_image_name_and_no_retry (scripts.test_asc_header_upload.ExistingImageTests.test_delete_409_is_fatal_with_image_name_and_no_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 364, in test_delete_409_is_fatal_with_image_name_and_no_retry
+    self.assertTrue(str(caught.exception).startswith("hell-16x9"), str(caught.exception))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Bild hell-16x9 ist AWAITING_UPLOAD, nicht PREPARE_FOR_SUBMISSION
+
+======================================================================
+FAIL: test_duplicate_reference_name_is_fatal_before_any_write (scripts.test_asc_header_upload.ExistingImageTests.test_duplicate_reference_name_is_fatal_before_any_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 347, in test_duplicate_reference_name_is_fatal_before_any_write
+    self.assert_fatal_before_any_write(FakeClient(images=existing), "dunkel-21x9", "PREPARE_FOR_SUBMISSION",
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                       "AWAITING_UPLOAD")
+                                       ^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 326, in assert_fatal_before_any_write
+    self.assertEqual(client.writes(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('POST', '/v1/appAssetLibraryImages', {'f[920 chars]ue})] != []
+
+First list contains 9 additional elements.
+First extra element 0:
+('POST', '/v1/appAssetLibraryImages', {'fileName': 'hell-16x9.png', 'fileSize': 13, 'category': 'CREATIVE_ASSETS', 'referenceName': 'hell-16x9'}, {'assetLibrary': {'data': {'type': 'appAssetLibraries', 'id': 'LIB1'}}})
+
+Diff is 1080 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_failed_archived_unknown_state_is_fatal_before_any_write (scripts.test_asc_header_upload.ExistingImageTests.test_failed_archived_unknown_state_is_fatal_before_any_write) [FAILED]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 342, in test_failed_archived_unknown_state_is_fatal_before_any_write
+    self.assert_fatal_before_any_write(FakeClient(images=existing), "hell-21x9", state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 326, in assert_fatal_before_any_write
+    self.assertEqual(client.writes(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('POST', '/v1/appAssetLibraryImages', {'f[924 chars]ue})] != []
+
+First list contains 9 additional elements.
+First extra element 0:
+('POST', '/v1/appAssetLibraryImages', {'fileName': 'hell-16x9.png', 'fileSize': 13, 'category': 'CREATIVE_ASSETS', 'referenceName': 'hell-16x9'}, {'assetLibrary': {'data': {'type': 'appAssetLibraries', 'id': 'LIB1'}}})
+
+Diff is 1084 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_failed_archived_unknown_state_is_fatal_before_any_write (scripts.test_asc_header_upload.ExistingImageTests.test_failed_archived_unknown_state_is_fatal_before_any_write) [ARCHIVED]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 342, in test_failed_archived_unknown_state_is_fatal_before_any_write
+    self.assert_fatal_before_any_write(FakeClient(images=existing), "hell-21x9", state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 326, in assert_fatal_before_any_write
+    self.assertEqual(client.writes(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('POST', '/v1/appAssetLibraryImages', {'f[924 chars]ue})] != []
+
+First list contains 9 additional elements.
+First extra element 0:
+('POST', '/v1/appAssetLibraryImages', {'fileName': 'hell-16x9.png', 'fileSize': 13, 'category': 'CREATIVE_ASSETS', 'referenceName': 'hell-16x9'}, {'assetLibrary': {'data': {'type': 'appAssetLibraries', 'id': 'LIB1'}}})
+
+Diff is 1084 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_failed_archived_unknown_state_is_fatal_before_any_write (scripts.test_asc_header_upload.ExistingImageTests.test_failed_archived_unknown_state_is_fatal_before_any_write) [IRGENDWAS_NEUES]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 342, in test_failed_archived_unknown_state_is_fatal_before_any_write
+    self.assert_fatal_before_any_write(FakeClient(images=existing), "hell-21x9", state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_header_upload.py", line 326, in assert_fatal_before_any_write
+    self.assertEqual(client.writes(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('POST', '/v1/appAssetLibraryImages', {'f[924 chars]ue})] != []
+
+First list contains 9 additional elements.
+First extra element 0:
+('POST', '/v1/appAssetLibraryImages', {'fileName': 'hell-16x9.png', 'fileSize': 13, 'category': 'CREATIVE_ASSETS', 'referenceName': 'hell-16x9'}, {'assetLibrary': {'data': {'type': 'appAssetLibraries', 'id': 'LIB1'}}})
+
+Diff is 1084 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_errors_from_existing_images_carry_the_name (scripts.test_asc_store_images.StateTests.test_errors_from_existing_images_carry_the_name) [DELETE 409]
+#810 AC-10: Fehler der gemeinsamen Funktion tragen `{name}: ` vorn, Vorprüfung ohne Schreibaufruf.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 550, in test_errors_from_existing_images_carry_the_name
+    self.assertTrue(str(caught.exception).startswith(f"{EN_NAMES[10]}: "), str(caught.exception))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Bild en-watch-01-jetzt-c8acd5b6 ist AWAITING_UPLOAD, nicht PREPARE_FOR_SUBMISSION oder APPROVED
+
+======================================================================
+FAIL: test_errors_from_existing_images_carry_the_name (scripts.test_asc_store_images.StateTests.test_errors_from_existing_images_carry_the_name) [FAILED vor jedem Schreiben]
+#810 AC-10: Fehler der gemeinsamen Funktion tragen `{name}: ` vorn, Vorprüfung ohne Schreibaufruf.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_asc_store_images.py", line 557, in test_errors_from_existing_images_carry_the_name
+    self.assertTrue(str(caught.exception).startswith(f"{EN_NAMES[7]}: "), str(caught.exception))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Bild en-ipad-03-neu-fa436eb8 ist FAILED, nicht PREPARE_FOR_SUBMISSION oder APPROVED
+
+----------------------------------------------------------------------
+Ran 75 tests in 0.634s
+
+FAILED (failures=13, errors=5)
