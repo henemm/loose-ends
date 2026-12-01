@@ -1,5 +1,6 @@
 # Handlauf (#772): Kopfbilder aus docs/store/header/ in Apples Asset-Bibliothek. `lesen` schreibt nichts bei Apple,
-# `hochladen` legt nur Bilder in der Bibliothek an. Nie platzieren, nie einreichen.
+# `hochladen` legt nur Bilder in der Bibliothek an; löschen nur eine Reservierung in AWAITING_UPLOAD ohne Platzierung
+# (Rest eines abgebrochenen Laufs, #810), jedes andere Bild nie. Nie platzieren, nie einreichen.
 name: ASC Header Upload
 
 on:

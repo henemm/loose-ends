@@ -1,1 +1,0 @@
-ERROR: Kein Testbefehl konfiguriert: qa_gate.test_command in config.yaml setzen (z.B. "python3 -m pytest tests/ -q").
