@@ -2,8 +2,8 @@
 # Asset-Bibliothek. `lesen` schreibt nichts bei Apple, `hochladen` legt nur Bilder in der Bibliothek an, `platzieren`
 # (de oder en) setzt sie auf die Seite der Sprache in der bearbeitbaren iOS-Version und ordnet sie. `plattform` mac
 # (5b) bedient stattdessen die Mac-Bilder und die bearbeitbare Mac-Version. Nur mit `ersetzen` löscht `platzieren`
-# fremde Platzierungen, und nur die der bearbeitbaren Version in dieser Sprache. Nie einreichen, nie Bibliotheksbilder
-# löschen.
+# fremde Platzierungen, und nur die der bearbeitbaren Version in dieser Sprache. Nie einreichen; ein Bibliotheksbild löscht
+# `hochladen` nur als Reservierung in AWAITING_UPLOAD ohne Platzierung (Rest eines abgebrochenen Laufs, #810), jedes andere nie.
 # concurrency hält zwei Läufe auseinander, ohne einen laufenden Schreiblauf abzubrechen.
 # Der Auslöser pull_request führt nur die Tests aus und registriert die Datei für den Handlauf vom Zweig (--ref).
 name: ASC Store Images
