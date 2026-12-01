@@ -160,6 +160,90 @@ final class FieldsSmokeTests: XCTestCase {
         shot(app, "538-5-project-offered-after-switch")
     }
 
+    /// #1015 (draft A): switched-off contents entries stand under "N more" at the end of the contents; a tap
+    /// brings them to their place, a second tap hides them again; after a restart the contents is folded.
+    /// The two seeded series give Old and Repeating a task; Completed stands always.
+    @MainActor
+    func testHiddenContentsEntriesStandUnderMore() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-old-series",
+                               "--ui-testing-index-hidden", "old,repeating,done"] + LaunchLanguage.arguments
+        app.launch()
+        XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 10))
+        let more = element("indexMore", in: app)
+        for _ in 0..<4 where !(more.exists && more.isHittable) { app.swipeUp() }
+        XCTAssertTrue(more.waitForExistence(timeout: 5), "Hidden entries put the more line under the contents")
+        XCTAssertTrue(more.label.contains("3"), "Three entries are hidden: \(more.label)")
+        XCTAssertFalse(element("viewRow_old", in: app).exists, "Old is hidden")
+        XCTAssertFalse(element("viewRow_repeating", in: app).exists, "Repeating is hidden")
+        XCTAssertFalse(element("viewRow_done", in: app).exists, "Completed is hidden")
+        XCTAssertTrue(element("viewRow_next", in: app).exists, "Next up stays")
+        shot(app, "1015-1-folded")
+
+        more.tap()
+        XCTAssertTrue(element("viewRow_old", in: app).waitForExistence(timeout: 5), "Old comes out")
+        XCTAssertTrue(element("viewRow_repeating", in: app).exists, "Repeating comes out")
+        XCTAssertTrue(element("viewRow_done", in: app).exists, "Completed comes out")
+        XCTAssertFalse(more.label.contains("3"), "Expanded the line says Show less: \(more.label)")
+        shot(app, "1015-2-expanded")
+
+        more.tap()
+        XCTAssertTrue(element("viewRow_old", in: app).waitForNonExistence(timeout: 5), "A second tap hides them again")
+        XCTAssertTrue(more.label.contains("3"))
+
+        // The folding is not kept: a new launch starts folded.
+        more.tap()
+        XCTAssertTrue(element("viewRow_old", in: app).waitForExistence(timeout: 5))
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 10))
+        for _ in 0..<4 where !(more.exists && more.isHittable) { app.swipeUp() }
+        XCTAssertTrue(more.waitForExistence(timeout: 5))
+        XCTAssertTrue(more.label.contains("3"), "After a restart the contents is folded again")
+        XCTAssertFalse(element("viewRow_old", in: app).exists)
+    }
+
+    /// #1015 AC-1, AC-2, AC-4, AC-6: without a choice nothing is hidden and no more line stands; Settings › Fields
+    /// holds eleven contents switches, Projects locked while its field is off; switching Completed off puts
+    /// it under "1 more".
+    @MainActor
+    func testContentsSwitchesInFieldSettings() throws {
+        let app = launch()
+        XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 10))
+        XCTAssertFalse(element("indexMore", in: app).exists, "Nothing hidden: no more line")
+
+        app.buttons["settingsButton"].tap()
+        let fieldsRow = element("fieldsRow", in: app)
+        for _ in 0..<4 where !(fieldsRow.exists && fieldsRow.isHittable) { app.swipeUp() }
+        fieldsRow.tap()
+        XCTAssertTrue(element("fieldSettings", in: app).waitForExistence(timeout: 5), "The Fields page should open")
+        let entries = ["next", "due", "quick", "old", "waiting", "repeating", "parked", "tags", "projects", "open", "done"]
+        for entry in entries {
+            let toggle = app.switches["indexSwitch_\(entry)"]
+            for _ in 0..<6 where !(toggle.exists && toggle.isHittable) { app.swipeUp() }
+            XCTAssertTrue(toggle.waitForExistence(timeout: 3), "A contents switch for \(entry)")
+        }
+        XCTAssertFalse(app.switches["indexSwitch_start"].exists, "Start has no switch")
+        XCTAssertFalse(app.switches["indexSwitch_projects"].isEnabled, "Projects is locked while its field is off")
+        XCTAssertTrue(app.switches["indexSwitch_tags"].isEnabled, "Tags is on in the standard")
+        shot(app, "1015-3-contents-switches")
+
+        let done = app.switches["indexSwitch_done"]
+        XCTAssertEqual(done.value as? String, "1")
+        done.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        XCTAssertEqual(done.value as? String, "0")
+
+        app.navigationBars.buttons.firstMatch.tap()
+        let close = app.buttons["settingsDoneButton"]
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        close.tap()
+        let more = element("indexMore", in: app)
+        for _ in 0..<4 where !(more.exists && more.isHittable) { app.swipeUp() }
+        XCTAssertTrue(more.waitForExistence(timeout: 5), "Completed off puts the more line under the contents")
+        XCTAssertTrue(more.label.contains("1"))
+        XCTAssertFalse(element("viewRow_done", in: app).exists)
+    }
+
     /// #344: "Important" and "Urgent" in the list row are signs without words; the detail repeats each
     /// sign behind the value of its register line. The words are sorted in by rules at capture.
     /// The duration is read from "20 Minuten" by the rule (#673). Project does not become a register line here
