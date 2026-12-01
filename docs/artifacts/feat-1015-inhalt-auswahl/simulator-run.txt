@@ -1,0 +1,26 @@
+# Simulator-Beleg
+erzeugt: 2026-12-01T21:36:36+0100
+befehl: scripts/sim.sh test-proof FieldsSmokeTests
+workflow: feat-1015-inhalt-auswahl
+head: 7e0bb140a829a3e0e6cd53fd97dd2b2a2121327c
+basis: fa30411b0138053142d651df826548c704828f51 (merge-base origin/main HEAD)
+testklasse: FieldsSmokeTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 13 gesamt, 13 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796157137.058  ende: 1796157396.252
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/feat-1015-inhalt-auswahl/simulator-run/summary.json  sha256:815ea6ddd86423008a413e304062514930446815d99e772a0c9efffbd1423cb6
+xcresult: docs/artifacts/feat-1015-inhalt-auswahl/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/feat-1015-inhalt-auswahl/simulator-run/*.png (14 Stück)
+
+## Geprüfte Dateien
+- sha256:6a8d41149a3fd1cb8b327dd25e2a082e9cf6ae7314a27c7c8331c4b63a118fef  LooseEnds/App/FieldSettingsStore.swift
+- sha256:b3840b038a5187ece7132d3cfd9cd26bc2c040cda6b35b55e88ffafd24749b08  LooseEnds/Views/FieldSettingsView.swift
+- sha256:1fa7cae17d7aeeb1301f738f5c6aa627235894585e5929a9761e45811ca3e7a7  LooseEnds/Views/SidebarView.swift
+- sha256:f4381ee8627f0299762f2a88a6bb745db7562cd8fec1faf8677f5fb624480878  LooseEnds/Views/StartZones.swift
+- sha256:c8b474008fd15d13caf337dfdd4c39a5395fffc3c3ac2658fda315295f619357  LooseEndsTests/ContentsIndexTests.swift
+- sha256:493e891ef976604a2015ebf1ebda626c9598a128a1e829202e0b6bad3ffdc116  LooseEndsTests/DetailFieldsTests.swift
+- sha256:3439e2f1e48bd3830db9e6ab9032d62b0fba0dca8c0162b926635ff6ddad1f2b  LooseEndsTests/IndexSettingsTests.swift
+- sha256:d41310d99d20c44e0c51cd57e9872d3719513d57ed985bf446fbf18d9bcf6b0c  LooseEndsUITests/FieldsSmokeTests.swift
+- sha256:29154769b5c8f8f3c33b157797c6dd4db3c58b6333d39bc0f2b44ebe390c4e10  Shared/Models/IndexSettings.swift

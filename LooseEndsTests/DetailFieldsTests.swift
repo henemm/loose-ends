@@ -113,6 +113,8 @@ import Testing
         func setBeadsPerString(_ count: Int) { beadsPerString = count }
         var stringSince: Date?
         func setStringSince(_ date: Date) { stringSince = date }
+        var hiddenIndexEntries: [String]?
+        func setHiddenIndexEntries(_ entries: [String]) { hiddenIndexEntries = entries }
     }
 
     @MainActor
@@ -213,6 +215,34 @@ import Testing
         // A tap never moves the mark back, whatever the clock says.
         store.beginNewString(now: first)
         #expect(store.stringSince == later)
+    }
+
+    @Test("Contents choice (#1015): nothing hidden unless set, written to the defaults and iCloud, read back, taken over (AC-3)")
+    @MainActor func indexChoice() throws {
+        let (store, defaults, cloud) = try fixture()
+        #expect(store.index == .standard)
+        store.setIndex(.old, visible: false)
+        store.setIndex(.done, visible: false)
+        #expect(store.index.hidden == [.old, .done])
+        #expect(Set(defaults.stringArray(forKey: FieldSettingsStore.indexKey) ?? []) == ["old", "done"])
+        #expect(Set(cloud.hiddenIndexEntries ?? []) == ["old", "done"])
+        #expect(FieldSettingsStore.indexKey == "hiddenIndexEntries")
+        let fresh = FieldSettingsStore(defaults: defaults, cloud: cloud)
+        #expect(fresh.index == store.index, "read back from the defaults")
+        cloud.hiddenIndexEntries = ["parked", "zzz"]
+        #expect(store.takeCloud())
+        #expect(store.index.hidden == [.parked])
+        #expect(store.takeCloud() == false)
+        store.setIndex(.parked, visible: true)
+        #expect(store.index == .standard)
+    }
+
+    @Test("The UI tests set the contents choice by argument (AC-15)")
+    @MainActor func indexArgument() {
+        #expect(FieldSettingsStore.indexHiddenArgument == "--ui-testing-index-hidden")
+        #expect(FieldSettingsStore.indexHidden(arguments: ["--ui-testing", "--ui-testing-index-hidden", "old,repeating,done"])
+                == IndexSettings(stored: ["old", "repeating", "done"]))
+        #expect(FieldSettingsStore.indexHidden(arguments: ["--ui-testing"]) == .standard)
     }
 
     @Test("Only the UI test process runs with every switch on; the unit tests see the standard")

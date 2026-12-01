@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Alternative C: Glasknopf mit Menü</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F6FD6}a:hover{color:#1f55ad}
+.pop{animation: pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="width: 880px; height: 1040px; box-sizing: border-box; padding: 32px; background: #DDE3EA; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Alternative C · Glas, kühl, ohne Serifen</div>
+<div style="font-size: 13px; color: #4B5563">Tippe auf den runden Knopf</div>
+</div>
+<div style="display: flex; gap: 24px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="width: 396px; height: 900px; box-sizing: border-box; border-radius: 36px; padding: 28px 22px; background: {{t.bg}}; color: {{t.ink}}; border: 1px solid {{t.edge}}; overflow: hidden; position: relative">
+<div style="font-size: 12px; color: {{t.quiet}}; margin-bottom: 8px">{{t.label}}</div>
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: {{t.quiet}}; margin: 4px 0 10px">Inhalt</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 16px; background: {{t.card}}; border: 0.5px solid {{t.cardEdge}}; font-size: 18px; font-weight: 500">
+<span>{{l.name}}</span><span style="font-size: 15px; font-weight: 400; color: {{t.quiet}}">{{l.count}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; margin-top: 18px">
+<button type="button" onClick="{{toggle}}" aria-label="Weitere Einträge" style="width: 52px; height: 52px; border-radius: 26px; border: 0.5px solid {{t.cardEdge}}; background: {{t.glass}}; backdrop-filter: blur(20px); box-shadow: 0 6px 18px {{t.shadow}}; color: {{t.ink}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="6" viewBox="0 0 22 6" aria-hidden="true"><circle cx="3" cy="3" r="2.4" fill="currentColor"></circle><circle cx="11" cy="3" r="2.4" fill="currentColor"></circle><circle cx="19" cy="3" r="2.4" fill="currentColor"></circle></svg>
+</button>
+</div>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="position: absolute; left: 70px; right: 70px; top: 500px; border-radius: 22px; padding: 6px 0; background: {{t.glass}}; backdrop-filter: blur(24px); border: 0.5px solid {{t.cardEdge}}; box-shadow: 0 18px 40px {{t.shadow}}">
+<sc-for list="{{hidden}}" as="h" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; padding: 12px 18px; font-size: 17px; border-top: {{h.line}}">
+<span>{{h.name}}</span><span style="color: {{t.quiet}}">{{h.count}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #374151; max-width: 800px">Das Verzeichnis als Glaskarten, darunter ein runder Glasknopf mit drei Punkten. Er öffnet ein schwebendes Menü mit den ausgeblendeten Einträgen. Dafür fiele die Notizbuchseite aus #421 (New-York-Schrift, Punktleiter, „keine Karten“) und das Papier als Grund der Startseite.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false }; }
+  renderVals() {
+    const lines = [
+      { name: 'Als nächstes', count: '' }, { name: 'Fällig', count: '1' }, { name: 'Schnell', count: '14' },
+      { name: 'Etiketten', count: '6' }, { name: 'Lose Enden', count: '25' }, { name: 'Erledigt', count: '170' }
+    ];
+    const hidden = [{ name: 'Alt', count: '3' }, { name: 'Wiederkehrend', count: '17' }, { name: 'Geparkt', count: '1' }]
+      .map((h, i) => ({ ...h, line: i === 0 ? 'none' : '0.5px solid rgba(127,127,127,.25)' }));
+    const mk = (label, bg, ink, quiet, card, cardEdge, glass, shadow, edge) => ({ label, bg, ink, quiet, card, cardEdge, glass, shadow, edge });
+    return {
+      lines, hidden, open: this.state.open,
+      toggle: () => this.setState({ open: !this.state.open }),
+      themes: [
+        mk('Hell', 'linear-gradient(180deg,#EEF2F7,#E3E9F1)', '#111827', '#5B6472', 'rgba(255,255,255,.7)', 'rgba(17,24,39,.08)', 'rgba(255,255,255,.75)', 'rgba(30,41,59,.18)', '#CBD3DD'),
+        mk('Dunkel', 'linear-gradient(180deg,#151A22,#0E1218)', '#F3F4F6', '#9AA3B2', 'rgba(255,255,255,.06)', 'rgba(255,255,255,.10)', 'rgba(40,46,58,.78)', 'rgba(0,0,0,.5)', '#262C36')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

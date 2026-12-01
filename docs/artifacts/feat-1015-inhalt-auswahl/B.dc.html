@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Alternative B: Fußnote</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8A5A2B}a:hover{color:#6b4520}
+</style>
+</helmet>
+<div style="width: 880px; height: 1040px; box-sizing: border-box; padding: 32px; background: #E9E3D6; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C5345">Alternative B · Fußnote, Tinte und Sepia</div>
+<div style="font-size: 13px; color: #5C5345">Nichts klappt, alles bleibt eine Zeile</div>
+</div>
+<div style="display: flex; gap: 24px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="width: 396px; height: 900px; box-sizing: border-box; border-radius: 36px; padding: 28px 20px 28px 0; background: {{t.paper}}; color: {{t.ink}}; border: 1px solid {{t.edge}}; overflow: hidden">
+<div style="font-size: 12px; color: {{t.quiet}}; padding-left: 20px; margin-bottom: 8px">{{t.label}}</div>
+<div style="display: flex; gap: 12px; align-items: baseline">
+<div style="width: 78px; text-align: right; font-size: 14px; color: {{t.quiet}}">Jetzt <span style="color: {{t.ink}}">1</span></div>
+<div style="font-family: Newsreader, Georgia, serif; font-size: 25px">Fahrradkette reinigen</div>
+</div>
+<div style="margin: 26px 0 18px 90px; height: 1px; background: {{t.rule}}"></div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 78px; text-align: right; font-size: 14px; color: {{t.quiet}}; padding-top: 9px">Inhalt</div>
+<div style="flex: 1; display: flex; flex-direction: column">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="6">
+<div style="display: flex; align-items: baseline; gap: 6px; padding: 7px 0; margin-top: {{l.gap}}">
+<span style="font-family: Newsreader, Georgia, serif; font-size: 25px; white-space: nowrap">{{l.name}}</span>
+<span style="flex: 1; border-bottom: 1.5px dotted {{t.leader}}; transform: translateY(-5px)"></span>
+<span style="font-size: 15px; color: {{t.quiet}}; min-width: 22px; text-align: right">{{l.count}}</span>
+</div>
+</sc-for>
+<div style="margin-top: 22px; padding-top: 12px; border-top: 0.5px solid {{t.rule}}; width: 120px"></div>
+<div style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.55; color: {{t.quiet}}">
+Auch: <a href="#" style="color: {{t.accent}}; text-decoration: none">Alt</a> <span style="font-size: 12px; font-style: normal; font-family: Inter">3</span> · <a href="#" style="color: {{t.accent}}; text-decoration: none">Wiederkehrend</a> <span style="font-size: 12px; font-style: normal; font-family: Inter">17</span> · <a href="#" style="color: {{t.accent}}; text-decoration: none">Geparkt</a> <span style="font-size: 12px; font-style: normal; font-family: Inter">1</span> · <a href="#" style="color: {{t.accent}}; text-decoration: none">Erledigt</a> <span style="font-size: 12px; font-style: normal; font-family: Inter">170</span>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3F382D; max-width: 800px">Was du ausschaltest, verschwindet nicht hinter einem Knopf, sondern rückt klein in eine Fußnote unter dem Strich, jedes Wort direkt antippbar. Kürzer als heute, aber nie ganz weg. Eigene Farbwelt: wärmeres Papier, Sepia statt Petrol. Dafür fiele das Farbbudget (Akzent = antippbar ist überall Petrol) und Hennings Wunsch „ausgeblendet, auf Knopfdruck herein“ würde nur halb erfüllt.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const all = [
+      { name: 'Als nächstes', count: '', g: 0 }, { name: 'Fällig', count: '1', g: 0 }, { name: 'Schnell', count: '14', g: 0 },
+      { name: 'Etiketten', count: '6', g: 1 }, { name: 'Lose Enden', count: '25', g: 2 }
+    ];
+    const lines = all.map((l, i) => ({ name: l.name, count: l.count, gap: i > 0 && all[i - 1].g !== l.g ? '18px' : '0px' }));
+    const mk = (label, paper, ink, quiet, accent, leader, rule, edge) => ({ label, paper, ink, quiet, accent, leader, rule, edge });
+    return {
+      lines,
+      themes: [
+        mk('Hell', '#F3EEE3', '#221C14', '#6E6556', '#8A5A2B', '#BDB3A1', '#CFC6B5', '#D8CFBF'),
+        mk('Dunkel', '#1B1814', '#F1EADC', '#A69C8A', '#D9A86C', '#4D463B', '#3D372E', '#2E2922')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

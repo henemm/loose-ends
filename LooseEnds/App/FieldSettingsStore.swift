@@ -15,6 +15,10 @@ import OSLog
     /// "Neue Schnur beginnen" (#825): the moment of the last confirmation of a full string.
     static let stringSinceKey = "beadsStringSince"
     static let standardArgument = "--ui-testing-fields-standard"
+    /// The contents entries the user switched off (#1015).
+    static let indexKey = "hiddenIndexEntries"
+    /// `--ui-testing-index-hidden old,repeating` sets the contents choice for one UI test launch.
+    static let indexHiddenArgument = "--ui-testing-index-hidden"
 
     private(set) var settings: DetailFieldSettings
     /// "Dafür: Samstag Kino." without the "Dafür"; empty means no line.
@@ -23,6 +27,8 @@ import OSLog
     private(set) var stringLength: Int
     /// When the user last confirmed a full string (#825); only beads after it count. Nil: never.
     private(set) var stringSince: Date?
+    /// Which contents entries stand under "N more" (#1015); nothing hidden until set.
+    private(set) var index: IndexSettings
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let cloud: any FieldSettingsCloud
     @ObservationIgnored private var observer: (any NSObjectProtocol)?
@@ -35,6 +41,15 @@ import OSLog
         reward = defaults.string(forKey: Self.rewardKey) ?? ""
         stringLength = Self.length(defaults.integer(forKey: Self.stringLengthKey))
         stringSince = defaults.object(forKey: Self.stringSinceKey) as? Date
+        index = IndexSettings(stored: defaults.stringArray(forKey: Self.indexKey))
+    }
+
+    /// The contents choice a UI test hands in: the comma list after the argument, else the standard.
+    static func indexHidden(arguments: [String]) -> IndexSettings {
+        guard let at = arguments.firstIndex(of: indexHiddenArgument), arguments.indices.contains(at + 1) else {
+            return .standard
+        }
+        return IndexSettings(stored: arguments[at + 1].split(separator: ",").map(String.init))
     }
 
     /// A stored or handed-in count held to the allowed range; zero (never set) is the standard.
@@ -58,6 +73,7 @@ import OSLog
         if !arguments.contains(standardArgument) {
             store.settings = .everything
         }
+        store.index = indexHidden(arguments: arguments)
         return store
     }
 
@@ -77,6 +93,15 @@ import OSLog
         settings = settings.setting(field, on: on)
         defaults.set(settings.stored, forKey: Self.key)
         cloud.setOfferedFields(settings.stored)
+    }
+
+    /// A contents entry shown or put under "N more" (#1015); the same choice again writes nothing.
+    func setIndex(_ entry: IndexEntry, visible: Bool) {
+        let next = index.setting(entry, visible: visible)
+        guard next != index else { return }
+        index = next
+        defaults.set(next.stored, forKey: Self.indexKey)
+        cloud.setHiddenIndexEntries(next.stored)
     }
 
     /// "Dafür" (#647): trimmed, nothing checked; the same sentence again writes nothing.
@@ -108,7 +133,7 @@ import OSLog
     }
 
     /// Another device chose (or this launch is the first to see it): take it over, the switches,
-    /// "Dafür" and the string's length alike. Returns whether anything local changed.
+    /// "Dafür", the string's length and the contents choice alike. Returns whether anything local changed.
     @discardableResult
     func takeCloud() -> Bool {
         var changed = false
@@ -138,6 +163,11 @@ import OSLog
             defaults.set(date, forKey: Self.stringSinceKey)
             changed = true
         }
+        if let stored = cloud.hiddenIndexEntries, IndexSettings(stored: stored) != index {
+            index = IndexSettings(stored: stored)
+            defaults.set(index.stored, forKey: Self.indexKey)
+            changed = true
+        }
         return changed
     }
 }
@@ -153,6 +183,8 @@ protocol FieldSettingsCloud {
     func setBeadsPerString(_ count: Int)
     var stringSince: Date? { get }
     func setStringSince(_ date: Date)
+    var hiddenIndexEntries: [String]? { get }
+    func setHiddenIndexEntries(_ entries: [String])
 }
 
 /// No iCloud under the UI tests: nothing read, nothing written.
@@ -166,6 +198,8 @@ private final class SilentCloud: FieldSettingsCloud {
     func setBeadsPerString(_ count: Int) {}
     var stringSince: Date? { nil }
     func setStringSince(_ date: Date) {}
+    var hiddenIndexEntries: [String]? { nil }
+    func setHiddenIndexEntries(_ entries: [String]) {}
 }
 
 extension NSUbiquitousKeyValueStore: FieldSettingsCloud {
@@ -198,5 +232,11 @@ extension NSUbiquitousKeyValueStore: FieldSettingsCloud {
 
     func setStringSince(_ date: Date) {
         set(date.timeIntervalSinceReferenceDate, forKey: FieldSettingsStore.stringSinceKey)
+    }
+
+    var hiddenIndexEntries: [String]? { array(forKey: FieldSettingsStore.indexKey) as? [String] }
+
+    func setHiddenIndexEntries(_ entries: [String]) {
+        set(entries, forKey: FieldSettingsStore.indexKey)
     }
 }

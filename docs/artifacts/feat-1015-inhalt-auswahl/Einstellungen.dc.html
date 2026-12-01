@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Einstellungen Felder: Abschnitt Inhalt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6E73}a:hover{color:#0a4f53}
+</style>
+</helmet>
+<div style="width: 880px; height: 1040px; box-sizing: border-box; padding: 32px; background: #ECEBE5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5F58">Entwurf A · Einstellungen › Felder</div>
+<div style="font-size: 13px; color: #5E5F58">Schalter lassen sich umlegen</div>
+</div>
+<div style="display: flex; gap: 24px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="width: 396px; height: 900px; box-sizing: border-box; border-radius: 36px; padding: 24px 18px; background: {{t.ground}}; color: {{t.ink}}; border: 1px solid {{t.edge}}; overflow: hidden">
+<div style="font-size: 12px; color: {{t.quiet}}; margin-bottom: 6px">{{t.label}}</div>
+<div style="text-align: center; font-size: 17px; font-weight: 600; margin-bottom: 18px">Felder</div>
+<div style="font-size: 13px; color: {{t.quiet}}; padding: 0 14px 6px">Was eine Aufgabe zeigt</div>
+<div style="background: {{t.cell}}; border-radius: 12px; padding: 0 14px; margin-bottom: 22px">
+<div style="padding: 12px 0; font-size: 16px; color: {{t.quiet}}">Notiz, Anhänge, Dauer … wie bisher</div>
+</div>
+<div style="font-size: 13px; color: {{t.quiet}}; padding: 0 14px 6px">Inhalt</div>
+<div style="background: {{t.cell}}; border-radius: 12px; padding: 0 14px">
+<sc-for list="{{t.rows}}" as="r" hint-placeholder-count="11">
+<label style="display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: {{r.line}}; font-size: 16px; cursor: pointer; opacity: {{r.opacity}}">
+<span style="display: flex; flex-direction: column">
+<span>{{r.name}}</span>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: {{t.quiet}}">{{r.note}}</span></sc-if>
+</span>
+<input type="checkbox" checked="{{r.on}}" onChange="{{r.flip}}" disabled="{{r.locked}}" aria-label="{{r.name}} im Inhalt zeigen" style="appearance: none; width: 46px; height: 28px; border-radius: 14px; background: {{r.track}}; position: relative; margin: 0; cursor: pointer; box-shadow: inset {{r.knob}} 0 0 0 12px {{t.knobFill}}; transition: background .2s, box-shadow .2s">
+</label>
+</sc-for>
+</div>
+<div style="font-size: 12.5px; line-height: 1.45; color: {{t.quiet}}; padding: 8px 14px 0">Ausgeschaltetes steht unter „weitere“ am Ende des Inhalts, ein Tipp holt es hervor. Etiketten und Projekte gibt es nur, solange ihr Feld an ist. Gilt auf allen deinen Geräten.</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A3B38; max-width: 800px">Ein neuer Abschnitt „Inhalt“ auf der Seite, auf der du schon die Felder wählst, ein Schalter je Eintrag. Zuerst ist alles an, es ändert sich also nichts, bis du etwas ausschaltest. „Start“ auf Mac und iPad bleibt immer stehen.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { off: { 'Alt': true, 'Wiederkehrend': true, 'Geparkt': true } }; }
+  renderVals() {
+    const off = this.state.off;
+    const names = ['Als nächstes', 'Fällig', 'Schnell', 'Alt', 'Wartet', 'Wiederkehrend', 'Geparkt', 'Etiketten', 'Projekte', 'Lose Enden', 'Erledigt'];
+    const mk = (label, ground, cell, ink, quiet, accent, track, edge, knobFill, sep) => ({
+      label, ground, cell, ink, quiet, edge, knobFill,
+      rows: names.map((n, i) => {
+        const locked = n === 'Projekte';
+        const on = !locked && !off[n];
+        return {
+          name: n, on, locked,
+          note: locked ? 'Feld „Projekt“ ist aus' : '',
+          opacity: locked ? '0.45' : '1',
+          line: i === 0 ? 'none' : '0.5px solid ' + sep,
+          track: on ? accent : track,
+          knob: on ? '18px' : '-18px',
+          flip: () => this.setState({ off: { ...off, [n]: !off[n] } })
+        };
+      })
+    });
+    return {
+      themes: [
+        mk('Hell', '#ECEBE5', '#F8F7F3', '#1C1C1E', '#6B6C64', '#0F6E73', '#D2D1CB', '#D6D5CF', '#FFFFFF', '#D6D5CF'),
+        mk('Dunkel', '#0E0F0D', '#1E1F1C', '#F2F2EE', '#9A9B94', '#5FC4C9', '#3A3B38', '#2A2B28', '#F2F2EE', '#33342F')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "7B86CC3A-397E-4811-8B29-26BBA5B2203A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "538-3-dated-task-offers-calendar_0_B751A5C4-443D-4FD8-AE25-CB52DF31FE53.png",
+        "timestamp" : 1796157161.703
+      }
+    ],
+    "testIdentifier" : "FieldsSmokeTests/testCalendarWaitsForADate()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/FieldsSmokeTests/testCalendarWaitsForADate"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "9988CCD3-44D8-4004-937E-154332E266C2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1015-3-folded-after-page_0_B81ED08B-D584-4C91-B6F4-B4FE534BB066.png",
+        "timestamp" : 1796157178.286
+      }
+    ],
+    "testIdentifier" : "FieldsSmokeTests/testContentsFoldsAgainAfterOpeningAList()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/FieldsSmokeTests/testContentsFoldsAgainAfterOpeningAList"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "2277FB68-6052-4380-8640-54741C1F5C65.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1015-3-contents-switches_0_39A8FB27-F501-4CDE-A4EF-6A1A3A24FF07.png",
+        "timestamp" : 1796157212.931
+      }
+    ],
+    "testIdentifier" : "FieldsSmokeTests/testContentsSwitchesInFieldSettings()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/FieldsSmokeTests/testContentsSwitchesInFieldSettings"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "8E2237C2-C0F3-4DED-AD0E-A9BF4AA20914.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "538-5-project-offered-after-switch_0_AB29F3A2-7B3E-499A-A406-B25759237130.png",
+        "timestamp" : 1796157257.577
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "70547E53-04F3-4600-B197-A9B1ED152EB4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "538-4-fields-page_0_E8389135-7ABB-42F3-B6F6-C57D499AF741.png",
+        "timestamp" : 1796157232.39
+      }
+    ],
+    "testIdentifier" : "FieldsSmokeTests/testFieldsSettingSwitchesWordAndStartPageGroup()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/FieldsSmokeTests/testFieldsSettingSwitchesWordAndStartPageGroup"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "6E7EE13E-2379-4F35-9056-4D2D41150EA7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1015-2-expanded_0_028507BF-81F5-4DFD-BCA8-9410EB3557C1.png",
+        "timestamp" : 1796157267.232
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "4422EF03-C32F-4D3C-96A7-021DF6947AB9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1015-1-folded_0_8F1DE8D3-7613-4ACC-96AE-07A22606A512.png",
+        "timestamp" : 1796157265.482
+      }
+    ],
+    "testIdentifier" : "FieldsSmokeTests/testHiddenContentsEntriesStandUnderMore()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/FieldsSmokeTests/testHiddenContentsEntriesStandUnderMore"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "6AFCC697-9B45-4E54-8977-AD1E3477E822.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "344-5-row-without-signs_0_E387B488-45AD-4FBE-B559-DE069362A0A9.png",
+        "timestamp" : 1796157324.316
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "F645004F-B45A-4C92-B2DA-1FEDEC715569.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "344-4-detail-importance-low_0_B0355E6E-4D50-4B76-8061-ED751B25654C.png",
+        "timestamp" : 1796157310.364
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "450FEF67-C3A7-47D1-B565-FF4C12DCE088.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "344-3-detail-importance-medium_0_9D03AA5E-A516-4CE1-9F26-26D5AF752483.png",
+        "timestamp" : 1796157302.021
+      }
+    ],
+    "testIdentifier" : "FieldsSmokeTests/testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/FieldsSmokeTests/testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "BCDEBCE5-F954-4E1B-9A2F-0BADFB107F30.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "538-2-note-opened-from-the-word_0_88ECA835-C02B-4CD3-9146-A74906BA6B7C.png",
+        "timestamp" : 1796157356.117
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "0F8927C4-2CC2-4BD7-A31B-05A806AE30A7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "538-1-new-task-standard-words_0_004E362B-D7AD-4399-977C-5BD3427FBD04.png",
+        "timestamp" : 1796157351.73
+      }
+    ],
+    "testIdentifier" : "FieldsSmokeTests/testNewTaskShowsOnlyTheStandardWordsAndNoEmptySection()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/FieldsSmokeTests/testNewTaskShowsOnlyTheStandardWordsAndNoEmptySection"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "E2CF3E74-E47A-4A8F-A4F5-926A4633EFED.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "344-2-row-signs_0_C65B290A-0E02-48F9-A9B4-8AAF8173F299.png",
+        "timestamp" : 1796157395.624
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "7C747D2B-9B8E-4DDF-B149-F6C2AEAE9805.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "344-1-detail-signs_0_9B5B0EB0-D848-4243-8D3E-A3672B3204B0.png",
+        "timestamp" : 1796157381.583
+      }
+    ],
+    "testIdentifier" : "FieldsSmokeTests/testSignsStandInTheRowAndBehindTheValuesInTheDetail()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/FieldsSmokeTests/testSignsStandInTheRowAndBehindTheValuesInTheDetail"
+  }
+]
