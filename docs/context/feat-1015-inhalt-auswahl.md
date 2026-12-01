@@ -115,4 +115,4 @@ Nutzer schaltet; >30 UI-Tests mit `viewRow_*` bleiben unberührt. Kein Pfad der 
 
 ### Open Questions (PO)
 
-1. Welcher Entwurf (A empfohlen)?
+1. ~~Welcher Entwurf?~~ → **A „3 weitere“**, Henning 2026-12-01 (Issue-Kommentar).
