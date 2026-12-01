@@ -1,0 +1,20 @@
+#1022 TDD RED — 2026-11-30
+
+Unit (./scripts/sim.sh sim-unit CalendarSyncTests, Log test-red-unit.txt): TEST FAILED, Build der Tests scheitert
+  LooseEndsTests/CalendarSyncTests.swift:165 type 'CalendarSync' has no member 'retryDelay'
+  (Tests retryDelayAfterFailure, noRetryWithoutFailure, retryNeedsFullAccessAndStopsAfterTwo; AC-1, AC-3)
+  injectsFailureNeedsAllThreeArguments und failureNoteStaysWhileFailed kompilieren (Hook als Nachstellung vorhanden).
+
+UI (./scripts/sim.sh test CalendarTargetTests/testRowRecoversAfterFailedSync, Log test-red-ui.txt):
+  xcresult Test-LooseEnds-2026.11.30_20-02-47-+0100.xcresult: result Failed, 1 von 1
+  failureText: "calendarTargetRow nach 5 Wischversuchen nicht erzeugt"
+  Screenshot detail-after-failed-sync-red.png (15 s nach dem Einschalten): Schalter an, Termin "Tue, Dec 1 · 2:00 PM–3:00 PM",
+  Hinweis "The calendar couldn't be updated.", keine Zeile "Calendar" — genau das Symptom aus CI-Lauf 44076601507.
+  Simulator-Log (Kategorie Calendar): "Calendar sync failed: LooseEnds.CalendarBridge.CalendarError.injectedFailure"
+
+Vorläufe (Befund für die Spec): Hook vor store.commit() → UI-Test zweimal GRÜN ohne Fix (19:56, 20:01 MEZ),
+  weil die in apply gesetzte calendarEventID per Autosave gespeichert wurde und didSave einen neuen Abgleich auslöste.
+  Ein Lauf davor (19:49 MEZ) scheiterte an der Infrastruktur ("Timed out while loading Accessibility", Last ~350), kein Testergebnis.
+
+Skript (python3 -m unittest test_ci_calendar_log, Log test-red-ci.txt): FAILED (failures=2)
+  ci.yml sammelt die Kategorie Calendar noch nicht und lädt calendar.log nicht hoch (AC-5).

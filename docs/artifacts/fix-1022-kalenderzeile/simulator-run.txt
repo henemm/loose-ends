@@ -1,0 +1,21 @@
+# Simulator-Beleg
+erzeugt: 2026-11-30T22:34:03+0100
+befehl: scripts/sim.sh test-proof CalendarTargetTests
+workflow: fix-1022-kalenderzeile
+head: 4220dd5b95539d2a96220a261378d6e50d93c1cc
+basis: 45843835a07a51063e422e9bada0695824ba9826 (merge-base origin/main HEAD)
+testklasse: CalendarTargetTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 5 gesamt, 5 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796074039.109  ende: 1796074441.687
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/fix-1022-kalenderzeile/simulator-run/summary.json  sha256:1e5ce1b189609c30f3ff28203ff48ef9c1d5fa185b9228c3a6661713a1538dd7
+xcresult: docs/artifacts/fix-1022-kalenderzeile/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/fix-1022-kalenderzeile/simulator-run/*.png (10 Stück)
+
+## Geprüfte Dateien
+- sha256:8039f49439b77d20d6edd52ccaf35806e2342a532e8170878d4e37c88212f5ea  LooseEnds/Calendar/CalendarBridge.swift
+- sha256:20e1ae7336e95f0ff7ed50308d2766cb9d12c57c1fafc557e1d300ad0a28db27  LooseEndsTests/CalendarSyncTests.swift
+- sha256:e3594af4f98fd327bf70dc6545ce29ddf43273a01f54554c41b181979d38fdd8  LooseEndsUITests/CalendarTargetTests.swift
+- sha256:c20eb599c313dfb51762dfa88b2edff2035a9798b41b4dd01942ab95a1ea21f3  Shared/Services/CalendarSync.swift

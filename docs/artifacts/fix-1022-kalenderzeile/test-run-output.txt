@@ -1,0 +1,59 @@
+{
+  "result": "Passed",
+  "totalTestCount": 24,
+  "passedTests": 24,
+  "failedTests": 0,
+  "skippedTests": 0
+}
+    ✔ "Only an open task with the switch on and a due date gets an event" (0.009 seconds)
+    ✔ "A due time gives a block as long as the duration, a bare day gives an all-day event" (0.004 seconds)
+    ✔ "Changes sort tasks into create, update and remove, and are empty while nobody asks" (0.003 seconds)
+    ✔ "A deleted task's event has no task left to carry it, but still counts as an orphan (#122)" (0.002 seconds)
+    ✔ "Google as the default does not win over iCloud: iCloud first, Google after it (#203)" (0.001 seconds)
+    ✔ "Only the device itself: the local source (#203)" (0.001 seconds)
+    ✔ "Exchange, subscriptions and birthdays never host the app's calendar (#203)" (0.001 seconds)
+    ✔ "Every source is tried at most once, local comes before a foreign CalDAV default (#203)" (0.001 seconds)
+    ✔ "The note under the switch says why nothing shows, and is silent while all is well (#203)" (0.004 seconds)
+    ✔ "A failed sync is tried again after 2 s, then 10 s, then no more (#1022 AC-1)" (0.001 seconds)
+    ✔ "Access off, no writable account or no problem never retries (#1022 AC-1, AC-3)" (0.001 seconds)
+    ✔ "Without full access a failed sync never retries, so no access prompt; at most two retries (#1022 AC-3)" (0.001 seconds)
+    ✔ "The fail-once hook only works under the UI test with the real calendar path (#1022 AC-7)" (0.001 seconds)
+    ✔ "While the failure stands the note says so (#1022 AC-4, AC-8 of #203 Teil C unchanged)" (0.002 seconds)
+    ✔ "A task's calendar choice needs both names, and choosing nil goes back to the default (#203 Teil C)" (0.002 seconds)
+    ✔ "A choice resolves by account and name, picks the smallest id of two alike, and is nil when missing (#203 Teil C)" (0.001 seconds)
+    ✔ "The mark names its task and nothing else (#203 Teil C)" (0.002 seconds)
+    ✔ "Only marked events of a deleted task are orphans; another device's event of a living task stays (#203 Teil C)" (0.001 seconds)
+    ✔ "Of one task's events in one calendar, every device keeps the one with the smallest shared id (#691)" (0.001 seconds)
+    ✔ "Without a shared id on every event nothing goes, so no two devices remove each other's (#691)" (0.001 seconds)
+    ✔ "Only the device that wrote a task's event writes it again; another waits for it to arrive (#691)" (0.001 seconds)
+    ✔ "A calendar missing on this device is the note, after the due date and any sync problem (#203 Teil C)" (0.003 seconds)
+    ✔ "The device default round-trips through the settings, nil goes back to Loose Ends (#203 Teil C2)" (0.003 seconds)
+    ✔ "Switching on takes the device default along, but never over the task's own choice (#203 Teil C2)" (0.003 seconds)
+## CalendarTargetTests/testRowRecoversAfterFailedSync
+{
+  "result": "Passed",
+  "totalTestCount": 1,
+  "passedTests": 1,
+  "failedTests": 0,
+  "skippedTests": 0
+}
+## CalendarTargetTests (ganze Klasse)
+{
+  "result": "Passed",
+  "totalTestCount": 5,
+  "passedTests": 5,
+  "failedTests": 0,
+  "skippedTests": 0
+}
+testDefaultCalendarIsStampedOnSwitchOn() Passed
+testDefaultIsEmptyAfterRelaunch() Passed
+testRowRecoversAfterFailedSync() Passed
+testSettingsShowDefaultCalendarRow() Passed
+testSwitchOnShowsTargetCalendar() Passed
+test_diagnosis_collects_the_calendar_category (test_ci_calendar_log.CalendarLog.test_diagnosis_collects_the_calendar_category) ... ok
+test_upload_carries_calendar_log (test_ci_calendar_log.CalendarLog.test_upload_carries_calendar_log) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.042s
+
+OK

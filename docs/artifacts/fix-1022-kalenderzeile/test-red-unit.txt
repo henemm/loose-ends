@@ -1,0 +1,153 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/CalendarSyncTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mCompiling[0m CalendarSync.swift
+[[36mLooseEndsWatch[0m] [1mCompiling[0m CalendarSync.swift
+[[36mLooseEndsWatch[0m] [1mCompiling[0m CalendarSync.swift
+[[36mLooseEndsShare[0m] [1mCompiling[0m CalendarSync.swift
+[[36mLooseEndsWatch[0m] [1mCompiling[0m CalendarAsk.swift
+[[36mLooseEndsShare[0m] [1mCompiling[0m CalendarAsk.swift
+[[36mLooseEndsWidgets[0m] [1mCompiling[0m CalendarAsk.swift
+[[36mLooseEndsWatch[0m] [1mCompiling[0m CalendarAsk.swift
+[[36mLooseEndsShare[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsShare.swiftmodule
+[[36mLooseEndsShare[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEndsShare.swiftdoc
+[[36mLooseEndsShare[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsShare.abi.json
+[[36mLooseEndsShare[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsShare.swiftsourceinfo
+[[36mLooseEndsShare[0m] [1mLinking[0m LooseEndsShare.debug.dylib
+[[36mLooseEndsWatch[0m] [1mCopy[0m arm64-apple-watchos-simulator.swiftsourceinfo -> LooseEndsWatch.swiftsourceinfo
+[[36mLooseEndsWatch[0m] [1mCopy[0m arm64-apple-watchos-simulator.swiftmodule -> LooseEndsWatch.swiftmodule
+[[36mLooseEndsWatch[0m] [1mCopy[0m arm64-apple-watchos-simulator.swiftdoc -> LooseEndsWatch.swiftdoc
+[[36mLooseEndsWatch[0m] [1mCopy[0m arm64-apple-watchos-simulator.abi.json -> LooseEndsWatch.abi.json
+[[36mLooseEndsWidgets[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsWidgets.swiftmodule
+[[36mLooseEndsWidgets[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEndsWidgets.swiftdoc
+[[36mLooseEndsWidgets[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsWidgets.abi.json
+[[36mLooseEndsWidgets[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsWidgets.swiftsourceinfo
+[[36mLooseEndsWidgets[0m] [1mLinking[0m LooseEndsWidgets.debug.dylib
+[[36mLooseEndsWatch[0m] [1mCopy[0m x86_64-apple-watchos-simulator.swiftmodule -> LooseEndsWatch.swiftmodule
+[[36mLooseEndsWatch[0m] [1mCopy[0m x86_64-apple-watchos-simulator.swiftdoc -> LooseEndsWatch.swiftdoc
+[[36mLooseEndsWatch[0m] [1mCopy[0m x86_64-apple-watchos-simulator.abi.json -> LooseEndsWatch.abi.json
+[[36mLooseEndsWatch[0m] [1mCopy[0m x86_64-apple-watchos-simulator.swiftsourceinfo -> LooseEndsWatch.swiftsourceinfo
+[[36mLooseEndsWatch[0m] [1mLinking[0m LooseEndsWatch.debug.dylib
+[[36mLooseEndsWatch[0m] [1mLinking[0m LooseEndsWatch.debug.dylib
+[36;1mnote: [0mUsing stub executor library without Swift entry point. (in target 'LooseEndsShare' from project 'LooseEnds')
+[[36mLooseEndsShare[0m] [1mLinking[0m LooseEndsShare
+[[36mLooseEndsShare[0m] [1mExtract App Intents Metadata[0m
+[36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEndsWidgets' from project 'LooseEnds')
+[[36mLooseEndsWidgets[0m] [1mLinking[0m LooseEndsWidgets
+[36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEndsWatch' from project 'LooseEnds')
+[[36mLooseEndsWatch[0m] [1mCreate Universal Binary[0m LooseEndsWatch.debug.dylib
+[36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEndsWatch' from project 'LooseEnds')
+[[36mLooseEndsWidgets[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsWatch[0m] [1mLinking[0m LooseEndsWatch
+[[36mLooseEndsWatch[0m] [1mLinking[0m LooseEndsWatch
+[[36mLooseEndsWatch[0m] [1mCreate Universal Binary[0m LooseEndsWatch
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mCompiling[0m CalendarSync.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEnds/Calendar/CalendarBridge.swift:56:106: [33mtype 'EKEventStore' does not conform to the 'Sendable' protocol[0m
+ 54 |         // after it finds the duplicates (#691). Its own commits come back too and change nothing.
+[32m 55 |         storeChanges = Task { [weak self, store] in[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEnds/Calendar/CalendarBridge.swift:2:1: [33madd '@preconcurrency' to treat 'Sendable'-related errors from module 'EventKit' as warnings [#AddPreconcurrencyImport][0m
+  1 | import CoreGraphics
+[32m  2 | import EventKit[0m
+[[36mLooseEnds[0m] [1mCompiling[0m CalendarBridge.swift
+[[36mLooseEnds[0m] [1mCompiling[0m CalendarPickerSheet.swift
+[[36mLooseEnds[0m] [1mCompiling[0m CalendarAsk.swift
+[[36mLooseEnds[0m] [1mCompiling[0m SettingsView.swift
+[[36mLooseEnds[0m] [1mCompiling[0m CalendarAskSheet.swift
+[[36mLooseEnds[0m] [1mCompiling[0m TaskDetailView.swift
+[[36mLooseEnds[0m] [1mCompiling[0m LooseEndsApp.swift
+[[36mLooseEnds[0m] [1mCompiling[0m CaptureView.swift
+[[36mLooseEnds[0m] [1mCompiling[0m TaskListView.swift
+[[36mLooseEnds[0m] [1mCompiling[0m ContentView.swift
+[[36mLooseEnds[0m] [1mCompiling[0m WaitingOnSection.swift
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEnds.swiftsourceinfo
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEnds.swiftmodule
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEnds.swiftdoc
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEnds.abi.json
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:386:87: [33mmain actor-isolated property 'firstMatch' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:386:80: [33mmain actor-isolated property 'alerts' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:386:21: [33mcall to main actor-isolated initializer 'init(bundleIdentifier:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:387:21: [33mcall to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:388:98: [33mmain actor-isolated property 'exists' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:388:90: [33mmain actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:388:83: [33mmain actor-isolated property 'buttons' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:389:34: [33mcall to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:389:26: [33mmain actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsUITests/CalendarTargetTests.swift:389:19: [33mmain actor-isolated property 'buttons' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+[[36mLooseEndsUITests[0m] [1mCompiling[0m CalendarTargetTests.swift
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsUITests.swiftsourceinfo
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsUITests.swiftmodule
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsUITests.abi.json
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEndsUITests.swiftdoc
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds.debug.dylib
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:165:30: [31mtype 'CalendarSync' has no member 'retryDelay'[0m
+163 |     @Test("A failed sync is tried again after 2 s, then 10 s, then no more (#1022 AC-1)")
+[36m164 |     func retryDelayAfterFailure() {[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:166:30: [31mtype 'CalendarSync' has no member 'retryDelay'[0m
+164 |     func retryDelayAfterFailure() {
+[36m165 |         #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 0, fullAccess: true) == .seconds(2))[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:167:30: [31mtype 'CalendarSync' has no member 'retryDelay'[0m
+165 |         #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 0, fullAccess: true) == .seconds(2))
+[36m166 |         #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 1, fullAccess: true) == .seconds(10))[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:168:30: [31mtype 'CalendarSync' has no member 'retryDelay'[0m
+166 |         #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 1, fullAccess: true) == .seconds(10))
+[36m167 |         #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 2, fullAccess: true) == nil)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:175:38: [31mtype 'CalendarSync' has no member 'retryDelay'[0m
+173 |         for problem: CalendarSync.Problem? in [.accessDenied, .noWritableSource, nil] {
+[36m174 |             for attempt in [0, 1] {[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:183:30: [31mtype 'CalendarSync' has no member 'retryDelay'[0m
+181 |     @Test("Without full access a failed sync never retries, so no access prompt; at most two retries (#1022 AC-3)")
+[36m182 |     func retryNeedsFullAccessAndStopsAfterTwo() {[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:184:30: [31mtype 'CalendarSync' has no member 'retryDelay'[0m
+182 |     func retryNeedsFullAccessAndStopsAfterTwo() {
+[36m183 |         #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 0, fullAccess: false) == nil)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:185:49: [31mtype 'CalendarSync' has no member 'retryDelay'[0m
+183 |         #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 0, fullAccess: false) == nil)
+[36m184 |         #expect(CalendarSync.retryDelay(after: .syncFailed, attempt: 1, fullAccess: false) == nil)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/LooseEndsTests/CalendarSyncTests.swift:187:38: [31m'nil' is not compatible with expected argument type 'any (~Copyable & ~Escapable).Type'[0m
+185 |         let series = (0..<3).map { CalendarSync.retryDelay(after: .syncFailed, attempt: $0, fullAccess: true) }
+[36m186 |         #expect(series.compactMap { $0 }.count == 2)[0m
+[[36mLooseEndsTests[0m] [1mCompiling[0m CalendarSyncTests.swift
+[36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEnds' from project 'LooseEnds')
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds
+[[36mLooseEnds[0m] [1mCopy[0m LooseEndsWidgets.appex -> LooseEndsWidgets.appex
+[[36mLooseEnds[0m] [1mCopy[0m LooseEndsShare.appex -> LooseEndsShare.appex
+[[36mLooseEnds[0m] [1mCopy[0m LooseEndsWatch.app -> LooseEndsWatch.app
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEnds[0m] [1mValidate Embedded Binary[0m LooseEndsWatch.app
+[[36mLooseEnds[0m] [1mValidate Embedded Binary[0m LooseEndsWidgets.appex
+[[36mLooseEnds[0m] [1mValidate Embedded Binary[0m LooseEndsShare.appex
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-curried-inventing-pancake/Logs/Test/Test-LooseEnds-2026.11.30_19-43-38-+0100.xcresult

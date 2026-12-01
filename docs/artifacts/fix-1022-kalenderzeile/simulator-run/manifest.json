@@ -1,0 +1,122 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "4BD1A8EC-E933-4A2C-8363-212AA89CDC44.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "detail-first-stays_0_264E60B9-C8E3-4612-91F6-44368F8CB09D.png",
+        "timestamp" : 1796074161.666
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "5861FD8E-90F4-43F5-A611-E82F92B4F213.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "detail-default-stamped_0_A1FD6F2A-0C6B-46CB-BF13-419315E381E6.png",
+        "timestamp" : 1796074156.746
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "77DF70D0-7965-4654-BA0C-43A07133BAF8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "settings-default-chosen_0_8CC369C5-CADD-4881-858F-AAD6D9598194.png",
+        "timestamp" : 1796074126.187
+      }
+    ],
+    "testIdentifier" : "CalendarTargetTests/testDefaultCalendarIsStampedOnSwitchOn()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/CalendarTargetTests/testDefaultCalendarIsStampedOnSwitchOn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "93B7B0DA-5ADB-44A8-986A-7DC30A871807.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "settings-default-after-relaunch_0_2616BDB9-F178-4029-BC00-720E543B775A.png",
+        "timestamp" : 1796074267.321
+      }
+    ],
+    "testIdentifier" : "CalendarTargetTests/testDefaultIsEmptyAfterRelaunch()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/CalendarTargetTests/testDefaultIsEmptyAfterRelaunch"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "EEF9CE1F-5AC3-43ED-839F-8C91B6EBD65C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "detail-recovered-calendar_0_85841E68-8EF6-43DD-8D3E-21EC8BF71957.png",
+        "timestamp" : 1796074338.458
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "E4510961-BACF-4B2B-8E3E-7D4A1CCEADDF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "detail-after-failed-sync_0_97BF6D4C-30ED-4DB5-B7BF-3264298C241D.png",
+        "timestamp" : 1796074335.27
+      }
+    ],
+    "testIdentifier" : "CalendarTargetTests/testRowRecoversAfterFailedSync()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/CalendarTargetTests/testRowRecoversAfterFailedSync"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "A2B5A745-81CD-45D5-B1BA-1787C6C39BD0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "settings-default-calendar_0_8FDFC8EF-42B7-47F2-B2E7-CA5781D2C9AF.png",
+        "timestamp" : 1796074386.154
+      }
+    ],
+    "testIdentifier" : "CalendarTargetTests/testSettingsShowDefaultCalendarRow()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/CalendarTargetTests/testSettingsShowDefaultCalendarRow"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "57553E2F-09B3-4429-A676-5F60D2760BF3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "detail-chosen-calendar_0_0321456E-2220-4ED4-916F-F6A35CE671D1.png",
+        "timestamp" : 1796074440.935
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "9B122726-B4FA-4533-8E75-33A7EF874E64.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "calendar-picker_0_54A2402D-047B-4E29-BBED-CC708181AA35.png",
+        "timestamp" : 1796074438.799
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "2A280469-E34D-4AF7-96E7-19E4C1E0EC32.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "detail-target-calendar_0_50132470-E6FC-46D5-9489-547407DE40F9.png",
+        "timestamp" : 1796074436.719
+      }
+    ],
+    "testIdentifier" : "CalendarTargetTests/testSwitchOnShowsTargetCalendar()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/CalendarTargetTests/testSwitchOnShowsTargetCalendar"
+  }
+]

@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_diagnosis_collects_the_calendar_category (test_ci_calendar_log.CalendarLog.test_diagnosis_collects_the_calendar_category)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_ci_calendar_log.py", line 19, in test_diagnosis_collects_the_calendar_category
+    self.assertIn('category == "Calendar"', run)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'category == "Calendar"' not found in '# The app\'s watchdog (UI tests only): was its main thread blocked, and for how long?\nxcrun simctl spawn "$SIM_UDID" log show --style compact --last 3h \\\n  --predicate \'subsystem == "com.henning.looseends" AND category == "Watchdog"\' \\\n  > watchdog.log 2>&1 || true\necho "Watchdog starts: $(grep -c \'Watchdog started\' watchdog.log || true)," \\\n  "blocks over 1 s: $(grep -c \'blocked for more than\' watchdog.log || true)"\ngrep -E "Main thread blocked for [0-9]" watchdog.log | tail -60 || true\n# The XCTest activity lines (t = …s) before each timeout: which query hung, since when.\ngrep -n "Timed out while evaluating UI query" ui-smoke.log | cut -d: -f1 | while read -r line; do\n  start=$(( line > 60 ? line - 60 : 1 ))\n  echo "----- ui-smoke.log lines $start-$line"\n  sed -n "${start},${line}p" ui-smoke.log\ndone\n# Runner load around each failure (host-load.log, sampled every 20 s during the tests).\ngrep -n -E "error: -\\[LooseEndsUITests" ui-smoke.log | cut -c1-220 || true\necho "----- host load (top 5 processes, %CPU), whole run"\ncat host-load.log || true\n# The system side of a timeout or a launch that never got a process.\nif grep -q -E "Timed out while evaluating UI query|does not have a process ID" ui-smoke.log; then\n  xcrun simctl spawn "$SIM_UDID" log show --style compact --last 3h \\\n    --predicate \'process == "testmanagerd" OR subsystem BEGINSWITH "com.apple.accessibility"\' \\\n    > system-ui.log 2>&1 || true\n  grep -i -E "timed out|timeout|snapshot|unresponsive|hang" system-ui.log | tail -80 || true\n  # The hang reports the system writes when it notices one (spindump): what the app\'s\n  # main thread was doing while XCTest got no snapshot.\n  python3 - <<\'PY\' || true\nimport os, pathlib, shutil, time\nudid = os.environ.get("SIM_UDID", "")\nhome = pathlib.Path.home()\nplaces = [\n    home / "Library/Logs/DiagnosticReports",\n    pathlib.Path("/Library/Logs/DiagnosticReports"),\n    home / f"Library/Developer/CoreSimulator/Devices/{udid}/data/Library/Logs/DiagnosticReports",\n]\nout = pathlib.Path("hang-reports"); out.mkdir(exist_ok=True)\nsince = time.time() - 3 * 3600\nfound = []\nfor place in places:\n    if not place.is_dir():\n        continue\n    for root, _, names in os.walk(place, onerror=lambda e: None):\n        for name in names:\n            f = pathlib.Path(root) / name\n            try:\n                if f.stat().st_mtime < since:\n                    continue\n                text = f.read_text(errors="replace")\n            except OSError:\n                continue\n            if "LooseEnds" in text:\n                found.append(f)\n                shutil.copy(f, out / f.name)\nprint(f"Hang/crash reports mentioning LooseEnds: {len(found)}")\nfor f in found:\n    text = f.read_text(errors="replace")\n    print(f"===== {f} ({len(text)} chars)")\n    at = text.find("com.apple.main-thread")\n    print(text[max(at - 200, 0):at + 6000] if at >= 0 else text[:6000])\nPY\nfi\n'
+
+======================================================================
+FAIL: test_upload_carries_calendar_log (test_ci_calendar_log.CalendarLog.test_upload_carries_calendar_log)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_ci_calendar_log.py", line 24, in test_upload_carries_calendar_log
+    self.assertIn("calendar.log", upload["with"]["path"].split())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'calendar.log' not found in ['UITestResults.xcresult', 'ui-smoke.log', 'watchdog.log', 'system-ui.log', 'host-load.log', 'hang-reports']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.023s
+
+FAILED (failures=2)

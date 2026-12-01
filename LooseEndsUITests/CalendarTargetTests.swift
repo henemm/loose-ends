@@ -203,6 +203,83 @@ final class CalendarTargetTests: XCTestCase {
         add(shot)
     }
 
+    /// #1022, CI run 44076601507: one failed sync hid the "Calendar" row until some later save happened to
+    /// sync again. With `--ui-testing-calendar-fail-once` the first commit that writes an event fails, and
+    /// nothing is saved afterwards: the row has to come back by itself (AC-2), name "Loose Ends" and stand
+    /// once, with one "Loose Ends" calendar in the picker (AC-6). That it comes back at all shows the hook
+    /// fails only once per process (AC-7). The short failure state before the retry is not asked for: on a
+    /// busy simulator that would be a race.
+    @MainActor
+    func testRowRecoversAfterFailedSync() throws {
+        addUIInterruptionMonitor(withDescription: "Calendar access") { alert in
+            for label in ["Allow Full Access", "Vollen Zugriff erlauben"] where alert.buttons[label].exists {
+                alert.buttons[label].tap()
+                return true
+            }
+            return false
+        }
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-calendar", "--ui-testing-calendar-fail-once",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+
+        let capture = app.buttons["captureButton"]
+        XCTAssertTrue(capture.waitForExistence(timeout: 10))
+        capture.tap()
+        let field = app.descendants(matching: .any).matching(identifier: "captureTextField").firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Zahnarzt morgen um 14 Uhr")
+        app.buttons["captureDoneButton"].tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 5))
+
+        let looseEnds = app.descendants(matching: .any).matching(identifier: "viewRow_open").firstMatch
+        for _ in 0..<3 where !looseEnds.waitForExistence(timeout: 2) { app.swipeUp() }
+        XCTAssertTrue(looseEnds.waitForExistence(timeout: 5))
+        looseEnds.tap()
+        let row = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'taskRow_' AND label CONTAINS 'Zahnarzt'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+
+        let word = app.descendants(matching: .any).matching(identifier: "field_calendar").firstMatch
+        scrollUntilVisible(word, named: "field_calendar", in: app, firstWait: 3)
+        XCTAssertTrue(word.waitForExistence(timeout: 5), "Detail should offer Calendar")
+        word.tap()
+        let duration = app.descendants(matching: .any).matching(identifier: "calendarAskDuration").firstMatch
+        if duration.waitForExistence(timeout: 5) {
+            chooseHour(from: duration, in: app)
+            app.buttons["calendarAskConfirm"].tap()
+        }
+        allowCalendarAccessIfAsked()
+
+        // The switch-on save starts the sync that fails (0.5 s debounce); the retries come after 2 s and
+        // 10 s. Nothing in this test saves again, so only a retry can bring the row back.
+        Thread.sleep(forTimeInterval: 15)
+        let targets = app.descendants(matching: .any).matching(identifier: "calendarTargetRow")
+        let target = targets.firstMatch
+        let failed = XCTAttachment(screenshot: app.screenshot())
+        failed.name = "detail-after-failed-sync"
+        failed.lifetime = .keepAlways
+        add(failed)
+        scrollUntilVisible(target, named: "calendarTargetRow", in: app, firstWait: 10)
+        XCTAssertTrue(target.waitForExistence(timeout: 5), "The calendar row should come back after a failed sync")
+        let named = waitForName("Loose Ends", in: target)
+        XCTAssertTrue(named.met, "Recovered row named \(named.last)")
+        XCTAssertEqual(targets.count, 1, "Exactly one calendar row")
+        let recovered = XCTAttachment(screenshot: app.screenshot())
+        recovered.name = "detail-recovered-calendar"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+
+        // No second "Loose Ends" calendar from the retry (AC-6).
+        target.tap()
+        let own = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'calendarPick_' AND identifier ENDSWITH 'Loose Ends'"))
+        XCTAssertTrue(own.firstMatch.waitForExistence(timeout: 5), "The picker should list Loose Ends")
+        XCTAssertEqual(own.count, 1, "Exactly one Loose Ends calendar")
+    }
+
     /// Captures `text`, opens it from "Loose ends", switches on "Show in calendar" and returns the target row.
     @MainActor
     private func switchOnNewTask(_ text: String, titled title: String, in app: XCUIApplication) -> XCUIElement {
