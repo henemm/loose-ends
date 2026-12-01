@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Entwurf A: drei weitere am Ende</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6E73}a:hover{color:#0a4f53}
+.ln{animation: slidein .35s ease-out}
+@keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="width: 880px; height: 1040px; box-sizing: border-box; padding: 32px; background: #ECEBE5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5F58">Entwurf A · Empfehlung</div>
+<div style="font-size: 13px; color: #5E5F58">Tippe auf „3 weitere“</div>
+</div>
+<div style="display: flex; gap: 24px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="width: 396px; height: 900px; box-sizing: border-box; border-radius: 36px; padding: 28px 20px 28px 0; background: {{t.paper}}; color: {{t.ink}}; border: 1px solid {{t.edge}}; overflow: hidden">
+<div style="font-size: 12px; color: {{t.quiet}}; padding-left: 20px; margin-bottom: 8px">{{t.label}}</div>
+<div style="display: flex; gap: 12px; align-items: baseline">
+<div style="width: 78px; text-align: right; font-size: 14px; color: {{t.quiet}}">Jetzt <span style="color: {{t.ink}}">1</span></div>
+<div style="font-family: Newsreader, Georgia, serif; font-size: 25px">Fahrradkette reinigen</div>
+</div>
+<div style="margin: 26px 0 18px 90px; height: 1px; background: {{t.rule}}"></div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 78px; text-align: right; font-size: 14px; color: {{t.quiet}}; padding-top: 9px">Inhalt</div>
+<div style="flex: 1; display: flex; flex-direction: column">
+<sc-for list="{{t.lines}}" as="l" hint-placeholder-count="9">
+<div class="{{l.cls}}" style="margin-top: {{l.gap}}">
+<div style="display: flex; align-items: baseline; gap: 6px; padding: 7px 0">
+<span style="font-family: Newsreader, Georgia, serif; font-size: 25px; white-space: nowrap">{{l.name}}</span>
+<span style="flex: 1; border-bottom: 1.5px dotted {{t.leader}}; transform: translateY(-5px)"></span>
+<span style="font-size: 15px; color: {{t.quiet}}; min-width: 22px; text-align: right">{{l.count}}</span>
+</div>
+<sc-if value="{{l.hasWords}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 0 6px 22px; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 20px; color: {{t.accent}}">Computer <span style="font-size: 13px; font-family: Inter; font-style: normal; color: {{t.quiet}}">8</span>, Telefon <span style="font-size: 13px; font-family: Inter; font-style: normal; color: {{t.quiet}}">3</span>, Haus <span style="font-size: 13px; font-family: Inter; font-style: normal; color: {{t.quiet}}">6</span>, Garten <span style="font-size: 13px; font-family: Inter; font-style: normal; color: {{t.quiet}}">5</span></div>
+</sc-if>
+</div>
+</sc-for>
+<button type="button" onClick="{{toggle}}" aria-label="{{moreLabel}}" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-top: 14px; padding: 11px 0; font-size: 15px; color: {{t.quiet}}">
+<span>{{moreText}}</span>
+<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="transform: rotate({{chevron}}deg); transition: transform .3s"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A3B38; max-width: 800px">Ausgeblendet hier: Alt, Wiederkehrend, Geparkt. Am Ende steht grau „3 weitere“, dieselbe Zeile wie unter „Jetzt“. Ein Tipp lässt die drei an ihrem Platz hineingleiten, die Zeile wird zu „Weniger zeigen“. Auf Mac und iPad gilt dieselbe Seitenleiste; eine gerade geöffnete Ansicht bleibt dort immer sichtbar.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false }; }
+  renderVals() {
+    const open = this.state.open;
+    const all = [
+      { name: 'Als nächstes', count: '', g: 0 },
+      { name: 'Fällig', count: '1', g: 0 },
+      { name: 'Schnell', count: '14', g: 0 },
+      { name: 'Alt', count: '3', g: 0, hidden: true },
+      { name: 'Wiederkehrend', count: '17', g: 0, hidden: true },
+      { name: 'Geparkt', count: '1', g: 0, hidden: true },
+      { name: 'Etiketten', count: '6', g: 1, words: true },
+      { name: 'Lose Enden', count: '25', g: 2 },
+      { name: 'Erledigt', count: '170', g: 2 }
+    ];
+    const shown = all.filter(l => open || !l.hidden);
+    const lines = shown.map((l, i) => ({
+      name: l.name, count: l.count, hasWords: !!l.words,
+      cls: l.hidden ? 'ln' : '',
+      gap: i > 0 && shown[i - 1].g !== l.g ? '18px' : '0px'
+    }));
+    const mk = (label, paper, ink, quiet, accent, leader, rule, edge) => ({ label, paper, ink, quiet, accent, leader, rule, edge, lines });
+    return {
+      themes: [
+        mk('Hell', '#F4F3EE', '#1C1C1E', '#6B6C64', '#0F6E73', '#B9B8B0', '#CFCEC7', '#D6D5CF'),
+        mk('Dunkel', '#171816', '#F2F2EE', '#9A9B94', '#5FC4C9', '#4A4B47', '#3A3B38', '#2A2B28')
+      ],
+      moreText: open ? 'Weniger zeigen' : '3 weitere',
+      moreLabel: open ? 'Weniger zeigen' : '3 weitere Einträge zeigen',
+      chevron: open ? 180 : 0,
+      toggle: () => this.setState({ open: !open })
+    };
+  }
+}
+</script>
+</body>
+</html>
