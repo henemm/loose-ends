@@ -1,0 +1,192 @@
+=== sim-unit IndexSettingsTests ===
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/IndexSettingsTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-01 21:22:01.028.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-01 21:22:01.028.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-01 21:22:01.028.
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+[1mTest run started.[0m
+Suite "Index settings (#1015)" started
+    [32m✔[0m "Nothing stored: every entry visible, none hidden (AC-1)" (0.001 seconds)
+    [32m✔[0m "Old, Repeating and Parked hidden: those three go, the others keep their order" (0.001 seconds)
+    [32m✔[0m "An unknown name in the stored list is ignored (AC-3)" (0.001 seconds)
+    [32m✔[0m "Eleven entries, in the contents' order, none for Start (AC-2)" (0.001 seconds)
+    [32m✔[0m "The open view stays visible though hidden and is not counted (AC-10)" (0.001 seconds)
+    [32m✔[0m "Hiding and showing again round-trips through the stored form" (0.001 seconds)
+Suite "Index settings (#1015)" passed after 0.001 seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-curried-inventing-pancake/Logs/Test/Test-LooseEnds-2026.12.01_21-21-57-+0100.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m Unit-Tests bestanden.
+[sim] Messstrecken: 2 von 6 übersprungen (nicht gemessen, nicht bestanden):
+[sim]   SelfConsistencyReportTests – fehlt: selfconsistency-run.json
+[sim]   TextFormModelReportTests – fehlt: textform-run.json
+[sim] Latenzschutz (#274):
+[sim]   The first word arrives within 3 s of speech start – NICHT gemessen: nicht im Log
+[sim]   The final text keeps the key words – NICHT gemessen: nicht im Log
+exit=0
+=== sim-unit ContentsIndexChoiceTests ===
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/ContentsIndexChoiceTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-01 21:22:06.721.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-01 21:22:06.721.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-01 21:22:06.721.
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+[1mTest run started.[0m
+Suite "Contents index choice (#1015)" started
+    [32m✔[0m "Nothing hidden: the groups stand as given and nothing is counted (AC-1)" (0.001 seconds)
+    [32m✔[0m "A hidden rare view without a task is missing as today and not counted (AC-5)" (0.001 seconds)
+    [32m✔[0m "Both lines of the third group hidden: the group goes (AC-11)" (0.001 seconds)
+    [32m✔[0m "Tags off and hidden: not there, not counted (AC-6)" (0.001 seconds)
+    [32m✔[0m "A hidden Tags line takes its words along and brings them back expanded (AC-7)" (0.001 seconds)
+    [32m✔[0m "Expanded: the hidden lines stand at their place in their group (AC-8)" (0.001 seconds)
+    [32m✔[0m "The open view stays at its place and is not counted (AC-10)" (0.001 seconds)
+    [32m✔[0m "Start is never hidden, and the visible lines keep their numbers (AC-2, AC-13)" (0.001 seconds)
+Suite "Contents index choice (#1015)" passed after 0.002 seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-curried-inventing-pancake/Logs/Test/Test-LooseEnds-2026.12.01_21-22-03-+0100.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m Unit-Tests bestanden.
+[sim] Messstrecken: 2 von 6 übersprungen (nicht gemessen, nicht bestanden):
+[sim]   SelfConsistencyReportTests – fehlt: selfconsistency-run.json
+[sim]   TextFormModelReportTests – fehlt: textform-run.json
+[sim] Latenzschutz (#274):
+[sim]   The first word arrives within 3 s of speech start – NICHT gemessen: nicht im Log
+[sim]   The final text keeps the key words – NICHT gemessen: nicht im Log
+exit=0
+=== sim-unit FieldSettingsStoreTests ===
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/FieldSettingsStoreTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-01 21:22:12.579.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-01 21:22:12.579.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-01 21:22:12.579.
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+[1mTest run started.[0m
+Suite "Field settings store (#538)" started
+    [32m✔[0m "Nothing stored is the standard; a switch writes the defaults and iCloud" (0.002 seconds)
+    [32m✔[0m "Another device's choice is taken over; the same choice again changes nothing" (0.001 seconds)
+    [32m✔[0m "Dafür (#647): trimmed, written to the defaults and iCloud, taken over from another device, read back" (0.001 seconds)
+    [32m✔[0m "Beads per string (#824): five unless set, kept within 3 to 20, written to the defaults and iCloud, taken over, read back" (0.003 seconds)
+    [32m✔[0m "A new string (#825): nothing until confirmed, the moment is written to the defaults and iCloud, the later one wins across devices" (0.002 seconds)
+    [32m✔[0m "Contents choice (#1015): nothing hidden unless set, written to the defaults and iCloud, read back, taken over (AC-3)" (0.002 seconds)
+    [32m✔[0m "The UI tests set the contents choice by argument (AC-15)" (0.001 seconds)
+    [32m✔[0m "Only the UI test process runs with every switch on; the unit tests see the standard" (0.001 seconds)
+    [32m✔[0m "Outside the UI tests the app's store reads the defaults handed in (#638)" (0.001 seconds)
+Suite "Field settings store (#538)" passed after 0.017 seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-curried-inventing-pancake/Logs/Test/Test-LooseEnds-2026.12.01_21-22-08-+0100.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m Unit-Tests bestanden.
+[sim] Messstrecken: 2 von 6 übersprungen (nicht gemessen, nicht bestanden):
+[sim]   SelfConsistencyReportTests – fehlt: selfconsistency-run.json
+[sim]   TextFormModelReportTests – fehlt: textform-run.json
+[sim] Latenzschutz (#274):
+[sim]   The first word arrives within 3 s of speech start – NICHT gemessen: nicht im Log
+[sim]   The final text keeps the key words – NICHT gemessen: nicht im Log
+exit=0
+=== test FieldsSmokeTests ===
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test: FieldsSmokeTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-01 21:22:17.471.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-12-01 21:22:17.471.
+Test Suite 'FieldsSmokeTests' started at 2026-12-01 21:22:17.471.
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.FieldsSmokeTests testCalendarWaitsForADate] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     6.18s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     7.21s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testCalendarWaitsForADate ([31m40.608[0m seconds)
+    [32m✔[0m testContentsFoldsAgainAfterOpeningAList ([31m17.385[0m seconds)
+    [32m✔[0m testContentsSwitchesInFieldSettings ([31m44.991[0m seconds)
+    [32m✔[0m testDueWordFollowsMidnight ([33m0.045[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.FieldsSmokeTests testFieldsSettingSwitchesWordAndStartPageGroup] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =    26.16s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =    27.17s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testFieldsSettingSwitchesWordAndStartPageGroup ([31m40.615[0m seconds)
+    [32m✔[0m testFourteenSecondReadWithinTheBudgetCompletes ([33m0.040[0m seconds)
+    [32m✔[0m testHiddenContentsEntriesStandUnderMore ([31m20.716[0m seconds)
+    [32m✔[0m testLineWaitOutlastsOneSlowQuery ([33m0.036[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.FieldsSmokeTests testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     6.75s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     7.78s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testLowAndMediumShowNoSignInTheRowButTheLadderInTheDetail ([31m47.265[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.FieldsSmokeTests testNewTaskShowsOnlyTheStandardWordsAndNoEmptySection] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     5.86s     Wait for com.henning.looseends to idle
+[32m    t =     6.54s Waiting 5.0s for "captureTextField" Any to exist[0m
+    [32m✔[0m testNewTaskShowsOnlyTheStandardWordsAndNoEmptySection ([31m32.010[0m seconds)
+    [32m✔[0m testReadAfterTheDeadlineCounts ([33m0.054[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.FieldsSmokeTests testSignsStandInTheRowAndBehindTheValuesInTheDetail] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     6.08s     Wait for com.henning.looseends to idle
+[32m    t =     6.76s Waiting 5.0s for "captureTextField" Any to exist[0m
+    [32m✔[0m testSignsStandInTheRowAndBehindTheValuesInTheDetail ([31m39.035[0m seconds)
+    [32m✔[0m testStuckLineFailsAfterOneFinalRead ([33m0.048[0m seconds)
+Executed 13 tests, with 0 failures (0 unexpected) in 282.848 (282.856) seconds
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-12-01 21:27:00.328.
+Executed 13 tests, with 0 failures (0 unexpected) in 282.848 (282.857) seconds
+Executed 13 tests, with 0 failures (0 unexpected) in 282.848 (282.857) seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-curried-inventing-pancake/Logs/Test/Test-LooseEnds-2026.12.01_21-22-14-+0100.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m UI-Test bestanden.
+exit=0

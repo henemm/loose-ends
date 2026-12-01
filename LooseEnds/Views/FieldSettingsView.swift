@@ -31,6 +31,7 @@ struct FieldSettingsView: View {
                     }
                 }
             }
+            contentsSection
         }
         .formStyle(.grouped)
         .navigationTitle("Fields")
@@ -56,6 +57,42 @@ struct FieldSettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+            }
+        }
+    }
+
+    /// "Contents" (#1015, draft A): one switch per entry in the contents' order, on = shown; off puts it
+    /// under "N more". Tags and Projects are locked while their field is off: then they are not there at all.
+    private var contentsSection: some View {
+        Section {
+            ForEach(IndexEntry.allCases, id: \.self) { entry in
+                indexRow(entry)
+            }
+        } header: {
+            Text("Contents")
+        } footer: {
+            Text("Switched-off entries stand under “more” at the end of the contents, a tap brings them out. Tags and projects exist only while their field is on. Applies on all your devices.")
+        }
+    }
+
+    private func indexRow(_ entry: IndexEntry) -> some View {
+        let field: DetailField? = switch entry {
+        case .tags: .contexts
+        case .projects: .project
+        default: nil
+        }
+        let locked = field.map { !settings.isOn($0) } ?? false
+        return VStack(alignment: .leading, spacing: 2) {
+            Toggle(String(localized: entry.titleKey), isOn: Binding(
+                get: { !(store?.index ?? .standard).isHidden(entry) },
+                set: { store?.setIndex(entry, visible: $0) }
+            ))
+            .disabled(locked)
+            .accessibilityIdentifier("indexSwitch_\(entry.rawValue)")
+            if locked {
+                Text("Field “\(field == .contexts ? String(localized: "Tag") : String(localized: "Project"))” is off")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
         }
     }

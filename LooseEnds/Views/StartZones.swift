@@ -242,8 +242,12 @@ struct ContentsIndex: View {
     /// The iPhone's page (#677): "Contents" as a margin word, the lines at the titles' edge. The Mac
     /// sidebar keeps its caption and its full width.
     var inMargin = false
+    /// Which entries stand under "N more" (#1015); nothing hidden in the standard.
+    var settings: IndexSettings = .standard
     let select: (ViewSelection) -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// "N more" unfolded; local and not kept, so a new launch or page starts folded (#1015).
+    @State private var expanded = false
 
     var body: some View {
         let metrics = StartMetrics(typeSize)
@@ -283,8 +287,9 @@ struct ContentsIndex: View {
     }
 
     private func lines(_ metrics: StartMetrics) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(groups.enumerated()), id: \.offset) { index, group in
+        let arranged = Self.arrange(groups, settings: settings, keep: selected, expanded: expanded)
+        return VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(arranged.groups.enumerated()), id: \.offset) { index, group in
                 if index > 0 {
                     // The draft keeps the groups apart by 10 pt of space, not by a card or a line.
                     Spacer().frame(height: metrics(10))
@@ -296,7 +301,56 @@ struct ContentsIndex: View {
                     }
                 }
             }
+            if arranged.hiddenCount > 0 {
+                moreButton(hidden: arranged.hiddenCount, metrics: metrics)
+            }
         }
+        // Not kept (#1015 AC-9): a change of page folds it again, and so does nothing left to hide.
+        .onChange(of: selected) { expanded = false }
+        .onChange(of: arranged.hiddenCount) { _, count in if count == 0 { expanded = false } }
+    }
+
+    /// The contents as shown (#1015): folded, the switched-off lines go (a Tags line with its words) and so
+    /// does a group left empty; unfolded, every line stands at its place. Start and the open view (`keep`)
+    /// always stand. The count is the hidden lines that exist, folded or not; a line that is not given
+    /// (a rare view without a task, a field that is off) is not counted.
+    static func arrange(
+        _ groups: [[IndexLine]], settings: IndexSettings, keep: ViewSelection?, expanded: Bool
+    ) -> (groups: [[IndexLine]], hiddenCount: Int) {
+        let kept = keep.flatMap(IndexEntry.init(selection:))
+        let isHidden = { (line: IndexLine) -> Bool in
+            guard let entry = line.target.flatMap(IndexEntry.init(selection:)) else { return false }
+            return !settings.split([entry], keep: kept).hidden.isEmpty
+        }
+        let count = groups.joined().filter(isHidden).count
+        guard !expanded else { return (groups, count) }
+        return (groups.map { $0.filter { !isHidden($0) } }.filter { !$0.isEmpty }, count)
+    }
+
+    /// "N more" under the contents, as under "Now" (`NowBlock.moreButton`): grey, it only folds.
+    private func moreButton(hidden: Int, metrics: StartMetrics) -> some View {
+        Button {
+            withAnimation(.snappy) { expanded.toggle() }
+        } label: {
+            HStack(spacing: 6) {
+                if expanded {
+                    Text("Show less")
+                } else {
+                    Text("\(hidden) more")
+                }
+                Image(systemName: expanded ? "chevron.up" : "chevron.down")
+                    .imageScale(.small)
+                    .accessibilityHidden(true)
+                Spacer()
+            }
+            .font(metrics.rowMeta)
+            .foregroundStyle(.secondary)
+            .padding(.top, metrics(10))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(expanded ? Text("Hides them again") : Text("Shows the hidden contents entries"))
+        .accessibilityIdentifier("indexMore")
     }
 
     /// Whether a line is marked as the open one: the Start line while nothing is chosen (#583), a

@@ -203,6 +203,33 @@ final class FieldsSmokeTests: XCTestCase {
         XCTAssertFalse(element("viewRow_old", in: app).exists)
     }
 
+    /// #1015 AC-9: the folding is not kept across a change of page either: unfolded, open a list and
+    /// come back, the contents stands folded again.
+    @MainActor
+    func testContentsFoldsAgainAfterOpeningAList() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-old-series",
+                               "--ui-testing-index-hidden", "old,repeating,done"] + LaunchLanguage.arguments
+        app.launch()
+        XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 10))
+        let more = element("indexMore", in: app)
+        for _ in 0..<4 where !(more.exists && more.isHittable) { app.swipeUp() }
+        XCTAssertTrue(more.waitForExistence(timeout: 5), "Hidden entries put the more line under the contents")
+        more.tap()
+        XCTAssertTrue(element("viewRow_old", in: app).waitForExistence(timeout: 5), "Old comes out")
+
+        let next = element("viewRow_next", in: app)
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        next.tap()
+        backToStart(in: app)
+
+        for _ in 0..<4 where !(more.exists && more.isHittable) { app.swipeUp() }
+        XCTAssertTrue(more.waitForExistence(timeout: 5))
+        XCTAssertTrue(more.label.contains("3"), "After a change of page the contents is folded again: \(more.label)")
+        XCTAssertFalse(element("viewRow_old", in: app).exists, "Old is hidden again")
+        shot(app, "1015-3-folded-after-page")
+    }
+
     /// #1015 AC-1, AC-2, AC-4, AC-6: without a choice nothing is hidden and no more line stands; Settings › Fields
     /// holds eleven contents switches, Projects locked while its field is off; switching Completed off puts
     /// it under "1 more".

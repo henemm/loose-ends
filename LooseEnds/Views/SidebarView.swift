@@ -37,6 +37,8 @@ struct SidebarView: View {
     @Environment(\.enrichment) private var enrichment: EnrichmentCoordinator?
     private var offersTags: Bool { (fieldSettings?.settings ?? .standard).isOn(.contexts) }
     private var offersProjects: Bool { (fieldSettings?.settings ?? .standard).isOn(.project) }
+    /// The contents entries under "N more" (#1015), the same choice on the iPhone and in the sidebar.
+    private var indexSettings: IndexSettings { fieldSettings?.index ?? .standard }
 
     /// iPhone (and an iPad in Split View or Slide Over): the sidebar is the start page. Read from the
     /// window, which `ContentView` hands in: the split view's sidebar column itself always reports compact
@@ -112,7 +114,7 @@ struct SidebarView: View {
                     NowBlock(tasks: tasks) { previewRow($0) } knaeuelRow: { task, head in knaeuelRow(task, head) }
                     // Same section: a second one put the list's section gap above "Contents" (#463).
                     // iPad: the sidebar marks the open list (#334); iPhone: after Back selection is nil.
-                    ContentsIndex(groups: indexGroups, selected: selection, inMargin: true) { selection = $0 }
+                    ContentsIndex(groups: indexGroups, selected: selection, inMargin: true, settings: indexSettings) { selection = $0 }
                     // The beads close the page, quiet and without a caption (#677).
                     let stringLength = fieldSettings?.stringLength ?? ViewRules.stringLength
                     WeekStringRows(string: ViewRules.currentString(in: tasks, length: stringLength, since: fieldSettings?.stringSince),
@@ -122,7 +124,7 @@ struct SidebarView: View {
                 // Mac and the wide iPad (#476, #828): the sidebar is the index alone, the start page stands
                 // in the detail column beside it.
                 Section {
-                    ContentsIndex(groups: indexGroups, selected: selection) { selection = $0 }
+                    ContentsIndex(groups: indexGroups, selected: selection, settings: indexSettings) { selection = $0 }
                 }
             }
         }

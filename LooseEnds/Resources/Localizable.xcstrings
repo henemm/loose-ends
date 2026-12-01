@@ -497,6 +497,10 @@
     "Delete account …" : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Konto löschen …" } } } },
     "Delete account?" : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Konto löschen?" } } } },
     "Claude will no longer see your tasks. Your tasks in the app stay as they are." : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Claude sieht deine Aufgaben dann nicht mehr. Deine Aufgaben in der App bleiben, wie sie sind." } } } },
-    "Delete account" : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Konto löschen" } } } }
+    "Delete account" : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Konto löschen" } } } },
+    "Field “%@” is off" : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Feld „%@“ ist aus" } } } },
+    "Switched-off entries stand under “more” at the end of the contents, a tap brings them out. Tags and projects exist only while their field is on. Applies on all your devices." : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Ausgeschaltetes steht unter „weitere“ am Ende des Inhalts, ein Tipp holt es hervor. Etiketten und Projekte gibt es nur, solange ihr Feld an ist. Gilt auf allen deinen Geräten." } } } },
+    "Shows the hidden contents entries" : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Zeigt die ausgeblendeten Einträge" } } } },
+    "Hides them again" : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Blendet sie wieder aus" } } } }
   }
 }
