@@ -1,7 +1,8 @@
 """Legt die Store-Bilder einer Sprache in Apples Asset-Bibliothek der App (#842, 4c-1) und platziert sie auf der
 Seite der Sprache in der bearbeitbaren iOS-Version (4c-2), mit `mac` die Mac-Bilder auf die der Mac-Version (5b).
-Reicht nie ein, löscht nie ein Bibliotheksbild; `platzieren … ersetzen` löscht nur fremde Platzierungen der bearbeiteten
-Lokalisierung der bearbeitbaren Version (#996).
+Reicht nie ein, löscht nie ein Bibliotheksbild, außer einer Reservierung in AWAITING_UPLOAD ohne Platzierung (Rest
+eines abgebrochenen Laufs, #810: gelöscht und neu angelegt); `platzieren … ersetzen` löscht nur fremde Platzierungen der
+bearbeiteten Lokalisierung der bearbeitbaren Version (#996).
 
 Aufruf: asc_store_images.py lesen|hochladen de|en [ios|mac], asc_store_images.py platzieren de|en [ios|mac] [ersetzen]
 Umgebung wie asc_wait_build.py. Quelle ist docs/store/screenshots/<sprache>/manifest.json; jedes Bild heißt
@@ -10,11 +11,12 @@ Umgebung wie asc_wait_build.py. Quelle ist docs/store/screenshots/<sprache>/mani
 Version der Plattform, deren Lokalisierung der Sprache, Datei und Pixelmaß laut Manifest, Gruppe und maxCount in den
 Referenzdaten.
 `lesen` ruft nur GET; `hochladen` legt fehlende Bilder an (POST, Bytes, `uploaded: true`) und wartet auf
-PREPARE_FOR_SUBMISSION. Der iOS-Lauf nennt den Mac mit ::warning::. `platzieren` prüft erst nur mit GET (Bilder
-PREPARE_FOR_SUBMISSION oder APPROVED, Bestand nur aus Plan-Bildern oder mit `ersetzen` fremd, jedes Plan-Bild höchstens
-einmal, maxCount), legt fehlende Platzierungen an, wartet, löscht mit `ersetzen` die fremden, ordnet nur bei Abweichung
-und prüft gegen. Die andere Sprache und die veröffentlichte Version werden nur gelesen und müssen gleich bleiben.
-Schlüssel und Token werden nie ausgegeben.
+PREPARE_FOR_SUBMISSION; vorhandene Plan-Bilder behandelt es wie das Kopfbild-Skript (`reconcile_existing`, #810). Der
+iOS-Lauf nennt den Mac mit ::warning::. `platzieren` prüft erst nur mit GET (Bilder PREPARE_FOR_SUBMISSION oder
+APPROVED, Bestand nur aus Plan-Bildern oder mit `ersetzen` fremd, jedes Plan-Bild höchstens einmal, maxCount), legt
+fehlende Platzierungen an, wartet, löscht mit `ersetzen` die fremden, ordnet nur bei Abweichung und prüft gegen. Die
+andere Sprache und die veröffentlichte Version werden nur gelesen und müssen gleich bleiben. Schlüssel und Token werden
+nie ausgegeben.
 """
 import hashlib
 import json
@@ -24,7 +26,8 @@ import sys
 import time
 from pathlib import Path
 
-from asc_header_upload import IMAGES, POLLS, REFDATA, Client, put_bytes, wait_ready
+from asc_header_upload import (IMAGES, POLLS, REFDATA, Client, existing_images, put_bytes, reconcile_existing,
+                               wait_ready)
 from asc_locales import ASC_LOCALES
 from asc_version_texts import app_versions, attributes, editable_version, localizations
 from asc_wait_build import Fatal, find_app_id, read_config
@@ -135,12 +138,12 @@ def upload(client, app_id, sprache, versions, lookup, sleep=time.sleep, root=SCR
     entries, category, _, _ = preflight(client, sprache, versions, lookup, root, plattform)
     warn_mac(versions, plattform)
     library_id = client.get(f"/v1/apps/{app_id}/assetLibrary")["id"]
-    existing = {i.get("referenceName") for i in client.get(f"/v1/appAssetLibraries/{library_id}/images")["items"]}
+    existing = existing_images(client, library_id, {entry["reference"] for entry in entries})
     relationship = {"assetLibrary": {"data": {"type": "appAssetLibraries", "id": library_id}}}
     for entry in entries:
         name = entry["reference"]
-        if name in existing:
-            print(f"bild {name} schon vorhanden, übersprungen", flush=True)
+        action = reconcile_existing(client, name, existing.get(name), sleep)
+        if action == "vorhanden":
             continue
         data = Path(entry["path"]).read_bytes()
         created = client.post(IMAGES, {"fileName": Path(entry["path"]).name, "fileSize": len(data),
@@ -151,7 +154,8 @@ def upload(client, app_id, sprache, versions, lookup, sleep=time.sleep, root=SCR
             wait_ready(client, created["id"], sleep)
         except Fatal as error:
             raise Fatal(f"{name}: {error}") from error
-        print(f"bild {name} hochgeladen", flush=True)
+        print(f"bild {name} war AWAITING_UPLOAD, Reservierung gelöscht, neu angelegt" if action == "ersetzt"
+              else f"bild {name} hochgeladen", flush=True)
     return check_ready(client, library_id, [entry["reference"] for entry in entries])
 
 

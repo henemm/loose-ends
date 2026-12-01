@@ -1,11 +1,16 @@
-"""Legt die Kopfbilder in Apples Asset-Bibliothek der App (#772, Teil B). Platziert nie, reicht nie ein, löscht nie
-(`Client.delete` nutzt nur asc_store_images.py für Platzierungen, #996).
+"""Legt die Kopfbilder in Apples Asset-Bibliothek der App (#772, Teil B). Platziert nie, reicht nie ein, löscht nie,
+mit einer Ausnahme (#810): eine Reservierung in AWAITING_UPLOAD ohne Platzierung (Rest eines abgebrochenen Laufs, laut
+Apple ohne Bytes) wird gelöscht und neu angelegt. `reconcile_existing` nutzt auch asc_store_images.py, das mit
+`Client.delete` zudem Platzierungen löscht (#996).
 
 Aufruf: asc_header_upload.py lesen|hochladen
 Umgebung wie asc_wait_build.py. `lesen` holt nur Referenzdaten und Bibliothek (GET). `hochladen` nimmt die Bilder aus
 docs/store/header/manifest.json, sucht je Bild eine Kopf-Spec, in deren Maßspannen es liegt (passt keines, Abbruch vor
 jedem Schreiben; übrige als ::warning::), legt fehlende an (POST, Bytes, `uploaded: true`) und wartet auf
-PREPARE_FOR_SUBMISSION. Form nach App Store Connect API 4.5.0. Schlüssel und Token werden nie ausgegeben.
+PREPARE_FOR_SUBMISSION. Vorhandene Bilder gleichen Namens prüft es vor jedem Schreiben (`existing_images`):
+PREPARE_FOR_SUBMISSION oder APPROVED übersprungen, UPLOAD_COMPLETE abgewartet, AWAITING_UPLOAD ohne Platzierung gelöscht
+und neu angelegt; doppelte Namen, AWAITING_UPLOAD mit Platzierung, FAILED, ARCHIVED oder unbekannt brechen ab.
+Form nach App Store Connect API 4.5.0. Schlüssel und Token werden nie ausgegeben.
 """
 import json
 import sys
@@ -19,6 +24,8 @@ from asc_wait_build import Fatal, find_app_id, make_token, read_config
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = ROOT / "docs/store/header"
 READY = "PREPARE_FOR_SUBMISSION"
+READY_STATES = (READY, "APPROVED")
+WAITING = "AWAITING_UPLOAD"
 POLLS = 40
 REFDATA = "/v1/appAssetLibraryRefData/1"
 IMAGES = "/v1/appAssetLibraryImages"
@@ -39,10 +46,15 @@ def fits(spec, item):
             and d.get("minHeight", 0) <= item["height"] <= d.get("maxHeight", -1))
 
 
+def header_categories(refdata):
+    """Die Kategorien, die der Platzierungstyp PRODUCT_PAGE_HEADER_ASSET akzeptiert (leer, wenn keine genannt ist)."""
+    return [c for t in refdata.get("placementTypes") or [] if t.get("placementTypeId") == HEADER_TYPE
+            for c in t.get("acceptsAssetCategories") or []]
+
+
 def match_specs(refdata, files):
     """Kategorie je Datei, deren Maß in den Spannen einer Kopf-Spec liegt; dazu die Dateien ohne passende Spec."""
-    accepted = [c for t in refdata.get("placementTypes") or [] if t.get("placementTypeId") == HEADER_TYPE
-                for c in t.get("acceptsAssetCategories") or []]
+    accepted = header_categories(refdata)
     specs = refdata.get("imageSpecs") or []
     found, unmatched = {}, []
     for item in files:
@@ -76,9 +88,51 @@ def put_bytes(client, created, data):
             client.put(operation["url"], chunk)
 
 
+def existing_images(client, library_id, names):
+    """Vorprüfung vor jedem Schreiben, nur GET (#810): {Name: Bild} der vorhandenen Bilder mit einem Namen aus `names`.
+    Fatal mit dem Bildnamen vorn bei doppeltem Namen, unbekanntem Zustand oder AWAITING_UPLOAD mit Platzierung."""
+    found = {}
+    for image in client.get(f"/v1/appAssetLibraries/{library_id}/images")["items"]:
+        if image.get("referenceName") in names:
+            found.setdefault(image["referenceName"], []).append(image)
+    for name, images in found.items():
+        states = ", ".join(str(image.get("state")) for image in images)
+        if len(images) > 1:
+            raise Fatal(f"{name}: {len(images)} Bilder gleichen Namens ({states}), nichts geschrieben")
+        if images[0].get("state") not in (*READY_STATES, "UPLOAD_COMPLETE", WAITING):
+            raise Fatal(f"{name}: Bild ist {states}, nichts geschrieben")
+        if images[0].get("state") == WAITING:
+            placements = client.get(f"{IMAGES}/{images[0]['id']}/placements")["items"]
+            if placements:
+                raise Fatal(f"{name}: Bild ist {WAITING} mit {len(placements)} Platzierung(en), nichts geschrieben")
+    return {name: images[0] for name, images in found.items()}
+
+
+def reconcile_existing(client, name, image, sleep):
+    """Ein vorhandenes Bild nach Zustand (#810, nach existing_images): „vorhanden“ (bereit oder abgewartet), „neu“
+    (keins da) oder „ersetzt“ (AWAITING_UPLOAD gelöscht, Aufrufer legt neu an). Fehler tragen den Bildnamen vorn, nie
+    wiederholt."""
+    if image is None:
+        return "neu"
+    if image.get("state") in READY_STATES:
+        print(f"bild {name} schon vorhanden, übersprungen", flush=True)
+        return "vorhanden"
+    try:
+        if image.get("state") == "UPLOAD_COMPLETE":
+            wait_ready(client, image["id"], sleep)
+            print(f"bild {name} war UPLOAD_COMPLETE, jetzt {READY}", flush=True)
+            return "vorhanden"
+        client.delete(f"{IMAGES}/{image['id']}")  # False = schon weg (404), auch gut
+    except Fatal as error:
+        raise Fatal(f"{name}: {error}") from error
+    return "ersetzt"
+
+
 def upload(client, app_id, files, sleep=time.sleep):
     """Nur Asset-Bibliothek: Anlegen, Bytes, `uploaded: true`, warten. Gibt das Ergebnis von check_state zurück."""
     refdata = client.get(REFDATA)
+    if not header_categories(refdata):
+        raise Fatal(f"Platzierungstyp {HEADER_TYPE} nennt keine akzeptierte Kategorie, nichts geschrieben")
     categories, unmatched = match_specs(refdata, files)
     if not categories:
         names = ", ".join(f"{i['reference']} ({i['width']}x{i['height']})" for i in files)
@@ -88,12 +142,12 @@ def upload(client, app_id, files, sleep=time.sleep):
         print(f"::warning::Keine Kopf-Spec für {item['reference']} ({item['width']}x{item['height']}), nicht hochgeladen",
               flush=True)
     library_id = client.get(f"/v1/apps/{app_id}/assetLibrary")["id"]
-    existing = {i.get("referenceName") for i in client.get(f"/v1/appAssetLibraries/{library_id}/images")["items"]}
     relationship = {"assetLibrary": {"data": {"type": "appAssetLibraries", "id": library_id}}}
     fitting = [item for item in files if item["reference"] in categories]
+    existing = existing_images(client, library_id, {item["reference"] for item in fitting})
     for item in fitting:
-        if item["reference"] in existing:
-            print(f"bild {item['reference']} schon vorhanden, übersprungen", flush=True)
+        action = reconcile_existing(client, item["reference"], existing.get(item["reference"]), sleep)
+        if action == "vorhanden":
             continue
         data = Path(item["path"]).read_bytes()
         created = client.post(IMAGES, {"fileName": Path(item["path"]).name, "fileSize": len(data),
@@ -102,18 +156,19 @@ def upload(client, app_id, files, sleep=time.sleep):
         put_bytes(client, created, data)
         client.patch(f"{IMAGES}/{created['id']}", {"uploaded": True})
         wait_ready(client, created["id"], sleep)
-        print(f"bild {item['reference']} hochgeladen", flush=True)
+        print(f"bild {item['reference']} war {WAITING}, Reservierung gelöscht, neu angelegt" if action == "ersetzt"
+              else f"bild {item['reference']} hochgeladen", flush=True)
     return check_state(client, library_id, [item["reference"] for item in fitting])
 
 
 def check_state(client, library_id, names):
-    """„bereit“ nur, wenn jedes Bild da ist, PREPARE_FOR_SUBMISSION trägt und nichts platziert ist; sonst Fatal."""
+    """„bereit“ nur, wenn jedes Bild da ist, PREPARE_FOR_SUBMISSION oder APPROVED trägt und nichts platziert ist."""
     images = {i.get("referenceName"): i for i in client.get(f"/v1/appAssetLibraries/{library_id}/images")["items"]}
     for name in names:
         if name not in images:
             raise Fatal(f"Bild {name} fehlt in der Bibliothek")
-        if images[name].get("state") != READY:
-            raise Fatal(f"Bild {name} ist {images[name].get('state')}, nicht {READY}")
+        if images[name].get("state") not in READY_STATES:
+            raise Fatal(f"Bild {name} ist {images[name].get('state')}, nicht {' oder '.join(READY_STATES)}")
         placements = client.get(f"{IMAGES}/{images[name]['id']}/placements")["items"]
         if placements:
             raise Fatal(f"Bild {name} hat {len(placements)} Platzierung(en); dieses Skript platziert nie")
@@ -207,7 +262,8 @@ class Client:
                     .get("data"))
 
     def delete(self, path):
-        """DELETE (#996): True = gelöscht, False = schon weg (404); jeder andere Fehler wird Fatal."""
+        """DELETE (#996): Platzierungen; Bibliotheksbilder nur in AWAITING_UPLOAD ohne Platzierung (#810). True = gelöscht,
+        False = schon weg (404); jeder andere Fehler (409 bei Platzierung) wird Fatal, nie wiederholt."""
         try:
             self.api("DELETE", path)
         except Fatal as error:
