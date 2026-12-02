@@ -1,0 +1,61 @@
+test_automation_mode_is_enabled_before_the_test (__main__.MacGallery.test_automation_mode_is_enabled_before_the_test) ... ok
+test_claude_md_names_the_mac_gallery (__main__.MacGallery.test_claude_md_names_the_mac_gallery) ... ok
+test_click_test_clicks_the_fields_and_both_pickers (__main__.MacGallery.test_click_test_clicks_the_fields_and_both_pickers)
+#544: the click test reaches Note, subtask, File and Photo; the gallery only photographs ("Add more" gone, #560). ... ok
+test_click_test_runs_in_the_sandbox_of_the_real_app (__main__.MacGallery.test_click_test_runs_in_the_sandbox_of_the_real_app)
+#544: the click test's app carries the App Sandbox of project.yml; without it the open panel opened ... ok
+test_diagnosis_export_and_upload_run_after_a_failure (__main__.MacGallery.test_diagnosis_export_and_upload_run_after_a_failure) ... ok
+test_export_keeps_only_mac_gallery_attachments (__main__.MacGallery.test_export_keeps_only_mac_gallery_attachments) ... ok
+test_gallery_source_is_mac_only (__main__.MacGallery.test_gallery_source_is_mac_only) ... ok
+test_job_limit_keeps_a_quarter_in_reserve (__main__.MacGallery.test_job_limit_keeps_a_quarter_in_reserve) ... ok
+test_job_runs_on_xcode_27_and_never_fails_silently (__main__.MacGallery.test_job_runs_on_xcode_27_and_never_fails_silently) ... ok
+test_runs_only_the_mac_gallery_on_the_mac_with_ad_hoc_signing (__main__.MacGallery.test_runs_only_the_mac_gallery_on_the_mac_with_ad_hoc_signing) ... ok
+test_ui_smoke_neither_runs_nor_exports_the_mac_gallery (__main__.MacGallery.test_ui_smoke_neither_runs_nor_exports_the_mac_gallery) ... ok
+test_fails_without_iphone_17_on_ios_27_0 (__main__.PickSimulator.test_fails_without_iphone_17_on_ios_27_0) ... ok
+test_picks_iphone_17_on_ios_27_0 (__main__.PickSimulator.test_picks_iphone_17_on_ios_27_0) ... ok
+test_accepts_xcode_27_0 (__main__.SelectXcodeAction.test_accepts_xcode_27_0) ... ok
+test_rejects_other_version (__main__.SelectXcodeAction.test_rejects_other_version) ... ok
+test_selects_fixed_xcode_27_app (__main__.SelectXcodeAction.test_selects_fixed_xcode_27_app) ... ok
+test_self_hosted_accepts_released_27 (__main__.SelectXcodeOnTheImac.test_self_hosted_accepts_released_27) ... 
+  test_self_hosted_accepts_released_27 (__main__.SelectXcodeOnTheImac.test_self_hosted_accepts_released_27) (version='Xcode 27.0') ... FAIL
+test_self_hosted_never_looks_at_xcode_beta (__main__.SelectXcodeOnTheImac.test_self_hosted_never_looks_at_xcode_beta) ... ok
+test_self_hosted_never_uses_sudo_or_xcode_select (__main__.SelectXcodeOnTheImac.test_self_hosted_never_uses_sudo_or_xcode_select) ... ok
+test_self_hosted_rejects_other_major (__main__.SelectXcodeOnTheImac.test_self_hosted_rejects_other_major) ... ok
+test_claude_md_describes_the_new_ci (__main__.Sources.test_claude_md_describes_the_new_ci) ... ok
+test_no_compiler_switch_left (__main__.Sources.test_no_compiler_switch_left) ... ok
+test_no_server_recognition_dialog_left_to_decline (__main__.SpeechStressOnXcode27.test_no_server_recognition_dialog_left_to_decline) ... ok
+test_stress_runs_skip_the_600_second_diagnostics (__main__.SpeechStressOnXcode27.test_stress_runs_skip_the_600_second_diagnostics) ... ok
+test_cleanup_stays_in_the_workspace (__main__.TestFlightOnTheImac.test_cleanup_stays_in_the_workspace) ... ok
+test_disk_guard_and_cleanup_only_on_self_hosted (__main__.TestFlightOnTheImac.test_disk_guard_and_cleanup_only_on_self_hosted) ... ok
+test_disk_guard_stops_below_10_gib (__main__.TestFlightOnTheImac.test_disk_guard_stops_below_10_gib) ... ok
+test_label_only_in_testflight (__main__.TestFlightOnTheImac.test_label_only_in_testflight) ... ok
+test_runner_input_offers_imac_and_github (__main__.TestFlightOnTheImac.test_runner_input_offers_imac_and_github) ... ok
+test_testflight_jobs_default_to_the_imac (__main__.TestFlightOnTheImac.test_testflight_jobs_default_to_the_imac) ... ok
+test_check_names_unchanged (__main__.Workflows.test_check_names_unchanged) ... ok
+test_every_job_runs_on_xcode_27_with_the_action (__main__.Workflows.test_every_job_runs_on_xcode_27_with_the_action) ... ok
+test_no_lowering_anywhere_in_github (__main__.Workflows.test_no_lowering_anywhere_in_github) ... ok
+test_sed_pattern_catches_every_writing_spelling (__main__.Workflows.test_sed_pattern_catches_every_writing_spelling) ... ok
+test_sed_pattern_ignores_reading_sed (__main__.Workflows.test_sed_pattern_ignores_reading_sed) ... ok
+test_ui_smoke_has_a_diagnosis_step_that_never_fails (__main__.Workflows.test_ui_smoke_has_a_diagnosis_step_that_never_fails) ... ok
+test_ui_smoke_lets_the_simulator_settle_and_runs_without_parallel_clones (__main__.Workflows.test_ui_smoke_lets_the_simulator_settle_and_runs_without_parallel_clones) ... ok
+test_unit_job_prints_measurement_reports_into_its_own_log (__main__.Workflows.test_unit_job_prints_measurement_reports_into_its_own_log) ... ok
+test_unit_job_runs_every_script_test (__main__.Workflows.test_unit_job_runs_every_script_test)
+#185: every scripts/test_*.py runs in CI, in one step, before Xcode. ... ok
+test_workflows_wait_for_the_simulator_to_finish_booting (__main__.Workflows.test_workflows_wait_for_the_simulator_to_finish_booting) ... ok
+
+======================================================================
+FAIL: test_self_hosted_accepts_released_27 (__main__.SelectXcodeOnTheImac.test_self_hosted_accepts_released_27) (version='Xcode 27.0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_ci_xcode27.py", line 129, in test_self_hosted_accepts_released_27
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Xcode 27.0
+Build version 27A266a
+::error::Expected a released Xcode 27 at /Applications/Xcode.app on the self-hosted runner, got: Xcode 27.0 (27A266a). Not building a beta or another major version. See docs/reference/testflight.md
+
+
+----------------------------------------------------------------------
+Ran 40 tests in 3.832s
+
+FAILED (failures=1)

@@ -20,6 +20,12 @@ GITHUB = ROOT / ".github"
 ACTION = GITHUB / "actions" / "select-xcode-27" / "action.yml"
 CI = GITHUB / "workflows" / "ci.yml"
 STRESS = GITHUB / "workflows" / "speech-stress.yml"
+TESTFLIGHT = GITHUB / "workflows" / "testflight.yml"
+# #839: the three macOS jobs of the TestFlight run go to the self-hosted runner on the iMac unless the
+# input `runner` says `github`; a v* tag has no input and goes to the iMac too.
+IMAC_JOBS = ("schema-check", "upload", "upload-mac")
+IMAC_RUNS_ON = """${{ (inputs.runner || 'imac') == 'github' && 'xcode-27' || fromJSON('["self-hosted","imac-testflight"]') }}"""
+SELF_HOSTED = "runner.environment == 'self-hosted'"
 ACTION_REF = "./.github/actions/select-xcode-27"
 # #995: jobs that need no Xcode (diff decision, smoke summary, language list) run on Linux and hold no macOS runner.
 NO_XCODE_JOBS = ("changes", "ui-smoke", "languages")
@@ -75,7 +81,7 @@ class SelectXcodeAction(unittest.TestCase):
             write_exe(fakes, "xcode-select", 'echo "xcode-select $*" >> "$CALLS"\n')
             write_exe(fakes, "xcodebuild", f'printf "{reported}\\nBuild version 27A266a\\n"\n')
             calls = fakes / "calls"
-            result = run_bash(script, fakes, {"CALLS": str(calls)})
+            result = run_bash(script, fakes, {"CALLS": str(calls), "RUNNER_ENVIRONMENT": "github-hosted"})
             return result, calls.read_text() if calls.exists() else ""
 
     def test_selects_fixed_xcode_27_app(self):
@@ -91,6 +97,143 @@ class SelectXcodeAction(unittest.TestCase):
             result, _ = self.run_check(reported)
             self.assertEqual(result.returncode, 1, reported)
             self.assertIn("::error::", result.stdout + result.stderr, reported)
+
+
+class SelectXcodeOnTheImac(unittest.TestCase):
+    """#839: on the self-hosted runner the action neither uses sudo nor switches the machine's Xcode."""
+
+    def run_check(self, version, build):
+        script = load(ACTION)["runs"]["steps"][0]["run"]
+        with tempfile.TemporaryDirectory() as tmp:
+            fakes = Path(tmp)
+            write_exe(fakes, "sudo", 'echo "sudo $*" >> "$CALLS"; exec "$@"\n')
+            write_exe(fakes, "xcode-select", 'echo "xcode-select $*" >> "$CALLS"\n')
+            write_exe(fakes, "xcodebuild", f'printf "{version}\\nBuild version {build}\\n"\n')
+            calls, env_file = fakes / "calls", fakes / "github_env"
+            env_file.touch()
+            result = run_bash(script, fakes, {"CALLS": str(calls), "GITHUB_ENV": str(env_file),
+                                              "RUNNER_ENVIRONMENT": "self-hosted"})
+            return result, calls.read_text() if calls.exists() else "", env_file.read_text()
+
+    def test_self_hosted_never_uses_sudo_or_xcode_select(self):
+        result, calls, env = self.run_check("Xcode 27.2", "27B52")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(calls, "", "kein sudo, kein xcode-select auf dem iMac")
+        self.assertIn("DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer", env.splitlines())
+
+    def test_self_hosted_accepts_released_27(self):
+        # 27A266a is the real build version of the released Xcode 27.0 (xcodereleases.com): a trailing letter is no beta.
+        for version, build in (("Xcode 27.2", "27B52"), ("Xcode 27.0", "27A266a"), ("Xcode 27", "27A100")):
+            with self.subTest(version=version):
+                result, _, _ = self.run_check(version, build)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_self_hosted_rejects_other_major(self):
+        for version, build in (("Xcode 26.6", "17F113"), ("Xcode 28.0", "28A1"), ("Xcode 270.1", "270A1")):
+            with self.subTest(version=version):
+                result, _, env = self.run_check(version, build)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("::error::", result.stdout + result.stderr)
+
+    def test_self_hosted_never_looks_at_xcode_beta(self):
+        # The beta boundary is the fixed path: Apple ships betas as Xcode-beta.app, the build version tells nothing.
+        script = load(ACTION)["runs"]["steps"][0]["run"]
+        self.assertNotIn("Xcode-beta", script)
+        self.assertIn("DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer", script)
+
+
+class TestFlightOnTheImac(unittest.TestCase):
+    """#839: TestFlight archives on the iMac by default; GitHub's xcode-27 stays the fallback."""
+
+    def workflow(self):
+        return load(TESTFLIGHT)
+
+    def test_testflight_jobs_default_to_the_imac(self):
+        jobs_ = self.workflow()["jobs"]
+        for key in IMAC_JOBS:
+            self.assertEqual(jobs_[key]["runs-on"], IMAC_RUNS_ON, key)
+            self.assertIn(ACTION_REF, [s.get("uses") for s in jobs_[key]["steps"]], key)
+        for key in ("confirm", "confirm-mac"):
+            self.assertEqual(jobs_[key]["runs-on"], "ubuntu-latest", key)
+        for path in sorted((GITHUB / "workflows").glob("*.yml")):
+            for key, job in load(path)["jobs"].items():
+                if path == TESTFLIGHT and key in IMAC_JOBS:
+                    continue
+                self.assertIn(job.get("runs-on"), ("xcode-27", "ubuntu-latest", None), f"{path.name}:{key}")
+
+    def test_runner_input_offers_imac_and_github(self):
+        # PyYAML reads the key `on` as True.
+        inputs = self.workflow()[True]["workflow_dispatch"]["inputs"]
+        runner = inputs["runner"]
+        self.assertEqual(runner["type"], "choice")
+        self.assertEqual(runner["options"], ["imac", "github"])
+        self.assertEqual(runner["default"], "imac")
+        self.assertFalse(runner.get("required", False))
+
+    def test_label_only_in_testflight(self):
+        for path in sorted(p for p in GITHUB.rglob("*") if p.is_file()):
+            text = path.read_text(errors="ignore")
+            if "imac-testflight" in text:
+                self.assertEqual(path, TESTFLIGHT, path)
+            if "self-hosted" in text:
+                self.assertIn(path, (TESTFLIGHT, ACTION), path)
+        self.assertIn("imac-testflight", TESTFLIGHT.read_text())
+
+    def test_disk_guard_and_cleanup_only_on_self_hosted(self):
+        for key in ("upload", "upload-mac"):
+            steps = self.workflow()["jobs"][key]["steps"]
+            self.assertEqual(steps[0].get("uses"), "actions/checkout@v7", key)
+            guard = steps[1]
+            self.assertTrue(guard.get("name", "").startswith("Free disk on the self-hosted runner"), key)
+            self.assertEqual(guard.get("if"), SELF_HOSTED, key)
+            cleanup = steps[-1]
+            self.assertIn("always()", cleanup.get("if", ""), key)
+            self.assertIn(SELF_HOSTED, cleanup.get("if", ""), key)
+
+    def run_guard(self, key, free_gib):
+        script = self.workflow()["jobs"][key]["steps"][1]["run"]
+        with tempfile.TemporaryDirectory() as tmp:
+            fakes, work = Path(tmp) / "bin", Path(tmp) / "work"
+            fakes.mkdir()
+            work.mkdir()
+            # A df that answers in the unit asked for (-k, -m, -g), POSIX columns, 1 KiB blocks by default.
+            write_exe(fakes, "df", f"""
+unit=1024
+for a in "$@"; do case "$a" in -*m*) unit=1048576;; -*g*) unit=1073741824;; esac; done
+avail=$(( {free_gib} * 1073741824 / unit ))
+echo "Filesystem 1024-blocks Used Available Capacity Mounted on"
+echo "/dev/disk3s5 971350180 900000000 $avail 99% /System/Volumes/Data"
+""")
+            return run_bash(f"cd {work}\n{script}", fakes, {"GITHUB_WORKSPACE": str(work)})
+
+    def test_disk_guard_stops_below_10_gib(self):
+        for key in ("upload", "upload-mac"):
+            low = self.run_guard(key, 9)
+            self.assertEqual(low.returncode, 1, f"{key}: {low.stdout}{low.stderr}")
+            self.assertIn("::error::", low.stdout + low.stderr, key)
+            ok = self.run_guard(key, 11)
+            self.assertEqual(ok.returncode, 0, f"{key}: {ok.stdout}{ok.stderr}")
+
+    def test_cleanup_stays_in_the_workspace(self):
+        jobs_ = self.workflow()["jobs"]
+        for key, archive in (("upload", "Archive"), ("upload-mac", "Archive (macOS)")):
+            step = next(s for s in jobs_[key]["steps"] if s.get("name") == archive)
+            self.assertIn("-derivedDataPath build/DerivedData", step["run"], key)
+            script = jobs_[key]["steps"][-1]["run"]
+            with tempfile.TemporaryDirectory() as tmp:
+                home, work = Path(tmp) / "home", Path(tmp) / "work"
+                other = home / "Library" / "Developer" / "Xcode" / "DerivedData" / "LooseEnds-session-x"
+                other.mkdir(parents=True)
+                (work / "build" / "DerivedData" / "Build").mkdir(parents=True)
+                (work / "build" / "LooseEnds.xcarchive").mkdir()
+                (work / "project.yml").write_text("keep")
+                result = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", script], cwd=work,
+                                        capture_output=True, text=True,
+                                        env={**os.environ, "HOME": str(home), "GITHUB_WORKSPACE": str(work)})
+                self.assertEqual(result.returncode, 0, f"{key}: {result.stdout}{result.stderr}")
+                self.assertFalse((work / "build").exists(), key)
+                self.assertTrue(other.is_dir(), f"{key}: DerivedData anderer Sitzungen bleibt")
+                self.assertTrue((work / "project.yml").exists(), key)
 
 
 class Workflows(unittest.TestCase):

@@ -1,12 +1,29 @@
 name: Select Xcode 27.0
-description: Selects /Applications/Xcode_27.app and fails unless it is Xcode 27.0.
+description: On GitHub runners selects /Applications/Xcode_27.app and fails unless it is Xcode 27.0; on the own runner (#839) uses /Applications/Xcode.app for this run only and accepts any released Xcode 27.
 # #178: one place for the toolchain choice of every CI job. The image also carries beta versions
 # of Xcode 27, which are never picked. Only the version line is compared, not the build number.
+# #839: on the self-hosted runner on the iMac nothing is switched for the machine (no sudo, no xcode-select):
+# DEVELOPER_DIR is set for this run only, through $GITHUB_ENV. There any Xcode 27 (`Xcode 27` or `Xcode 27.N`)
+# at the fixed path /Applications/Xcode.app is taken; another major version stops the run. A beta is never picked
+# because the path is fixed (Apple installs betas under another name). The build version is no beta mark: released
+# versions often end in a letter (Xcode 27.0 = 27A266a), so it is only shown for diagnosis.
 runs:
   using: composite
   steps:
     - shell: bash
       run: |
+        if [ "${RUNNER_ENVIRONMENT:-}" = "self-hosted" ]; then
+          export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          xcodebuild -version
+          version=$(xcodebuild -version | sed -n 1p)
+          build=$(xcodebuild -version | sed -n 's/^Build version //p')
+          if ! printf '%s\n' "$version" | grep -Eq '^Xcode 27(\.[0-9]+)*$'; then
+            echo "::error::Expected Xcode 27 at /Applications/Xcode.app on the self-hosted runner, got: $version ($build). Not building another major version. See docs/reference/testflight.md"
+            exit 1
+          fi
+          exit 0
+        fi
         sudo xcode-select -s /Applications/Xcode_27.app
         xcodebuild -version
         version=$(xcodebuild -version | sed -n 1p)   # sed liest bis zum Ende: kein SIGPIPE unter pipefail

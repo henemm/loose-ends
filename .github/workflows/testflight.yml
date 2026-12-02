@@ -6,6 +6,8 @@ name: TestFlight
 # Run it by hand from the Actions tab, or push a tag like v1.0.
 # Builds on the xcode-27 preview image with Xcode 27.0 pinned; stops instead of building with
 # another toolchain (#174).
+# #839: the three macOS jobs run by default on the own runner on the iMac (label imac-testflight, any
+# released Xcode 27); start by hand with runner=github to fall back to GitHub's xcode-27 runner.
 
 on:
   workflow_dispatch:
@@ -18,6 +20,11 @@ on:
         description: Zertifikate nur auflisten, nichts widerrufen
         type: boolean
         default: false
+      runner:
+        description: Wo gebaut wird (imac = eigener Runner auf dem iMac, github = GitHub-Runner xcode-27 als Rückfall, #839)
+        type: choice
+        options: [imac, github]
+        default: imac
   push:
     tags: ['v*']
 
@@ -35,7 +42,7 @@ jobs:
   # archived, Production must know every type and field of cloudkit/schema.ckdb (#268). No way around it.
   schema-check:
     name: Production knows the CloudKit schema
-    runs-on: xcode-27
+    runs-on: ${{ (inputs.runner || 'imac') == 'github' && 'xcode-27' || fromJSON('["self-hosted","imac-testflight"]') }}
     timeout-minutes: 15
     env:
       TEAM_ID: XK87E2B3VR
@@ -65,7 +72,7 @@ jobs:
   upload:
     name: Archive and upload (iOS)
     needs: schema-check
-    runs-on: xcode-27
+    runs-on: ${{ (inputs.runner || 'imac') == 'github' && 'xcode-27' || fromJSON('["self-hosted","imac-testflight"]') }}
     timeout-minutes: 60
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -73,6 +80,17 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Free disk on the self-hosted runner
+        if: runner.environment == 'self-hosted'
+        run: |
+          # #839: the iMac's disk is shared; an archive needs room, so stop before building below 10 GiB.
+          avail_k=$(df -Pk "${GITHUB_WORKSPACE:-.}" | awk 'NR==2 {print $4}')
+          echo "Free: $((avail_k / 1048576)) GiB"
+          if [ "$avail_k" -lt $((10 * 1048576)) ]; then
+            echo "::error::Less than 10 GiB free on the self-hosted runner ($((avail_k / 1048576)) GiB). Free space or start by hand with runner=github (docs/reference/testflight.md)."
+            exit 1
+          fi
 
       - name: Check the secrets are in place
         run: |
@@ -91,14 +109,7 @@ jobs:
           [ "$chars" -le 4000 ] || { echo "::error::Test notes have $chars characters, TestFlight takes at most 4000"; exit 1; }
 
       - name: Select Xcode 27.0
-        run: |
-          sudo xcode-select -s /Applications/Xcode_27.app
-          xcodebuild -version
-          version=$(xcodebuild -version | sed -n 1p)   # sed liest bis zum Ende: kein SIGPIPE unter pipefail
-          if [ "$version" != "Xcode 27.0" ]; then
-            echo "::error::Expected Xcode 27.0 at /Applications/Xcode_27.app, got: $version. Not building an older or beta toolchain. See docs/reference/testflight.md"
-            exit 1
-          fi
+        uses: ./.github/actions/select-xcode-27
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -131,6 +142,7 @@ jobs:
             -scheme LooseEnds \
             -destination 'generic/platform=iOS' \
             -archivePath build/LooseEnds.xcarchive \
+            -derivedDataPath build/DerivedData \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
@@ -435,13 +447,19 @@ jobs:
         if: always()
         run: rm -f "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
 
+      - name: Remove the build folder of this run
+        if: always() && runner.environment == 'self-hosted'
+        # #839: only build/ in this workspace (archive, DerivedData of this run); never anything under $HOME,
+        # where the DerivedData of the other sessions on the iMac lives.
+        run: rm -rf "${GITHUB_WORKSPACE:-.}/build"
+
   # The Mac app is its own archive and its own TestFlight entry (#389). It runs after the iOS job, never
   # beside it: both jobs create and revoke "Created via API" development certificates in one account.
   # The build number is the run number, as for iOS; ASC keeps one build per platform under it.
   upload-mac:
     name: Archive and upload (macOS)
     needs: upload
-    runs-on: xcode-27
+    runs-on: ${{ (inputs.runner || 'imac') == 'github' && 'xcode-27' || fromJSON('["self-hosted","imac-testflight"]') }}
     timeout-minutes: 60
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -450,15 +468,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Select Xcode 27.0
+      - name: Free disk on the self-hosted runner
+        if: runner.environment == 'self-hosted'
         run: |
-          sudo xcode-select -s /Applications/Xcode_27.app
-          xcodebuild -version
-          version=$(xcodebuild -version | sed -n 1p)
-          if [ "$version" != "Xcode 27.0" ]; then
-            echo "::error::Expected Xcode 27.0 at /Applications/Xcode_27.app, got: $version. Not building an older or beta toolchain. See docs/reference/testflight.md"
+          # #839: the iMac's disk is shared; an archive needs room, so stop before building below 10 GiB.
+          avail_k=$(df -Pk "${GITHUB_WORKSPACE:-.}" | awk 'NR==2 {print $4}')
+          echo "Free: $((avail_k / 1048576)) GiB"
+          if [ "$avail_k" -lt $((10 * 1048576)) ]; then
+            echo "::error::Less than 10 GiB free on the self-hosted runner ($((avail_k / 1048576)) GiB). Free space or start by hand with runner=github (docs/reference/testflight.md)."
             exit 1
           fi
+
+      - name: Select Xcode 27.0
+        uses: ./.github/actions/select-xcode-27
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -487,6 +509,7 @@ jobs:
             -scheme LooseEnds \
             -destination 'generic/platform=macOS' \
             -archivePath build/LooseEndsMac.xcarchive \
+            -derivedDataPath build/DerivedData \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
@@ -665,6 +688,12 @@ jobs:
       - name: Remove the key
         if: always()
         run: rm -f "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Remove the build folder of this run
+        if: always() && runner.environment == 'self-hosted'
+        # #839: only build/ in this workspace (archive, DerivedData of this run); never anything under $HOME,
+        # where the DerivedData of the other sessions on the iMac lives.
+        run: rm -rf "${GITHUB_WORKSPACE:-.}/build"
 
   confirm-mac:
     name: Confirm Apple processed the macOS build
