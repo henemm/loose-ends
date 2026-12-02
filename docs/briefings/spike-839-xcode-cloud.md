@@ -1,3 +1,9 @@
+---
+spec_file: docs/specs/ci/ci-839-testflight-imac-runner.md
+spec_sha256: 1b8b2e0cb2d98ee223c86d1d60dded3d1980b61f2fa24c634eb8027084cbf6f5
+spec_frozen_sha256: dd85e7fa55e6b95cf75d39af358f293785608b7eb9099e5b7fd44186513063c5
+---
+
 # PO-Briefing: spike-839-xcode-cloud
 
 - **Spec:** docs/specs/ci/ci-839-testflight-imac-runner.md
