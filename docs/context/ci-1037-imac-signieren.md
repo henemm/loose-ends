@@ -102,3 +102,28 @@ Runner-Job-Completed-Hook als mögliches Folge-Issue.
 **Dependencies:** `asc_cleanup_certs.py` räumt das je Lauf neu erzeugte „Created via API“-Zertifikat (#191).
 
 **Open Questions:** keine an den PO (rein technisch). Ob A ohne Partition-Wächter reicht, klärt erst der echte Lauf.
+
+## Belege aus dem echten Lauf (Phase 7, 2026-12-02)
+
+Lauf 46839950608 vom Zweig `ci/1037-imac-signieren`, **ohne** Eingabe `runner`, Ergebnis `success`, Bau 149.
+Variante A reichte, Plan B (Partition-Wächter) war nicht nötig.
+
+- **Beleg A:** „Production knows the CloudKit schema“, „Archive and upload (iOS)“ und „Archive and upload (macOS)“ liefen auf
+  dem Runner `imac`, alle `success`; beide „Confirm Apple processed …“-Jobs `success`, macOS `processingState=VALID`,
+  „whatToTest gesetzt für en-US, de-DE“ (iOS ebenso über denselben Schritt).
+- **Beleg B (Wartezeit):** `started_at − created_at` je Job 2 s (Schema 08:17:40→08:17:42Z, iOS 08:17:54→08:17:56Z,
+  macOS 08:22:17→08:22:19Z). iOS-Archiv bis Upload 4 min 21 s, macOS 3 min 44 s; Gesamtlauf 08:17:37Z bis ≈ 08:38Z
+  ≈ 21 min (Basis 21–77 min auf GitHub-Runnern).
+- **Im Fenster gelesen (08:19:39Z, iOS-Archiv):** Standard und einzige Benutzer-Suchliste =
+  `…/_work/_temp/le-job-46839950608-1-upload.keychain-db`, der Anmelde-Schlüsselbund nicht in der Liste; 08:23:24Z dasselbe
+  mit `…-upload-mac.keychain-db`. Der Pfad des Anmelde-Schlüsselbunds erscheint in `list-keychains` wörtlich als
+  `/Users/hem/Library/Keychains/login.keychain-db`, gleich dem Vergleichswert im Skript.
+- **Beleg C:** `xcode-select -p` vorher (08:17:17Z) und nachher (08:26:32Z) `/Applications/Xcode.app/Contents/Developer`.
+  Freier Platz 16 198 024 KiB → 15 061 196 KiB (−1,08 GiB), um 08:38:42Z 12 138 844 KiB, also nach Jobende weitere
+  −2,9 GiB ohne laufenden Job. Vom Lauf blieb nichts: kein `build/` im Checkout, `_work/_temp` leer, kein Archiv unter
+  `~/Library/Developer/Xcode/Archives`, DerivedData ohne neuen Ordner. Der Rückgang kommt aus dem übrigen Betrieb des iMac
+  (parallele Claude-Sitzungen, lokale Time-Machine-Schnappschüsse 08:35/09:37 MEZ); die 1-GiB-Grenze ist darum knapp
+  verfehlt, ohne dass der Lauf etwas zurückließ. Folge: der iMac nähert sich der 10-GiB-Schwelle, unter der der Lauf abbricht.
+- **Beleg D:** Standard-Schlüsselbund und Suchliste vorher und nachher je `/Users/hem/Library/Keychains/login.keychain-db`;
+  `show-keychain-info` auf ihn vorher und nachher gleich („User interaction is not allowed“, gesperrt); kein `le-job-*`
+  übrig (0 Treffer in `~/Library/Keychains` und `_work/_temp`).
