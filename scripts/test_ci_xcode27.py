@@ -183,15 +183,17 @@ class TestFlightOnTheImac(unittest.TestCase):
         for key in ("upload", "upload-mac"):
             steps = self.workflow()["jobs"][key]["steps"]
             self.assertEqual(steps[0].get("uses"), "actions/checkout@v7", key)
-            guard = steps[1]
-            self.assertTrue(guard.get("name", "").startswith("Free disk on the self-hosted runner"), key)
+            # #1039: "Clean throwaway data" stands between checkout and the guard, so find the guard by name.
+            guard = next((s for s in steps if s.get("name", "").startswith("Free disk on the self-hosted runner")), {})
+            self.assertTrue(guard, key)
             self.assertEqual(guard.get("if"), SELF_HOSTED, key)
             cleanup = steps[-1]
             self.assertIn("always()", cleanup.get("if", ""), key)
             self.assertIn(SELF_HOSTED, cleanup.get("if", ""), key)
 
     def run_guard(self, key, free_gib):
-        script = self.workflow()["jobs"][key]["steps"][1]["run"]
+        steps = self.workflow()["jobs"][key]["steps"]
+        script = next(s for s in steps if s.get("name") == "Free disk on the self-hosted runner")["run"]
         with tempfile.TemporaryDirectory() as tmp:
             fakes, work = Path(tmp) / "bin", Path(tmp) / "work"
             fakes.mkdir()

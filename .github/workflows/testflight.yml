@@ -85,6 +85,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Clean throwaway data
+        if: runner.environment == 'self-hosted'
+        # #1039: simulators without an installed runtime only; DeviceSupport stays (that is a hand run with --device-support).
+        run: bash scripts/imac_runner.sh clean
+
       - name: Free disk on the self-hosted runner
         if: runner.environment == 'self-hosted'
         run: |
@@ -483,6 +488,11 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Clean throwaway data
+        if: runner.environment == 'self-hosted'
+        # #1039: simulators without an installed runtime only; DeviceSupport stays (that is a hand run with --device-support).
+        run: bash scripts/imac_runner.sh clean
 
       - name: Free disk on the self-hosted runner
         if: runner.environment == 'self-hosted'
