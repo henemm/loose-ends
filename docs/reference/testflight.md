@@ -431,6 +431,32 @@ Das Label `xcode-27` ist eine Vorschau. Fällt es weg oder wird es umbenannt, st
 `runs-on` in `testflight.yml` anpassen, Lauf neu starten. Hat `macos-26` oder ein Nachfolger
 Xcode 27.0 als Standard, wechselt das Label dorthin. Versionsprüfung und Nachweisschritt bleiben.
 
+## Eigener Runner auf dem iMac (#839)
+
+Die drei macOS-Jobs von `testflight.yml` (`schema-check`, `upload`, `upload-mac`) laufen standardmäßig auf einem eigenen
+GitHub-Runner auf dem iMac (Label `imac-testflight`, Name `imac`), auch bei einem `v*`-Tag. Grund: auf GitHubs `xcode-27`
+wartete ein Lauf 0–56 min je Job, die Arbeit selbst dauert rund 20 min. `confirm`/`confirm-mac` bleiben auf `ubuntu-latest`.
+
+- **Einrichtung:** `scripts/imac_runner.sh install` auf dem iMac (direkt oder
+  `ssh imac bash -s -- install < scripts/imac_runner.sh`). Es legt den Runner in `~/actions-runner-loose-ends` an, registriert
+  ihn mit einem kurzlebigen Token (`RUNNER_TOKEN` oder `gh api -X POST repos/henemm/loose-ends/actions/runners/registration-token`;
+  nie ausgegeben oder gespeichert), schreibt `.path` mit `/opt/homebrew/bin` vorn, startet ihn als LaunchAgent
+  (`svc.sh install && svc.sh start`) und installiert `xcodegen`/`xcbeautify`, falls sie fehlen.
+- **Zustand:** `scripts/imac_runner.sh status` (Dienst, Name, Xcode-Version, freier Platz, Werkzeuge); online-Stand in
+  `gh api repos/henemm/loose-ends/actions/runners`.
+- **Xcode:** `select-xcode-27` schaltet auf dem iMac nichts um (kein `sudo`, kein `xcode-select`), sondern setzt
+  `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` nur für diesen Lauf. Angenommen wird jede Xcode-27-Version
+  (`Xcode 27` oder `Xcode 27.N`) unter diesem festen Pfad; eine andere Hauptversion bricht ab. Eine Beta wird nie gewählt,
+  weil Apple sie unter einem anderen Namen installiert; die Build-Version ist kein Beta-Merkmal (Xcode 27.0 = `27A266a`)
+  und steht nur zur Diagnose in der Fehlermeldung. Die Archivprüfungen (SDK 27) gelten unverändert.
+- **Platz-Wächter:** `upload` und `upload-mac` brechen auf dem iMac vor dem Bau ab, wenn weniger als 10 GiB frei sind.
+- **Aufräumen:** die Archive bauen mit `-derivedDataPath build/DerivedData`; der letzte Schritt (auch bei rotem Lauf) löscht
+  nur `build/` im Arbeitsordner, nie etwas unter `$HOME` (dort liegt DerivedData der anderen Sitzungen).
+- **Rückfall:** beim Start von Hand `gh workflow run testflight.yml -f runner=github -f what_to_test=…` nimmt GitHubs
+  `xcode-27` (iMac aus, Runner offline, Platte voll, Schlüsselbund-Dialog).
+- **Sicherheit:** das Repo ist öffentlich. Die Freigabe für Fork-PR-Workflows steht auf `all_external_contributors`, und das
+  Label steht nur in `testflight.yml`, das nur von Hand oder per Tag startet.
+
 ## Notweg: lokaler Archiv-Lauf
 
 Nur wenn kein Runner Xcode 27.0 liefert. Auf Hennings Mac mit Xcode 27.0, dieselben Befehle wie im
