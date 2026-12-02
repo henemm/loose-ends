@@ -442,7 +442,9 @@ wartete ein Lauf 0–56 min je Job, die Arbeit selbst dauert rund 20 min. `confi
   ihn mit einem kurzlebigen Token (`RUNNER_TOKEN` oder `gh api -X POST repos/henemm/loose-ends/actions/runners/registration-token`;
   nie ausgegeben oder gespeichert), schreibt `.path` mit `/opt/homebrew/bin` vorn, startet ihn als LaunchAgent
   (`svc.sh install && svc.sh start`) und installiert `xcodegen`/`xcbeautify`, falls sie fehlen.
-- **Zustand:** `scripts/imac_runner.sh status` (Dienst, Name, Xcode-Version, freier Platz, Werkzeuge); online-Stand in
+- **Zustand:** `scripts/imac_runner.sh status` (Dienst, Name, Xcode-Version, freier Platz, Werkzeuge, seit #1039 auch Zahl
+  der lokalen Time-Machine-Schnappschüsse und letzte abgeschlossene Sicherung, nur lesend über `tmutil
+  listlocalsnapshotdates /` und `tmutil latestbackup`, bei Fehler „unbekannt“); online-Stand in
   `gh api repos/henemm/loose-ends/actions/runners`.
 - **Xcode:** `select-xcode-27` schaltet auf dem iMac nichts um (kein `sudo`, kein `xcode-select`), sondern setzt
   `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` nur für diesen Lauf. Angenommen wird jede Xcode-27-Version
@@ -452,6 +454,20 @@ wartete ein Lauf 0–56 min je Job, die Arbeit selbst dauert rund 20 min. `confi
 - **Platz-Wächter:** `upload` und `upload-mac` brechen auf dem iMac vor dem Bau ab, wenn weniger als 10 GiB frei sind.
 - **Aufräumen:** die Archive bauen mit `-derivedDataPath build/DerivedData`; der letzte Schritt (auch bei rotem Lauf) löscht
   nur `build/` im Arbeitsordner, nie etwas unter `$HOME` (dort liegt DerivedData der anderen Sitzungen).
+- **Wegwerfdaten (#1039):** `scripts/imac_runner.sh clean` löscht Simulatorgeräte ohne installierte Laufzeit
+  (`xcrun simctl delete unavailable` mit dem `DEVELOPER_DIR` des Skripts; ein Fehler wird gemeldet, der Lauf geht weiter)
+  und nennt den freien Platz vorher und nachher. `upload` und `upload-mac` fahren das auf dem iMac im Schritt „Clean
+  throwaway data“ direkt vor dem Platz-Wächter, immer ohne Flag. Von Hand
+  (`ssh imac bash -s -- clean --device-support < scripts/imac_runner.sh`) löscht `--device-support` zusätzlich Unterordner
+  erster Ebene von `~/Library/Developer/Xcode/iOS DeviceSupport` und `watchOS DeviceSupport`, die älter als 90 Tage sind
+  (eine Zeile je Ordner; sie entstehen beim Anschließen eines Geräts neu). Nie angefasst: Simulator-Laufzeiten,
+  Schnappschüsse, DerivedData, Caches, Papierkorb, private Ordner.
+- **Schnappschuss-Befund (#1039, 2026-12-02):** der freie Platz schwankt um etwa 15 GiB (12–27 GiB), auch ohne Job. Ursache:
+  die Time-Machine-Sicherung aufs NAS schließt seit 2026-12-01 22:21 MEZ nicht mehr ab, und die stündlichen lokalen
+  APFS-Schnappschüsse halten gelöschten Bau-Abfall (Archiv, DerivedData) fest, bis eine Sicherung gelingt. Die
+  Schnappschüsse sind Hennings einzige frische Sicherung und werden nie gelöscht (`tmutil delete*`/`thinlocalsnapshots`
+  sind tabu); die Behebung läuft in `henemm/henemm-infra#577`. Frühwarnung: `status` (viele Schnappschüsse, alte letzte
+  Sicherung).
 - **Schlüsselbund (#839 S2):** der Anmelde-Schlüsselbund von `hem` auf dem iMac ist gesperrt und bleibt unberührt (nie
   entsperrt, geändert oder gelöscht). `schema-check` braucht keinen Schlüsselbund: `cktool export-schema --token` statt
   `save-token`. Der ASC-Schlüssel liegt mit `umask 077` in `$RUNNER_TEMP` (`ASC_KEY_FILE`), nie im Home-Ordner, und „Remove

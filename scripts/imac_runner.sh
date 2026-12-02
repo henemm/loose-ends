@@ -3,6 +3,8 @@
 #
 #   scripts/imac_runner.sh status    # service, name and label, Xcode, free space, xcodegen/xcbeautify
 #   scripts/imac_runner.sh install   # download, register (label imac-testflight, name imac), start as LaunchAgent
+#   scripts/imac_runner.sh clean [--device-support]  # throwaway data only: simulators without a runtime;
+#                                    # with the flag also DeviceSupport folders older than 90 days (#1039)
 #
 # Runs on the iMac itself, directly or through `ssh imac bash -s -- <command> < scripts/imac_runner.sh`.
 # The registration token is short-lived; it comes from RUNNER_TOKEN or, if unset, from
@@ -35,10 +37,67 @@ status() {
   DEVELOPER_DIR="$XCODE_DEV" xcodebuild -version || echo "xcodebuild: not usable at $XCODE_DEV"
   echo "== free space"
   df -h "$HOME" | awk 'NR==1 || NR==2'
+  echo "== time machine"
+  time_machine
   echo "== tools"
   for tool in xcodegen xcbeautify; do
     command -v "$tool" || echo "$tool: missing"
   done
+}
+
+# Read only (#1039): local APFS snapshots hold deleted build waste until a backup completes.
+time_machine() {
+  local dates latest
+  if dates=$(tmutil listlocalsnapshotdates / 2>/dev/null); then
+    echo "local snapshots: $(printf '%s\n' "$dates" | tail -n +2 | awk 'NF' | wc -l | tr -d ' ')"
+  else
+    echo "local snapshots: unbekannt"
+  fi
+  if latest=$(tmutil latestbackup 2>/dev/null) && [ -n "$latest" ]; then
+    latest=$(basename "$latest")
+    echo "latest backup: ${latest%.backup}"
+  else
+    echo "latest backup: unbekannt"
+  fi
+}
+
+free_gib() {
+  df -Pk "$HOME" | awk 'NR==2 {printf "%.1f GiB", $4 / 1048576}'
+}
+
+# Only first-level folders of the two DeviceSupport folders, older than 90 days; symlinks are never followed.
+clean_device_support() {
+  local kind base folder
+  for kind in iOS watchOS; do
+    base="$HOME/Library/Developer/Xcode/$kind DeviceSupport"
+    [ -d "$base" ] || continue
+    while IFS= read -r -d '' folder; do
+      rm -rf -- "$folder"
+      echo "removed $folder"
+    done < <(find "$base" -mindepth 1 -maxdepth 1 -type d -mtime +90 -print0)
+  done
+}
+
+# #1039: throwaway data only. Never runtimes, snapshots, DerivedData, caches or anything else.
+clean() {
+  local device_support=0 arg rc
+  for arg in "$@"; do
+    case "$arg" in
+      --device-support) device_support=1 ;;
+      *) echo "clean: unknown argument: $arg" >&2; exit 2 ;;
+    esac
+  done
+  echo "free before: $(free_gib)"
+  if DEVELOPER_DIR="$XCODE_DEV" xcrun simctl delete unavailable; then
+    echo "simctl delete unavailable: done"
+  else
+    rc=$?
+    echo "simctl delete unavailable failed (exit $rc), continuing"
+  fi
+  if [ "$device_support" = 1 ]; then
+    clean_device_support
+  fi
+  echo "free after: $(free_gib)"
 }
 
 install() {
@@ -77,5 +136,6 @@ install() {
 case "${1:-}" in
   status) status ;;
   install) install ;;
-  *) echo "usage: $0 status|install" >&2; exit 2 ;;
+  clean) shift; clean "$@" ;;
+  *) echo "usage: $0 status|install|clean [--device-support]" >&2; exit 2 ;;
 esac
