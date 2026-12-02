@@ -50,6 +50,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/select-xcode-27
+      # #839 S2: no keychain. The iMac runner's login keychain is locked (cktool save-token: -25293), so the token
+      # is only checked here and handed to export-schema with --token.
       - name: Store the management token
         env:
           CLOUDKIT_MANAGEMENT_TOKEN: ${{ secrets.CLOUDKIT_MANAGEMENT_TOKEN }}
@@ -58,10 +60,12 @@ jobs:
             echo "::error::Secret CLOUDKIT_MANAGEMENT_TOKEN fehlt: ohne ihn ist Production nicht prüfbar, kein Build (docs/reference/testflight.md, 5a)."
             exit 1
           fi
-          xcrun cktool save-token --type management "$CLOUDKIT_MANAGEMENT_TOKEN"
+          echo "Management token is set"
       - name: Export Production
+        env:
+          CLOUDKIT_MANAGEMENT_TOKEN: ${{ secrets.CLOUDKIT_MANAGEMENT_TOKEN }}
         run: |
-          if ! xcrun cktool export-schema --team-id "$TEAM_ID" --container-id "$CONTAINER_ID" \
+          if ! xcrun cktool export-schema --token "$CLOUDKIT_MANAGEMENT_TOKEN" --team-id "$TEAM_ID" --container-id "$CONTAINER_ID" \
               --environment production --output-file exported-production.ckdb; then
             echo "::error::Production-Schema nicht lesbar (Netz, Token abgelaufen oder Berechtigung). Ein nicht prüfbarer Stand ist kein grüner Stand (docs/reference/testflight.md, 5a)."
             exit 1
@@ -120,11 +124,13 @@ jobs:
       - name: Set the APNs environment
         run: plutil -replace LEApsEnvironment -string production LooseEnds/Info.plist   # jeder Lauf hier lädt hoch, auch v*-Tags (#795 S5c-2b)
 
+      # #839 S2: the key lives in this job's RUNNER_TEMP, never in the home folder of the iMac's user.
       - name: Store the App Store Connect API key
         run: |
-          mkdir -p "$HOME/private_keys"
-          printf '%s\n' "${{ secrets.ASC_PRIVATE_KEY }}" > "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
-          chmod 600 "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          umask 077
+          key="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "${{ secrets.ASC_PRIVATE_KEY }}" > "$key"
+          echo "ASC_KEY_FILE=$key" >> "$GITHUB_ENV"
 
       # Every run on a fresh runner makes Xcode create an Apple Development certificate "Created via
       # API" whose private key is lost with the runner. Revoke what earlier runs left behind (#191).
@@ -132,7 +138,13 @@ jobs:
         env:
           DRY: ${{ inputs.cleanup_dry_run == true && '--dry-run' || '' }}
         run: |
-          ASC_KEY_FILE="$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" python3 scripts/asc_cleanup_certs.py $DRY
+          python3 scripts/asc_cleanup_certs.py $DRY
+
+      # #839 S2: the iMac's login keychain is locked and stays untouched; archive to export sign with a
+      # throwaway keychain as default and first in the search list. Restore the keychain undoes it.
+      - name: Prepare the job keychain
+        if: runner.environment == 'self-hosted'
+        run: bash scripts/ci_job_keychain.sh prepare
 
       - name: Archive
         run: |
@@ -144,7 +156,7 @@ jobs:
             -archivePath build/LooseEnds.xcarchive \
             -derivedDataPath build/DerivedData \
             -allowProvisioningUpdates \
-            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyPath "$ASC_KEY_FILE" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
@@ -410,7 +422,7 @@ jobs:
             -exportOptionsPlist ExportOptions.plist \
             -exportPath build/export \
             -allowProvisioningUpdates \
-            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyPath "$ASC_KEY_FILE" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             2>&1 | tee upload.log | xcbeautify
@@ -439,13 +451,17 @@ jobs:
         env:
           DRY: ${{ inputs.cleanup_dry_run == true && '--dry-run' || '' }}
         run: |
-          KEY="$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
-          [ -f "$KEY" ] || { echo "No API key stored, nothing to clear"; exit 0; }
-          ASC_KEY_FILE="$KEY" python3 scripts/asc_cleanup_certs.py $DRY
+          [ -n "${ASC_KEY_FILE:-}" ] && [ -f "$ASC_KEY_FILE" ] || { echo "No API key stored, nothing to clear"; exit 0; }
+          python3 scripts/asc_cleanup_certs.py $DRY
+
+      # #839 S2: back to the default keychain and search list from before Prepare, job keychain deleted.
+      - name: Restore the keychain
+        if: always() && runner.environment == 'self-hosted'
+        run: bash scripts/ci_job_keychain.sh restore
 
       - name: Remove the key
         if: always()
-        run: rm -f "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+        run: if [ -n "${ASC_KEY_FILE:-}" ]; then rm -f "$ASC_KEY_FILE"; fi
 
       - name: Remove the build folder of this run
         if: always() && runner.environment == 'self-hosted'
@@ -491,15 +507,22 @@ jobs:
       - name: Set the APNs environment
         run: plutil -replace LEApsEnvironment -string production LooseEnds/Info.plist   # jeder Lauf hier lädt hoch, auch v*-Tags (#795 S5c-2b)
 
+      # #839 S2: the key lives in this job's RUNNER_TEMP, never in the home folder of the iMac's user.
       - name: Store the App Store Connect API key
         run: |
-          mkdir -p "$HOME/private_keys"
-          printf '%s\n' "${{ secrets.ASC_PRIVATE_KEY }}" > "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
-          chmod 600 "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          umask 077
+          key="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "${{ secrets.ASC_PRIVATE_KEY }}" > "$key"
+          echo "ASC_KEY_FILE=$key" >> "$GITHUB_ENV"
 
       - name: Clear leftover development certificates
         run: |
-          ASC_KEY_FILE="$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" python3 scripts/asc_cleanup_certs.py
+          python3 scripts/asc_cleanup_certs.py
+
+      # #839 S2: as in the iOS job, a throwaway keychain from archive to export, undone by Restore the keychain.
+      - name: Prepare the job keychain
+        if: runner.environment == 'self-hosted'
+        run: bash scripts/ci_job_keychain.sh prepare
 
       - name: Archive (macOS)
         run: |
@@ -511,7 +534,7 @@ jobs:
             -archivePath build/LooseEndsMac.xcarchive \
             -derivedDataPath build/DerivedData \
             -allowProvisioningUpdates \
-            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyPath "$ASC_KEY_FILE" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
@@ -658,7 +681,7 @@ jobs:
             -exportOptionsPlist ExportOptionsMac.plist \
             -exportPath build/export-mac \
             -allowProvisioningUpdates \
-            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyPath "$ASC_KEY_FILE" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             2>&1 | tee upload-mac.log | xcbeautify
@@ -681,13 +704,17 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          KEY="$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
-          [ -f "$KEY" ] || { echo "No API key stored, nothing to clear"; exit 0; }
-          ASC_KEY_FILE="$KEY" python3 scripts/asc_cleanup_certs.py
+          [ -n "${ASC_KEY_FILE:-}" ] && [ -f "$ASC_KEY_FILE" ] || { echo "No API key stored, nothing to clear"; exit 0; }
+          python3 scripts/asc_cleanup_certs.py
+
+      # #839 S2: back to the default keychain and search list from before Prepare, job keychain deleted.
+      - name: Restore the keychain
+        if: always() && runner.environment == 'self-hosted'
+        run: bash scripts/ci_job_keychain.sh restore
 
       - name: Remove the key
         if: always()
-        run: rm -f "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+        run: if [ -n "${ASC_KEY_FILE:-}" ]; then rm -f "$ASC_KEY_FILE"; fi
 
       - name: Remove the build folder of this run
         if: always() && runner.environment == 'self-hosted'

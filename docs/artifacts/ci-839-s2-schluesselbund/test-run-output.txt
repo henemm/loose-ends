@@ -1,0 +1,86 @@
+# python3 scripts/test_ci_job_keychain.py -v
+test_heal_does_nothing_when_default_is_login (__main__.JobKeychainScriptTests.test_heal_does_nothing_when_default_is_login) ... ok
+test_heal_resets_job_default_and_drops_job_entries (__main__.JobKeychainScriptTests.test_heal_resets_job_default_and_drops_job_entries) ... ok
+test_no_secret_on_stdout (__main__.JobKeychainScriptTests.test_no_secret_on_stdout) ... ok
+test_prepare_never_touches_login_keychain (__main__.JobKeychainScriptTests.test_prepare_never_touches_login_keychain) ... ok
+test_prepare_sets_job_keychain_first_and_default (__main__.JobKeychainScriptTests.test_prepare_sets_job_keychain_first_and_default) ... ok
+test_restore_brings_back_exact_default_and_list (__main__.JobKeychainScriptTests.test_restore_brings_back_exact_default_and_list) ... ok
+test_restore_fails_only_if_default_is_not_login (__main__.JobKeychainScriptTests.test_restore_fails_only_if_default_is_not_login) ... ok
+test_restore_without_backup_falls_back_to_heal (__main__.JobKeychainScriptTests.test_restore_without_backup_falls_back_to_heal) ... ok
+test_script_exists (__main__.JobKeychainScriptTests.test_script_exists) ... ok
+test_script_ignores_foreign_keychains (__main__.JobKeychainScriptTests.test_script_ignores_foreign_keychains) ... ok
+test_unknown_command_fails (__main__.JobKeychainScriptTests.test_unknown_command_fails) ... ok
+test_asc_key_lives_under_runner_temp (__main__.WorkflowTests.test_asc_key_lives_under_runner_temp) ... ok
+test_keychain_steps_carry_self_hosted_condition (__main__.WorkflowTests.test_keychain_steps_carry_self_hosted_condition) ... ok
+test_keychain_steps_order_in_upload_jobs (__main__.WorkflowTests.test_keychain_steps_order_in_upload_jobs) ... ok
+test_run_blocks_are_valid_bash (__main__.WorkflowTests.test_run_blocks_are_valid_bash) ... ok
+test_schema_check_uses_token_option_not_keychain (__main__.WorkflowTests.test_schema_check_uses_token_option_not_keychain) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.739s
+
+OK
+
+# python3 scripts/run_script_tests.py
+ok   test_asc_store_images 0.4 s, 53 Tests
+ok   test_mac_panel_repeat_summary 1.0 s, 53 Tests
+ok   test_ci_xcode27 5.7 s, 40 Tests
+ok   test_asc_header_upload 0.1 s, 22 Tests
+ok   test_store_screenshots 1.3 s, 30 Tests
+ok   test_asc_what_to_test 8.4 s, 29 Tests
+ok   test_asc_crashes 12.6 s, 24 Tests
+ok   test_asc_beta_invite 23.9 s, 27 Tests
+ok   test_asc_app_info 18.3 s, 24 Tests
+ok   test_asc_version_texts 28.6 s, 33 Tests
+ok   test_asc_beta_probe 9.8 s, 17 Tests
+ok   test_mac_reopen_settle 0.0 s, 31 Tests
+ok   test_asc_store_version 35.3 s, 32 Tests
+ok   test_asc_beta_link 17.7 s, 19 Tests
+ok   test_datenschutz_text 0.1 s, 24 Tests
+ok   test_asc_review_notes 17.7 s, 19 Tests
+ok   test_asc_cleanup_certs 13.0 s, 19 Tests
+ok   test_sim_lock 47.8 s, 32 Tests
+ok   test_ui_smoke_shards 0.3 s, 13 Tests
+ok   test_ci_job_keychain 2.8 s, 16 Tests
+ok   test_catalog_languages 0.1 s, 9 Tests
+ok   test_privacy_manifest 0.5 s, 17 Tests
+ok   test_asc_beta_setup 11.4 s, 18 Tests
+ok   test_sim_proof 1.2 s, 16 Tests
+ok   test_measurement_status 0.1 s, 20 Tests
+ok   test_aps_environment 0.2 s, 10 Tests
+ok   test_app_store_datenschutzangaben 0.0 s, 15 Tests
+ok   test_modell_rest_entfernt 0.1 s, 13 Tests
+ok   test_check_cloudkit_production 0.1 s, 14 Tests
+ok   test_guardrail_corpus 0.4 s, 19 Tests
+ok   test_abnahme_liste 0.0 s, 11 Tests
+ok   test_menubar_panel_log 0.1 s, 12 Tests
+ok   test_compare_reports 0.2 s, 13 Tests
+ok   test_app_icon_package 0.1 s, 9 Tests
+ok   test_latency_summary 0.2 s, 9 Tests
+ok   test_evidence_config 0.1 s, 6 Tests
+ok   test_siri_phrases 0.1 s, 6 Tests
+ok   test_next_ticket 26.9 s, 27 Tests
+ok   test_asc_wait_build 17.4 s, 21 Tests
+ok   test_info_plist_sync 0.1 s, 4 Tests
+ok   test_marketing_version 0.1 s, 4 Tests
+ok   test_entitlements_sync 0.1 s, 4 Tests
+ok   test_cloudkit_schema 0.0 s, 2 Tests
+ok   test_ci_changes 0.1 s, 11 Tests
+ok   test_real_model_result 0.0 s, 7 Tests
+ok   test_board 0.0 s, 8 Tests
+ok   test_mac_ci_entitlements 0.1 s, 5 Tests
+ok   test_shipped_languages 0.1 s, 5 Tests
+ok   test_ci_settle_sync 0.1 s, 4 Tests
+ok   test_onboarding_ohne_modell 0.1 s, 2 Tests
+ok   test_tags_wording 0.1 s, 2 Tests
+ok   test_claim_satz 0.0 s, 3 Tests
+ok   test_ci_calendar_log 0.1 s, 2 Tests
+ok   test_next_ticket_hook 2.8 s, 13 Tests
+ok   test_run_script_tests 2.2 s, 6 Tests
+ok   test_store_header 4.4 s, 5 Tests
+ok   test_asc_store_probe 14.4 s, 20 Tests
+ok   test_asc_watch_appinfo 18.7 s, 13 Tests
+ok   test_sim_run_xcodebuild 68.2 s, 23 Tests
+ok   test_asc_store_submit 94.7 s, 32 Tests
+60 Module, 0 rot
+exit=0
