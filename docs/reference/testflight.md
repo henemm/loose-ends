@@ -452,6 +452,20 @@ wartete ein Lauf 0–56 min je Job, die Arbeit selbst dauert rund 20 min. `confi
 - **Platz-Wächter:** `upload` und `upload-mac` brechen auf dem iMac vor dem Bau ab, wenn weniger als 10 GiB frei sind.
 - **Aufräumen:** die Archive bauen mit `-derivedDataPath build/DerivedData`; der letzte Schritt (auch bei rotem Lauf) löscht
   nur `build/` im Arbeitsordner, nie etwas unter `$HOME` (dort liegt DerivedData der anderen Sitzungen).
+- **Schlüsselbund (#839 S2):** der Anmelde-Schlüsselbund von `hem` auf dem iMac ist gesperrt und bleibt unberührt (nie
+  entsperrt, geändert oder gelöscht). `schema-check` braucht keinen Schlüsselbund: `cktool export-schema --token` statt
+  `save-token`. Der ASC-Schlüssel liegt mit `umask 077` in `$RUNNER_TEMP` (`ASC_KEY_FILE`), nie im Home-Ordner, und „Remove
+  the key“ löscht ihn in jedem Lauf. `upload` und `upload-mac` legen nur auf dem iMac mit `scripts/ci_job_keychain.sh prepare`
+  einen Wegwerf-Schlüsselbund `le-job-*.keychain-db` in `$RUNNER_TEMP` an (Zufallspasswort, im Log maskiert, ohne
+  Sperr-Zeitlimit) und setzen ihn als Standard und ersten der Suchliste; Standard und Liste von vorher gehen als Sicherung
+  nach `$RUNNER_TEMP`. „Restore the keychain“ (`restore`, auch bei rotem Lauf) stellt beides exakt her, löscht den
+  Job-Schlüsselbund und ist nur rot, wenn der Standard danach nicht der Anmelde-Schlüsselbund ist.
+- **Fenster:** nur von Archiv bis Export (~20–40 min). Schreibt eine andere Sitzung von `hem` in dieser Zeit in den
+  Standard-Schlüsselbund, landet das im Job-Schlüsselbund; Lesen geht weiter, weil der Anmelde-Schlüsselbund in der Liste
+  bleibt. Token und Passwort stehen kurz in `ps` (nur `hem` und Admins).
+- **Selbstheilung:** verpasst ein abgebrochener Job (Zeitlimit, Neustart) „Restore the keychain“, setzt `heal` (Teil von
+  `prepare`) am Anfang des nächsten Jobs den Standard auf den Anmelde-Schlüsselbund zurück und nimmt jeden `le-job-*`
+  aus der Suchliste; von Hand: `RUNNER_TEMP=/tmp bash scripts/ci_job_keychain.sh heal`. Fremde Schlüsselbünde bleiben.
 - **Rückfall:** beim Start von Hand `gh workflow run testflight.yml -f runner=github -f what_to_test=…` nimmt GitHubs
   `xcode-27` (iMac aus, Runner offline, Platte voll, Schlüsselbund-Dialog).
 - **Sicherheit:** das Repo ist öffentlich. Die Freigabe für Fork-PR-Workflows steht auf `all_external_contributors`, und das

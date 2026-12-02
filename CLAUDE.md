@@ -317,7 +317,7 @@ Since #174 it runs on the `xcode-27` preview image with Xcode 27.0 pinned and ne
 deployment targets; a step before the upload checks every target in the archive (27 SDK, minimum 27.0,
 version, dSYM, privacy strings) and stops the upload on any mismatch.
 Since #839 its three macOS jobs (`schema-check`, `upload`, `upload-mac`) run by default on the own runner `imac-testflight` on the iMac
-(any released Xcode 27, no `sudo`/`xcode-select`, stops below 10 GiB free, removes only `build/` afterwards); `-f runner=github` takes
+(any released Xcode 27, no `sudo`/`xcode-select`, stops below 10 GiB free, removes only `build/` afterwards; the locked login keychain stays untouched: `cktool --token`, ASC key in `$RUNNER_TEMP`, a throwaway job keychain from archive to export via `scripts/ci_job_keychain.sh`, #839 S2); `-f runner=github` takes
 GitHub's `xcode-27` runner instead. Setup and state: `scripts/imac_runner.sh install|status`, details in `docs/reference/testflight.md`.
 The TestFlight run has no input `konto` any more (#625 S5c): `LEAccountEnabled` and the three manifest types sit in the source since #625 S5b, both archive checks demand `LEAccountEnabled` as Bool `true` (with `applesignin`) and run `privacy_manifest.py check … --account true`, a hand run and a `v*` tag build the same, and „Was testen“ carries no mark; `scripts/asc_store_version.py` still never assigns an old marked or unreadable build to a store version (#615 S4c-2a).
 
