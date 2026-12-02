@@ -1,0 +1,72 @@
+FFF.FFFF
+======================================================================
+FAIL: test_clean_continues_when_simctl_fails (__main__.RunnerScriptTests.test_clean_continues_when_simctl_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_imac_runner.py", line 119, in test_clean_continues_when_simctl_fails
+    self.assertIn("simctl delete unavailable failed", result.stdout + result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'simctl delete unavailable failed' not found in 'usage: /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/imac_runner.sh status|install\n'
+
+======================================================================
+FAIL: test_clean_deletes_unavailable_simulators (__main__.RunnerScriptTests.test_clean_deletes_unavailable_simulators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_imac_runner.py", line 76, in test_clean_deletes_unavailable_simulators
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/imac_runner.sh status|install
+
+
+======================================================================
+FAIL: test_clean_handles_spaces_in_paths (__main__.RunnerScriptTests.test_clean_handles_spaces_in_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_imac_runner.py", line 113, in test_clean_handles_spaces_in_paths
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/imac_runner.sh status|install
+
+
+======================================================================
+FAIL: test_clean_with_flag_removes_only_old_subfolders (__main__.RunnerScriptTests.test_clean_with_flag_removes_only_old_subfolders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_imac_runner.py", line 100, in test_clean_with_flag_removes_only_old_subfolders
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/imac_runner.sh status|install
+
+
+======================================================================
+FAIL: test_clean_without_flag_keeps_device_support (__main__.RunnerScriptTests.test_clean_without_flag_keeps_device_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_imac_runner.py", line 85, in test_clean_without_flag_keeps_device_support
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: /Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/imac_runner.sh status|install
+
+
+======================================================================
+FAIL: test_status_shows_snapshots_and_latest_backup (__main__.RunnerScriptTests.test_status_shows_snapshots_and_latest_backup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_imac_runner.py", line 131, in test_status_shows_snapshots_and_latest_backup
+    self.assertIn("local snapshots: 3", result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'local snapshots: 3' not found in 'runner: not installed (/var/folders/dk/p4qd3_xx6ls6_xybmqzfgs1h0000gn/T/tmpf5jme61p/home/actions-runner-loose-ends missing)\n== xcode\nXcode 27.0\n== free space\nFilesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   329Gi   572Gi    37%    3,0M  6,0G    0%   /System/Volumes/Data\n== tools\n/opt/homebrew/bin/xcodegen\n/opt/homebrew/bin/xcbeautify\n'
+
+======================================================================
+FAIL: test_workflow_cleans_before_disk_guard_in_both_jobs (__main__.WorkflowTests.test_workflow_cleans_before_disk_guard_in_both_jobs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/curried-inventing-pancake/scripts/test_imac_runner.py", line 146, in test_workflow_cleans_before_disk_guard_in_both_jobs
+    self.assertEqual(len(cleans), 1, job)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : upload
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.454s
+
+FAILED (failures=7)
