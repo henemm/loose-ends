@@ -122,18 +122,24 @@ class SelectXcodeOnTheImac(unittest.TestCase):
         self.assertIn("DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer", env.splitlines())
 
     def test_self_hosted_accepts_released_27(self):
-        for version, build in (("Xcode 27.2", "27B52"), ("Xcode 27.0", "27A266"), ("Xcode 27", "27A100")):
+        # 27A266a is the real build version of the released Xcode 27.0 (xcodereleases.com): a trailing letter is no beta.
+        for version, build in (("Xcode 27.2", "27B52"), ("Xcode 27.0", "27A266a"), ("Xcode 27", "27A100")):
             with self.subTest(version=version):
                 result, _, _ = self.run_check(version, build)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_self_hosted_rejects_beta_and_other_major(self):
-        for version, build in (("Xcode 27.3", "27C5021e"), ("Xcode 26.6", "26F100"), ("Xcode 28.0", "28A1"),
-                               ("Xcode 270.1", "270A1")):
+    def test_self_hosted_rejects_other_major(self):
+        for version, build in (("Xcode 26.6", "17F113"), ("Xcode 28.0", "28A1"), ("Xcode 270.1", "270A1")):
             with self.subTest(version=version):
                 result, _, env = self.run_check(version, build)
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
                 self.assertIn("::error::", result.stdout + result.stderr)
+
+    def test_self_hosted_never_looks_at_xcode_beta(self):
+        # The beta boundary is the fixed path: Apple ships betas as Xcode-beta.app, the build version tells nothing.
+        script = load(ACTION)["runs"]["steps"][0]["run"]
+        self.assertNotIn("Xcode-beta", script)
+        self.assertIn("DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer", script)
 
 
 class TestFlightOnTheImac(unittest.TestCase):
