@@ -6,15 +6,19 @@
 # entsperren oder zu verändern, bekommt jeder Job einen Wegwerf-Schlüsselbund als Standard und als ersten der
 # Suchliste, nur von Archiv bis Export.
 #
+# #1037: in diesem Fenster steht der Anmelde-Schlüsselbund nicht in der Suchliste. Sonst wählt xcodebuild die
+# Signier-Identität aus dem gesperrten Anmelde-Schlüsselbund, und codesign scheitert mit errSecInternalComponent.
+#
 #   heal     stellt nach einem abgebrochenen Lauf den Ausgangszustand her (Standard = Anmelde-Schlüsselbund,
-#            kein le-job-* in der Suchliste); schreibt nichts, wenn nichts zu tun ist
+#            kein le-job-* in der Suchliste, Anmelde-Schlüsselbund wieder hinten angehängt, falls er fehlt);
+#            schreibt nichts, wenn nichts zu tun ist
 #   prepare  heal, Sicherung von Standard und Suchliste nach $RUNNER_TEMP, Job-Schlüsselbund anlegen, entsperren,
-#            als ersten der Suchliste und als Standard setzen
+#            als Standard setzen; Suchliste = Job-Schlüsselbund plus die gesicherte Liste ohne Anmelde-Schlüsselbund
 #   restore  Standard und Suchliste aus der Sicherung (ohne Sicherung: heal), Job-Schlüsselbund löschen; scheitert
 #            nur, wenn der Standard danach nicht der Anmelde-Schlüsselbund ist
 #
 # Angefasst wird nur ein Schlüsselbund namens le-job-*.keychain-db; der Anmelde-Schlüsselbund wird nie entsperrt,
-# geändert oder gelöscht. SECURITY ersetzt das Werkzeug `security` (Tests).
+# beschrieben oder gelöscht, nur seine Stelle in der Suchliste ändert sich. SECURITY ersetzt das Werkzeug `security` (Tests).
 set -euo pipefail
 
 SECURITY="${SECURITY:-security}"
@@ -42,7 +46,7 @@ is_stale_default() { # Standard, der nicht der Anmelde-Schlüsselbund ist und vo
 }
 
 heal() {
-  local default entry dropped=0
+  local default entry dropped=0 has_login=0
   local keep=()
   default=$(current_default)
   if is_stale_default "$default"; then
@@ -51,9 +55,14 @@ heal() {
   fi
   while IFS= read -r entry; do
     if is_job_keychain "$entry"; then dropped=1; else keep+=("$entry"); fi
+    if [ "$entry" = "$LOGIN" ]; then has_login=1; fi
   done < <(current_list)
-  if [ "$dropped" = 1 ]; then
-    echo "Dropping le-job-* keychains from the search list"
+  if [ "$has_login" = 0 ]; then
+    echo "Login keychain missing from the search list, appending it"
+    keep+=("$LOGIN")
+  fi
+  if [ "$dropped" = 1 ] || [ "$has_login" = 0 ]; then
+    echo "Repairing the search list"
     "$SECURITY" list-keychains -d user -s ${keep[@]+"${keep[@]}"}
   fi
 }
@@ -64,7 +73,9 @@ prepare() {
   heal
   current_default > "$BACKUP_DEFAULT"
   current_list > "$BACKUP_LIST"
-  while IFS= read -r entry; do list+=("$entry"); done < "$BACKUP_LIST"
+  while IFS= read -r entry; do
+    if [ "$entry" != "$LOGIN" ]; then list+=("$entry"); fi   # #1037: Anmelde-Schlüsselbund nicht im Fenster
+  done < "$BACKUP_LIST"
   password=$(od -An -tx1 -N24 /dev/urandom | tr -d ' \n')
   echo "::add-mask::$password"
   if [ -e "$JOB_KEYCHAIN" ]; then "$SECURITY" delete-keychain "$JOB_KEYCHAIN"; fi
@@ -73,7 +84,7 @@ prepare() {
   "$SECURITY" unlock-keychain -p "$password" "$JOB_KEYCHAIN"
   "$SECURITY" list-keychains -d user -s "$JOB_KEYCHAIN" ${list[@]+"${list[@]}"}
   "$SECURITY" default-keychain -d user -s "$JOB_KEYCHAIN"
-  echo "Job keychain $(basename "$JOB_KEYCHAIN") is the default and first in the search list"
+  echo "Job keychain $(basename "$JOB_KEYCHAIN") is the default and first in the search list, login keychain left out"
 }
 
 restore() {
