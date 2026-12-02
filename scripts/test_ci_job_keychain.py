@@ -119,6 +119,10 @@ class Box:
         return subprocess.run(["bash", str(SCRIPT), command], env=env, capture_output=True, text=True)
 
 
+def is_job(path):
+    return Path(path).name.startswith("le-job-") and str(path).endswith(".keychain-db")
+
+
 class JobKeychainScriptTests(unittest.TestCase):
     def setUp(self):
         self.box = Box()
@@ -151,7 +155,8 @@ class JobKeychainScriptTests(unittest.TestCase):
         self.assertTrue(Path(job).name.startswith("le-job-") and job.endswith(".keychain-db"), job)
         self.assertTrue(job.startswith(str(self.box.runner_temp)), job)
         self.assertTrue(Path(job).exists())
-        self.assertEqual(self.box.list(), [job, str(self.box.login)])
+        # #1037: im Fenster Archiv bis Export fehlt der Anmelde-Schlüsselbund in der Suchliste.
+        self.assertEqual(self.box.list(), [job])
         calls = self.box.calls()
         self.assertTrue(any(c.startswith("unlock-keychain") and c.endswith(job) for c in calls), calls)
         settings = [c for c in calls if c.startswith("set-keychain-settings")]
@@ -219,6 +224,75 @@ class JobKeychainScriptTests(unittest.TestCase):
         for c in self.box.calls():
             if c.startswith(("delete-keychain", "unlock-keychain", "set-keychain-settings")):
                 self.assertFalse(c.endswith(str(foreign)), c)
+
+    # --- #1037: Anmelde-Schlüsselbund im Fenster nicht in der Suchliste ---
+
+    def foreign(self):
+        path = self.box.home / "Library" / "Keychains" / "other.keychain-db"
+        path.write_text("other")
+        return path
+
+    def writes(self):
+        return [c for c in self.box.calls() if " -s " in f" {c} " or c.startswith(("delete", "create", "unlock"))]
+
+    def test_prepare_list_excludes_login(self):
+        other = self.foreign()
+        self.box.set_list([self.box.login, other])
+        result = self.box.run("prepare")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        job = self.box.default()
+        self.assertTrue(is_job(job), job)
+        self.assertEqual(self.box.list(), [job, str(other)])
+        self.assertNotIn(str(self.box.login), self.box.list())
+
+    def test_prepare_backup_keeps_login(self):
+        other = self.foreign()
+        self.box.set_list([self.box.login, other])
+        result = self.box.run("prepare")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        backup = self.box.runner_temp / "le-keychain-backup-list.txt"
+        self.assertEqual(backup.read_text().split(), [str(self.box.login), str(other)])
+
+    def test_heal_restores_login_when_missing(self):
+        other = self.foreign()
+        self.box.set_list([other])
+        result = self.box.run("heal")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.box.list(), [str(other), str(self.box.login)])
+        self.assertEqual(self.box.default(), str(self.box.login))
+
+    def test_heal_does_nothing_when_state_is_right(self):
+        other = self.foreign()
+        self.box.set_list([other, self.box.login])
+        result = self.box.run("heal")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.writes(), [])
+        self.assertEqual(self.box.list(), [str(other), str(self.box.login)])
+
+    def test_restore_with_backup_brings_back_exact_list(self):
+        other = self.foreign()
+        self.box.set_list([self.box.login, other])
+        self.box.run("prepare")
+        job = self.box.default()
+        self.assertNotIn(str(self.box.login), self.box.list())
+        result = self.box.run("restore")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.box.list(), [str(self.box.login), str(other)])
+        self.assertEqual(self.box.default(), str(self.box.login))
+        self.assertFalse(Path(job).exists(), "Job-Schlüsselbund nicht gelöscht")
+
+    def test_restore_without_backup_heals(self):
+        other = self.foreign()
+        stale = self.box.runner_temp / "le-job-9.keychain-db"
+        stale.write_text("x")
+        self.box.set_default(stale)
+        self.box.set_list([stale, other])
+        result = self.box.run("restore")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(str(self.box.login), self.box.list())
+        self.assertIn(str(other), self.box.list())
+        self.assertFalse(any(is_job(p) for p in self.box.list()), self.box.list())
+        self.assertEqual(self.box.default(), str(self.box.login))
 
     def test_unknown_command_fails(self):
         result = self.box.run("bogus")
@@ -296,6 +370,13 @@ class WorkflowTests(unittest.TestCase):
                     self.assertEqual(r.returncode, 0, f"{key}/{s.get('name')}: {r.stderr}")
         r = subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
+
+
+class DocTests(unittest.TestCase):
+    def test_doc_describes_window_without_login_keychain(self):
+        doc = (ROOT / "docs" / "reference" / "testflight.md").read_text()
+        self.assertNotIn("Lesen geht weiter", doc)
+        self.assertIn("#1037", doc)
 
 
 if __name__ == "__main__":

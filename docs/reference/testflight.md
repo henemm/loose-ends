@@ -458,16 +458,19 @@ wartete ein Lauf 0–56 min je Job, die Arbeit selbst dauert rund 20 min. `confi
   the key“ löscht ihn in jedem Lauf. `upload` und `upload-mac` legen nur auf dem iMac mit `scripts/ci_job_keychain.sh prepare`
   einen Wegwerf-Schlüsselbund `le-job-*.keychain-db` in `$RUNNER_TEMP` an (Zufallspasswort, im Log maskiert, ohne
   Sperr-Zeitlimit) und setzen ihn als Standard und ersten der Suchliste; Standard und Liste von vorher gehen als Sicherung
-  nach `$RUNNER_TEMP`. „Restore the keychain“ (`restore`, auch bei rotem Lauf) stellt beides exakt her, löscht den
+  nach `$RUNNER_TEMP`. Seit #1037 fehlt der Anmelde-Schlüsselbund in der Suchliste dieses Fensters (sonst wählt
+  `xcodebuild` die Identität aus dem gesperrten Anmelde-Schlüsselbund, `codesign` scheitert mit `errSecInternalComponent`). „Restore the keychain“ (`restore`, auch bei rotem Lauf) stellt beides exakt her, löscht den
   Job-Schlüsselbund und ist nur rot, wenn der Standard danach nicht der Anmelde-Schlüsselbund ist.
 - **Fenster:** nur von Archiv bis Export (~20–40 min). Schreibt eine andere Sitzung von `hem` in dieser Zeit in den
-  Standard-Schlüsselbund, landet das im Job-Schlüsselbund; Lesen geht weiter, weil der Anmelde-Schlüsselbund in der Liste
-  bleibt. Token und Passwort stehen kurz in `ps` (nur `hem` und Admins).
+  Standard-Schlüsselbund, landet das im Job-Schlüsselbund; Lesen aus dem Anmelde-Schlüsselbund findet in dieser Zeit
+  nichts, weil er nicht in der Suchliste steht (benutzerweit; aus ssh und Runner ist er ohnehin gesperrt, #1037). Token und Passwort stehen kurz in `ps` (nur `hem` und Admins).
 - **Selbstheilung:** verpasst ein abgebrochener Job (Zeitlimit, Neustart) „Restore the keychain“, setzt `heal` (Teil von
-  `prepare`) am Anfang des nächsten Jobs den Standard auf den Anmelde-Schlüsselbund zurück und nimmt jeden `le-job-*`
-  aus der Suchliste; von Hand: `RUNNER_TEMP=/tmp bash scripts/ci_job_keychain.sh heal`. Fremde Schlüsselbünde bleiben.
+  `prepare`) am Anfang des nächsten Jobs den Standard auf den Anmelde-Schlüsselbund zurück, nimmt jeden `le-job-*`
+  aus der Suchliste und hängt den Anmelde-Schlüsselbund wieder hinten an, falls er fehlt; von Hand: `RUNNER_TEMP=/tmp bash scripts/ci_job_keychain.sh heal`. Fremde Schlüsselbünde bleiben.
 - **Rückfall:** beim Start von Hand `gh workflow run testflight.yml -f runner=github -f what_to_test=…` nimmt GitHubs
-  `xcode-27` (iMac aus, Runner offline, Platte voll, Schlüsselbund-Dialog).
+  `xcode-27` (iMac aus, Runner offline, Platte voll, Schlüsselbund-Dialog). Kommt die Identität aus dem Job-Schlüsselbund,
+  aber ACL oder Dialog halten `codesign` an, ist Plan B ein Wächter, der während des Archivs
+  `security set-key-partition-list` auf dem Job-Schlüsselbund wiederholt (#1037).
 - **Sicherheit:** das Repo ist öffentlich. Die Freigabe für Fork-PR-Workflows steht auf `all_external_contributors`, und das
   Label steht nur in `testflight.yml`, das nur von Hand oder per Tag startet.
 

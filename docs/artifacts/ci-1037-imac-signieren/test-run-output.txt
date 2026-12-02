@@ -1,0 +1,35 @@
+# python3 scripts/test_ci_job_keychain.py -v
+test_doc_describes_window_without_login_keychain (__main__.DocTests.test_doc_describes_window_without_login_keychain) ... ok
+test_heal_does_nothing_when_default_is_login (__main__.JobKeychainScriptTests.test_heal_does_nothing_when_default_is_login) ... ok
+test_heal_does_nothing_when_state_is_right (__main__.JobKeychainScriptTests.test_heal_does_nothing_when_state_is_right) ... ok
+test_heal_resets_job_default_and_drops_job_entries (__main__.JobKeychainScriptTests.test_heal_resets_job_default_and_drops_job_entries) ... ok
+test_heal_restores_login_when_missing (__main__.JobKeychainScriptTests.test_heal_restores_login_when_missing) ... ok
+test_no_secret_on_stdout (__main__.JobKeychainScriptTests.test_no_secret_on_stdout) ... ok
+test_prepare_backup_keeps_login (__main__.JobKeychainScriptTests.test_prepare_backup_keeps_login) ... ok
+test_prepare_list_excludes_login (__main__.JobKeychainScriptTests.test_prepare_list_excludes_login) ... ok
+test_prepare_never_touches_login_keychain (__main__.JobKeychainScriptTests.test_prepare_never_touches_login_keychain) ... ok
+test_prepare_sets_job_keychain_first_and_default (__main__.JobKeychainScriptTests.test_prepare_sets_job_keychain_first_and_default) ... ok
+test_restore_brings_back_exact_default_and_list (__main__.JobKeychainScriptTests.test_restore_brings_back_exact_default_and_list) ... ok
+test_restore_fails_only_if_default_is_not_login (__main__.JobKeychainScriptTests.test_restore_fails_only_if_default_is_not_login) ... ok
+test_restore_with_backup_brings_back_exact_list (__main__.JobKeychainScriptTests.test_restore_with_backup_brings_back_exact_list) ... ok
+test_restore_without_backup_falls_back_to_heal (__main__.JobKeychainScriptTests.test_restore_without_backup_falls_back_to_heal) ... ok
+test_restore_without_backup_heals (__main__.JobKeychainScriptTests.test_restore_without_backup_heals) ... ok
+test_script_exists (__main__.JobKeychainScriptTests.test_script_exists) ... ok
+test_script_ignores_foreign_keychains (__main__.JobKeychainScriptTests.test_script_ignores_foreign_keychains) ... ok
+test_unknown_command_fails (__main__.JobKeychainScriptTests.test_unknown_command_fails) ... ok
+test_asc_key_lives_under_runner_temp (__main__.WorkflowTests.test_asc_key_lives_under_runner_temp) ... ok
+test_keychain_steps_carry_self_hosted_condition (__main__.WorkflowTests.test_keychain_steps_carry_self_hosted_condition) ... ok
+test_keychain_steps_order_in_upload_jobs (__main__.WorkflowTests.test_keychain_steps_order_in_upload_jobs) ... ok
+test_run_blocks_are_valid_bash (__main__.WorkflowTests.test_run_blocks_are_valid_bash) ... ok
+test_schema_check_uses_token_option_not_keychain (__main__.WorkflowTests.test_schema_check_uses_token_option_not_keychain) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 4.605s
+
+OK
+# python3 scripts/run_script_tests.py
+ok   test_asc_store_probe 14.4 s, 20 Tests
+ok   test_asc_watch_appinfo 18.7 s, 13 Tests
+ok   test_sim_run_xcodebuild 65.2 s, 23 Tests
+ok   test_asc_store_submit 94.9 s, 32 Tests
+60 Module, 0 rot
