@@ -67,13 +67,14 @@ Beide Hosts müssen das Ziehen anschließen; `NowBlock` ist die gemeinsame Stell
 | `LooseEnds/Views/StartZones.swift` | MODIFY: `NowBlock` bekommt `onReorder`, ruft in `.onMove` selbst `moveNow`, `.moveDisabled(true)` für Anker | 20 |
 | `LooseEnds/Views/SidebarView.swift` | MODIFY: übergibt `onReorder: { actions.save("reorder") }` (NowBlock ruft `moveNow`, meldet nur bei `true`) | 6 |
 | `LooseEnds/Views/StartPage.swift` | MODIFY: dasselbe | 6 |
+| `LooseEnds/Views/TaskInteractions.swift` | MODIFY (PO-Freigabe 2026-12-05, sechste Datei): `pendingRow(inNow:)`, in „Jetzt“ auf iPhone/iPad ohne Menü | 7 |
 | `LooseEndsTests/NowMoveTests.swift` (neu; oder Erweiterung von `NowOrderTests.swift`) | CREATE: Unit-Tests | zählt nicht (~120) |
 | `LooseEndsUITests/StartNumberTests.swift` | MODIFY: UI-Test Ziehen | zählt nicht (~50) |
 | `docs/project/02-datenmodell-und-ansichten.md`, `CLAUDE.md` | MODIFY (Doku, je ein Satz) | zählt nicht |
 
 ### Estimated Changes
 
-- Dateien: **5 App-Swift-Dateien**, das ist die obere Grenze (4–5). Kein sechster Eintrag darf dazukommen; wird der Rückfall nötig (siehe Alternativen), ist vor dem Bauen zu teilen.
+- Dateien: **6 App-Swift-Dateien**; die sechste (`TaskInteractions.swift`, etwa 7 Zeilen) hat der PO am 2026-12-05 freigegeben (Issue #1045). Kein weiterer Eintrag darf dazukommen; wird der Rückfall nötig (siehe Alternativen), ist vor dem Bauen zu teilen.
 - LoC: etwa +90 App-Code (Grenze ±250). Tests zählen nicht.
 
 ## Implementation Details
@@ -84,6 +85,7 @@ Das Hauptrisiko ist belegt nur durch Berichte: Apple-Forum (Thread 757659) sagt,
 `moveDisabled`-Fehler; **neben `.contextMenu` und `.swipeActions` ist es unbelegt.** Deshalb ist der erste Schritt in /50: einen Wegwerf-Aufbau (nur `.onMove` im `NowBlock`, ohne
 `moveNow`) im iOS-27-Simulator zeigen mit zwei Aussagen: (1) langes Drücken **und Bewegen** zieht die Zeile; (2) langes Drücken **ohne Bewegen** öffnet weiter das
 Kontextmenü. Tritt eine der beiden nicht ein, gilt der Rückfall (siehe Alternativen) und der Umfang wird vor dem Weiterbauen neu geschätzt.
+**Ergebnis 2026-12-05:** Aussage (2) vertrug sich nicht mit (1) (ab etwa 0,7 s Halten wählte das Bewegen „Park“ aus dem Menü), der Rückfall trug nicht (Spike). Der PO hat entschieden: in „Jetzt“ kein Menü auf langem Drücken (AC-10); Aussage (2) gilt damit nicht mehr.
 Mac: Ziehen in `List` ist nativ; zu prüfen ist, dass `Button`/`onTapGesture` in `macNowRow` den Zug nicht schlucken.
 
 ### `TaskActions.moveNow`
@@ -109,7 +111,7 @@ der fünften sichtbaren Zeile liegt vor `all[5]`. Gemeint ist die Semantik von `
    Zeile mehr, darüber eine mit Schlüssel `lo`, keine slotlose dazwischen): `lo + 1`. **Liste ganz ohne Schlüssel, Ablage ganz oben:** die gezogene
    Zeile bekommt −1. **Liste ganz ohne Schlüssel, Ablage weiter unten:** Schritt 6 mit Basis 0 (die k slotlosen Zeilen darüber 1 … k, die gezogene
    k + 1). Schlüssel dürfen den Bereich 0…1440 verlassen (−1, über 1440); S1 sortiert jeden endlichen Wert.
-6. **Variante (b), Schwanz ohne Slot** (slotlose freie Zeilen stehen nach S1 immer zusammenhängend am Ende, unter einer slotlosen Zeile folgt also nie eine mit Schlüssel): steht über der Ablage eine Zeile ohne Slot, bekommen die slotlosen Zeilen **oberhalb** der Ablage fortlaufend `letzter Schlüssel + 1 … + k`, die gezogene
+6. **Variante (b), Schwanz ohne Slot** (technische Entscheidung des Tech Lead, für den Nutzer unsichtbar: er sieht nur, dass die Zeile dort bleibt, wo er sie ablegt; im PO-Briefing zur Freigabe am 2026-12-05 als unsichtbare Abweichung vom Ticket-Wortlaut genannt, Ampel grün) (slotlose freie Zeilen stehen nach S1 immer zusammenhängend am Ende, unter einer slotlosen Zeile folgt also nie eine mit Schlüssel): steht über der Ablage eine Zeile ohne Slot, bekommen die slotlosen Zeilen **oberhalb** der Ablage fortlaufend `letzter Schlüssel + 1 … + k`, die gezogene
    Zeile `+ k + 1`. Die darunter bleiben ohne Slot und folgen in alter Folge. So bleibt die Zeile genau, wo sie abgelegt wurde. Das weicht vom Issue-Wortlaut „nur die gezogene Zeile bekommt einen Slot“
    ab; der Satz war ein technischer Hinweis, Hennings Vorgabe ist „bleibt, wo ich sie hinschiebe“.
    Ganz slotlose Liste: Ablage am Ende = alle Zeilen darüber `1 … k` (Basis: Schlüssel 0 bzw. letzter vorhandener), gezogene `k + 1`.
@@ -164,15 +166,17 @@ UI-Test, Stufe 2 (iPhone-Simulator), `LooseEndsUITests/StartNumberTests.swift`, 
 
 - [ ] GIVEN Startseite mit der Standardfolge WHEN „Wäsche“ lang gehalten und über „Anna anrufen“ abgelegt THEN die Zeilen `nowRow_*` stehen nach `frame.minY` in der Folge Zahnarzt, Wäsche, Anna, Telefonat, Steuerbescheid, und `nowCount` zeigt weiter 5.
 - [ ] GIVEN dieselbe Startseite WHEN „Zahnarzt“ (Anker) lang gehalten und gezogen THEN die Folge bleibt unverändert.
-- [ ] GIVEN dieselbe Startseite WHEN eine Zeile lang gehalten, ohne sich zu bewegen THEN das Kontextmenü öffnet weiter.
+- [ ] GIVEN dieselbe Startseite WHEN eine freie Zeile, ein Anker oder die Knäuel-Zeile 0,5 / 1,0 / 1,5 s gehalten wird, ohne und mit Bewegen THEN öffnet sich kein Menü, die Zahl über „Jetzt“ bleibt 5 (nie 4), nichts ist geparkt (AC-10; `testLongPressWithoutMovingOpensNoMenu`, `testPressAndDragOpensNoMenu`).
+- [ ] GIVEN eine per Wischen erledigte Zeile in „Jetzt“ im Abhak-Fenster WHEN sie 1,0 / 1,5 / 3,0 s gehalten wird THEN kein Menü, „Undo“ geht weiter (`testStruckThroughRowInNowOpensNoMenu`); Wischen erledigt weiter (`testSwipeStillCompletesInNow`).
+- [ ] GIVEN die Mac-App in der CI-Galerie WHEN eine freie Zeile in „Now“ mit der Maus gezogen wird THEN neue Folge, Anker vorn, das Detail öffnet nicht (`MacGalleryTests.testNowRowDraggedWithTheMouse`, läuft nur im CI-Job „Mac Gallery (macOS)“).
 - [ ] Screenshot der neuen Folge angehängt. **Der Test prüft zu jeder Uhrzeit und überspringt sich nie** (feste Uhr). Das Ziehen wird robust gebaut: lange Haltezeit, Folge über die Lage prüfen, nicht über Animation.
 
-Mac-Ziehen über die Galerie-CI nur, wenn es ohne Mehraufwand geht; Mac-Tasten sind #1047.
+Mac-Ziehen: `MacGalleryTests.testNowRowDraggedWithTheMouse` in der CI; Mac-Tasten sind #1047.
 
 ## Acceptance Criteria
 
 - **AC-1:** GIVEN eine freie Zeile in „Jetzt“ WHEN sie auf iPhone oder schmalem iPad (`SidebarView`, `nowRow_`) lang gehalten und an eine andere Stelle gezogen wird THEN steht sie nach dem Ablegen genau dort, und die Folge bleibt nach Neuaufbau der Ansicht gleich. Test: UI-Test, `NowMoveTests`.
-- **AC-2:** GIVEN Mac oder breites iPad (`StartPage`, `startNowRow_`) WHEN dasselbe geschieht THEN gilt dasselbe; beide Hosts nutzen dieselbe `moveNow`. Test: `NowMoveTests` (gemeinsame Logik), Screenshot/Beleg der Ansicht, Mac-Galerie nur falls ohne Mehraufwand.
+- **AC-2:** GIVEN Mac oder breites iPad (`StartPage`, `startNowRow_`) WHEN dasselbe geschieht THEN gilt dasselbe; beide Hosts nutzen dieselbe `moveNow`. Test: `NowMoveTests` (gemeinsame Logik), Screenshot/Beleg der Ansicht; Mac: `MacGalleryTests.testNowRowDraggedWithTheMouse` in der CI-Galerie (nach der Gegenprüfung ergänzt, 2026-12-05).
 - **AC-3:** GIVEN eine Zeile mit Uhrzeit (Anker) WHEN man versucht, sie zu ziehen THEN bewegt sie sich nicht und nichts wird geschrieben (`.moveDisabled`, `moveNow` gibt `false`). Andere Zeilen dürfen vor, zwischen und hinter Ankern abgelegt werden. Test: UI-Test, `NowMoveTests`.
 - **AC-4:** GIVEN das Knäuel WHEN „Jetzt“ angezeigt wird THEN steht es weiter zuoberst und lässt sich nicht ziehen; es ist nicht Teil von `moveNow`. Test: `NowMoveTests` (`knaeuel` unverändert), Screenshot.
 - **AC-5:** GIVEN Nachbarn mit Schlüsseln WHEN abgelegt wird THEN bei `lo < hi` der Mittelwert; bei Gleichstand K mit freiem unteren Nachbarn bekommen die gezogene und die folgenden freien Zeilen mit K verteilte Schlüssel echt zwischen K und dem nächsten größeren Schlüssel (sonst K + 1), die Zeile steht genau an der Ablage; bei zwei Ankern gleicher Minute steht sie hinter beiden; am oberen Rand erster − 1, am unteren letzter + 1. Test: `NowMoveTests`.
@@ -180,7 +184,7 @@ Mac-Ziehen über die Galerie-CI nur, wenn es ohne Mehraufwand geht; Mac-Tasten s
 - **AC-7:** GIVEN eine Ablage auf den eigenen Platz oder ein gezogener Anker WHEN `moveNow` läuft THEN Rückgabe `false`, kein Feld geschrieben, der Host speichert nicht. Test: `NowMoveTests`.
 - **AC-8:** GIVEN eine gefaltete Liste (fünf von mehr Zeilen sichtbar) WHEN eine Zeile an die Stelle hinter der fünften gezogen wird THEN wirkt `moveNow` auf der ganzen Folge `all` (kein Versatz durch die Faltung). Test: `NowMoveTests`.
 - **AC-9:** GIVEN ein Zug WHEN ausgeführt THEN sind Zahl über „Jetzt“, Symbolzahl, Mitgliedschaft und Knäuel unverändert und es entsteht keine Revision (#637, ADR-17). Test: `NowMoveTests`, `StartNumberTests`.
-- **AC-10:** (geändert 2026-12-05, PO-Entscheidung nach F001 und Spike `docs/artifacts/feat-1045-jetzt-ziehen/spike-ruckfall.md`) GIVEN eine Zeile in „Jetzt“ WHEN sie lang gedrückt wird (gleich wie lange, mit oder ohne Bewegen) THEN öffnet sich **kein** Kontextmenü und kein Menüeintrag wird ausgelöst; mit Bewegen wird gezogen. Die Zeilen in „Jetzt“ tragen kein `.contextMenu` mehr; Erledigen, Parken, Verschieben usw. bleiben per Wischen und über „…“ in der Detailansicht (`TaskInteractions.menu`) erreichbar. Alle anderen Listen behalten das Menü auf langem Drücken. Test: UI-Test mit Haltezeiten 0,5 / 1,0 / 1,5 s (nie Zahl 4, nie „Parked“), Wischen geht weiter.
+- **AC-10:** (geändert 2026-12-05, PO-Entscheidung nach F001 und Spike `docs/artifacts/feat-1045-jetzt-ziehen/spike-ruckfall.md`) GIVEN eine Zeile in „Jetzt“ WHEN sie lang gedrückt wird (gleich wie lange, mit oder ohne Bewegen) THEN öffnet sich **kein** Kontextmenü und kein Menüeintrag wird ausgelöst; mit Bewegen wird gezogen. Die Zeilen in „Jetzt“ (freie Zeilen, Anker, Knäuel-Zeile und die durchgestrichene Zeile im Drei-Sekunden-Fenster nach dem Abhaken, `pendingRow(inNow:)`) tragen auf iPhone und iPad kein `.contextMenu` mehr; der Mac behält es (Rechtsklick, kein Konflikt mit dem Ziehen; `nowRowMenu`, Beleg: Mac-Bau und `MacGalleryTests.testNowRowDraggedWithTheMouse` in der CI); Erledigen, Parken, Verschieben usw. bleiben per Wischen und über „…“ in der Detailansicht (`TaskInteractions.menu`) erreichbar. Alle anderen Listen behalten das Menü auf langem Drücken. Test: UI-Test mit Haltezeiten 0,5 / 1,0 / 1,5 s (nie Zahl 4, nie „Parked“), Wischen geht weiter.
 - **AC-11:** Kein neuer sichtbarer Text, kein neues Katalogwort, kein Griff; `scripts/test_catalog_languages.py` unverändert grün. Test: Skript-Test in der CI.
 - **AC-12:** Der Schlüssel-Helfer aus `ViewRules.mix` ist verhaltensneutral: `NowOrderTests` und `NowRuleTests` laufen unverändert grün. Test: bestehende Unit-Tests.
 - **AC-13:** Das Ziehen ist im Simulator belegt: Folge vorher/nachher, Screenshot geöffnet und beschrieben. Test: `./scripts/sim.sh test-proof StartNumberTests`.
@@ -209,3 +213,4 @@ Stufe 3: **Kein Pfad der Geräteliste berührt.** (`Shared/Services`, `Shared/Mo
 
 - 2026-12-05: Initial spec created
 - 2026-12-05: AC-10 geändert (PO): in „Jetzt“ kein Kontextmenü auf langem Drücken, langes Drücken = Ziehen; Rückfall `.draggable`/`.onInsert` erprobt und verworfen (Spike).
+- 2026-12-05: AC-10 präzisiert (PO): der Mac behält das Kontextmenü; auch die durchgestrichene Zeile im Abhak-Fenster ist in „Jetzt“ auf iPhone/iPad ohne Menü, dafür sechste Datei `TaskInteractions.swift` freigegeben; Mac-Ziehtest für die CI-Galerie ergänzt.

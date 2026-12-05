@@ -1,7 +1,7 @@
 ---
 spec_file: docs/specs/feat-1042-s2-jetzt-ziehen.md
-spec_sha256: bc30bfcb6a902cebff8c66dd81a870db1942cfd28f878720360549b4579089de
-spec_frozen_sha256: f8649519a81fa31e7118d7ac9872d0db5c81876e7a3820fed16e18030ed7fb84
+spec_sha256: bf1013ce2988ea280c5407ee5f352587c0f6499ab53766cedf8bf6dce267d82e
+spec_frozen_sha256: 0539b90b7647e874e0b52e88c261e2784c68844719c6d4573d1f6f1a450678cf
 ---
 
 # PO-Briefing: feat-1045-jetzt-ziehen
@@ -12,21 +12,19 @@ spec_frozen_sha256: f8649519a81fa31e7118d7ac9872d0db5c81876e7a3820fed16e18030ed7
 
 ## Was gebaut wird
 
-In „Jetzt“ lassen sich Aufgaben ohne Uhrzeit per langem Drücken verschieben und bleiben dort stehen.
+In „Jetzt“ lässt sich eine freie Zeile lang halten und verschieben, und sie bleibt dort stehen.
 
 ## Definition of Done
 
-Im Simulator lässt sich eine Aufgabe ohne Uhrzeit an eine andere Stelle ziehen und bleibt; Aufgaben mit Uhrzeit und das Knäuel bleiben fest.
+Im Simulator zieht man eine freie Zeile an eine neue Stelle, sie bleibt dort; Zeilen mit Uhrzeit und Knäuel bewegen sich nicht.
 
 ## Wie geprüft wird
 
-Automatische Tests prüfen die Ablage-Logik und das Ziehen auf dem iPhone-Simulator; Mac-Ziehen ist nicht automatisch geprüft.
+Rechentests prüfen die Ablage-Regeln, Simulator-Tests ziehen und halten wirklich; der Mac-Zugtest läuft nur in der CI, nicht auf deinem Gerät.
 
 ## Kritische Anmerkungen
 
-- Abweichung vom Ticket: Beim Ablegen werden auch Aufgaben darüber neu nummeriert, nicht nur die gezogene; für dich unsichtbar.
-- Ob langes Drücken neben dem Kontextmenü zieht, ist unbelegt; wird zuerst im Simulator geprüft, sonst Umbau und Aufteilung.
-- Vor dem nächsten TestFlight-Bau braucht es einmal deine Anmeldung in der CloudKit-Konsole.
+- Beim Ablegen werden auch darüberliegende, nie verschobene Zeilen neu nummeriert, anders als im Ticket; im ersten Briefing bereits genannt, unsichtbar.
 
 ## Freigabe-Frage
 
