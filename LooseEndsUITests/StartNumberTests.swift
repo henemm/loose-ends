@@ -357,23 +357,27 @@ final class StartNumberTests: XCTestCase {
         let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
         XCTAssertTrue(number.waitForExistence(timeout: 10), "Now shows no number")
 
-        row("Steuerbescheid", in: app).swipeRight()
-        let complete = elements(prefix: "swipeDone_", in: app).firstMatch
-        XCTAssertTrue(complete.waitForExistence(timeout: 5), "Swipe right offers no Complete in Now")
-        complete.tap()
-        let undo = elements(prefix: "undoComplete_", in: app).firstMatch
-        XCTAssertTrue(undo.waitForExistence(timeout: 5), "No struck-through row with Undo in Now")
-
+        // One Done window per hold (CI run of 2026-12-05: with all three holds in one window the row was gone
+        // at the end on the runner, in both languages): the message then names the hold that lost the row.
         for hold in [1.0, 1.5, 3.0] {
+            row("Steuerbescheid", in: app).swipeRight()
+            let complete = elements(prefix: "swipeDone_", in: app).firstMatch
+            XCTAssertTrue(complete.waitForExistence(timeout: 5), "Swipe right offers no Complete in Now")
+            complete.tap()
+            let undo = elements(prefix: "undoComplete_", in: app).firstMatch
+            XCTAssertTrue(undo.waitForExistence(timeout: 5), "No struck-through row with Undo in Now")
+            let began = Date()
+
             row("Steuerbescheid", in: app).press(forDuration: hold)
             assertNoMenuAppears(in: app, "Struck-through row held \(hold) s")
-        }
-        attachScreenshot(of: app, named: "now-struck-through-no-menu")
-        XCTAssertTrue(undo.exists, "The hold ended the Done window: the struck-through row is gone")
+            if hold == 3.0 { attachScreenshot(of: app, named: "now-struck-through-no-menu") }
+            let took = String(format: "%.1f", Date().timeIntervalSince(began))
+            XCTAssertTrue(undo.exists, "Held \(hold) s: the struck-through row is gone \(took) s into its 20 s window")
 
-        undo.tap()
-        XCTAssertTrue(undo.waitForNonExistence(timeout: 5), "Undo did not take the completion back")
-        XCTAssertEqual(number.label, "5", "After Undo the number over Now is not 5")
+            undo.tap()
+            XCTAssertTrue(undo.waitForNonExistence(timeout: 5), "Undo did not take the completion back")
+            XCTAssertEqual(number.label, "5", "After Undo the number over Now is not 5")
+        }
         assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], in: app, "After Undo")
     }
 }
