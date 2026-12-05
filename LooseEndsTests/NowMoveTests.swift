@@ -58,6 +58,29 @@ import Testing
         #expect(slot > 570 && slot < 600)
     }
 
+    @Test("Saved and read again through a fresh context, the dragged order stands (AC-1)")
+    @MainActor func orderSurvivesSaveAndReload() throws {
+        let store = try TestStore()
+        let dentist = Self.anchor("Zahnarzt", 9, 30)
+        let anna = Self.free("Anna anrufen", slot: 600)
+        let laundry = Self.free("Wäsche")
+        let post = Self.free("Post")
+        let all = [dentist, anna, laundry, post]
+        try Self.insert(all, in: store)
+        let before = Self.order(all)
+
+        #expect(Self.drag(all, from: 3, to: 1))
+        try store.context.save()
+        let dragged = Self.order(all)
+        #expect(dragged != before)
+
+        let fresh = ModelContext(store.container)
+        let reloaded = try fresh.fetch(FetchDescriptor<TaskItem>())
+        #expect(reloaded.count == all.count)
+        #expect(Self.order(reloaded) == dragged)
+        #expect(Self.order(reloaded.reversed()) == dragged)
+    }
+
     @Test("Between two slots the mean (AC-5)")
     @MainActor func meanBetweenSlots() throws {
         let store = try TestStore()
