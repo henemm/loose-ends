@@ -32,6 +32,10 @@ final class TaskItem {
     /// at most five open at a time. A user revision per change (`RevisedField.counts`). Added
     /// 2026-10-23, additive for CloudKit.
     var countsAt: Date?
+    /// Where the user put this row in "Now" (#1042, #1044), in minutes of the day like the anchors with a
+    /// time. A placement like `nextRank`, no revision; it falls on completion, parking and a new due date.
+    /// Added 2026-12-05, additive for CloudKit.
+    var nowSlot: Double?
 
     // Calendar (ADR-13)
     var showInCalendar: Bool = false

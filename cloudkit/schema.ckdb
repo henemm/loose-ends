@@ -201,6 +201,7 @@ DEFINE SCHEMA
         CD_notesSourceRaw              STRING QUERYABLE SEARCHABLE SORTABLE,
         CD_notesSourceRaw_ckAsset      ASSET,
         CD_notes_ckAsset               ASSET,
+        CD_nowSlot                     DOUBLE QUERYABLE SORTABLE,
         CD_ownerID                     STRING QUERYABLE SEARCHABLE SORTABLE,
         CD_ownerID_ckAsset             ASSET,
         CD_parent                      STRING QUERYABLE SEARCHABLE SORTABLE,

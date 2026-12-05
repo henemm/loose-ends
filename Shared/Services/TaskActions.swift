@@ -19,6 +19,7 @@ enum TaskActions {
             for subtask in lifted { subtask.parent = nil }
             task.status = .removed
             task.nextRank = nil
+            task.nowSlot = nil
             task.knaeuelAt = nil
         }
         try context.save()
@@ -48,6 +49,7 @@ enum TaskActions {
             rule.anchor = next
             task.repeatRule = rule
             task.placeRemindedAt = nil   // the place is armed again for the next round (#226)
+            task.nowSlot = nil   // the next round starts without a place in "Now" (#1044)
             // The next round is not the avoided one (#643): the mark falls, "Zählt" stays.
             if task.knaeuelAt != nil { releaseKnaeuel(task, contexts: [], projects: [], now: now) }
             return
@@ -55,6 +57,7 @@ enum TaskActions {
         task.status = .done
         task.completedAt = now
         task.nextRank = nil
+        task.nowSlot = nil
         // The Knäuel mark stays on the done task (#643, #645): `isKnaeuel` reads false once it is
         // not open, the week's string counts it as a bead, and "Completed" can show what it was.
     }
@@ -91,6 +94,7 @@ enum TaskActions {
         task.status = .parked
         task.parkedAt = now
         task.nextRank = nil
+        task.nowSlot = nil
         if task.knaeuelAt != nil { releaseKnaeuel(task, contexts: [], projects: [], now: now) }
     }
 

@@ -42,6 +42,7 @@ struct LooseEndsApp: App {
         Self.seedLeftoversIfAsked(in: container)
         Self.seedOldSeriesIfAsked(in: container)
         Self.seedClaudeChangeIfAsked(in: container)
+        Self.seedNowOrderIfAsked(in: container)
         // Rules only, no on-device model in the product path (ADR-22, #982).
         enrichment = EnrichmentCoordinator(container: container, savedPlaces: { SavedPlacesStore.shared.places })
         #if os(iOS)
@@ -147,6 +148,45 @@ struct LooseEndsApp: App {
         } catch {
             Logger(subsystem: "com.henning.looseends", category: "App")
                 .error("Seeding the leftover test tasks failed: \(error, privacy: .public)")
+        }
+    }
+
+    /// The default order of "Now" for `StartNumberTests` (#1044), only under `--ui-testing-now-order` and only
+    /// in the in-memory store: two appointments today at 09:30 and 14:00, "Anna anrufen" lined up with the slot
+    /// 10:00, a deadline today without a time and one more lined up. Times on the day of `ViewRules.clock()`,
+    /// which stands at 08:00 under this argument, so both appointments lie ahead at any hour.
+    private static func seedNowOrderIfAsked(in container: ModelContainer) {
+        guard ModelContainerFactory.isUITesting,
+              ProcessInfo.processInfo.arguments.contains("--ui-testing-now-order") else { return }
+        let calendar = Calendar.current
+        let clock = ViewRules.clock()
+        let today = calendar.startOfDay(for: clock)
+        func at(_ minutes: Int) -> Date { calendar.date(byAdding: .minute, value: minutes, to: today) ?? today }
+        let seeds: [(title: String, due: Date?, hasTime: Bool, rank: Double?, slot: Double?)] = [
+            ("Telefonat", at(14 * 60), true, nil, nil),
+            ("Wäsche", nil, false, 2, nil),
+            ("Steuerbescheid", today, false, nil, nil),
+            ("Anna anrufen", nil, false, 1, 600),
+            ("Zahnarzt", at(9 * 60 + 30), true, nil, nil),
+        ]
+        for seed in seeds {
+            let task = TaskItem(rawText: seed.title)
+            task.title = seed.title
+            task.status = .active
+            task.dueDate = seed.due
+            task.dueHasTime = seed.hasTime
+            task.nextRank = seed.rank
+            task.nowSlot = seed.slot
+            // Enriched already, so the rule step leaves the seeded fields alone.
+            task.processedAt = clock
+            task.rulesAppliedAt = clock
+            container.mainContext.insert(task)
+        }
+        do {
+            try container.mainContext.save()
+        } catch {
+            Logger(subsystem: "com.henning.looseends", category: "App")
+                .error("Seeding the now order test tasks failed: \(error, privacy: .public)")
         }
     }
 
