@@ -1,0 +1,39 @@
+=== NowOrderTests (15 Tests, Swift Testing)
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-05 08:43:30.318.
+    ✔ "Anchors stand in time order, whatever order they were captured in (AC-3)" (0.043 seconds)
+    ✔ "A free row with a slot stands between the anchors (AC-4)" (0.006 seconds)
+    ✔ "On the same minute the anchor stands first (AC-4)" (0.004 seconds)
+    ✔ "Without any slot: anchors, then today without a time, then lined up, then left over (AC-5)" (0.005 seconds)
+    ✔ "Free rows without a slot stand after the slotted ones, in their old order (AC-5)" (0.004 seconds)
+    ✔ "A slot changes the order, never the members or the number (AC-2)" (0.004 seconds)
+    ✔ "The Knäuel with a date and a slot keeps its own row and counts (AC-2)" (0.004 seconds)
+    ✔ "A time passed today makes a free row: with a slot at its place, without one last (AC-6)" (0.004 seconds)
+    ✔ "An anchor's own slot does nothing while it is an anchor (AC-3)" (0.004 seconds)
+    ✔ "Every surface reads the mixed order: nowRows is the Knäuel plus all (AC-8)" (0.004 seconds)
+    ✔ "Completing clears the slot, a rolling repeat too (AC-7)" (0.020 seconds)
+    ✔ "Parking and deleting a task with subtasks clear the slot (AC-7)" (0.005 seconds)
+    ✔ "A new due date clears the slot; the same date again keeps it (AC-7)" (0.008 seconds)
+    ✔ "Orders from Claude clear the slot: complete, park, set the due date (AC-7)" (0.010 seconds)
+    ✔ "The transcript keeps the old group order until S3, the number still matches (AC-9)" (0.004 seconds)
+Suite "Now in an order of its own" passed after 0.137 seconds
+Test Succeeded
+=== NowRuleTests
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-05 08:43:50.752.
+Suite "Now on the start screen" passed after 0.063 seconds
+Test Succeeded
+=== KnaeuelTests
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-05 08:43:57.462.
+Suite "Das Knäuel (#643)" passed after 0.064 seconds
+Test Succeeded
+=== TranscriptCodecTests
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-05 08:44:04.309.
+Suite "Transcript for Claude" passed after 0.068 seconds
+Test Succeeded
+=== schema
+Ran 2 tests in 0.004s
+
+OK
+=== catalog
+Ran 9 tests in 0.071s
+
+OK
