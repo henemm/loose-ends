@@ -92,8 +92,17 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
     @State private var leaving: Leaving?
     /// The host's fold state, so the Mac's keys see the same rows (#480); the sidebar keeps its own.
     private let hostExpanded: Binding<Bool>?
+    /// Set by a host that lets "Now" be dragged (#1045); called only after a drop wrote something, to save.
+    private let onReorder: (() -> Void)?
+    /// Whether the last row shown has a line under it: only where nothing follows "Now" in the list (#1045).
+    private let lineUnderLast: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    /// The list's least row height: a shorter row stands centred in a taller cell, the line belongs at its foot.
+    @Environment(\.defaultMinListRowHeight) private var minRowHeight
+    #endif
 
     private struct Leaving: Equatable {
         let task: TaskItem
@@ -103,12 +112,20 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
 
     static var limit: Int { 5 }
 
-    init(tasks all: [TaskItem], expanded: Binding<Bool>? = nil,
+    /// Whether the shown row at `place` draws a line under it (#1045, AC-14): every row but the last; the last
+    /// only where the host says nothing follows "Now" and no "N more"/"Show less" stands under it.
+    static func hasLine(at place: Int, shown: Int, total: Int, lineUnderLast: Bool) -> Bool {
+        place < shown - 1 || (lineUnderLast && total <= limit)
+    }
+
+    init(tasks all: [TaskItem], expanded: Binding<Bool>? = nil, onReorder: (() -> Void)? = nil, lineUnderLast: Bool = false,
          @ViewBuilder row: @escaping (TaskItem) -> Row,
          @ViewBuilder knaeuelRow: @escaping (TaskItem, KnaeuelHead) -> KnaeuelRow) {
         self.now = ViewRules.now(in: all)
         self.all = all
         self.hostExpanded = expanded
+        self.onReorder = onReorder
+        self.lineUnderLast = lineUnderLast
         self.row = row
         self.knaeuelRow = knaeuelRow
     }
@@ -166,9 +183,31 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
                     .paperRow()
             }
         } else {
-            ForEach(expanded ? tasks : Array(tasks.prefix(Self.limit))) { task in
+            let shown = expanded ? tasks : Array(tasks.prefix(Self.limit))
+            ForEach(shown) { task in
                 row(task)
+                    // A row with a time today stays where its time puts it (#1045).
+                    .moveDisabled(now.anchorIDs.contains(task.id))
+                    #if os(iOS)
+                    // The list's own line went missing under a dropped row (#1045): every row draws it, from its place.
+                    .frame(minHeight: minRowHeight)
+                    .listRowSeparator(.hidden)
+                    .overlay(alignment: Alignment(horizontal: .listRowSeparatorLeading, vertical: .bottom)) {
+                        let place = shown.firstIndex { $0.id == task.id } ?? 0
+                        if Self.hasLine(at: place, shown: shown.count, total: tasks.count, lineUnderLast: lineUnderLast) {
+                            NowRowLine()
+                        }
+                    }
+                    // The list's line runs past the row's end to the cell's margin: 16 pt compact, 20 pt regular.
+                    .clipShape(Rectangle().inset(by: sizeClass == .compact ? -4 : 0))
+                    #endif
             }
+            // The shown rows are the front of `all`, so the indices are the same in the whole list.
+            .onMove(perform: onReorder.map { saved in
+                { source, destination in
+                    if TaskActions.moveNow(now.all, anchors: now.anchorIDs, from: source, to: destination) { saved() }
+                }
+            })
             if tasks.count > Self.limit {
                 moreButton(hidden: tasks.count - Self.limit)
             }
@@ -205,6 +244,54 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
         .paperRow()
     }
 }
+
+extension View {
+    /// The struck-through row of "Now" fills its cell as the other rows do, so its line (#1045) stands at the cell's
+    /// foot: the list's own insets (15 pt above and below, the margin at the sides) become the row's padding.
+    func nowStruckRow() -> some View {
+        modifier(NowStruckRow())
+    }
+
+    /// The menu of a row in "Now" (#1045): on iPhone and iPad the long press drags the row, so it holds no
+    /// menu there (the swipes and the detail's "…" keep every action); the Mac keeps it on the right click.
+    @ViewBuilder
+    func nowRowMenu<MenuItems: View>(@ViewBuilder _ items: () -> MenuItems) -> some View {
+        #if os(macOS)
+        contextMenu(menuItems: items)
+        #else
+        self
+        #endif
+    }
+}
+
+private struct NowStruckRow: ViewModifier {
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    #endif
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        // The list's margin is 16 pt compact, 20 pt regular; the row inset of "Now" is 20 pt (`StartMetrics.edge`).
+        content.padding(.vertical, 15).padding(.horizontal, sizeClass == .compact ? -4 : 0)
+            .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
+        #else
+        content
+        #endif
+    }
+}
+
+#if os(iOS)
+/// The line under a row of "Now" as the list draws it (#1045): 1 pt in the separator colour from the row's
+/// separator edge on; the row clips the part beyond its end.
+private struct NowRowLine: View {
+    var body: some View {
+        Rectangle()
+            .fill(Color(uiColor: .separator))
+            .frame(width: 2000, height: 1)
+            .accessibilityHidden(true)
+    }
+}
+#endif
 
 /// A tag or a project with at least one open task, for its word in the index.
 struct IndexWord: Identifiable {

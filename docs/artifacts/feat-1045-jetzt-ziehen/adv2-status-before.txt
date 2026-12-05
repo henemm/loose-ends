@@ -1,0 +1,38 @@
+ M CLAUDE.md
+ M LooseEnds/Views/SidebarView.swift
+ M LooseEnds/Views/StartPage.swift
+ M LooseEnds/Views/StartZones.swift
+ M LooseEnds/Views/TaskInteractions.swift
+ M LooseEndsUITests/StartNumberTests.swift
+ M Shared/Models/ViewRules.swift
+ M Shared/Services/TaskActions.swift
+ M docs/project/02-datenmodell-und-ansichten.md
+ M docs/specs/feat-1042-s2-jetzt-ziehen.md
+?? .claude/
+?? docs/artifacts/feat-1045-jetzt-ziehen/NowOrderTests.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/NowRuleTests.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/ac10-mac-build.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/ac10-now-move-tests.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/ac10-pending-mutation-check.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/ac10-start-number-tests.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/adv-checklist.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/adv-now-move-tests.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/adv-probe-results.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/adv-unit-full.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/adv2-status-before.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/adversary-dialog-runde1.md
+?? docs/artifacts/feat-1045-jetzt-ziehen/adversary-dialog.md
+?? docs/artifacts/feat-1045-jetzt-ziehen/mutation-check.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/now-anchor-stays.png
+?? docs/artifacts/feat-1045-jetzt-ziehen/now-dragged.png
+?? docs/artifacts/feat-1045-jetzt-ziehen/now-menu-still-opens.png
+?? docs/artifacts/feat-1045-jetzt-ziehen/now-move-any-list-tests.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/now-move-tests.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/onmove-stand.patch
+?? docs/artifacts/feat-1045-jetzt-ziehen/simulator-run.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/simulator-run/
+?? docs/artifacts/feat-1045-jetzt-ziehen/spike-ruckfall.md
+?? docs/artifacts/feat-1045-jetzt-ziehen/spike/
+?? docs/artifacts/feat-1045-jetzt-ziehen/start-number-tests.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/test-run-output-adversary.txt
+?? docs/artifacts/feat-1045-jetzt-ziehen/test-run-output.txt

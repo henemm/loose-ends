@@ -1,0 +1,65 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/AdvFloatTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.SwiftFileList
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests-OutputFileMap.json
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.SwiftConstValuesFileList
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.LinkFileList
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mCompiling[0m SidebarView.swift
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEnds.swiftsourceinfo
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEnds.abi.json
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds.debug.dylib
+[36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEnds' from project 'LooseEnds')
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/AdvFloatTests.swift:12:13: [33mvariable 'movers' was never mutated; consider changing to 'let' constant [#VariableNeverMutated][0m
+10 |         let anchor = NowOrderTests.anchor("Anker", 10, 0)       // 600
+[32m11 |         let first = NowRuleTests.task("Erste", rank: 0); first.nowSlot = 570[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/AdvFloatTests.swift:13:13: [33mvariable 'tasks' was never mutated; consider changing to 'let' constant [#VariableNeverMutated][0m
+11 |         let first = NowRuleTests.task("Erste", rank: 0); first.nowSlot = 570
+[32m12 |         var movers = (0..<80).map { NowRuleTests.task("M\($0)", rank: 1) }[0m
+[[36mLooseEndsTests[0m] [1mCompiling[0m AdvFloatTests.swift
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEndsTests.swiftdoc
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsTests.swiftmodule
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsTests.swiftsourceinfo
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsTests.abi.json
+[[36mLooseEndsTests[0m] [1mLinking[0m LooseEndsTests
+[[36mLooseEndsTests[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEnds[0m] [1mValidate[0m LooseEnds.app
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-05 15:03:29.711.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-05 15:03:29.711.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-05 15:03:29.711.
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+[1mTest run started.[0m
+Suite "ADV float" started
+    [32m✔[0m "repeated bisect towards an anchor" ([31m0.395[0m seconds)
+Suite "ADV float" passed after 0.396 seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.05_15-03-13-+0100.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m Unit-Tests bestanden.
+[sim] Messstrecken: 6 von 6 übersprungen (nicht gemessen, nicht bestanden):
+[sim]   ContextWordLearningReportTests – fehlt: focusblox-corpus.json
+[sim]   RawSentenceReportTests – fehlt: loose-ends-rawtexts.json
+[sim]   RecognitionRuleCorpusTests – fehlt: focusblox-corpus.json
+[sim]   RuleLeaveOneOutReportTests – fehlt: focusblox-corpus.json
+[sim]   SelfConsistencyReportTests – fehlt: focusblox-corpus.json, selfconsistency-run.json
+[sim]   TextFormModelReportTests – fehlt: textform-run.json
+[sim] Latenzschutz (#274):
+[sim]   The first word arrives within 3 s of speech start – NICHT gemessen: nicht im Log
+[sim]   The final text keeps the key words – NICHT gemessen: nicht im Log

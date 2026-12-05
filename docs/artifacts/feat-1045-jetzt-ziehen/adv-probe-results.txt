@@ -1,0 +1,11 @@
+# Adversary-Messungen (Wegwerf-Tests, danach entfernt: LooseEndsTests/ZZAdversaryTmpTests.swift, LooseEndsUITests/ZZNowProbeTests.swift)
+Unit, 400 Seeds x 40 Zuege, breiter Generator (Slots -5, 0, 0.5, 600.25, 1440, 1441, 5000, 1e9; wartende Zeilen,
+verbliebene Zeilen mit Rang, Knaeuel, Listen bis 14, verstrichene Anker bei Uhr 10:00, jeder zweite Zug in dieselbe Luecke
+(Index 1)); dazu 120 Zuege in dieselbe Luecke zwischen 600 und 601 (Gleitkomma-Erschoepfung): Suite passed, 0 Verstoesse.
+UI iPhone 17 (nowRow_), Wäsche -> auf Anna, Halten dann Ziehen:
+  hold 0.5 s: Reihenfolge ok, Zahl 5 (Kontrolle, Anna -> Ende ebenfalls ok)
+  hold 0.7 s: Wäsche verschwindet aus Jetzt, Zahl 4  (Kontextmenue gewaehlt beim Loslassen)
+  hold 1.0 s: dasselbe, Zahl 4
+  hold 1.5 s: dasselbe, Zahl 4
+UI iPad Pro 13" (M5) (StartPage, startNowRow_): hold 0.7 s Wäsche -> auf Anna: Folge Zahnarzt, Wäsche, Anna, Telefonat, Steuerbescheid, Zahl 5;
+  Anna -> Ende (hold 0.5 s): ok.
