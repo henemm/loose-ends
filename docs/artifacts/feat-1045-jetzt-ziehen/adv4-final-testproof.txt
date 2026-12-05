@@ -1,0 +1,200 @@
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEnds.xcodeproj
+[0;32m[sim][0m Projekt erzeugt.
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test mit Beleg: StartNumberTests → docs/artifacts/feat-1045-jetzt-ziehen/simulator-run.txt
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsUITests[0m] [1mWrite Auxiliary File[0m LooseEndsUITests.SwiftFileList
+[[36mLooseEndsUITests[0m] [1mWrite Auxiliary File[0m LooseEndsUITests.SwiftConstValuesFileList
+[[36mLooseEndsUITests[0m] [1mWrite Auxiliary File[0m LooseEndsUITests.LinkFileList
+[[36mLooseEndsUITests[0m] [1mWrite Auxiliary File[0m LooseEndsUITests-OutputFileMap.json
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+[[36mLooseEndsUITests[0m] [1mCompiling[0m MacDetailClickTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m MacGalleryTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m MacKeyboardTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m MacPanelHold.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m MacStoreScreenshotsTests.swift
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountLocalServiceTests.swift:42:66: [33mmain actor-isolated property 'firstMatch' can not be referenced from a nonisolated context[0m
+ 39 |     }
+[32m 40 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountLocalServiceTests.swift:42:41: [33mcall to main actor-isolated instance method 'matching(identifier:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+ 39 |     }
+[32m 40 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountLocalServiceTests.swift:42:13: [33mcall to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+ 39 |     }
+[32m 40 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountSettingsTests.swift:38:66: [33mmain actor-isolated property 'firstMatch' can not be referenced from a nonisolated context[0m
+ 35 |     }
+[32m 36 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountSettingsTests.swift:38:41: [33mcall to main actor-isolated instance method 'matching(identifier:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+ 35 |     }
+[32m 36 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountSettingsTests.swift:38:13: [33mcall to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+ 35 |     }
+[32m 36 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountSettingsTests.swift:58:21: [33mmain actor-isolated property 'identifier' can not be referenced from a nonisolated context[0m
+ 55 | 
+[32m 56 |     /// The element with `id` in a snapshot tree, depth first.[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountSettingsTests.swift:59:31: [33mmain actor-isolated property 'children' can not be referenced from a nonisolated context[0m
+ 55 | 
+[32m 56 |     /// The element with `id` in a snapshot tree, depth first.[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountSettingsTests.swift:67:18: [33mmain actor-isolated property 'label' can not be referenced from a nonisolated context[0m
+ 64 | 
+[32m 65 |     /// Label and value of a combined row, so a check does not depend on how the system splits them.[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/AccountSettingsTests.swift:67:33: [33mmain actor-isolated property 'value' can not be referenced from a nonisolated context[0m
+ 64 | 
+[32m 65 |     /// Label and value of a combined row, so a check does not depend on how the system splits them.[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:386:87: [33mmain actor-isolated property 'firstMatch' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:386:80: [33mmain actor-isolated property 'alerts' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:386:21: [33mcall to main actor-isolated initializer 'init(bundleIdentifier:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:387:21: [33mcall to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:388:98: [33mmain actor-isolated property 'exists' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:388:90: [33mmain actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:388:83: [33mmain actor-isolated property 'buttons' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:389:34: [33mcall to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+[[36mLooseEndsUITests[0m] [1mCompiling[0m AccountLocalServiceTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m AccountSettingsTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m CalendarTargetTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m CaptureCancelCrashTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m CaptureSmokeTests.swift
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:389:26: [33mmain actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/CalendarTargetTests.swift:389:19: [33mmain actor-isolated property 'buttons' can not be referenced from a nonisolated context[0m
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+[32m384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/NoModelCaptureTests.swift:16:66: [33mmain actor-isolated property 'firstMatch' can not be referenced from a nonisolated context[0m
+ 13 |     }
+[32m 14 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/NoModelCaptureTests.swift:16:41: [33mcall to main actor-isolated instance method 'matching(identifier:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+ 13 |     }
+[32m 14 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/NoModelCaptureTests.swift:16:13: [33mcall to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+ 13 |     }
+[32m 14 | [0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/NoModelCaptureTests.swift:34:41: [33mcall to main actor-isolated instance method 'matching' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+ 31 | 
+[32m 32 |     /// Anything on screen that names the model: the field's mark or the old reanalysis line.[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/NoModelCaptureTests.swift:34:13: [33mcall to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+ 31 | 
+[32m 32 |     /// Anything on screen that names the model: the field's mark or the old reanalysis line.[0m
+[[36mLooseEndsUITests[0m] [1mCompiling[0m MacUITestSupport.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m MeasurementRun.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m NoModelCaptureTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m OldSeriesTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m OnboardingTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m ClaudeChangeTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m ContextUniquenessTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m ConventionCorpus.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m Corpus.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m DayPartTitleUITests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m PaperGroundTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m PlaceNotificationTapTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m PlaceSmokeTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m ProjectSubtasksTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m RawSentenceColumn.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m DesignGalleryTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m DriveSmokeTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m DueNotificationTapTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m FieldsSmokeTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m GuardrailReport.swift
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/IPadSidebarTests.swift:13:27: [33mmain actor-isolated property 'orientation' can not be mutated from a nonisolated context[0m
+11 | 
+[32m12 |     override func tearDown() {[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/IPadSidebarTests.swift:13:20: [33mmain actor-isolated class property 'shared' can not be mutated from a nonisolated context[0m
+11 | 
+[32m12 |     override func tearDown() {[0m
+[[36mLooseEndsUITests[0m] [1mCompiling[0m IPadSidebarTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m InboxDrawerSmokeTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m LaunchArgumentTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m LaunchLanguage.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m LeaveOneOut.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m RawTextExport.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m RawTextWords.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m RecognitionWalkthroughTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m RuleBaseline.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m SelfConsistency.swift
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/StartScreenInteractionTests.swift:369:16: [33mmain actor-isolated property 'label' can not be referenced from a nonisolated context[0m
+366 | 
+[32m367 |     /// The row count as the badge shows it, read from the combined row ("All open, 2").[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/StartScreenInteractionTests.swift:369:29: [33mmain actor-isolated property 'value' can not be referenced from a nonisolated context[0m
+366 | 
+[32m367 |     /// The row count as the badge shows it, read from the combined row ("All open, 2").[0m
+[[36mLooseEndsUITests[0m] [1mCompiling[0m StartScreenInteractionTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m StoreScreenshotsTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m TextFormColumn.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m UIWait.swift
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsUITests/SpeechListeningTests.swift:19:47: [33mcall to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall][0m
+16 |     }
+[32m17 | [0m
+[[36mLooseEndsUITests[0m] [1mCompiling[0m SettingsSmokeTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m SpeechDiagnosisLineTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m SpeechListeningIndicatorTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m SpeechListeningTests.swift
+[[36mLooseEndsUITests[0m] [1mCompiling[0m StartNumberTests.swift
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsUITests.abi.json
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsUITests.swiftmodule
+[[36mLooseEndsUITests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsUITests.swiftsourceinfo
+[[36mLooseEndsUITests[0m] [1mLinking[0m LooseEndsUITests
+[[36mLooseEndsUITests[0m] [1mExtract App Intents Metadata[0m
+[36;1mnote: [0mRemoved stale file '/Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Build/Intermediates.noindex/LooseEnds.build/Debug-iphonesimulator/LooseEndsUITests.build/Objects-normal/arm64/Adv3TempTests.o'
+[36;1mnote: [0mRemoved stale file '/Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Build/Intermediates.noindex/LooseEnds.build/Debug-iphonesimulator/LooseEndsUITests.build/Objects-normal/arm64/Adv3TempTests.stringsdata'
+[36;1mnote: [0mRemoved stale file '/Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Build/Intermediates.noindex/LooseEnds.build/Debug-iphonesimulator/LooseEndsUITests.build/Objects-normal/arm64/Adv3TempTests.swiftconstvalues'
+Test Suite 'Selected tests' started at 2026-12-05 19:13:02.967.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-12-05 19:13:02.968.
+Test Suite 'StartNumberTests' started at 2026-12-05 19:13:02.968.
+    [32m✔[0m testAnchorDoesNotMove ([31m11.161[0m seconds)
+    [32m✔[0m testDefaultOrderPutsTimedAppointmentsFirst ([31m7.165[0m seconds)
+    [32m✔[0m testDraggedRowStaysWhereItWasDropped ([31m13.969[0m seconds)
+    [32m✔[0m testLongPressWithoutMovingOpensNoMenu ([31m80.025[0m seconds)
+    [32m✔[0m testMiddleRowDraggedToTheEnd ([31m14.182[0m seconds)
+    [32m✔[0m testMiddleRowDraggedToTheMiddle ([31m14.284[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartNumberTests testMoreThanFiveRowsFolded] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     9.83s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =    10.87s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testMoreThanFiveRowsFolded ([31m25.104[0m seconds)
+    [32m✔[0m testNewDateFromNowLowersTheNumber ([31m12.226[0m seconds)
+    [32m✔[0m testNumberOverNowIsTheNumberOfRows ([31m8.430[0m seconds)
+    [32m✔[0m testPressAndDragOpensNoMenu ([31m45.808[0m seconds)
+    [32m✔[0m testStruckThroughRowInNowOpensNoMenu ([31m31.371[0m seconds)
+    [32m✔[0m testSwipeStillCompletesInNow ([31m15.723[0m seconds)
+Executed 12 tests, with 0 failures (0 unexpected) in 279.447 (279.460) seconds
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-12-05 19:17:42.436.
+Executed 12 tests, with 0 failures (0 unexpected) in 279.447 (279.468) seconds
+Executed 12 tests, with 0 failures (0 unexpected) in 279.447 (279.470) seconds
+[1mTest session results:[0m /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/docs/artifacts/feat-1045-jetzt-ziehen/simulator-run/run.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m UI-Test bestanden, Beleg: docs/artifacts/feat-1045-jetzt-ziehen/simulator-run.txt
+done

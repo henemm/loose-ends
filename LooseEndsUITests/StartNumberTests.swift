@@ -151,6 +151,59 @@ final class StartNumberTests: XCTestCase {
         attachScreenshot(of: app, named: "now-dragged-settled")
     }
 
+    /// The other direction: "Anna anrufen" (free, in the middle) dropped under "Wäsche" stands last. The
+    /// picture shows the lines between the rows as a list built fresh in that order would.
+    @MainActor
+    func testMiddleRowDraggedToTheEnd() throws {
+        let app = launchNowOrder()
+        assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], in: app, "Before the drag")
+
+        let source = row("Anna anrufen", in: app)
+        let destination = row("Wäsche", in: app)
+        source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .press(forDuration: 0.5, thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)),
+                   withVelocity: .slow, thenHoldForDuration: 0.5)
+
+        assertOrder(["Zahnarzt", "Telefonat", "Steuerbescheid", "Wäsche", "Anna anrufen"], in: app, "After the drag")
+        _ = app.wait(for: .notRunning, timeout: 2)
+        attachScreenshot(of: app, named: "now-dragged-to-end")
+    }
+
+    /// Middle onto middle: "Steuerbescheid" dropped on "Anna anrufen" stands second. The picture after 2 s of
+    /// rest shows a line under every row but the last, as a list built fresh in that order would (#1045).
+    @MainActor
+    func testMiddleRowDraggedToTheMiddle() throws {
+        let app = launchNowOrder()
+        drag("Steuerbescheid", onto: "Anna anrufen", in: app)
+
+        assertOrder(["Zahnarzt", "Steuerbescheid", "Anna anrufen", "Telefonat", "Wäsche"], in: app, "After the drag")
+        _ = app.wait(for: .notRunning, timeout: 2)
+        attachScreenshot(of: app, named: "now-dragged-middle")
+    }
+
+    /// More than five rows: two more tasks due today make seven, "Now" shows five and "2 more". The picture
+    /// shows the lines of the folded list (#1045: every row but the last draws its own).
+    @MainActor
+    func testMoreThanFiveRowsFolded() throws {
+        let app = launchNowOrder()
+        for number in 1...2 {
+            let captureButton = app.buttons["captureButton"]
+            XCTAssertTrue(captureButton.waitForExistence(timeout: 10), "No capture button")
+            captureButton.tap()
+            let field = app.descendants(matching: .any).matching(identifier: "captureTextField").firstMatch
+            XCTAssertTrue(field.waitForExistence(timeout: 5), "Capture sheet did not open")
+            field.tap()
+            field.typeText("Heute Aufgabe \(number)")
+            app.buttons["captureDoneButton"].tap()
+            XCTAssertTrue(field.waitForNonExistence(timeout: 5), "Capture sheet did not close")
+        }
+        let more = app.descendants(matching: .any).matching(identifier: "nowMore").firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 15), "Seven tasks should leave a \"more\" row")
+        XCTAssertEqual(nowRows(in: app).count, 5, "Five rows while folded")
+        _ = app.wait(for: .notRunning, timeout: 2)
+        attachScreenshot(of: app, named: "now-folded")
+    }
+
     /// AC-3: a row with a time (anchor) does not move when dragged.
     @MainActor
     func testAnchorDoesNotMove() throws {

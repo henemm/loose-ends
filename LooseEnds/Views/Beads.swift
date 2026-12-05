@@ -162,10 +162,14 @@ struct WeekStringRows: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(FieldSettingsStore.self) private var fieldSettings: FieldSettingsStore?
 
+    /// Whether the rows show anything: once a bead exists, a string was confirmed or a sentence is set.
+    static func inUse(_ string: ViewRules.BeadString, reward: String) -> Bool {
+        !string.beads.isEmpty || string.confirmed || !reward.isEmpty
+    }
+
     var body: some View {
         let reward = fieldSettings?.reward ?? ""
-        let inUse = !string.beads.isEmpty || string.confirmed || !reward.isEmpty
-        if inUse {
+        if Self.inUse(string, reward: reward) {
             let metrics = StartMetrics(typeSize)
             let titlesEdge = metrics.marginWidth + 12
             QuietWeekString(beads: string.beads, length: length)

@@ -186,7 +186,7 @@ struct SidebarView: View {
         let actions = taskActions
         let row = TaskRow(task: task, identifierPrefix: "nowRow_", onNewDate: { redating = task })
         if actions.isPending(task) {
-            actions.pendingRow(task, row, inNow: true)
+            actions.pendingRow(task, row, inNow: true).nowStruckRow()
         } else {
             row
                 // The draft's slim row: 11 pt above and below, its sizes, the list's edges (#463).

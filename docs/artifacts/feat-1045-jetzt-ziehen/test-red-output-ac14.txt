@@ -1,0 +1,32 @@
+[0;34m[sim][0m Unit-Tests im Simulator (Mac als Host nur mit LOOSEENDS_MAC_HOST=1).
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowMoveTests.swift:423:33: [31mtype 'NowLineTests.Block' (aka 'NowBlock<EmptyView, EmptyView>') has no member 'hasLine'[0m
+421 | 
+[36m422 |     static func lines(shown: Int, total: Int, lineUnderLast: Bool) -> [Bool] {[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowMoveTests.swift:433:47: [33mmain actor-isolated static property 'limit' can not be referenced from a nonisolated context[0m
+426 |     @Test("Any count, folded or not, any host: a line under every row but the last; the last only when the host asks and no fold button follows",
+[32m427 |           arguments: 0..<300)[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowMoveTests.swift:440:40: [33mmain actor-isolated static property 'limit' can not be referenced from a nonisolated context[0m
+426 |     @Test("Any count, folded or not, any host: a line under every row but the last; the last only when the host asks and no fold button follows",
+[32m427 |           arguments: 0..<300)[0m
+[[36mLooseEndsTests[0m] [1mCompiling[0m NowMoveTests.swift
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsTests.swiftsourceinfo
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsTests.swiftmodule
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEndsTests.swiftdoc
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsTests.abi.json
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.05_17-17-46-+0100.xcresult

@@ -74,14 +74,16 @@ struct StartPage: View {
                 .listRowSeparator(.hidden)
                 .startRow(metrics)
                 .paperRow()
-            NowBlock(tasks: tasks, expanded: nowExpandedBinding, onReorder: { actions.save("reorder") }) {
+            let stringLength = fieldSettings?.stringLength ?? ViewRules.stringLength
+            let string = ViewRules.currentString(in: tasks, length: stringLength, since: fieldSettings?.stringSince)
+            // Nothing under "Now" but the list's end: its last row keeps a line, as the list drew it (#1045).
+            NowBlock(tasks: tasks, expanded: nowExpandedBinding, onReorder: { actions.save("reorder") },
+                     lineUnderLast: !WeekStringRows.inUse(string, reward: fieldSettings?.reward ?? "")) {
                 nowRow($0, metrics)
             } knaeuelRow: { task, head in
                 knaeuelRow(task, head, metrics)
             }
-            let stringLength = fieldSettings?.stringLength ?? ViewRules.stringLength
-            WeekStringRows(string: ViewRules.currentString(in: tasks, length: stringLength, since: fieldSettings?.stringSince),
-                           all: tasks, length: stringLength)
+            WeekStringRows(string: string, all: tasks, length: stringLength)
         })
         .listStyle(.plain)
         .paperGround()
@@ -146,7 +148,7 @@ struct StartPage: View {
         let actions = self.actions
         let row = TaskRow(task: task, identifierPrefix: "startNowRow_", onNewDate: { redating = task })
         if actions.isPending(task) {
-            actions.pendingRow(task, row, inNow: true)
+            actions.pendingRow(task, row, inNow: true).nowStruckRow()
         } else {
             Button { selection = .task(task.id) } label: {
                 row

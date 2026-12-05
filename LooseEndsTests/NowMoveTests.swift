@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import SwiftUI
 import Testing
 @testable import LooseEnds
 
@@ -408,6 +409,62 @@ import Testing
                 #expect(!wrote, "\(context)")
                 #expect(list.map(\.nowSlot) == slotsBefore, "\(context)")
             }
+        }
+    }
+}
+
+/// AC-14 (#1045): whether a shown row of "Now" draws its line is a pure function of its place, so after any
+/// sequence of drags the lines stand as in a list built fresh. `total` is every row of "Now"; the fold button
+/// ("N more" / "Show less") stands exactly when `total > limit`, and nothing under it may carry a line.
+@Suite("Lines under the rows of Now") struct NowLineTests {
+    typealias Block = NowBlock<EmptyView, EmptyView>
+
+    static func lines(shown: Int, total: Int, lineUnderLast: Bool) -> [Bool] {
+        (0..<shown).map { Block.hasLine(at: $0, shown: shown, total: total, lineUnderLast: lineUnderLast) }
+    }
+
+    @Test("Any count, folded or not, any host: a line under every row but the last; the last only when the host asks and no fold button follows",
+          arguments: 0..<300)
+    func anyList(seed: Int) {
+        var rng = NowMoveAnyListTests.Seeded(state: UInt64(seed))
+        let total = Int.random(in: 1...12, using: &rng)
+        let folded = Bool.random(using: &rng)
+        let lineUnderLast = Bool.random(using: &rng)
+        let shown = folded ? min(total, Block.limit) : total
+        let lines = Self.lines(shown: shown, total: total, lineUnderLast: lineUnderLast)
+        let context = "seed \(seed): total \(total), folded \(folded), lineUnderLast \(lineUnderLast)"
+
+        // Between two shown rows there is always a line.
+        #expect(lines.dropLast().allSatisfy { $0 }, "\(context)")
+        // Under the last shown row: only where the host says nothing follows and there is no fold button at all.
+        let foldButton = total > Block.limit
+        #expect(lines.last == (lineUnderLast && !foldButton), "\(context)")
+        #expect([shown - 1, shown].contains(lines.filter { $0 }.count), "\(context)")
+    }
+
+    @Test("One row: a line only where the host asks for one")
+    func oneRow() {
+        #expect(Self.lines(shown: 1, total: 1, lineUnderLast: false) == [false])
+        #expect(Self.lines(shown: 1, total: 1, lineUnderLast: true) == [true])
+    }
+
+    @Test("Exactly five: four lines, the fifth as the host says")
+    func exactlyFive() {
+        #expect(Self.lines(shown: 5, total: 5, lineUnderLast: false) == [true, true, true, true, false])
+        #expect(Self.lines(shown: 5, total: 5, lineUnderLast: true) == [true, true, true, true, true])
+    }
+
+    @Test("Six, folded: the fifth shown row has no line, \"1 more\" follows, whatever the host says")
+    func sixFolded() {
+        for lineUnderLast in [false, true] {
+            #expect(Self.lines(shown: 5, total: 6, lineUnderLast: lineUnderLast) == [true, true, true, true, false])
+        }
+    }
+
+    @Test("Six, unfolded: the sixth row has no line, \"Show less\" follows, whatever the host says")
+    func sixUnfolded() {
+        for lineUnderLast in [false, true] {
+            #expect(Self.lines(shown: 6, total: 6, lineUnderLast: lineUnderLast) == [true, true, true, true, true, false])
         }
     }
 }

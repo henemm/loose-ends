@@ -62,20 +62,21 @@ Beide Hosts müssen das Ziehen anschließen; `NowBlock` ist die gemeinsame Stell
 
 | Datei | Change | ~LoC App-Code |
 |---|---|---|
-| `Shared/Services/TaskActions.swift` | MODIFY: `moveNow(_:anchors:from:to:calendar:) -> Bool` samt Helfer für den Schlüssel der Ablage | 45 |
-| `Shared/Models/ViewRules.swift` | MODIFY: neu `ViewRules.nowKey` (aus `mix` herausgezogen, verhaltensneutral) und neu `NowTasks.anchorIDs` (die Anker, wie `now` sie schon bildet) | 10 |
-| `LooseEnds/Views/StartZones.swift` | MODIFY: `NowBlock` bekommt `onReorder`, ruft in `.onMove` selbst `moveNow`, `.moveDisabled(true)` für Anker | 20 |
-| `LooseEnds/Views/SidebarView.swift` | MODIFY: übergibt `onReorder: { actions.save("reorder") }` (NowBlock ruft `moveNow`, meldet nur bei `true`) | 6 |
-| `LooseEnds/Views/StartPage.swift` | MODIFY: dasselbe | 6 |
-| `LooseEnds/Views/TaskInteractions.swift` | MODIFY (PO-Freigabe 2026-12-05, sechste Datei): `pendingRow(inNow:)`, in „Jetzt“ auf iPhone/iPad ohne Menü | 7 |
+| `Shared/Services/TaskActions.swift` | MODIFY: `moveNow(_:anchors:from:to:calendar:) -> Bool` samt Helfer für den Schlüssel der Ablage | 68 |
+| `Shared/Models/ViewRules.swift` | MODIFY: neu `ViewRules.nowKey` (aus `mix` herausgezogen, verhaltensneutral) und neu `NowTasks.anchorIDs` (die Anker, wie `now` sie schon bildet) | 19 |
+| `LooseEnds/Views/StartZones.swift` | MODIFY: `NowBlock` bekommt `onReorder`, ruft in `.onMove` selbst `moveNow`, `.moveDisabled(true)` für Anker; AC-14: auf iOS zeichnen die gezeigten Zeilen ihre Trennlinie selbst (`NowRowLine`, `hasLine`, `lineUnderLast`) | 70 |
+| `LooseEnds/Views/SidebarView.swift` | MODIFY: übergibt `onReorder: { actions.save("reorder") }` (NowBlock ruft `moveNow`, meldet nur bei `true`) | 14 |
+| `LooseEnds/Views/StartPage.swift` | MODIFY: dasselbe; AC-14: gibt `lineUnderLast` mit (keine Perlenreihe darunter) | 24 |
+| `LooseEnds/Views/TaskInteractions.swift` | MODIFY (PO-Freigabe 2026-12-05, sechste Datei): `pendingRow(inNow:)`, in „Jetzt“ auf iPhone/iPad ohne Menü | 11 |
+| `LooseEnds/Views/Beads.swift` | MODIFY (PO-Freigabe 2026-12-05, siebte Datei, AC-14): die bestehende Bedingung „Perlenreihe zeigt etwas“ als `WeekStringRows.inUse` herausgezogen, verhaltensneutral | 8 |
 | `LooseEndsTests/NowMoveTests.swift` (neu; oder Erweiterung von `NowOrderTests.swift`) | CREATE: Unit-Tests | zählt nicht (~120) |
 | `LooseEndsUITests/StartNumberTests.swift` | MODIFY: UI-Test Ziehen | zählt nicht (~50) |
 | `docs/project/02-datenmodell-und-ansichten.md`, `CLAUDE.md` | MODIFY (Doku, je ein Satz) | zählt nicht |
 
 ### Estimated Changes
 
-- Dateien: **6 App-Swift-Dateien**; die sechste (`TaskInteractions.swift`, etwa 7 Zeilen) hat der PO am 2026-12-05 freigegeben (Issue #1045). Kein weiterer Eintrag darf dazukommen; wird der Rückfall nötig (siehe Alternativen), ist vor dem Bauen zu teilen.
-- LoC: etwa +90 App-Code (Grenze ±250). Tests zählen nicht.
+- Dateien: **7 App-Swift-Dateien**; die sechste (`TaskInteractions.swift`, etwa 7 Zeilen) und die siebte (`Beads.swift`, etwa 6 Zeilen, für AC-14) hat der PO am 2026-12-05 freigegeben (Issue #1045). Kein weiterer Eintrag darf dazukommen.
+- LoC: etwa 215 App-Code, Hinzufügungen und Löschungen zusammen wie in der Tabelle (68+19+70+14+24+11+8 = 214; Grenze ±250). Tests zählen nicht.
 
 ## Implementation Details
 
@@ -171,6 +172,13 @@ UI-Test, Stufe 2 (iPhone-Simulator), `LooseEndsUITests/StartNumberTests.swift`, 
 - [ ] GIVEN die Mac-App in der CI-Galerie WHEN eine freie Zeile in „Now“ mit der Maus gezogen wird THEN neue Folge, Anker vorn, das Detail öffnet nicht (`MacGalleryTests.testNowRowDraggedWithTheMouse`, läuft nur im CI-Job „Mac Gallery (macOS)“).
 - [ ] Screenshot der neuen Folge angehängt. **Der Test prüft zu jeder Uhrzeit und überspringt sich nie** (feste Uhr). Das Ziehen wird robust gebaut: lange Haltezeit, Folge über die Lage prüfen, nicht über Animation.
 
+Trennlinien (AC-14):
+
+- [ ] GIVEN beliebige Zeilenzahl, Faltung und `lineUnderLast` (Zufall, fester Startwert) WHEN `NowBlock.hasLine` für jeden gezeigten Platz gefragt wird THEN hat jede gezeigte Zeile ausser der letzten eine Linie, die letzte genau dann, wenn `lineUnderLast` gilt und alle Zeilen gezeigt sind ohne Falt-Knopf (`NowMoveTests`).
+- [ ] GIVEN die Startseite WHEN eine Zeile von unten in die Mitte, aus der Mitte ans Ende und von Mitte zu Mitte gezogen wird THEN Bild nach 2 s Ruhe, geöffnet und Zeile für Zeile beschrieben (`StartNumberTests`).
+- [ ] GIVEN mehr als fünf Zeilen WHEN gefaltet THEN fünf Zeilen und der Falt-Knopf, Bild `now-folded` (`testMoreThanFiveRowsFolded`).
+- [ ] Einmaliger Pixelvergleich der ungezogenen Liste gegen die Linie des Systems, 0 abweichende Pixel im App-Inhalt, Fälle wie in AC-14 (c).
+
 Mac-Ziehen: `MacGalleryTests.testNowRowDraggedWithTheMouse` in der CI; Mac-Tasten sind #1047.
 
 ## Acceptance Criteria
@@ -188,6 +196,7 @@ Mac-Ziehen: `MacGalleryTests.testNowRowDraggedWithTheMouse` in der CI; Mac-Taste
 - **AC-11:** Kein neuer sichtbarer Text, kein neues Katalogwort, kein Griff; `scripts/test_catalog_languages.py` unverändert grün. Test: Skript-Test in der CI.
 - **AC-12:** Der Schlüssel-Helfer aus `ViewRules.mix` ist verhaltensneutral: `NowOrderTests` und `NowRuleTests` laufen unverändert grün. Test: bestehende Unit-Tests.
 - **AC-13:** Das Ziehen ist im Simulator belegt: Folge vorher/nachher, Screenshot geöffnet und beschrieben. Test: `./scripts/sim.sh test-proof StartNumberTests`.
+- **AC-14:** (neu 2026-12-05, Befund der Validierung: die Liste des Systems stellt die Trennlinie unter einer abgelegten Zeile nicht wieder her) Auf iPhone und iPad zeichnen die gezeigten Zeilen von „Jetzt“ ihre untere Trennlinie selbst; keine hängt an der Linie des Systems. Ob eine Zeile eine Linie hat, ist eine reine Funktion ihres Platzes (`NowBlock.hasLine(at:shown:total:lineUnderLast:)`): jede gezeigte Zeile ausser der letzten hat eine; die letzte nur, wenn der Aufrufer `lineUnderLast` setzt (breite iPad-Startseite ohne Perlenreihe darunter) und kein „N more“/„Show less“ folgt. Weil die Funktion keinen Zustand und keine Vorgeschichte kennt, stehen die Linien nach jeder Folge von Zügen wie in einer frisch aufgebauten Liste derselben Reihenfolge. Tests: (a) Unit-Test über beliebige Eingaben mit festem Startwert (`NowMoveTests`, Zufallswerte für Zeilenzahl, Faltung, `lineUnderLast`): genau die genannte Eigenschaft, dazu benannte Randfälle (eine Zeile, genau fünf, sechs gefaltet). (b) Bildbelege nach dem Zug aus `StartNumberTests`: `now-dragged-settled`, `now-dragged-to-end`, `now-dragged-middle`, `now-folded`. (c) Die ungezogene Liste ist pixelgleich zur Linie des Systems, Toleranz 0 abweichende Pixel im App-Inhalt (ohne Statusleiste und Home-Balken): Referenzbild `<fall>-system.png` mit ausgeschalteter eigener Linie, Vergleichsbild `<fall>-eigen.png` mit ihr, beide unter `docs/artifacts/feat-1045-jetzt-ziehen/linien-vergleich/`, Fälle `a-gefaltet`, `a-aufgeklappt`, `b-dunkel`, `c-knaeuel`, `d-ipad-hochformat`; dazu `now-default-order` gegen das Bild vor der Korrektur. Der Pixelvergleich ist ein einmaliger Beleg dieses Tickets, kein Dauertest. Ausgenommen und hingenommen: Während eine Wischaktion offen steht, bleiben die Linien sichtbar und die Linie unter der gewischten Zeile wandert mit ihr (Beleg `e-wischen-*`). Der Mac ist unverändert: alle Linienteile stehen unter `#if os(iOS)`, `lineUnderLast` wirkt dort nicht.
 
 ## Definition of Done
 
@@ -214,3 +223,4 @@ Stufe 3: **Kein Pfad der Geräteliste berührt.** (`Shared/Services`, `Shared/Mo
 - 2026-12-05: Initial spec created
 - 2026-12-05: AC-10 geändert (PO): in „Jetzt“ kein Kontextmenü auf langem Drücken, langes Drücken = Ziehen; Rückfall `.draggable`/`.onInsert` erprobt und verworfen (Spike).
 - 2026-12-05: AC-10 präzisiert (PO): der Mac behält das Kontextmenü; auch die durchgestrichene Zeile im Abhak-Fenster ist in „Jetzt“ auf iPhone/iPad ohne Menü, dafür sechste Datei `TaskInteractions.swift` freigegeben; Mac-Ziehtest für die CI-Galerie ergänzt.
+- 2026-12-05: AC-14 neu (Befund der Validierung): eigene Trennlinien unter den Zeilen von „Jetzt“ auf iOS, weil die Linie des Systems nach einem Zug fehlte; siebte Datei `Beads.swift` (PO-Freigabe „In einem Stück“).

@@ -1,7 +1,7 @@
 ---
 spec_file: docs/specs/feat-1042-s2-jetzt-ziehen.md
-spec_sha256: bf1013ce2988ea280c5407ee5f352587c0f6499ab53766cedf8bf6dce267d82e
-spec_frozen_sha256: 0539b90b7647e874e0b52e88c261e2784c68844719c6d4573d1f6f1a450678cf
+spec_sha256: 0cd0605f61bbe9edc94ef0bd1e1eefac5648e16855d1dfcd2763088f8199b47a
+spec_frozen_sha256: 512a077bbbc7cc67e3987ebf9995662ce0f9a858f7cec31810e3d1fd1f430bf3
 ---
 
 # PO-Briefing: feat-1045-jetzt-ziehen
@@ -12,19 +12,20 @@ spec_frozen_sha256: 0539b90b7647e874e0b52e88c261e2784c68844719c6d4573d1f6f1a4506
 
 ## Was gebaut wird
 
-In „Jetzt“ lässt sich eine freie Zeile lang halten und verschieben, und sie bleibt dort stehen.
+In „Jetzt“ lässt sich eine freie Aufgabe lange halten und an eine andere Stelle ziehen, wo sie bleibt.
 
 ## Definition of Done
 
-Im Simulator zieht man eine freie Zeile an eine neue Stelle, sie bleibt dort; Zeilen mit Uhrzeit und Knäuel bewegen sich nicht.
+Im Simulator bleibt eine gezogene Zeile an der Ablage, Zeilen mit Uhrzeit und Knäuel bleiben fest, alle Trennlinien stehen, kein Menü beim langen Drücken.
 
 ## Wie geprüft wird
 
-Rechentests prüfen die Ablage-Regeln, Simulator-Tests ziehen und halten wirklich; der Mac-Zugtest läuft nur in der CI, nicht auf deinem Gerät.
+Unit-Tests und Simulator-Tests belegen Reihenfolge, Trennlinien und Menüverzicht; Mac-Ziehen prüft nur die CI, nicht Hennings Geräte.
 
 ## Kritische Anmerkungen
 
-- Beim Ablegen werden auch darüberliegende, nie verschobene Zeilen neu nummeriert, anders als im Ticket; im ersten Briefing bereits genannt, unsichtbar.
+- Beim Ablegen schreibt die App bei Bedarf auch die Reihenfolge nicht gezogener Zeilen; am 2026-12-05 vom PO gebilligt.
+- Auf iPhone und iPad entfällt in „Jetzt“ das Menü beim langen Drücken; der Mac behält es (PO-Entscheidung).
 
 ## Freigabe-Frage
 
