@@ -30,6 +30,30 @@ final class StartNumberTests: XCTestCase {
         add(attachment)
     }
 
+    /// #1044 S1: the default order of "Now". `--ui-testing-now-order` seeds five tasks and fixes the clock of
+    /// "Now" at 08:00 today, so the two appointments (09:30, 14:00) are anchors at any hour the test runs:
+    /// the appointments in time order, "Anna anrufen" (slot 10:00) between them, then today without a time,
+    /// then the lined-up one.
+    @MainActor
+    func testDefaultOrderPutsTimedAppointmentsFirst() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-now-order"] + LaunchLanguage.arguments
+        app.launch()
+
+        let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
+        XCTAssertTrue(number.waitForExistence(timeout: 10), "Now shows no number")
+        XCTAssertEqual(number.label, "5", "The number over Now changed with the order")
+        let rows = elements(prefix: "nowRow_", in: app).allElementsBoundByIndex
+            .filter { $0.exists }
+            .sorted { $0.frame.minY < $1.frame.minY }
+        XCTAssertEqual(rows.count, 5, "Not every counted task stands in Now")
+        let expected = ["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"]
+        for (row, title) in zip(rows, expected) {
+            XCTAssertTrue(row.label.contains(title), "Expected \(title) at this place in Now, found: \(row.label)")
+        }
+        attachScreenshot(of: app, named: "now-default-order")
+    }
+
     @MainActor
     func testNumberOverNowIsTheNumberOfRows() throws {
         let app = launch()

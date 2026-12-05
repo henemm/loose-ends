@@ -52,7 +52,7 @@ Was liegt schon ewig herum. Worauf warte ich. Diese Fragen beantwortet keine man
 - Jede KI-Änderung sichtbar an der Aufgabe und pro Feld rückgängig machbar
 - Berechnete Ansichten: Als nächstes, Neu, Fällig, Schnell, Alt, Wartet, Wiederkehrend, Geparkt, Erledigt, je Kontext, je Projekt
 - Parken aus „Alt“ heraus, Mitteilung am Fälligkeitstag mit drei Aktionen
-- Manuelle Sortierung nur in "Als nächstes"
+- Manuelle Sortierung in "Als nächstes" und, seit #1042, in "Jetzt" um die Termine mit Uhrzeit herum
 - Projekte als Listen, Unteraufgaben eine Ebene tief
 - Einfache Wiederholung
 - Rücksprung zur Quell-Mail (Kann seit 2026-10-25, #289: kein belegter Weg auf iOS 27.0; Betreff und Absender stehen als Text)

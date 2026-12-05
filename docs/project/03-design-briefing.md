@@ -115,7 +115,7 @@ Eine Liste. Jede Zeile:
 - Wisch rechts: Erledigt. Wisch links: Zu "Als nächstes" oder daraus entfernen. In "Alt": Wisch links parkt.
   Die Ansicht „Neu“ mit dem Wisch „Passt“ (#318) entfiel mit #1000 (ADR-22).
 - Halten: Vorschau plus Menü mit Als nächstes, Erledigt, Verschieben (Morgen, Wochenende, nächste Woche, Datum), Parken, Löschen.
-- Nur "Als nächstes" ist manuell sortierbar (Drag). Alle anderen Ansichten haben feste Sortierung.
+- "Als nächstes" ist manuell sortierbar (Drag), seit #1042 auch "Jetzt" um die festen Termine mit Uhrzeit herum (Feld `nowSlot`, Ziehen ab #1045). Alle anderen Ansichten haben feste Sortierung.
 - Leerzustand je Ansicht in einem Satz, ohne Illustration.
 
 ### 4. Aufgaben-Detail

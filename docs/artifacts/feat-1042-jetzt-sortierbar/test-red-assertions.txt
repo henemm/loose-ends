@@ -1,0 +1,87 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/NowOrderTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatch[0m] [1mCopy[0m arm64-apple-watchos-simulator.swiftsourceinfo -> LooseEndsWatch.swiftsourceinfo
+[[36mLooseEndsWatch[0m] [1mCopy[0m arm64-apple-watchos-simulator.abi.json -> LooseEndsWatch.abi.json
+[[36mLooseEndsWatch[0m] [1mCopy[0m x86_64-apple-watchos-simulator.abi.json -> LooseEndsWatch.abi.json
+[[36mLooseEndsWatch[0m] [1mCopy[0m x86_64-apple-watchos-simulator.swiftsourceinfo -> LooseEndsWatch.swiftsourceinfo
+[[36mLooseEndsWidgets[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsWidgets.swiftsourceinfo
+[[36mLooseEndsWidgets[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsWidgets.abi.json
+[[36mLooseEndsShare[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsShare.swiftsourceinfo
+[[36mLooseEndsShare[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsShare.abi.json
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mCompiling[0m TaskItem.swift
+[[36mLooseEndsWatch[0m] [1mCompiling[0m TaskItem.swift
+[[36mLooseEndsShare[0m] [1mCompiling[0m TaskItem.swift
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mCompiling[0m TaskItem.swift
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsWidgets[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsShare[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEnds[0m] [1mCompiling[0m TaskItem.swift
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEnds.swiftsourceinfo
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEnds.abi.json
+[[36mLooseEnds[0m] [1mCopy[0m LooseEndsWidgets.appex -> LooseEndsWidgets.appex
+[[36mLooseEnds[0m] [1mCopy[0m LooseEndsWatch.app -> LooseEndsWatch.app
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsTests[0m] [1mCompiling[0m NowOrderTests.swift
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsTests.abi.json
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsTests.swiftsourceinfo
+[[36mLooseEndsTests[0m] [1mLinking[0m LooseEndsTests
+[[36mLooseEndsTests[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEnds[0m] [1mValidate[0m LooseEnds.app
+[[36mLooseEnds[0m] [1mValidate Embedded Binary[0m LooseEndsWatch.app
+[[36mLooseEnds[0m] [1mValidate Embedded Binary[0m LooseEndsWidgets.appex
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-05 08:24:54.020.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-05 08:24:54.022.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-05 08:24:54.023.
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+[1mTest run started.[0m
+Suite "Now in an order of its own" started
+    [32m✔[0m "Anchors stand in time order, whatever order they were captured in (AC-3)" ([33m0.046[0m seconds)
+    [33m⚠️[0m  Test "A free row with a slot stands between the anchors (AC-4)" recorded an issue at NowOrderTests.swift:63:9: Expectation failed: Self.now([early, late, free]).all.map(\.id) == [early.id, free.id, late.id]
+    [31m✖[0m [31m"A free row with a slot stands between the anchors (AC-4)" (0.013 seconds) 1 issue(s)[0m
+    [32m✔[0m "On the same minute the anchor stands first (AC-4)" (0.004 seconds)
+    [33m⚠️[0m  Test "Without any slot: anchors, then today without a time, then lined up, then left over (AC-5)" recorded an issue at NowOrderTests.swift:88:9: Expectation failed: result.all.map(\.id) == [anchor.id, dayOnly.id, lined.id, waiting.id]
+    [31m✖[0m [31m"Without any slot: anchors, then today without a time, then lined up, then left over (AC-5)" (0.006 seconds) 1 issue(s)[0m
+    [33m⚠️[0m  Test "Free rows without a slot stand after the slotted ones, in their old order (AC-5)" recorded an issue at NowOrderTests.swift:104:9: Expectation failed: Self.now(all).all.map(\.id) == [second.id, anchor.id, first.id]
+    [31m✖[0m [31m"Free rows without a slot stand after the slotted ones, in their old order (AC-5)" (0.004 seconds) 1 issue(s)[0m
+    [33m⚠️[0m  Test "A slot changes the order, never the members or the number (AC-2)" recorded an issue at NowOrderTests.swift:120:9: Expectation failed: after.all.first?.id == lined.id
+    [31m✖[0m [31m"A slot changes the order, never the members or the number (AC-2)" (0.014 seconds) 1 issue(s)[0m
+    [32m✔[0m "The Knäuel with a date and a slot keeps its own row and counts (AC-2)" ([33m0.035[0m seconds)
+    [33m⚠️[0m  Test "A time passed today makes a free row: with a slot at its place, without one last (AC-6)" recorded an issue at NowOrderTests.swift:158:9: Expectation failed: Self.now(all, at: Self.ten).all.map(\.id) == [passed.id, anchor.id, lined.id]
+    [31m✖[0m [31m"A time passed today makes a free row: with a slot at its place, without one last (AC-6)" (0.006 seconds) 1 issue(s)[0m
+    [32m✔[0m "An anchor's own slot does nothing while it is an anchor (AC-3)" (0.004 seconds)
+    [33m⚠️[0m  Test "Every surface reads the mixed order: nowRows is the Knäuel plus all (AC-8)" recorded an issue at NowOrderTests.swift:179:9: Expectation failed: ViewRules.nowRows(in: [dayOnly, anchor], now: Self.morning, calendar: Self.calendar).map(\.id) == [anchor.id, dayOnly.id]
+    [31m✖[0m [31m"Every surface reads the mixed order: nowRows is the Knäuel plus all (AC-8)" (0.004 seconds) 1 issue(s)[0m
+    [33m⚠️[0m  Test "Completing clears the slot, a rolling repeat too (AC-7)" recorded an issue at NowOrderTests.swift:198:9: Expectation failed: once.nowSlot == nil
+    [33m⚠️[0m  Test "Completing clears the slot, a rolling repeat too (AC-7)" recorded an issue at NowOrderTests.swift:200:9: Expectation failed: repeating.nowSlot == nil
+    [31m✖[0m [31m"Completing clears the slot, a rolling repeat too (AC-7)" (0.024 seconds) 2 issue(s)[0m
+    [33m⚠️[0m  Test "Parking and deleting a task with subtasks clear the slot (AC-7)" recorded an issue at NowOrderTests.swift:217:9: Expectation failed: parked.nowSlot == nil
+    [33m⚠️[0m  Test "Parking and deleting a task with subtasks clear the slot (AC-7)" recorded an issue at NowOrderTests.swift:219:9: Expectation failed: parent.nowSlot == nil
+    [31m✖[0m [31m"Parking and deleting a task with subtasks clear the slot (AC-7)" (0.007 seconds) 2 issue(s)[0m
+    [33m⚠️[0m  Test "A new due date clears the slot; the same date again keeps it (AC-7)" recorded an issue at NowOrderTests.swift:238:9: Expectation failed: moved.nowSlot == nil
+    [33m⚠️[0m  Test "A new due date clears the slot; the same date again keeps it (AC-7)" recorded an issue at NowOrderTests.swift:239:9: Expectation failed: set.nowSlot == nil
+    [31m✖[0m [31m"A new due date clears the slot; the same date again keeps it (AC-7)" (0.009 seconds) 2 issue(s)[0m
+    [33m⚠️[0m  Test "Orders from Claude clear the slot: complete, park, set the due date (AC-7)" recorded an issue at NowOrderTests.swift:263:9: Expectation failed: done.nowSlot == nil
+    [33m⚠️[0m  Test "Orders from Claude clear the slot: complete, park, set the due date (AC-7)" recorded an issue at NowOrderTests.swift:264:9: Expectation failed: parked.nowSlot == nil
+    [33m⚠️[0m  Test "Orders from Claude clear the slot: complete, park, set the due date (AC-7)" recorded an issue at NowOrderTests.swift:265:9: Expectation failed: dated.nowSlot == nil
+    [31m✖[0m [31m"Orders from Claude clear the slot: complete, park, set the due date (AC-7)" (0.015 seconds) 3 issue(s)[0m
+    [33m⚠️[0m  Test "The transcript keeps the old group order until S3, the number still matches (AC-9)" recorded an issue at NowOrderTests.swift:285:9: Expectation failed: Self.now(all).all.map(\.id) == [lined.id, anchor.id, dayOnly.id]
+    [31m✖[0m [31m"The transcript keeps the old group order until S3, the number still matches (AC-9)" (0.004 seconds) 1 issue(s)[0m
+Suite "Now in an order of its own" failed after 0.204 seconds with 16 issue(s)
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.05_08-24-23-+0100.xcresult
+[36;1mTesting started[0m

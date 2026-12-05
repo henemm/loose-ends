@@ -9,7 +9,7 @@
 1. Der Rohtext ist die einzige Nutzereingabe und unveränderlich.
 2. Jedes abgeleitete Feld ist optional und trägt Herkunft und Konfidenz.
 3. Es gibt genau eine Aufgabe je Sache. Keine Vorlagen, Instanzen, Spiegel-Structs, Watch-Kopien.
-4. Alles, was die UI zeigt, ist aus dem Modell berechnet. Nur "Als nächstes" hat manuellen Zustand.
+4. Alles, was die UI zeigt, ist aus dem Modell berechnet. Manuellen Zustand haben nur "Als nächstes" (`nextRank`) und seit #1042/#1044 die eigene Reihenfolge in "Jetzt" (`nowSlot`, Minuten des Tages: Termine mit Uhrzeit sind feste Anker in Zeitfolge, freie Zeilen stehen nach `nowSlot` dazwischen, ohne `nowSlot` am Ende; fällt bei Erledigen, Parken und neuem Datum).
 5. Enums sind Swift-Enums mit String-Rohwert. Beziehungen sind optional (CloudKit-Anforderung).
 
 ## Entities

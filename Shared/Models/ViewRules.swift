@@ -5,6 +5,18 @@ import Foundation
 enum ViewRules {
     static let oldAfterDays = 30
 
+    /// The clock "Now" reads by default (#1044): `Date()`, except under `--ui-testing` with
+    /// `--ui-testing-now-order`, where it stands at 08:00 today, fixed at the first read, so the seeded
+    /// appointments lie ahead at any hour the UI test runs. Product builds always read `Date()`.
+    static func clock() -> Date { fixedClock ?? Date() }
+
+    private static let fixedClock: Date? = {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("--ui-testing"), arguments.contains("--ui-testing-now-order") else { return nil }
+        let calendar = Calendar.current
+        return calendar.date(byAdding: .hour, value: 8, to: calendar.startOfDay(for: Date()))
+    }()
+
     /// The two views a day starts from; the start screen shows them even when empty. "New" is not
     /// among them since #1000: a captured task stands in its list at once (ADR-22).
     static let dailyViews: [ViewKind] = [.next, .due]
@@ -29,7 +41,7 @@ enum ViewRules {
     /// first. Blocked tasks stay out, as in "Due". What is left from earlier days is not today's: it
     /// waits in `leftovers` until it has a new date (Henning, 2026-10-17, #518), so a day no longer
     /// starts full. The "Due" view keeps showing it.
-    static func dueToday(in all: [TaskItem], now: Date = Date(), calendar: Calendar = .current) -> [TaskItem] {
+    static func dueToday(in all: [TaskItem], now: Date = clock(), calendar: Calendar = .current) -> [TaskItem] {
         let today = calendar.startOfDay(for: now)
         let end = calendar.date(byAdding: .day, value: 1, to: today) ?? now
         return all.filter { listedByDate($0) && $0.isOpen && !$0.isBlocked && ($0.dueDate.map { $0 >= today && $0 < end } ?? false) }
@@ -47,7 +59,7 @@ enum ViewRules {
     /// or whose day is over, oldest first. Not carried on: each needs a new date (or parking, or Done).
     /// Until then "Now" shows them last (lined up ones by rank, #637), "Due" and "Loose ends" on top,
     /// all with the "New date" button; the app icon counts them (#584), the evening notification asks for them.
-    static func leftovers(in all: [TaskItem], now: Date = Date(), calendar: Calendar = .current) -> [TaskItem] {
+    static func leftovers(in all: [TaskItem], now: Date = clock(), calendar: Calendar = .current) -> [TaskItem] {
         NewDateRule.tasks(in: all, now: now, calendar: calendar)
     }
 
@@ -119,20 +131,20 @@ enum ViewRules {
     /// It is "Due" plus "Next up", each task once; a passed time or an earlier day keeps counting until
     /// the task has a new date. So the number changes only with an edit or a new day, and the morning
     /// notification carries its day's number (`CarryReminders`).
-    static func badgeCount(in all: [TaskItem], now: Date = Date(), calendar: Calendar = .current) -> Int {
+    static func badgeCount(in all: [TaskItem], now: Date = clock(), calendar: Calendar = .current) -> Int {
         nowCount(in: all, now: now, calendar: calendar)
     }
 
     /// The number over "Now" (#637), on every platform: every task "Now" shows, the Knäuel included
     /// whatever its date (#703; Henning, 2026-10-26: the Knäuel always counts and stands as the first
     /// row under "Now"). Nobody adds: the number is the rows.
-    static func nowCount(in all: [TaskItem], now: Date = Date(), calendar: Calendar = .current) -> Int {
+    static func nowCount(in all: [TaskItem], now: Date = clock(), calendar: Calendar = .current) -> Int {
         Self.now(in: all, now: now, calendar: calendar).count
     }
 
     /// "Now" as one list, the Knäuel first (#699): the watch has no start page header, so the Knäuel
     /// stands among the rows there. Its length is `nowCount`.
-    static func nowRows(in all: [TaskItem], now: Date = Date(), calendar: Calendar = .current) -> [TaskItem] {
+    static func nowRows(in all: [TaskItem], now: Date = clock(), calendar: Calendar = .current) -> [TaskItem] {
         let now = Self.now(in: all, now: now, calendar: calendar)
         return (now.knaeuel.map { [$0] } ?? []) + now.all
     }
@@ -162,8 +174,9 @@ enum ViewRules {
         let lined: [TaskItem]
         /// Left from earlier without a rank, oldest deadline first (#637).
         var waiting: [TaskItem] = []
-        /// The rows under the Knäuel.
-        var all: [TaskItem] { today + lined + waiting }
+        /// The rows under the Knäuel in their own order (#1044): anchors and slotted rows mixed by minute of
+        /// the day, then the rows without a slot as `today`, `lined`, `waiting` order them. Built only in `now`.
+        var all: [TaskItem] = []
         /// Every task "Now" shows, the Knäuel first: the number over "Now" and on the icon (#637, #703).
         var count: Int { all.count + (knaeuel == nil ? 0 : 1) }
     }
@@ -174,7 +187,7 @@ enum ViewRules {
     /// earlier without a rank, oldest deadline first; it asks for a new date (#518). A task lined up and
     /// due today stands with the due ones: time pressure wins. A due time passed today makes it a left one.
     /// The Knäuel leads, on its own row and never again among the others (#643, #703).
-    static func now(in all: [TaskItem], now: Date = Date(), calendar: Calendar = .current) -> NowTasks {
+    static func now(in all: [TaskItem], now: Date = clock(), calendar: Calendar = .current) -> NowTasks {
         let knaeuelTask = knaeuel(in: all)
         let knaeuel = knaeuelTask?.id
         let left = leftovers(in: all, now: now, calendar: calendar).filter { $0.id != knaeuel }
@@ -185,8 +198,28 @@ enum ViewRules {
         let lined = (tasks(for: .next, in: all, now: now, calendar: calendar) + left.filter { $0.nextRank != nil })
             .filter { $0.id != knaeuel && seen.insert($0.id).inserted }
         let waiting = left.filter { seen.insert($0.id).inserted }
-        return NowTasks(knaeuel: knaeuelTask, today: today.sorted(by: byDueThenRank), lined: lined.sorted(by: byRank),
-                        waiting: waiting)
+        let sortedToday = today.sorted(by: byDueThenRank)
+        let sortedLined = lined.sorted(by: byRank)
+        let anchors = sortedToday.filter { $0.dueHasTime && $0.dueDate != nil }
+        let anchorIDs = Set(anchors.map(\.id))
+        let free = sortedToday.filter { !anchorIDs.contains($0.id) } + sortedLined + waiting
+        return NowTasks(knaeuel: knaeuelTask, today: sortedToday, lined: sortedLined, waiting: waiting,
+                        all: mix(anchors: anchors, free: free, calendar: calendar))
+    }
+
+    /// The order of "Now" (#1042, #1044): anchors (due today at a time still ahead) keyed by the minute of
+    /// their time, free rows keyed by their `nowSlot`, both by key, the anchor first on a tie, free rows in
+    /// their given order among themselves; free rows without a slot follow in their given order.
+    static func mix(anchors: [TaskItem], free: [TaskItem], calendar: Calendar) -> [TaskItem] {
+        let keyed = anchors.map { task -> (key: Double, rank: Int, task: TaskItem) in
+            let time = calendar.dateComponents([.hour, .minute], from: task.dueDate ?? .distantPast)
+            return (Double((time.hour ?? 0) * 60 + (time.minute ?? 0)), 0, task)
+        } + free.compactMap { task in task.nowSlot.map { (key: $0, rank: 1, task: task) } }
+        // A stable sort keeps the given order among equals (anchors by `byDueThenRank`, free rows as given).
+        let placed = keyed.enumerated()
+            .sorted { ($0.element.key, $0.element.rank, $0.offset) < ($1.element.key, $1.element.rank, $1.offset) }
+            .map(\.element.task)
+        return placed + free.filter { $0.nowSlot == nil }
     }
 
     /// Due date first, then rank (none last), then capture time (#368).

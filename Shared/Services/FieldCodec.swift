@@ -51,6 +51,7 @@ enum FieldCodec {
             if task.dueDate == nil { task.dueHasTime = false }
             task.dueSourceRaw = task.dueDate == nil ? nil : sourceRaw
             task.dueConfidence = nil
+            task.nowSlot = nil   // a new date ends the place in "Now" (#1044); an unchanged value never gets here
         case .importance:
             task.importance = encoded.flatMap(Importance.init(rawValue:))
             task.importanceSourceRaw = task.importance == nil ? nil : sourceRaw

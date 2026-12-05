@@ -1,0 +1,47 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "FDD73D91-1508-4D38-95D8-EE1BFAD53F92",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "17F312CA-162D-4B08-961A-3CBE07AB2645.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "now-default-order_0_6AB13B89-BA7B-43DE-AAAC-3A332CDD3A6D.png",
+        "timestamp" : 1796456014.231
+      }
+    ],
+    "testIdentifier" : "StartNumberTests/testDefaultOrderPutsTimedAppointmentsFirst()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/StartNumberTests/testDefaultOrderPutsTimedAppointmentsFirst"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "FDD73D91-1508-4D38-95D8-EE1BFAD53F92",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "7B9B3AC3-102B-4FCB-BB4B-8D4A378EC223.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "start-number-4_0_156427D5-BFB4-4226-AE59-214F76556D89.png",
+        "timestamp" : 1796456026.502
+      }
+    ],
+    "testIdentifier" : "StartNumberTests/testNewDateFromNowLowersTheNumber()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/StartNumberTests/testNewDateFromNowLowersTheNumber"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "FDD73D91-1508-4D38-95D8-EE1BFAD53F92",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "1433AC67-F4AC-41CA-BFF9-0B25F7CAFBAC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "start-number-5_0_0AD7894F-BE98-46A2-93E8-270F053602F4.png",
+        "timestamp" : 1796456033.584
+      }
+    ],
+    "testIdentifier" : "StartNumberTests/testNumberOverNowIsTheNumberOfRows()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/StartNumberTests/testNumberOverNowIsTheNumberOfRows"
+  }
+]
