@@ -68,6 +68,14 @@ Datum: 2026-12-05 17:32
 **Implementierer:** F004 behoben.
 **Adversary:** Wertung: F004 geschlossen, F001 bleibt geschlossen. Nicht geprueft: Mac-Zugtest in der CI, echtes Geraet, VoiceOver am Geraet, Knaeuel durchgestrichen auf dem breiten iPad, Knaeuel "loest sich" und leerer Hinweistext (nicht beruehrter Code, kein Bild), Katalog-Skript (CI), Zustand der Knaeuel-Zeile auf dem alten Stand als Lauf.
 
+### Runde 5 (nach den Test-, Spec- und Doku-Aenderungen, keine eigenen Simulator-Laeufe)
+**Adversary:** (a) `git diff 385dbb8d -- LooseEnds Shared` ist leer: seit meinem VERIFIED ist kein App-Code geaendert. `git diff 385dbb8d HEAD --stat -- LooseEndsUITests LooseEndsTests Shared LooseEnds`: nur StartNumberTests.swift (17+/13-); im Arbeitsbaum zusaetzlich MacGalleryTests.swift (-46, nur der Mac-Ziehtest), CLAUDE.md, docs/project/02, docs/specs/feat-1042-s2, docs/briefings (Dokumentation) und das Entfernen der alten Belege test-run-output.txt und linien-mac-build.txt (werden gerade neu erzeugt, nicht von mir geprueft).
+(b) Umbau `testStruckThroughRowInNowOpensNoMenu` (Commit 813416f0, `git show`): vorher ein Abhak-Fenster von 20 s fuer alle drei Haltedauern, danach `undo.exists`; jetzt je Haltedauer Wischen, Abhaken, Halten, `assertNoMenuAppears`, `undo.exists`, Undo tippen, Zahl 5, am Ende `assertOrder`. Staerke: Eine Haltedauer, die die Zeile zurueck nimmt, wird jetzt unter ihrer eigenen Nummer gemeldet (mit verstrichener Zeit); ein verlorenes Fenster kann nicht mehr einer spaeteren Haltedauer zugeschrieben werden. Geaendert hat sich nicht, was geprueft wird (kein Menue, Undo bleibt, Zahl 5). Zeitrechnung des alten Tests: 3 Haltezeiten 5,5 s plus 3 x 1,5 s Wartezeit in `assertNoMenuAppears` plus drei `row(...)`-Abfragen mit Frame-Auslesen, dazu Wischen und Abhaken im selben 20-s-Fenster; auf einem langsamen Runner ist ein Ablauf der 20 s dort plausibel. Die andere Erklaerung, die Haltedauer nehme das Abhaken zurueck, weil die durchgestrichene Zeile `.onTapGesture { undoComplete }` traegt (TaskInteractions.swift:72) und ein nicht angehobener Zug beim Loslassen als Tipp zaehlt (Kommentar StartNumberTests.swift:232-234 beschreibt das fuer Anker und Knaeuel), ist damit nicht widerlegt, aber nicht gestuetzt: In der neuen Fassung muesste schon die 1,0-s-Haltedauer die Zeile verlieren, und `gh pr checks 1049` meldet fuer den Lauf 47557221405 (Stand 813416f0) `ui-smoke-lang (de)` und `(en)` gruen. Was dieser Lauf nicht sagt: (1) je Sprache ein Lauf, ein Flackern ist nicht ausgeschlossen; (2) die verstrichene Zeit steht nur in der Fehlermeldung, im gruenen Lauf nirgends, die Zeitthese ist also nicht gemessen; (3) die sechs Teile "UI Smoke part 1..6" (dieselbe Klasse laeuft dort ebenfalls) standen bei meiner Abfrage noch aus ("pending"), "Mac Gallery (macOS)" stand auf "fail" (Grund nicht abrufbar, Lauf lief noch; erwartet: der inzwischen entfernte Mac-Ziehtest); (4) der erste rote Lauf ist ueber `gh` nicht mehr abrufbar (die CI-Laeufe fuer 385dbb8d sind als abgebrochen gelistet), ich konnte die Originalmeldung nicht einsehen. Ein echter Fehler wird nicht verdeckt: Tritt es erneut auf, nennt die Meldung Haltedauer und Zeit; haelt der Test auf CI-Geraet iOS 27.0 trotzdem, spricht das gegen die Tipp-These.
+(c) Mac-Behauptungen: siehe F005 (jede Stelle mit Datei:Zeile).
+(d) AC-2 neue Fassung: Beleg siehe Confirmation AC-2 (geteilte Logik, zwei geoeffnete Bilder des breiten iPads, kein Dauertest, F006).
+**Implementierer:** offen: Ergebnisse von mac-build, unit und test-proof am Endstand (stehen nach seinem Lauf in linien-mac-build.txt, test-run-output.txt, simulator-run.txt; von mir nicht geprueft).
+**Adversary:** Wertung: Keine Verschlechterung durch die Aenderungen seit VERIFIED; F005 und F006 sind LOW (Hinweise). Nicht geprueft: die laufenden Endstand-Laeufe des Koordinators, der CI-Erfolg der UI-Smoke-Teile und von Mac Gallery, der erste rote CI-Lauf im Wortlaut, ob ein langes Halten auf dem CI-Geraet das Abhaken zuruecknimmt (nur indirekt durch den gruenen ui-smoke-lang-Lauf gestuetzt).
+
 ## Structured Findings
 
 Finding:
@@ -110,6 +118,26 @@ Finding:
   Conflict: keiner mehr.
   Remediation: erledigt.
 
+Finding:
+  ID: F005
+  Severity: LOW
+  Category: anti_pattern
+  Code reference: LooseEnds/Views/StartPage.swift:80
+  Description: Nach dem Entfernen des Mac-Ziehtests stehen noch Aussagen, die den Mac als Zieh-Host fuehren, und der Code ist fuer den Mac nicht ausgenommen. (1) Spec docs/specs/feat-1042-s2-jetzt-ziehen.md:10, Titel "(iPhone, iPad, Mac)". (2) Spec :90, "Mac: Ziehen in `List` ist nativ; zu pruefen ist ..." (Entwurfsnotiz, die der CI-Lauf widerlegt hat). (3) Spec :129, "`StartPage` (Mac/breites iPad) uebergeben `onReorder`" und :39 "Mac und breites iPad". (4) Code: `NowBlock(... onReorder:)` in StartPage.swift:80 und `.onMove` in StartZones.swift:206 stehen ohne `#if os(iOS)`, der Mac ist also verdrahtet, obwohl sein Zug laut CI nicht ging und nichts belegt ist. Frei von Mac-Zieh-Behauptungen sind CLAUDE.md:407 ("the Mac's mouse drag is not proven and follows with #1047"), docs/project/02-datenmodell-und-ansichten.md:12 ("der Mac folgt mit #1047"), docs/project/03-design-briefing.md:117, docs/briefings/feat-1045-jetzt-ziehen.md:23 und :29, Spec :172, :182, :187; Code-Kommentare in StartZones.swift:256 und StartPage.swift:111, :163 sagen nur, der Mac behalte sein Menue.
+  Spec requirement: AC-2 (neue Fassung) - der Mac ist nicht Teil dieses Schnitts.
+  Conflict: Titel und Entwurfsnotiz der Spec sagen weiter "Mac"; im Code kann ein Mac-Ziehen weiterhin `moveNow` ausloesen (unbelegt, harmlos, solange es nichts tut).
+  Remediation: Spec-Titel und Zeilen 90 und 129 auf "iPhone, iPad" anpassen; die Verdrahtung bleibt bis #1047 stehen oder wird dort entschieden.
+
+Finding:
+  ID: F006
+  Severity: LOW
+  Category: edge_case
+  Code reference: LooseEndsUITests/StartNumberTests.swift:139
+  Description: Fuer das breite iPad (`startNowRow_`, AC-2) gibt es keinen automatischen Ziehtest; die Klasse StartNumberTests laeuft auf iPhone 17. Der einzige Beleg sind die einmaligen Bilder d-ipad-*.png und die geteilte Logik.
+  Spec requirement: AC-2 (neue Fassung) - Test: `NowMoveTests` (gemeinsame Logik), Bildbelege iPad.
+  Conflict: Die Spec nennt genau diesen Beleg; er ist schwach, aber spezifikationsgemaess.
+  Remediation: keine fuer die Spec; Ziehtest auf dem iPad bei #1047 oder spaeter.
+
 ## Confirmations
 
 Confirmation:
@@ -121,7 +149,7 @@ Confirmation:
 Confirmation:
   AC: AC-2
   Code reference: LooseEnds/Views/StartPage.swift:80
-  Evidence: breites iPad/Mac nutzen dasselbe `NowBlock` und `moveNow` (Shared/Services/TaskActions.swift:97); Bilder d-ipad-ans-ende.png/d-ipad-in-die-mitte.png geoeffnet: Reihenfolge nach dem Zug richtig, Linien unter allen Zeilen. Mac: `MacGalleryTests.testNowRowDraggedWithTheMouse` nur in der CI (nicht gelaufen, kein Befund); lokal Mac-Bau gruen: linien-mac-build.txt "macOS-Build erfolgreich".
+  Evidence: Runde 5, neue Fassung (breites iPad, Mac ausgenommen, PO 2026-12-05 "Mac zu #1047"): `StartPage` baut `NowBlock` mit `onReorder` (StartPage.swift:80) und derselben `moveNow` (Shared/Services/TaskActions.swift:97) wie der iPhone-Host; Unit `NowMoveTests` gruen. Bildbelege geoeffnet: d-ipad-ans-ende.png (Reihenfolge Zahnarzt, Telefonat, Steuerbescheid, Waesche, Anna anrufen, Linien unter allen Zeilen) und d-ipad-in-die-mitte.png (Zahnarzt, Waesche, Anna anrufen, Telefonat, Steuerbescheid, Linien unter allen fuenf). Das sind einmalige Bilder des Implementierers, kein Dauertest auf dem breiten iPad; im Test-Lauf steht kein iPad-Ziehtest (siehe F006, LOW). Mac: Test entfernt (MacGalleryTests.swift), nicht Teil dieses Schnitts, das Ziehen mit der Maus ist unbelegt (siehe F005).
   Status: CONFIRMED
 
 Confirmation:
@@ -169,7 +197,7 @@ Confirmation:
 Confirmation:
   AC: AC-10
   Code reference: LooseEnds/Views/TaskInteractions.swift:75
-  Evidence: `inNow` ruft `nowRowMenu` (kein Menue auf iOS, StartZones.swift:252-258), sonst `.contextMenu`; UI-Tests mit 0,5/1,0/1,5 s und der durchgestrichenen Zeile gruen (12/12), Wischen gruen. Linien-Aenderung hat nichts davon beruehrt (aber F001).
+  Evidence: `inNow` ruft `nowRowMenu` (kein Menue auf iOS, StartZones.swift:256), sonst `.contextMenu`; TaskInteractions.swift ist seit meinem VERIFIED unveraendert (`git diff 385dbb8d -- LooseEnds Shared` leer). Runde 5: `testStruckThroughRowInNowOpensNoMenu` (StartNumberTests.swift:353ff) gibt jetzt jeder Haltedauer 1,0 / 1,5 / 3,0 s ein eigenes Abhak-Fenster (Wischen, Abhaken, Halten, kein Menue, `undo.exists`, Undo tippen, Zahl 5) und nennt bei Misserfolg Haltedauer und verstrichene Zeit. Die Aussage von AC-10 ist damit nicht schwaecher, sondern je Haltedauer einzeln zugeordnet; ihr Beleg am Endstand ist der lokale Lauf (gruen) und der CI-Lauf 47557221405 (ui-smoke-lang de und en gruen laut `gh pr checks 1049`). Offen: ob der erste CI-Fehler eine ablaufende Frist oder ein echtes Zuruecknehmen durch langes Halten war, ist nicht bewiesen (siehe Runde 5).
   Status: CONFIRMED
 
 Confirmation:
@@ -206,10 +234,10 @@ Feld `nowSlot` (einzige Schreibstelle im Produkt: Shared/Services/TaskActions.sw
 ═══════════════════════════════════════
 VERDICT: VERIFIED
 ═══════════════════════════════════════
-Die Umsetzung hat die Pruefung ueberstanden. F001 und F004 sind behoben und von mir am Bild nachgemessen.
-Tests: Unit 0 rote Faelle (Messstrecken 6 von 6 uebersprungen, nicht gemessen; Lauf 18:58 MEZ nach der letzten Quellaenderung); UI StartNumberTests 12 bestanden, 0 fehlgeschlagen, 0 uebersprungen (19:17 MEZ); Mac-Bau gruen (18:45 MEZ)
-Edge cases: alle geprueft; unbelegt bleiben Knaeuel durchgestrichen auf dem iPad, Knaeuel "loest sich" und der leere Hinweistext (Code unberuehrt)
-Regressions: keine gefunden (F002 und F003 bleiben Hinweise, LOW)
+Die Umsetzung hat die Pruefung ueberstanden; seit meinem VERIFIED gab es nur Test-, Spec- und Doku-Aenderungen.
+Tests: letzte eigene Laeufe (Runde 4): UI StartNumberTests 12 bestanden, 0 fehlgeschlagen, 0 uebersprungen; Unit 0 rote Faelle, Messstrecken 6 von 6 uebersprungen (nicht gemessen); in Runde 5 keine eigenen Laeufe, die Endstand-Laeufe fuehrt der Koordinator
+Edge cases: alle geprueft; F005 und F006 sind LOW-Hinweise
+Regressions: keine gefunden
 Checklist: 14/14 points proven
 
 ## Geprüfte Dateien
@@ -220,7 +248,7 @@ Checklist: 14/14 points proven
 - sha256:7cf2e5c429a19ad752dbf1b15823b8c6ac585555891f96911c5f964208fb5410  LooseEnds/Views/StartZones.swift
 - sha256:ad27e9e7436f47482475f2830a4e8ffc06fb5a959864cd2b049ac9663e221597  LooseEnds/Views/TaskInteractions.swift
 - sha256:5dcaa40c1e9a7a386b9f995fd39185ee5bca5b8ec7c0530501825f104d3144db  LooseEndsTests/NowMoveTests.swift
-- sha256:10896c648b3c7228c5cedf546a56c54a6230620e69fb1a2d2297512e5850e3f0  LooseEndsUITests/StartNumberTests.swift
+- sha256:46a990196c98f56f745a97e71b577b33191ef44b47a1cf2a13c0b1197a1e622f  LooseEndsUITests/StartNumberTests.swift
 - sha256:a43f0c337fe7f0bb5b1442ecae13767cd47186a78a4f3c44119f79d0c9b1af71  Shared/Models/ViewRules.swift
 - sha256:010e36b6b50574168a36aa3758f8aa94d454b590187fd7cb96b22faa14975db7  Shared/Services/TaskActions.swift
 
@@ -233,7 +261,7 @@ Checklist: 14/14 points proven
 - blob:f03263ef3ae49280a0bb61eb071c392dc7ba5cae  LooseEnds/Views/StartZones.swift
 - blob:6f451f5bbfa4a973ed08b00c41f23b252374df84  LooseEnds/Views/TaskInteractions.swift
 - blob:e2df7c8aa69f071fe6fe1cc620d59e2ff079a319  LooseEndsTests/NowMoveTests.swift
-- blob:6eeb0832a5622005478578bed224f4c882c541ee  LooseEndsUITests/StartNumberTests.swift
+- blob:b5aa233f464b34aec136ad960664b97e5cf62a2f  LooseEndsUITests/StartNumberTests.swift
 - blob:e772cc5ec91ccaf471f4b6903fc03efe7bfe5184  Shared/Models/ViewRules.swift
 - blob:910a3cd8fee603833ed625bf0f7482c93c4f6113  Shared/Services/TaskActions.swift
 - fp:a63bb85536fe183c069bbd0c22df0d0f5ec1eba842e1b2820e7af8a414428770  LooseEnds/Views/Beads.swift
@@ -242,6 +270,6 @@ Checklist: 14/14 points proven
 - fp:9d739de3e8b069cf8f82a6c3eef557f141bc631c62a0501d202da50246177fc6  LooseEnds/Views/StartZones.swift
 - fp:3be2ed4408ad6b06cd0e6d80c26e1a1ee6b990e5e687223dbee03bf5fe8f3a37  LooseEnds/Views/TaskInteractions.swift
 - fp:904bfbf58606f5267e5af1722da0ffb9e1bb2b0cebae653a671733bbee068600  LooseEndsTests/NowMoveTests.swift
-- fp:f1389ec32c2ef3ca48b8629848c6d7c9cb281fe075e6960470513eb68d5e7541  LooseEndsUITests/StartNumberTests.swift
+- fp:6546809165cd8b9d896042a9884cd78d7f686be76ea20d7e1295eeda8b8dc3e9  LooseEndsUITests/StartNumberTests.swift
 - fp:8dbcdd9c84c70a5cdb41d0d5696140828dde1accc120e218144a59763582f68f  Shared/Models/ViewRules.swift
 - fp:437a21fbf3fa0d3d52ba119aacb71288402abe6526b9c3e7b4d33c94ebebb103  Shared/Services/TaskActions.swift

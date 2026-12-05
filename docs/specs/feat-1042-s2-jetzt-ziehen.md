@@ -169,7 +169,7 @@ UI-Test, Stufe 2 (iPhone-Simulator), `LooseEndsUITests/StartNumberTests.swift`, 
 - [ ] GIVEN dieselbe Startseite WHEN „Zahnarzt“ (Anker) lang gehalten und gezogen THEN die Folge bleibt unverändert.
 - [ ] GIVEN dieselbe Startseite WHEN eine freie Zeile, ein Anker oder die Knäuel-Zeile 0,5 / 1,0 / 1,5 s gehalten wird, ohne und mit Bewegen THEN öffnet sich kein Menü, die Zahl über „Jetzt“ bleibt 5 (nie 4), nichts ist geparkt (AC-10; `testLongPressWithoutMovingOpensNoMenu`, `testPressAndDragOpensNoMenu`).
 - [ ] GIVEN eine per Wischen erledigte Zeile in „Jetzt“ im Abhak-Fenster WHEN sie 1,0 / 1,5 / 3,0 s gehalten wird THEN kein Menü, „Undo“ geht weiter (`testStruckThroughRowInNowOpensNoMenu`); Wischen erledigt weiter (`testSwipeStillCompletesInNow`).
-- [ ] GIVEN die Mac-App in der CI-Galerie WHEN eine freie Zeile in „Now“ mit der Maus gezogen wird THEN neue Folge, Anker vorn, das Detail öffnet nicht (`MacGalleryTests.testNowRowDraggedWithTheMouse`, läuft nur im CI-Job „Mac Gallery (macOS)“).
+- [ ] Mac: kein Test in diesem Schnitt (PO 2026-12-05, Ziehen mit der Maus samt `testNowRowDraggedWithTheMouse` wandert zu #1047); der Mac-Bau bleibt grün.
 - [ ] Screenshot der neuen Folge angehängt. **Der Test prüft zu jeder Uhrzeit und überspringt sich nie** (feste Uhr). Das Ziehen wird robust gebaut: lange Haltezeit, Folge über die Lage prüfen, nicht über Animation.
 
 Trennlinien (AC-14):
@@ -179,12 +179,12 @@ Trennlinien (AC-14):
 - [ ] GIVEN mehr als fünf Zeilen WHEN gefaltet THEN fünf Zeilen und der Falt-Knopf, Bild `now-folded` (`testMoreThanFiveRowsFolded`).
 - [ ] Einmaliger Pixelvergleich der ungezogenen Liste gegen die Linie des Systems, 0 abweichende Pixel im App-Inhalt, Fälle wie in AC-14 (c).
 
-Mac-Ziehen: `MacGalleryTests.testNowRowDraggedWithTheMouse` in der CI; Mac-Tasten sind #1047.
+Mac-Ziehen mit der Maus und Mac-Tasten sind #1047.
 
 ## Acceptance Criteria
 
 - **AC-1:** GIVEN eine freie Zeile in „Jetzt“ WHEN sie auf iPhone oder schmalem iPad (`SidebarView`, `nowRow_`) lang gehalten und an eine andere Stelle gezogen wird THEN steht sie nach dem Ablegen genau dort, und die Folge bleibt nach Neuaufbau der Ansicht gleich. Test: UI-Test, `NowMoveTests`.
-- **AC-2:** GIVEN Mac oder breites iPad (`StartPage`, `startNowRow_`) WHEN dasselbe geschieht THEN gilt dasselbe; beide Hosts nutzen dieselbe `moveNow`. Test: `NowMoveTests` (gemeinsame Logik), Screenshot/Beleg der Ansicht; Mac: `MacGalleryTests.testNowRowDraggedWithTheMouse` in der CI-Galerie (nach der Gegenprüfung ergänzt, 2026-12-05).
+- **AC-2:** (geändert 2026-12-05, PO-Entscheidung „Mac zu #1047“) GIVEN ein breites iPad (`StartPage`, `startNowRow_`) WHEN dasselbe geschieht THEN gilt dasselbe; beide Hosts nutzen dieselbe `moveNow`. Der Mac ist nicht Teil dieses Schnitts: Das Ziehen mit der Maus war im ersten CI-Lauf nicht belegbar (die Zeile blieb an ihrem Platz) und wandert samt Test zu #1047; der Mac verhält sich wie vor #1045 und behält sein Kontextmenü. Test: `NowMoveTests` (gemeinsame Logik), Bildbelege iPad `d-ipad-ans-ende.png`, `d-ipad-in-die-mitte.png`.
 - **AC-3:** GIVEN eine Zeile mit Uhrzeit (Anker) WHEN man versucht, sie zu ziehen THEN bewegt sie sich nicht und nichts wird geschrieben (`.moveDisabled`, `moveNow` gibt `false`). Andere Zeilen dürfen vor, zwischen und hinter Ankern abgelegt werden. Test: UI-Test, `NowMoveTests`.
 - **AC-4:** GIVEN das Knäuel WHEN „Jetzt“ angezeigt wird THEN steht es weiter zuoberst und lässt sich nicht ziehen; es ist nicht Teil von `moveNow`. Test: `NowMoveTests` (`knaeuel` unverändert), Screenshot.
 - **AC-5:** GIVEN Nachbarn mit Schlüsseln WHEN abgelegt wird THEN bei `lo < hi` der Mittelwert; bei Gleichstand K mit freiem unteren Nachbarn bekommen die gezogene und die folgenden freien Zeilen mit K verteilte Schlüssel echt zwischen K und dem nächsten größeren Schlüssel (sonst K + 1), die Zeile steht genau an der Ablage; bei zwei Ankern gleicher Minute steht sie hinter beiden; am oberen Rand erster − 1, am unteren letzter + 1. Test: `NowMoveTests`.
@@ -224,3 +224,4 @@ Stufe 3: **Kein Pfad der Geräteliste berührt.** (`Shared/Services`, `Shared/Mo
 - 2026-12-05: AC-10 geändert (PO): in „Jetzt“ kein Kontextmenü auf langem Drücken, langes Drücken = Ziehen; Rückfall `.draggable`/`.onInsert` erprobt und verworfen (Spike).
 - 2026-12-05: AC-10 präzisiert (PO): der Mac behält das Kontextmenü; auch die durchgestrichene Zeile im Abhak-Fenster ist in „Jetzt“ auf iPhone/iPad ohne Menü, dafür sechste Datei `TaskInteractions.swift` freigegeben; Mac-Ziehtest für die CI-Galerie ergänzt.
 - 2026-12-05: AC-14 neu (Befund der Validierung): eigene Trennlinien unter den Zeilen von „Jetzt“ auf iOS, weil die Linie des Systems nach einem Zug fehlte; siebte Datei `Beads.swift` (PO-Freigabe „In einem Stück“).
+- 2026-12-05: AC-2 geändert (PO „Mac zu #1047“): der Mac ist nicht Teil dieses Schnitts, das Ziehen mit der Maus und sein Test wandern zu #1047. AC-14 präzisiert: reine Funktion `hasLine`, Zufallstest, Pixelverfahren, Mac unverändert; `nowStruckRow` für die freie durchgestrichene Zeile (Befunde F001/F004 der Gegenprüfung).

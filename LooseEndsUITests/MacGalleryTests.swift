@@ -239,52 +239,6 @@ final class MacGalleryTests: XCTestCase {
         photographCalendarAsk(dark: true)
     }
 
-    /// #1045 AC-2 on the Mac: the start page's "Now" rows (`macNowRow`) can be dragged with the mouse, the
-    /// row's click (`onTapGesture`) does not swallow the drag and opens no task. `--ui-testing-now-order`
-    /// seeds five tasks with the clock of "Now" fixed at 08:00; "Wäsche" (last) dropped on "Anna anrufen"
-    /// stands between the anchor "Zahnarzt" (09:30) and Anna.
-    @MainActor
-    func testNowRowDraggedWithTheMouse() throws {
-        let app = macLaunch(dark: false, extra: ["--ui-testing-now-order"])
-        _ = macOpenMainWindowIfNeeded(app)
-        let window = macMainWindow(of: app)
-        XCTAssertTrue(macElement("nowCount", in: window).waitForExistence(timeout: 20), "Now shows no number")
-        func words(_ row: XCUIElement) -> String { row.label + " " + ((row.value as? String) ?? "") }
-        func rows() -> [XCUIElement] {
-            window.descendants(matching: .any)
-                .matching(NSPredicate(format: "identifier BEGINSWITH %@", "startNowRow_")).allElementsBoundByIndex
-                .filter { $0.exists }
-                .sorted { $0.frame.minY < $1.frame.minY }
-        }
-        func order() -> [String] {
-            rows().map { row in
-                ["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"]
-                    .first { words(row).contains($0) } ?? words(row)
-            }
-        }
-        XCTAssertEqual(order(), ["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], "Before the drag")
-        macShot(window, "mac-gallery-now-before-drag")
-
-        let source = rows().first { words($0).contains("Wäsche") }
-        let target = rows().first { words($0).contains("Anna anrufen") }
-        XCTAssertNotNil(source, "Now shows no Wäsche")
-        XCTAssertNotNil(target, "Now shows no Anna anrufen")
-        guard let source, let target else { return }
-        source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .click(forDuration: 0.5, thenDragTo: target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)),
-                   withVelocity: .slow, thenHoldForDuration: 0.5)
-
-        let expected = ["Zahnarzt", "Wäsche", "Anna anrufen", "Telefonat", "Steuerbescheid"]
-        macWait(timeout: 5) { order() == expected }
-        macShot(window, "mac-gallery-now-dragged")
-        XCTAssertFalse(macElement("detailRawTextMarker", in: window).waitForExistence(timeout: 1.5),
-                       "The drag opened the task instead")
-        XCTAssertTrue(macElement("startCaptureField", in: window).exists, "The start page is gone after the drag")
-        XCTAssertEqual(order(), expected, "The dragged row does not stand where it was dropped")
-        XCTAssertEqual(order().first, "Zahnarzt", "The anchor left the top")
-        app.terminate()
-    }
-
     @MainActor
     func testLooseEndsTopLight() throws {
         photographLooseEnds(dark: false)
