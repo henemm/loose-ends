@@ -56,9 +56,10 @@ struct TaskInteractions {
     }
 
     /// Done, waiting out its three seconds (#32): struck through, no link, no swipes. A second tap
-    /// anywhere on the row takes it back; "Undo" says so. The long-press menu stays for Delete.
-    func pendingRow(_ task: TaskItem, _ row: some View) -> some View {
-        HStack {
+    /// anywhere on the row takes it back; "Undo" says so. The long-press menu stays for Delete, except
+    /// in "Now" (`inNow`) on iPhone and iPad, where the long press drags the row (#1045).
+    func pendingRow(_ task: TaskItem, _ row: some View, inNow: Bool = false) -> some View {
+        let line = HStack {
             row
                 .strikethrough()
                 .foregroundStyle(.secondary)
@@ -70,7 +71,9 @@ struct TaskInteractions {
         }
         .contentShape(Rectangle())
         .onTapGesture { undoComplete(task) }
-        .contextMenu { menu(task) }
+        return Group {
+            if inNow { line.nowRowMenu { menu(task) } } else { line.contextMenu { menu(task) } }
+        }
         .paperRow()
     }
 

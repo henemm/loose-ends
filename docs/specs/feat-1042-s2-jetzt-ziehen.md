@@ -180,7 +180,7 @@ Mac-Ziehen über die Galerie-CI nur, wenn es ohne Mehraufwand geht; Mac-Tasten s
 - **AC-7:** GIVEN eine Ablage auf den eigenen Platz oder ein gezogener Anker WHEN `moveNow` läuft THEN Rückgabe `false`, kein Feld geschrieben, der Host speichert nicht. Test: `NowMoveTests`.
 - **AC-8:** GIVEN eine gefaltete Liste (fünf von mehr Zeilen sichtbar) WHEN eine Zeile an die Stelle hinter der fünften gezogen wird THEN wirkt `moveNow` auf der ganzen Folge `all` (kein Versatz durch die Faltung). Test: `NowMoveTests`.
 - **AC-9:** GIVEN ein Zug WHEN ausgeführt THEN sind Zahl über „Jetzt“, Symbolzahl, Mitgliedschaft und Knäuel unverändert und es entsteht keine Revision (#637, ADR-17). Test: `NowMoveTests`, `StartNumberTests`.
-- **AC-10:** GIVEN langes Drücken ohne Bewegen WHEN auf einer Zeile THEN öffnet das Kontextmenü weiter, Wischaktionen funktionieren weiter. Belegt in Schritt 0 und im UI-Test; fällt dieser Beleg, gilt der Rückfall (Alternativen). Test: UI-Test, Simulator-Beleg.
+- **AC-10:** (geändert 2026-12-05, PO-Entscheidung nach F001 und Spike `docs/artifacts/feat-1045-jetzt-ziehen/spike-ruckfall.md`) GIVEN eine Zeile in „Jetzt“ WHEN sie lang gedrückt wird (gleich wie lange, mit oder ohne Bewegen) THEN öffnet sich **kein** Kontextmenü und kein Menüeintrag wird ausgelöst; mit Bewegen wird gezogen. Die Zeilen in „Jetzt“ tragen kein `.contextMenu` mehr; Erledigen, Parken, Verschieben usw. bleiben per Wischen und über „…“ in der Detailansicht (`TaskInteractions.menu`) erreichbar. Alle anderen Listen behalten das Menü auf langem Drücken. Test: UI-Test mit Haltezeiten 0,5 / 1,0 / 1,5 s (nie Zahl 4, nie „Parked“), Wischen geht weiter.
 - **AC-11:** Kein neuer sichtbarer Text, kein neues Katalogwort, kein Griff; `scripts/test_catalog_languages.py` unverändert grün. Test: Skript-Test in der CI.
 - **AC-12:** Der Schlüssel-Helfer aus `ViewRules.mix` ist verhaltensneutral: `NowOrderTests` und `NowRuleTests` laufen unverändert grün. Test: bestehende Unit-Tests.
 - **AC-13:** Das Ziehen ist im Simulator belegt: Folge vorher/nachher, Screenshot geöffnet und beschrieben. Test: `./scripts/sim.sh test-proof StartNumberTests`.
@@ -208,3 +208,4 @@ Stufe 3: **Kein Pfad der Geräteliste berührt.** (`Shared/Services`, `Shared/Mo
 ## Changelog
 
 - 2026-12-05: Initial spec created
+- 2026-12-05: AC-10 geändert (PO): in „Jetzt“ kein Kontextmenü auf langem Drücken, langes Drücken = Ziehen; Rückfall `.draggable`/`.onInsert` erprobt und verworfen (Spike).

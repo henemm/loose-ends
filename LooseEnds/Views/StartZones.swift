@@ -92,6 +92,8 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
     @State private var leaving: Leaving?
     /// The host's fold state, so the Mac's keys see the same rows (#480); the sidebar keeps its own.
     private let hostExpanded: Binding<Bool>?
+    /// Set by a host that lets "Now" be dragged (#1045); called only after a drop wrote something, to save.
+    private let onReorder: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -103,12 +105,13 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
 
     static var limit: Int { 5 }
 
-    init(tasks all: [TaskItem], expanded: Binding<Bool>? = nil,
+    init(tasks all: [TaskItem], expanded: Binding<Bool>? = nil, onReorder: (() -> Void)? = nil,
          @ViewBuilder row: @escaping (TaskItem) -> Row,
          @ViewBuilder knaeuelRow: @escaping (TaskItem, KnaeuelHead) -> KnaeuelRow) {
         self.now = ViewRules.now(in: all)
         self.all = all
         self.hostExpanded = expanded
+        self.onReorder = onReorder
         self.row = row
         self.knaeuelRow = knaeuelRow
     }
@@ -168,7 +171,15 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
         } else {
             ForEach(expanded ? tasks : Array(tasks.prefix(Self.limit))) { task in
                 row(task)
+                    // A row with a time today stays where its time puts it (#1045).
+                    .moveDisabled(now.anchorIDs.contains(task.id))
             }
+            // The shown rows are the front of `all`, so the indices are the same in the whole list.
+            .onMove(perform: onReorder.map { saved in
+                { source, destination in
+                    if TaskActions.moveNow(now.all, anchors: now.anchorIDs, from: source, to: destination) { saved() }
+                }
+            })
             if tasks.count > Self.limit {
                 moreButton(hidden: tasks.count - Self.limit)
             }
@@ -203,6 +214,19 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
         .listRowSeparator(.hidden)
         .startRow(StartMetrics(typeSize))
         .paperRow()
+    }
+}
+
+extension View {
+    /// The menu of a row in "Now" (#1045): on iPhone and iPad the long press drags the row, so it holds no
+    /// menu there (the swipes and the detail's "…" keep every action); the Mac keeps it on the right click.
+    @ViewBuilder
+    func nowRowMenu<MenuItems: View>(@ViewBuilder _ items: () -> MenuItems) -> some View {
+        #if os(macOS)
+        contextMenu(menuItems: items)
+        #else
+        self
+        #endif
     }
 }
 

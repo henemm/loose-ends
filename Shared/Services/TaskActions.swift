@@ -89,6 +89,26 @@ enum TaskActions {
         }
     }
 
+    /// Drag in "Now" (#1045): `rows` is the whole list `NowTasks.all`, `from`/`to` as `onMove` gives them (the
+    /// destination counts before the removal). Writes the `nowSlot` that makes `ViewRules.now` show the row
+    /// exactly at the drop, and only where needed those of a few neighbours; no revision, as in `moveNext`.
+    /// An anchor or a drop on its own place writes nothing and returns `false`, the caller saves on `true`.
+    @discardableResult
+    static func moveNow(_ rows: [TaskItem], anchors: Set<UUID>, from source: IndexSet, to destination: Int,
+                        calendar: Calendar = .current) -> Bool {
+        guard source.count == 1, let from = source.first, rows.indices.contains(from),
+              (0...rows.count).contains(destination), destination != from, destination != from + 1,
+              !anchors.contains(rows[from].id) else { return false }
+        var order = rows
+        let dragged = order.remove(at: from)
+        let place = destination > from ? destination - 1 : destination
+        order.insert(dragged, at: place)
+        let keys = order.map { ViewRules.nowKey($0, anchor: anchors.contains($0.id), calendar: calendar) }
+        let drop = NowDrop(order: order, keys: keys, anchors: anchors, place: place)
+        for (task, slot) in drop.slots() { task.nowSlot = slot }
+        return true
+    }
+
     /// Parking takes the Knäuel mark (#643): a parked task is not the one being avoided today.
     static func park(_ task: TaskItem, now: Date = Date()) {
         task.status = .parked
@@ -211,5 +231,53 @@ enum TaskActions {
         var delta = (weekday - current + 7) % 7
         if delta == 0 { delta = 7 }
         return calendar.date(byAdding: .day, value: delta, to: day) ?? day
+    }
+}
+
+/// The keys a drop in "Now" writes (#1045, spec steps 3–6). `order` is the list after the move, `keys` its keys
+/// before it (`ViewRules.nowKey`), `place` the dragged row's index. Apart from the dragged row `order` is sorted
+/// as `ViewRules.mix` sorts: keys ascending, anchors first on a tie, rows without a key last. So the dragged row
+/// stands at the drop once its key lies between its neighbours'; only where none fits are neighbours rekeyed.
+private struct NowDrop {
+    let order: [TaskItem]
+    let keys: [Double?]
+    let anchors: Set<UUID>
+    let place: Int
+
+    private var dragged: TaskItem { order[place] }
+    private func key(_ index: Int) -> Double? { order.indices.contains(index) ? keys[index] : nil }
+    private func isFree(_ index: Int) -> Bool { order.indices.contains(index) && !anchors.contains(order[index].id) }
+
+    func slots() -> [(TaskItem, Double)] {
+        guard place > 0 else { return [(dragged, key(1).map { $0 - 1 } ?? -1)] }
+        guard let lo = key(place - 1) else { return tail() }
+        guard let hi = key(place + 1) else { return [(dragged, lo + 1)] }
+        let mean = (lo + hi) / 2
+        if lo < mean && mean < hi { return [(dragged, mean)] }
+        if isFree(place + 1) { return spread(from: place + 1, key: hi) }
+        guard lo == hi else { return [(dragged, lo)] }
+        // Two anchors of one minute: no value fits between them, the row stands behind every anchor of it.
+        var end = place + 1
+        while key(end) == lo, !isFree(end) { end += 1 }
+        return key(end) == lo ? spread(from: end, key: lo) : [(dragged, lo)]
+    }
+
+    /// A tie below: the dragged row and the free rows of key `k` from `start` on get keys spread evenly between
+    /// `k` and the next larger key (none: `k + 1`), in this order.
+    private func spread(from start: Int, key k: Double) -> [(TaskItem, Double)] {
+        var end = start
+        while isFree(end), key(end) == k { end += 1 }
+        let upper = key(end) ?? k + 1
+        let rows = [dragged] + order[start..<end]
+        let step = (upper - k) / Double(rows.count + 1)
+        return rows.enumerated().map { ($0.element, k + step * Double($0.offset + 1)) }
+    }
+
+    /// Variant (b): the rows without a key above the drop are numbered on from the last key (none: 0), the
+    /// dragged row after them; the rows below keep none.
+    private func tail() -> [(TaskItem, Double)] {
+        let start = (0..<place).first { keys[$0] == nil } ?? place
+        let base = start > 0 ? keys[start - 1] ?? 0 : 0
+        return (start...place).map { (order[$0], base + Double($0 - start + 1)) }
     }
 }

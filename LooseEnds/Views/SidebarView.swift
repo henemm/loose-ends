@@ -111,7 +111,9 @@ struct SidebarView: View {
                         .listRowSeparator(.hidden)
                         .startRow(metrics)
                         .sidebarRow()
-                    NowBlock(tasks: tasks) { previewRow($0) } knaeuelRow: { task, head in knaeuelRow(task, head) }
+                    NowBlock(tasks: tasks, onReorder: { taskActions.save("reorder") }) { previewRow($0) } knaeuelRow: { task, head in
+                        knaeuelRow(task, head)
+                    }
                     // Same section: a second one put the list's section gap above "Contents" (#463).
                     // iPad: the sidebar marks the open list (#334); iPhone: after Back selection is nil.
                     ContentsIndex(groups: indexGroups, selected: selection, inMargin: true, settings: indexSettings) { selection = $0 }
@@ -158,12 +160,12 @@ struct SidebarView: View {
     }
 
     /// The Knäuel's row, first under "Now" (#643, #644, #703): a tap opens the task, swipe right
-    /// completes it with the Undo window, the long press holds the menu, as the other rows.
+    /// completes it with the Undo window; the menu only on the Mac, as the other rows (#1045).
     @ViewBuilder
     private func knaeuelRow(_ task: TaskItem, _ head: KnaeuelHead) -> some View {
         let actions = taskActions
         if actions.isPending(task) {
-            actions.pendingRow(task, head)
+            actions.pendingRow(task, head, inNow: true)
                 .listRowSeparator(.hidden)
                 .startRow(metrics)
         } else {
@@ -173,7 +175,7 @@ struct SidebarView: View {
                 .listRowSeparator(.hidden)
                 .swipeActions(edge: .leading, allowsFullSwipe: true) { actions.leadingActions(task) }
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) { actions.trailingActions(task) }
-                .contextMenu { actions.menu(task) }
+                .nowRowMenu { actions.menu(task) }
                 .sidebarRow()
         }
     }
@@ -184,7 +186,7 @@ struct SidebarView: View {
         let actions = taskActions
         let row = TaskRow(task: task, identifierPrefix: "nowRow_", onNewDate: { redating = task })
         if actions.isPending(task) {
-            actions.pendingRow(task, row)
+            actions.pendingRow(task, row, inNow: true)
         } else {
             row
                 // The draft's slim row: 11 pt above and below, its sizes, the list's edges (#463).
@@ -194,7 +196,7 @@ struct SidebarView: View {
                 .tag(ViewSelection.task(task.id))
                 .swipeActions(edge: .leading, allowsFullSwipe: true) { actions.leadingActions(task) }
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) { actions.trailingActions(task) }
-                .contextMenu { actions.menu(task) }
+                .nowRowMenu { actions.menu(task) }
                 .sidebarRow()
         }
     }

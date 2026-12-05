@@ -122,13 +122,14 @@ final class StartNumberTests: XCTestCase {
         }
     }
 
-    /// Hold a row long, then drag it onto another row and drop it there (`onMove`, no edit mode).
+    /// Hold a row, then drag it onto another row and drop it there (`onMove`, no edit mode). The rows of "Now"
+    /// carry no menu on iPhone and iPad (#1045), so the hold only lifts the row.
     @MainActor
     private func drag(_ title: String, onto target: String, in app: XCUIApplication) {
         let source = row(title, in: app)
         let destination = row(target, in: app)
         source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 1.5, thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)),
+            .press(forDuration: 0.5, thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)),
                    withVelocity: .slow, thenHoldForDuration: 0.5)
     }
 
@@ -158,15 +159,166 @@ final class StartNumberTests: XCTestCase {
         attachScreenshot(of: app, named: "now-anchor-stays")
     }
 
-    /// AC-10: holding a row without moving still opens its menu.
+    // MARK: No menu in "Now" (#1045, AC-10 as changed 2026-12-05)
+
+    /// The holds of AC-10: below, at and beyond the point where the system used to open the menu.
+    private static let holds: [TimeInterval] = [0.5, 1.0, 1.5]
+
+    /// Any entry of the menu (`TaskInteractions.menu`) appearing within 1.5 s fails, so a menu that opens
+    /// late is caught too (#1045).
     @MainActor
-    func testLongPressWithoutMovingOpensTheMenu() throws {
+    private func assertNoMenuAppears(in app: XCUIApplication, _ message: String) {
+        let ids = ["menuDone", "menuDelete", "menuKnaeuel", "menuKnaeuelRelease", "menuMoveDate"]
+        let entry = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ids)).firstMatch
+        XCTAssertFalse(entry.waitForExistence(timeout: 1.5), "\(message): the menu opened (\(entry.identifier))")
+    }
+
+    /// After a press: no menu entry appears within 1.5 s and the number over "Now" is still 5 (the old
+    /// failure picked "Park" on release and the number fell to 4). A row that cannot be lifted (anchor,
+    /// Knäuel) takes the release as a tap and opens its task, as any tap does: then the detail is
+    /// photographed and left, and the number is read on the start page again.
+    @MainActor
+    private func assertNoMenuNoMisstep(in app: XCUIApplication, _ message: String, shot: String? = nil) {
+        assertNoMenuAppears(in: app, message)
+        let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
+        if !number.exists {
+            if let shot { attachScreenshot(of: app, named: shot) }
+            let back = app.navigationBars.buttons.firstMatch
+            XCTAssertTrue(back.waitForExistence(timeout: 5), "\(message): neither the start page nor a detail stands")
+            back.tap()
+            XCTAssertTrue(number.waitForExistence(timeout: 5), "\(message): no way back to the start page")
+        }
+        XCTAssertEqual(number.label, "5", "\(message): the number over Now changed, a task was parked or moved")
+    }
+
+    /// Opens "Loose ends" and makes "Steuerbescheid" the Knäuel through that list's menu (it keeps its
+    /// menu), then goes back: the Knäuel's row stands first under "Now", the number stays 5.
+    @MainActor
+    private func makeKnaeuel(in app: XCUIApplication) -> XCUIElement {
+        let looseEnds = app.descendants(matching: .any).matching(identifier: "viewRow_open").firstMatch
+        for _ in 0..<3 where !looseEnds.waitForExistence(timeout: 2) { app.swipeUp() }
+        XCTAssertTrue(looseEnds.waitForExistence(timeout: 5), "Start screen shows no Loose ends")
+        looseEnds.tap()
+        let listRow = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "taskRow_", "Steuerbescheid"))
+            .firstMatch
+        XCTAssertTrue(listRow.waitForExistence(timeout: 10), "Loose ends shows no Steuerbescheid")
+        let entry = app.descendants(matching: .any).matching(identifier: "menuKnaeuel").firstMatch
+        for duration in [1.2, 2.0, 3.0] where !entry.exists {
+            listRow.press(forDuration: duration)
+            _ = entry.waitForExistence(timeout: 2)
+        }
+        XCTAssertTrue(entry.exists, "The menu of Loose ends shows no Knäuel entry")
+        entry.tap()
+        let back = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "No back button")
+        back.tap()
+        let knaeuel = elements(prefix: "knaeuelRow_", in: app).firstMatch
+        XCTAssertTrue(knaeuel.waitForExistence(timeout: 5), "The Knäuel does not stand under Now")
+        for _ in 0..<3 where !knaeuel.isHittable { app.swipeDown() }
+        let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
+        XCTAssertEqual(number.label, "5", "The Knäuel should count in Now")
+        return knaeuel
+    }
+
+    /// AC-10: holding a free row, an anchor or the Knäuel without moving, 0.5, 1.0 or 1.5 s, opens no menu,
+    /// picks nothing and leaves the order as it was.
+    @MainActor
+    func testLongPressWithoutMovingOpensNoMenu() throws {
+        let app = launchNowOrder()
+        let order = ["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"]
+        for title in ["Anna anrufen", "Zahnarzt"] {
+            for hold in Self.holds {
+                row(title, in: app).press(forDuration: hold)
+                assertNoMenuNoMisstep(in: app, "\(title) held \(hold) s", shot: "now-hold-opened-\(title)-\(hold)")
+                assertOrder(order, in: app, "\(title) held \(hold) s")
+            }
+        }
+        attachScreenshot(of: app, named: "now-hold-no-menu")
+
+        let knaeuel = makeKnaeuel(in: app)
+        for hold in Self.holds {
+            knaeuel.press(forDuration: hold)
+            assertNoMenuNoMisstep(in: app, "Knäuel held \(hold) s", shot: "now-hold-opened-knaeuel-\(hold)")
+            XCTAssertTrue(knaeuel.waitForExistence(timeout: 2), "Knäuel held \(hold) s: its row is gone")
+        }
+        attachScreenshot(of: app, named: "now-hold-knaeuel-no-menu")
+    }
+
+    /// AC-10: pressing and dragging, 0.5, 1.0 or 1.5 s held, never opens a menu and never picks an entry;
+    /// a free row may move (the system's limit for 0.5 s varies, so its place is not asserted), an anchor stays.
+    @MainActor
+    func testPressAndDragOpensNoMenu() throws {
+        let app = launchNowOrder()
+        for hold in Self.holds {
+            let source = row("Wäsche", in: app)
+            let target = row("Anna anrufen", in: app)
+            source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .press(forDuration: hold, thenDragTo: target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)),
+                       withVelocity: .slow, thenHoldForDuration: 0.5)
+            assertNoMenuNoMisstep(in: app, "Wäsche dragged after \(hold) s", shot: "now-drag-opened-waesche-\(hold)")
+            XCTAssertEqual(nowRows(in: app).first?.label.contains("Zahnarzt"), true, "Wäsche dragged after \(hold) s: the anchor moved")
+        }
+        for hold in Self.holds {
+            let source = row("Zahnarzt", in: app)
+            let target = row("Steuerbescheid", in: app)
+            source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .press(forDuration: hold, thenDragTo: target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)),
+                       withVelocity: .slow, thenHoldForDuration: 0.5)
+            assertNoMenuNoMisstep(in: app, "Zahnarzt dragged after \(hold) s", shot: "now-drag-opened-zahnarzt-\(hold)")
+            XCTAssertEqual(nowRows(in: app).first?.label.contains("Zahnarzt"), true, "Zahnarzt dragged after \(hold) s: the anchor moved")
+        }
+        attachScreenshot(of: app, named: "now-drag-no-menu")
+    }
+
+    /// AC-10: the swipes stay. Swipe right on a row in "Now" offers Complete; once its Done window ran
+    /// out the task leaves "Now" and the number falls to 4.
+    @MainActor
+    func testSwipeStillCompletesInNow() throws {
         let app = launchNowOrder()
 
-        row("Anna anrufen", in: app).press(forDuration: 1.5)
+        row("Steuerbescheid", in: app).swipeRight()
+        let complete = elements(prefix: "swipeDone_", in: app).firstMatch
+        XCTAssertTrue(complete.waitForExistence(timeout: 5), "Swipe right offers no Complete in Now")
+        complete.tap()
 
-        XCTAssertTrue(app.buttons["menuDone"].waitForExistence(timeout: 5), "The menu did not open on a long press")
-        attachScreenshot(of: app, named: "now-menu-still-opens")
+        let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
+        let four = NSPredicate(format: "label == %@", "4")
+        wait(for: [XCTNSPredicateExpectation(predicate: four, object: number)], timeout: 10)
+        assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Wäsche"], in: app, "After the swipe")
+        attachScreenshot(of: app, named: "now-swipe-completes")
+    }
+
+    /// AC-10 (#1045): the struck-through row of the Done window in "Now" holds no menu either. The window is
+    /// 20 s here (`--ui-testing-long-done-window`) so the hold falls inside it on any runner; afterwards
+    /// "Undo" still takes the completion back and the number is 5 again.
+    @MainActor
+    func testStruckThroughRowInNowOpensNoMenu() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-now-order", "--ui-testing-long-done-window"]
+            + LaunchLanguage.arguments
+        app.launch()
+        let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
+        XCTAssertTrue(number.waitForExistence(timeout: 10), "Now shows no number")
+
+        row("Steuerbescheid", in: app).swipeRight()
+        let complete = elements(prefix: "swipeDone_", in: app).firstMatch
+        XCTAssertTrue(complete.waitForExistence(timeout: 5), "Swipe right offers no Complete in Now")
+        complete.tap()
+        let undo = elements(prefix: "undoComplete_", in: app).firstMatch
+        XCTAssertTrue(undo.waitForExistence(timeout: 5), "No struck-through row with Undo in Now")
+
+        for hold in [1.0, 1.5, 3.0] {
+            row("Steuerbescheid", in: app).press(forDuration: hold)
+            assertNoMenuAppears(in: app, "Struck-through row held \(hold) s")
+        }
+        attachScreenshot(of: app, named: "now-struck-through-no-menu")
+        XCTAssertTrue(undo.exists, "The hold ended the Done window: the struck-through row is gone")
+
+        undo.tap()
+        XCTAssertTrue(undo.waitForNonExistence(timeout: 5), "Undo did not take the completion back")
+        XCTAssertEqual(number.label, "5", "After Undo the number over Now is not 5")
+        assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], in: app, "After Undo")
     }
 }
 #endif

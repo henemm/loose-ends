@@ -74,7 +74,9 @@ struct StartPage: View {
                 .listRowSeparator(.hidden)
                 .startRow(metrics)
                 .paperRow()
-            NowBlock(tasks: tasks, expanded: nowExpandedBinding) { nowRow($0, metrics) } knaeuelRow: { task, head in
+            NowBlock(tasks: tasks, expanded: nowExpandedBinding, onReorder: { actions.save("reorder") }) {
+                nowRow($0, metrics)
+            } knaeuelRow: { task, head in
                 knaeuelRow(task, head, metrics)
             }
             let stringLength = fieldSettings?.stringLength ?? ViewRules.stringLength
@@ -104,13 +106,13 @@ struct StartPage: View {
     }
 
     /// The Knäuel's row, first under "Now" (#643, #644, #703): a tap opens the task, swipe right
-    /// completes it, the menu holds the rest; on every platform the same, no Mac keys (they stay with
-    /// the other rows).
+    /// completes it, the Mac's menu holds the rest (no menu on iPhone and iPad, #1045); no Mac keys (they
+    /// stay with the other rows).
     @ViewBuilder
     private func knaeuelRow(_ task: TaskItem, _ head: KnaeuelHead, _ metrics: StartMetrics) -> some View {
         let actions = self.actions
         if actions.isPending(task) {
-            actions.pendingRow(task, head)
+            actions.pendingRow(task, head, inNow: true)
                 .listRowSeparator(.hidden)
                 .startRow(metrics)
         } else {
@@ -122,7 +124,7 @@ struct StartPage: View {
             .startRow(metrics)
             .swipeActions(edge: .leading, allowsFullSwipe: true) { actions.leadingActions(task) }
             .swipeActions(edge: .trailing, allowsFullSwipe: true) { actions.trailingActions(task) }
-            .contextMenu { actions.menu(task) }
+            .nowRowMenu { actions.menu(task) }
             .paperRow()
         }
     }
@@ -144,7 +146,7 @@ struct StartPage: View {
         let actions = self.actions
         let row = TaskRow(task: task, identifierPrefix: "startNowRow_", onNewDate: { redating = task })
         if actions.isPending(task) {
-            actions.pendingRow(task, row)
+            actions.pendingRow(task, row, inNow: true)
         } else {
             Button { selection = .task(task.id) } label: {
                 row
@@ -156,7 +158,7 @@ struct StartPage: View {
             .startRow(metrics)
             .swipeActions(edge: .leading, allowsFullSwipe: true) { actions.leadingActions(task) }
             .swipeActions(edge: .trailing, allowsFullSwipe: true) { actions.trailingActions(task) }
-            .contextMenu { actions.menu(task) }
+            // No menu: the long press drags the row (#1045).
             .paperRow()
         }
         #endif

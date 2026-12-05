@@ -1,0 +1,27 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test: StartNumberTests/testStruckThroughRowInNowOpensNoMenu
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-05 14:54:54.330.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-12-05 14:54:54.331.
+Test Suite 'StartNumberTests' started at 2026-12-05 14:54:54.331.
+    [31m✖[0m testStruckThroughRowInNowOpensNoMenu, XCTAssertFalse failed - Held 1.0 s, the struck-through row opened its menu: menuDelete
+Executed 1 test, with 1 failure (0 unexpected) in 73.597 (73.599) seconds
+Test Suite 'LooseEndsUITests.xctest' failed at 2026-12-05 14:56:07.930.
+Executed 1 test, with 1 failure (0 unexpected) in 73.597 (73.600) seconds
+Executed 1 test, with 1 failure (0 unexpected) in 73.597 (73.601) seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.05_14-54-49-+0100.xcresult
+[36;1mTesting started[0m
