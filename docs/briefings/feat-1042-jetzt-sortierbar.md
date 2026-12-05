@@ -1,3 +1,9 @@
+---
+spec_file: docs/specs/feat-1042-s1-jetzt-reihenfolge.md
+spec_sha256: 2c7bd9de8b159287829f2f06cd8565a7a9b4db6a49dc9d104b43f4450f08c6a2
+spec_frozen_sha256: f961b2bc7a337432550ece8cef2e7fb2f4bf1caa3b33f03628627b66219a72de
+---
+
 # PO-Briefing: feat-1042-jetzt-sortierbar
 
 - **Spec:** docs/specs/feat-1042-s1-jetzt-reihenfolge.md

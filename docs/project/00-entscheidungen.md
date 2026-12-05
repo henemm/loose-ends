@@ -338,6 +338,7 @@ Datum), Erledigt mit Zurückholen, Erfassung aus Mail, Bestätigung, Alt mit Par
 Aus FocusBlox übernommen: verzögertes Erledigen mit Abbrechen durch erneuten Tipp, Halten-Vorschau,
 Suche, Wiederherstellen aus Erledigt. Nicht übernommen: tippbare Badges in der Zeile, Kategoriefarben,
 Prioritäts-Score, Hygiene-Kartenstapel, Sprint-Button.
+*Nachtrag 2026-12-05 (#1042, #1044):* "Als nächstes" ist nicht mehr die einzige von Hand sortierte Ansicht. "Jetzt" hat eine eigene Reihenfolge: Termine mit Uhrzeit sind feste Anker in Zeitfolge, die übrigen Zeilen stehen nach `TaskItem.nowSlot` (Minuten des Tages, keine Revision) davor, dazwischen oder danach, ohne `nowSlot` am Ende. Mitgliedschaft und Zahl von "Jetzt" bleiben (#637).
 
 **ADR-18 Prüfkennung.** Jeder signierte Gerätebau (`./scripts/sim.sh device-build` und jeder
 künftige Geräte-Testweg) trägt die Kennung `com.henning.looseends.probe` samt eigener App-Gruppe
