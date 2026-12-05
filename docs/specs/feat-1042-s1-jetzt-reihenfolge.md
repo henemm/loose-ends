@@ -54,10 +54,10 @@ einfachste Regel.
 |---|---|---|
 | `Shared/Models/TaskItem.swift` | MODIFY: `var nowSlot: Double?` samt Kommentar | 4 |
 | `cloudkit/schema.ckdb` | MODIFY: Zeile `CD_nowSlot DOUBLE QUERYABLE SORTABLE` (kein Swift) | 1 |
-| `Shared/Models/ViewRules.swift` | MODIFY: `NowTasks.all` wird gemischte Folge, Anker-/Freie-Mischung (zwei kleine Funktionen) | 55 |
+| `Shared/Models/ViewRules.swift` | MODIFY: `NowTasks.all` wird gemischte Folge, Anker-/Freie-Mischung (zwei kleine Funktionen); `clock()` als Standard-`now` (feste Uhr nur unter `--ui-testing-now-order`) | 65 |
 | `Shared/Services/TaskActions.swift` | MODIFY: `nowSlot = nil` in `complete` (beide Zweige), `park`, `delete` (`.removed`) | 6 |
 | `Shared/Services/FieldCodec.swift` | MODIFY: `nowSlot = nil` in `case .dueDate` | 2 |
-| `LooseEnds/App/LooseEndsApp.swift` | MODIFY: Startargument `--ui-testing-now-order` für den Simulator-Nachweis (nur In-Memory-Speicher) | 30 |
+| `LooseEnds/App/LooseEndsApp.swift` | MODIFY: Startargument `--ui-testing-now-order` für den Simulator-Nachweis (nur In-Memory-Speicher), Zeiten von `ViewRules.clock()` | 30 |
 | `docs/project/02-datenmodell-und-ansichten.md`, `03-design-briefing.md`, `00-entscheidungen.md`, `01-user-story.md`, `CLAUDE.md` | MODIFY (Doku) | zählt nicht |
 | `LooseEndsTests/NowOrderTests.swift` | CREATE | zählt nicht |
 | `LooseEndsTests/NowRuleTests.swift`, `TranscriptCodecTests.swift` | MODIFY nur falls eine bestehende Erwartung die Standardfolge prüft (siehe unten) | zählt nicht |
@@ -66,7 +66,7 @@ einfachste Regel.
 ### Estimated Changes
 
 - Dateien: 5 App-Swift-Dateien (`TaskItem`, `ViewRules`, `TaskActions`, `FieldCodec`, `LooseEndsApp`) plus `schema.ckdb` und Doku; innerhalb 4–5 Dateien.
-- LoC: etwa +100/−5 App-Code (Grenze 250). Ein Schnitt, ein Workflow. Tests zählen nicht.
+- LoC: etwa +110/−10 App-Code (Grenze 250). Ein Schnitt, ein Workflow. Tests zählen nicht.
 
 ## Implementation Details
 
@@ -192,13 +192,23 @@ Anker mit Uhrzeit voraussetzt, wird sie dort angepasst und im PR genannt.
 
 ### UI-Test, Stufe 2 (Simulator)
 
-- [ ] `StartNumberTests.testDefaultOrderPutsTimedAppointmentsFirst`: GIVEN Start mit `--ui-testing --ui-testing-now-order` (Seed, siehe unten) WHEN Startseite
-  THEN die Zeilen `nowRow_*` stehen in der Folge Zahnarzt (23:50), Anna anrufen (Slot 23:52), Telefonat (23:55), Steuerbescheid (heute ohne Zeit),
-  Wäsche (lined), und `nowCount` zeigt 5 gleich der Zeilenzahl; Screenshot angehängt. Der Test springt (`XCTSkip`), wenn die Ortszeit nach 23:45 liegt,
-  weil die Anker sonst verstrichen wären.
+- [ ] `StartNumberTests.testDefaultOrderPutsTimedAppointmentsFirst`: GIVEN Start mit `--ui-testing --ui-testing-now-order` (Seed und feste Uhr, siehe
+  unten) WHEN Startseite THEN die Zeilen `nowRow_*` stehen (nach Lage von oben) in der Folge Zahnarzt (09:30), Anna anrufen (Slot 10:00), Telefonat
+  (14:00), Steuerbescheid (heute ohne Zeit), Wäsche (lined), und `nowCount` zeigt 5 gleich der Zeilenzahl; Screenshot angehängt. **Der Test prüft zu
+  jeder Uhrzeit**, er überspringt sich nie.
 
-Seed (`LooseEndsApp.swift`, nur `--ui-testing`, nur In-Memory): fünf Aufgaben wie oben, zwei mit `dueHasTime` heute 23:50 und 23:55, eine freie mit
-`nowSlot = 1432`, eine mit Datum heute ohne Uhrzeit, eine mit `nextRank = 1`.
+**Feste Uhr statt Überspringen (Entscheidung in /40-tdd-red, PO-Hinweis 2026-12-05):** Der erste Entwurf legte die Anker auf 23:50/23:55 Ortszeit und
+übersprang den Test nach 23:45. Ein Test, der zu bestimmten Zeiten nichts prüft, ist kein Nachweis. Deshalb: `ViewRules` bekommt eine Uhr
+`ViewRules.clock()` als Standardwert des Parameters `now` von `now`, `nowRows`, `nowCount`, `badgeCount`, `dueToday` und `leftovers`. Sie liefert
+`Date()`, außer unter `--ui-testing` **und** `--ui-testing-now-order`: dann einmal festgelegt heute 08:00 Ortszeit (Tagesbeginn plus acht Stunden,
+`static let`, also beim ersten Lesen fest und für Seed und Ansicht gleich). Der Seed legt seine Zeiten auf denselben Tag. So liegen beide Anker zu
+jeder Stunde, in der der Test läuft, noch voraus. Verworfen: (a) Zeiten relativ zu jetzt („in 30 und 60 Minuten“): kurz vor Mitternacht fallen sie
+in den nächsten Tag; (b) eine Uhr durch alle Views reichen (Umgebungswert): viele Dateien über dem Limit für einen reinen Testzweck. Bekannter Rand:
+Zeilen-Markierungen (rote Uhrzeit, Knopf „Neues Datum“) lesen weiter `Date()`; spät am Tag kann der Screenshot einen Anker rot zeigen, die geprüfte
+Reihenfolge berührt das nicht. Produktverhalten ohne die beiden Startargumente: unverändert `Date()`.
+
+Seed (`LooseEndsApp.swift`, nur `--ui-testing`, nur In-Memory): fünf Aufgaben, Zahnarzt und Telefonat mit `dueHasTime` heute 09:30 und 14:00,
+„Anna anrufen“ mit `nowSlot = 600` und `nextRank = 1`, Steuerbescheid mit Datum heute ohne Uhrzeit, Wäsche mit `nextRank = 2`.
 
 ## Acceptance Criteria
 
@@ -252,3 +262,4 @@ Stufe 3: Kein Pfad der Geräteliste berührt (`Shared/Models`, `Shared/Services`
 ## Changelog
 
 - 2026-12-05: Initial spec created
+- 2026-12-05 (/40-tdd-red): UI-Test zeitunabhängig über feste Uhr `ViewRules.clock()` unter `--ui-testing-now-order`, statt sich nach 23:45 zu überspringen (PO-Hinweis)
