@@ -42,6 +42,10 @@ Say it. Clear your head. Task capture with on-device Apple Intelligence for iPho
 - **Umfang:** je Schnitt höchstens 4–5 Dateien und ±250 LoC (`openspec.yaml`); zeichnet sich mehr ab, vor dem Bauen
   teilen oder per `AskUserQuestion` annehmen lassen. Folgearbeit nach Ziel bündeln, ein Issue je Ziel.
   Sagt Henning, etwas soll nicht mehr kommen, wird das Issue sofort als „not planned“ geschlossen.
+- **Generisch prüfen, nicht am Beispiel** (Henning, 2026-12-05, #1045: „Es geht doch um einen generischen Ansatz, der
+  beliebige Fälle erfüllt“): Eine Regel wird mit einem Test über beliebige Eingaben belegt (zufällig erzeugt mit festem
+  Startwert, viele Fälle, die Eigenschaft als Erwartung), nicht nur mit ausgesuchten Einzelfällen. Einzelbeispiele dienen
+  nur als benannte Randfälle; in Analyse, Spec und Bericht steht die allgemeine Aussage vorn, nicht das Beispiel.
 - **Henning merkt sich keine Termine:** wartet ein Nachweis auf später, wird der Auslöser vorgezogen oder der offene
   Schritt mit Datum im Issue festgehalten und von Claude selbst nachgeholt.
 - **Kein „erst sammeln, dann auswerten“** (Henning, 2026-11-23: „das klappt meistens nicht“): ein Issue wartet nie auf

@@ -85,5 +85,88 @@ final class StartNumberTests: XCTestCase {
         XCTAssertEqual(elements(prefix: "nowRow_", in: app).count, 4)
         attachScreenshot(of: app, named: "start-number-4")
     }
+
+    // MARK: Dragging in "Now" (#1045 S2)
+
+    @MainActor
+    private func launchNowOrder() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-now-order"] + LaunchLanguage.arguments
+        app.launch()
+        let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
+        XCTAssertTrue(number.waitForExistence(timeout: 10), "Now shows no number")
+        return app
+    }
+
+    /// The rows of "Now" top to bottom, read by place on the screen, not by the order of the query.
+    @MainActor
+    private func nowRows(in app: XCUIApplication) -> [XCUIElement] {
+        elements(prefix: "nowRow_", in: app).allElementsBoundByIndex
+            .filter { $0.exists }
+            .sorted { $0.frame.minY < $1.frame.minY }
+    }
+
+    @MainActor
+    private func row(_ title: String, in app: XCUIApplication) -> XCUIElement {
+        let row = nowRows(in: app).first { $0.label.contains(title) }
+        XCTAssertNotNil(row, "\(title) does not stand in Now")
+        return row ?? app
+    }
+
+    @MainActor
+    private func assertOrder(_ expected: [String], in app: XCUIApplication, _ message: String) {
+        let rows = nowRows(in: app)
+        XCTAssertEqual(rows.count, expected.count, "Not every counted task stands in Now")
+        for (row, title) in zip(rows, expected) {
+            XCTAssertTrue(row.label.contains(title), "\(message): expected \(title) here, found \(row.label)")
+        }
+    }
+
+    /// Hold a row long, then drag it onto another row and drop it there (`onMove`, no edit mode).
+    @MainActor
+    private func drag(_ title: String, onto target: String, in app: XCUIApplication) {
+        let source = row(title, in: app)
+        let destination = row(target, in: app)
+        source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .press(forDuration: 1.5, thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)),
+                   withVelocity: .slow, thenHoldForDuration: 0.5)
+    }
+
+    /// AC-1, AC-9: "Wäsche" (lined up, last) held and dropped on "Anna anrufen" stands there afterwards,
+    /// between the dentist (09:30) and Anna; the number over "Now" stays 5. The clock is fixed at 08:00.
+    @MainActor
+    func testDraggedRowStaysWhereItWasDropped() throws {
+        let app = launchNowOrder()
+        assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], in: app, "Before the drag")
+
+        drag("Wäsche", onto: "Anna anrufen", in: app)
+
+        assertOrder(["Zahnarzt", "Wäsche", "Anna anrufen", "Telefonat", "Steuerbescheid"], in: app, "After the drag")
+        let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
+        XCTAssertEqual(number.label, "5", "The number over Now changed with the drag")
+        attachScreenshot(of: app, named: "now-dragged")
+    }
+
+    /// AC-3: a row with a time (anchor) does not move when dragged.
+    @MainActor
+    func testAnchorDoesNotMove() throws {
+        let app = launchNowOrder()
+
+        drag("Zahnarzt", onto: "Steuerbescheid", in: app)
+
+        assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], in: app, "Anchor dragged")
+        attachScreenshot(of: app, named: "now-anchor-stays")
+    }
+
+    /// AC-10: holding a row without moving still opens its menu.
+    @MainActor
+    func testLongPressWithoutMovingOpensTheMenu() throws {
+        let app = launchNowOrder()
+
+        row("Anna anrufen", in: app).press(forDuration: 1.5)
+
+        XCTAssertTrue(app.buttons["menuDone"].waitForExistence(timeout: 5), "The menu did not open on a long press")
+        attachScreenshot(of: app, named: "now-menu-still-opens")
+    }
 }
 #endif
