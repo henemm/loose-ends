@@ -146,6 +146,9 @@ final class StartNumberTests: XCTestCase {
         let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
         XCTAssertEqual(number.label, "5", "The number over Now changed with the drag")
         attachScreenshot(of: app, named: "now-dragged")
+        // A second picture once the list has settled: the lines between the rows are back after the drop.
+        _ = app.wait(for: .notRunning, timeout: 2)
+        attachScreenshot(of: app, named: "now-dragged-settled")
     }
 
     /// AC-3: a row with a time (anchor) does not move when dragged.
