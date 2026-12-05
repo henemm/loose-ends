@@ -110,3 +110,11 @@ CloudKit-Feld vor dem ersten TestFlight-Bau nach Production (Henning meldet sich
 - Erst nach Hennings Freigabe des Entwurfs: Spec; Epic-Schnitte A–D als Unter-Issues von #1042 anlegen.
 - `.claude/` (settings.json + commands/) aus dem Hauptordner gehört in den ersten PR (Merker im Issue). Hook sperrt Shell-Kopien
   nach `.claude/` → mit Read/Write-Werkzeug übertragen.
+
+## Freigabe Entwurf (Henning, 2026-12-05)
+- Variante **A · Halten und ziehen** (B Ordnen-Modus, C Zeitschiene verworfen). Kein neuer sichtbarer Text, keine Griffe.
+  Seite: `docs/artifacts/feat-1042-jetzt-sortierbar/entwurf.html`, Bilder `entwurf-{light,dark}.png` (Commit b3a90aed),
+  Issue-Kommentare in #1042.
+- PO-Frage 1: neue oder nie verschobene Aufgabe steht **am Ende** von „Jetzt“.
+- PO-Frage 2: eigene Reihenfolge **bleibt**, bis neu geschoben oder erledigt, geparkt, neu datiert (kein Rückfall um Mitternacht).
+- #1042 ist jetzt Epic mit Unter-Issues: #1044 S1 Regel + Feld (dieser Workflow), #1045 S2 Ziehen, #1046 S3 Claude, #1047 S4 Mac-Tasten.
