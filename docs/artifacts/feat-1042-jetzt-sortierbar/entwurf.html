@@ -1,0 +1,176 @@
+<title>Jetzt sortierbar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday, a product draft for one person deciding
+   IDEA the app's own start page, drawn true to size, side by side
+   PICTURE phone frames of "Jetzt": today, draft A, alternatives B and C, light and dark
+   COLOUR the app's paper, ink, teal accent, red for time; page ground follows the viewer's theme
+   TYPE New York (ui-serif) for titles, SF (system) for margins and text
+   LAYOUT a row of phones per variant that wraps; text beside on wide screens, above on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ECEBE5,#0E0F0D);--ink:light-dark(#1B1C19,#ECEBE5);--quiet:light-dark(#5F6058,#A3A49C);--rule:light-dark(#D3D2CA,#2C2D29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,46px)/1.05 ui-serif,"New York",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 26px/1.15 ui-serif,"New York",Georgia,serif;margin:0 0 6px}
+.lead{max-width:68ch;font-size:17px;margin:0}
+section{border-top:1px solid var(--rule)}
+.v{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
+.v p{margin:0 0 10px;color:var(--ink)}
+.v .note{color:var(--quiet);font-size:14px}
+.phones{display:flex;flex-wrap:wrap;gap:24px}
+@media(max-width:860px){.v{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--quiet);margin-top:8px;text-align:center}
+.shot{width:300px;max-width:100%;border-radius:34px;border:1px solid var(--rule);display:block}
+/* phone: fixed app palettes */
+.ph{width:360px;max-width:100%;border-radius:36px;padding:28px 18px 26px 0;border:1px solid var(--rule);--paper:#F4F3EE;--pi:#1B1C19;--pq:#77786F;--pr:#D9D8D0;--acc:#0F6E73;--red:#E5332A;--lift:#FFFFFF;background:var(--paper);color:var(--pi)}
+.ph.dk{--paper:#171816;--pi:#ECEBE5;--pq:#8E8F88;--pr:#30312D;--acc:#5FC4C9;--red:#FF453A;--lift:#25262299;--lift:#262723}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:9px 0 9px;position:relative}
+.m{text-align:right;font-size:14px;color:var(--pq);white-space:nowrap}
+.m.r{color:var(--red)}
+.t{font:20px/1.2 ui-serif,"New York",Georgia,serif}
+.s{grid-column:2;font-size:13px;color:var(--pq);margin-top:2px}
+.s b{font-weight:500;color:var(--acc)}
+.btn{font-size:13px;color:var(--acc)}
+.sep{margin-left:90px;border-top:1px solid var(--pr)}
+.head{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:12px;align-items:start;margin-bottom:14px}
+.head .m{font-size:13px;line-height:1.3}
+.head .t{font-size:25px;font-weight:600;line-height:1.1}
+.line{margin:0 0 14px 90px;padding-bottom:8px;border-bottom:1px solid var(--pr);font:italic 19px ui-serif,"New York",Georgia,serif;color:var(--pq);opacity:.8}
+.zone{display:grid;grid-template-columns:78px minmax(0,1fr) auto;column-gap:12px;margin:6px 0 2px;font-size:14px;color:var(--pq)}
+.zone .m b{color:var(--pi);font-weight:500;margin-left:4px}
+.zone .act{color:var(--acc);font-size:14px;font-weight:500}
+svg.i{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.grip{color:var(--pq)}
+.lifted{background:var(--lift);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.18);transform:translateX(6px) rotate(-.6deg);margin:2px 4px 2px 0}
+.ins{margin-left:90px;height:3px;border-radius:2px;background:var(--acc);margin-block:2px}
+.ghost{opacity:.28}
+.anc{position:relative}
+.rail{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:12px;align-items:center;padding:6px 0}
+.rail .tm{text-align:right;font:600 15px -apple-system,system-ui,sans-serif;color:var(--red)}
+.rail .bar{display:flex;align-items:center;gap:8px;font:20px/1.2 ui-serif,"New York",Georgia,serif}
+.rail .bar::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:var(--red)}
+.free .t{font-size:19px}
+.free .m{border-right:2px solid var(--pr);padding-right:10px;margin-right:-12px}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.q div{border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.q h3{margin:0 0 6px;font-size:17px}
+.q p{margin:0;color:var(--quiet);font-size:15px}
+.keep{columns:2 280px;column-gap:32px;padding-left:20px;margin:0}
+.keep li{margin-bottom:6px;break-inside:avoid}
+</style>
+
+<div class="band">
+<h1>„Jetzt“ in eigene Reihenfolge bringen</h1>
+<p class="lead">Aufgaben mit Uhrzeit bleiben feste Punkte des Tages. Alles andere in „Jetzt“ lässt sich davor, dazwischen und danach schieben, und die Reihenfolge bleibt. Beispiel: acht Aufgaben am Samstag um 9 Uhr, drei davon mit Uhrzeit.</p>
+</div>
+
+<section><div class="band v">
+<div><h2>Heute</h2>
+<p>Die Reihenfolge legt die App fest: erst was heute fällig ist (ohne Uhrzeit zuerst, dann nach Uhrzeit), dann „Als Nächstes“, dann Liegengebliebenes. Verschieben geht nicht.</p>
+<p class="note">Links die echte Startseite, rechts dieselbe Ansicht mit den acht Beispielaufgaben, aufgeklappt (sonst stehen fünf da und „3 weitere“).</p></div>
+<div class="phones" id="today"></div>
+</div></section>
+
+<section><div class="band v">
+<div><h2>Entwurf A · Halten und ziehen</h2>
+<p>Keine neuen Zeichen in der Liste. Eine Zeile lange halten, sie hebt sich ab, eine Linie zeigt, wo sie landet. Zeilen mit roter Uhrzeit lassen sich nicht anfassen: sie bleiben an ihrem Platz der Zeit.</p>
+<p class="note">Bild: „Rechnung Gärtner bezahlen“ wird gerade zwischen „Anna anrufen“ und „Steuerbescheid prüfen“ gezogen. Auf dem Mac dasselbe mit der Maus.</p></div>
+<div class="phones" id="a"></div>
+</div></section>
+
+<section><div class="band v">
+<div><h2>Alternative B · Ordnen-Modus</h2>
+<p>Neben „Jetzt“ steht „Ordnen“. Wer es antippt, sieht an jeder verschiebbaren Zeile einen Griff; Uhrzeit-Aufgaben tragen eine Stecknadel und keinen Griff. „Fertig“ beendet das Ordnen.</p>
+<p class="note">Sichtbarer und leichter zu entdecken, kostet aber einen Tipp mehr und ein neues Wort in der Kopfzeile.</p></div>
+<div class="phones" id="b"></div>
+</div></section>
+
+<section><div class="band v">
+<div><h2>Alternative C · Zeitschiene</h2>
+<p>Die Uhrzeit-Aufgaben werden zu Haltepunkten auf einer roten Schiene, die den Tag gliedert. Die freien Aufgaben stehen eingerückt dazwischen, man sieht auf einen Blick, was vor 9:30, bis 14:00 und danach dran ist. Ziehen wie in A.</p>
+<p class="note">Zeigt den Tagesablauf am deutlichsten, verändert aber das Aussehen von „Jetzt“ am stärksten.</p></div>
+<div class="phones" id="c"></div>
+</div></section>
+
+<section><div class="band">
+<h2>Was in allen Varianten gleich bleibt</h2>
+<ul class="keep">
+<li>Die Zahl über „Jetzt“ und auf dem App-Symbol ändert sich durch Verschieben nicht.</li>
+<li>Das Knäuel steht weiter immer zuoberst und wird nicht mitgeschoben.</li>
+<li>Uhr, Widget und Claude zeigen dieselbe Reihenfolge wie die Startseite.</li>
+<li>„Als Nächstes“ behält seine eigene Reihenfolge; Verschieben in „Jetzt“ macht nichts zu „Als Nächstes“.</li>
+<li>Verstreicht eine Uhrzeit, wird die Aufgabe liegengeblieben und lässt sich ab dann frei schieben.</li>
+<li>Bei mehr als fünf Zeilen bleibt „N weitere“; verschoben wird unter den sichtbaren Zeilen.</li>
+</ul>
+</div></section>
+
+<section><div class="band">
+<h2>Zwei Fragen zum Verhalten</h2>
+<div class="q">
+<div><h3>Wohin kommt eine neue Aufgabe?</h3><p>Vorschlag: ans Ende von „Jetzt“, damit die eigene Ordnung nicht durcheinandergerät. Andere Möglichkeit: an den Platz, den die App ihr heute gäbe.</p></div>
+<div><h3>Wie lange gilt die Reihenfolge?</h3><p>Vorschlag: sie bleibt, bis du neu schiebst oder die Aufgabe erledigt, geparkt oder neu datiert ist. Andere Möglichkeit: um Mitternacht zurück zur Ordnung der App.</p></div>
+</div>
+<p class="note" style="color:var(--quiet);font-size:13px;margin-top:16px">Beispieldaten erfunden. Farben und Schriften wie in der App; Abstände angenähert.</p>
+</div></section>
+
+<script>
+{
+const I={
+star:'<svg class="i" viewBox="0 0 16 16"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>',
+tag:'<svg class="i" viewBox="0 0 16 16"><path d="M2 2.5h5.5L14 9l-5 5-6.5-6.5z"/><circle cx="5" cy="5.5" r="1"/></svg>',
+grip:'<svg class="i grip" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 8h11M2.5 11h11"/></svg>',
+pin:'<svg class="i" viewBox="0 0 16 16"><path d="M6 2h4l-.6 4 2.6 2.4H4L6.6 6z M8 8.4V14"/></svg>'
+};
+const T={
+steuer:{t:'Steuerbescheid prüfen',m:'Heute',r:1,s:'!!!'},
+anna:{t:'Anna wegen Sonntag anrufen',m:'Heute',r:1,s:I.tag+' Telefon'},
+zahn:{t:'Zahnarzt',m:'9:30',r:1,a:1},
+tel:{t:'Telefonat Steuerberater',m:'14:00',r:1,a:1},
+eltern:{t:'Elternabend',m:'17:30',r:1,a:1},
+waesche:{t:'Wäsche aufhängen',m:'',s:'<b>'+I.star+' 1</b>'},
+rad:{t:'Fahrrad zur Werkstatt',m:'',s:'<b>'+I.star+' 2</b>'},
+gaertner:{t:'Rechnung Gärtner bezahlen',m:'war Do.',r:1,s:'',btn:'Neues Datum'}
+};
+const esc=s=>s;
+function row(k,o={}){
+const x=T[k];
+const tail=o.grip&&!x.a?I.grip:(x.btn&&!o.nobtn?'<span class="btn">'+x.btn+'</span>':'');
+const mark=(o.pin&&x.a?I.pin+' ':'')+x.m;
+return '<div class="row'+(o.cls?' '+o.cls:'')+'"><div class="m'+(x.r?' r':'')+'">'+mark+'</div><div class="t">'+x.t+'</div><div>'+tail+'</div>'+(x.s?'<div class="s">'+x.s+'</div>':'')+'</div>';
+}
+function phone(dark,body,act){
+return '<div class="ph'+(dark?' dk':'')+'">'
++'<div class="head"><div class="m">Samstag<br>5. Dez.</div><div class="t">Heute fünf Dinge fällig.</div></div>'
++'<div class="line">Was soll ich aufnehmen?</div>'
++'<div class="zone"><div class="m" style="text-align:right">Jetzt<b>8</b></div><div></div><div class="act">'+(act||'')+'</div></div>'
++body+'</div>';
+}
+function list(keys,o={}){return keys.map((k,i)=>{
+if(k==='|')return '<div class="ins"></div>';
+if(k[0]==='^')return row(k.slice(1),Object.assign({},o,{cls:'lifted',nobtn:0}));
+return (i&&keys[i-1]!=='|'&&keys[i-1][0]!=='^'?'<div class="sep"></div>':'')+row(k,o);
+}).join('');}
+function fig(html,cap){return '<figure>'+html+'<figcaption>'+cap+'</figcaption></figure>';}
+
+const todayKeys=['steuer','anna','zahn','tel','eltern','waesche','rad','gaertner'];
+document.getElementById('today').innerHTML=
+fig('<img class="shot" src="heute-iphone.jpg" alt="Startseite heute: Jetzt mit zwei Aufgaben, darunter das Inhaltsverzeichnis">','Echte Startseite (Store-Bild)')+
+fig(phone(0,list(todayKeys)),'Mit acht Aufgaben, hell');
+
+const aKeys=['waesche','zahn','anna','|','^gaertner','steuer','tel','rad','eltern'];
+document.getElementById('a').innerHTML=
+fig(phone(0,list(aKeys)),'Hell, beim Ziehen')+fig(phone(1,list(aKeys)),'Dunkel, beim Ziehen');
+
+const bKeys=['waesche','zahn','anna','gaertner','steuer','tel','rad','eltern'];
+const bp=d=>phone(d,list(bKeys,{grip:1,pin:1}),'Fertig');
+document.getElementById('b').innerHTML=fig(bp(0),'Hell, Ordnen eingeschaltet')+fig(bp(1),'Dunkel, Ordnen eingeschaltet');
+
+function rail(k){const x=T[k];return '<div class="rail"><div class="tm">'+x.m+'</div><div class="bar">'+x.t+'</div></div>';}
+function freeRows(keys){return keys.map(k=>'<div class="free">'+row(k)+'</div>').join('');}
+const cBody=freeRows(['waesche'])+rail('zahn')+freeRows(['anna','gaertner','steuer'])+rail('tel')+freeRows(['rad'])+rail('eltern');
+document.getElementById('c').innerHTML=fig(phone(0,cBody),'Hell')+fig(phone(1,cBody),'Dunkel');
+}
+</script>
