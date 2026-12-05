@@ -1,0 +1,49 @@
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEnds.xcodeproj
+[0;32m[sim][0m Projekt erzeugt.
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test mit Beleg: StartNumberTests → docs/artifacts/feat-1045-jetzt-ziehen/simulator-run.txt
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-05 18:31:18.104.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-12-05 18:31:18.104.
+Test Suite 'StartNumberTests' started at 2026-12-05 18:31:18.104.
+    [32m✔[0m testAnchorDoesNotMove ([31m13.804[0m seconds)
+    [32m✔[0m testDefaultOrderPutsTimedAppointmentsFirst ([31m8.855[0m seconds)
+    [32m✔[0m testDraggedRowStaysWhereItWasDropped ([31m21.635[0m seconds)
+    [32m✔[0m testLongPressWithoutMovingOpensNoMenu ([31m97.458[0m seconds)
+    [32m✔[0m testMiddleRowDraggedToTheEnd ([31m16.071[0m seconds)
+    [32m✔[0m testMiddleRowDraggedToTheMiddle ([31m13.864[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartNumberTests testMoreThanFiveRowsFolded] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     8.90s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     9.92s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testMoreThanFiveRowsFolded ([31m25.018[0m seconds)
+    [32m✔[0m testNewDateFromNowLowersTheNumber ([31m13.351[0m seconds)
+    [32m✔[0m testNumberOverNowIsTheNumberOfRows ([31m7.028[0m seconds)
+    [32m✔[0m testPressAndDragOpensNoMenu ([31m45.700[0m seconds)
+    [32m✔[0m testStruckThroughRowInNowOpensNoMenu ([31m30.383[0m seconds)
+    [32m✔[0m testSwipeStillCompletesInNow ([31m13.775[0m seconds)
+Executed 12 tests, with 0 failures (0 unexpected) in 306.941 (306.961) seconds
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-12-05 18:36:25.069.
+Executed 12 tests, with 0 failures (0 unexpected) in 306.941 (306.965) seconds
+Executed 12 tests, with 0 failures (0 unexpected) in 306.941 (306.967) seconds
+[1mTest session results:[0m /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/docs/artifacts/feat-1045-jetzt-ziehen/simulator-run/run.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m UI-Test bestanden, Beleg: docs/artifacts/feat-1045-jetzt-ziehen/simulator-run.txt
+done

@@ -1,0 +1,45 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test: StartNumberTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mCompiling[0m SidebarView.swift
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEnds.swiftsourceinfo
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEnds.abi.json
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds.debug.dylib
+[36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEnds' from project 'LooseEnds')
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsTests[0m] [1mLinking[0m LooseEndsTests
+[[36mLooseEndsTests[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEnds[0m] [1mValidate[0m LooseEnds.app
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-05 14:58:03.333.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-12-05 14:58:03.333.
+Test Suite 'StartNumberTests' started at 2026-12-05 14:58:03.333.
+    [32m✔[0m testAnchorDoesNotMove ([31m10.399[0m seconds)
+    [32m✔[0m testDefaultOrderPutsTimedAppointmentsFirst ([31m7.233[0m seconds)
+    [32m✔[0m testDraggedRowStaysWhereItWasDropped ([31m11.884[0m seconds)
+    [31m✖[0m testLongPressWithoutMovingOpensNoMenu, XCTAssertTrue failed - Anna anrufen held 0.5 s: the menu opened
+    [32m✔[0m testNewDateFromNowLowersTheNumber ([31m11.809[0m seconds)
+    [32m✔[0m testNumberOverNowIsTheNumberOfRows ([31m6.966[0m seconds)
+    [31m✖[0m testPressAndDragOpensNoMenu, XCTAssertTrue failed - Wäsche dragged after 1.0 s: the menu opened
+    [32m✔[0m testStruckThroughRowInNowOpensNoMenu ([31m24.375[0m seconds)
+    [32m✔[0m testSwipeStillCompletesInNow ([31m13.627[0m seconds)
+Executed 9 tests, with 2 failures (0 unexpected) in 233.210 (233.221) seconds
+Test Suite 'LooseEndsUITests.xctest' failed at 2026-12-05 15:01:56.559.
+Executed 9 tests, with 2 failures (0 unexpected) in 233.210 (233.226) seconds
+Executed 9 tests, with 2 failures (0 unexpected) in 233.210 (233.227) seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.05_14-57-53-+0100.xcresult
+[36;1mTesting started[0m

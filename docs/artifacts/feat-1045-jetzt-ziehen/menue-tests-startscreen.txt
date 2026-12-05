@@ -1,0 +1,78 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test: StartScreenInteractionTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-05 22:20:34.590.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-12-05 22:20:34.590.
+Test Suite 'StartScreenInteractionTests' started at 2026-12-05 22:20:34.590.
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testChipOpensItsView] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     8.76s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     9.85s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testChipOpensItsView ([31m16.821[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testDueTodayShowsOnTheStartScreen] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.49s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     8.54s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testDueTodayShowsOnTheStartScreen ([31m13.901[0m seconds)
+    [32m✔[0m testEmptyNowShowsTheHint ([31m6.703[0m seconds)
+    [32m✔[0m testGridCellOpensView ([31m21.437[0m seconds)
+    [32m✔[0m testIndexMarksTheOpenListOnIPadOnly ([31m27.585[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testNowFoldsAgainOnceFiveAreLeft] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.99s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     9.01s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testNowFoldsAgainOnceFiveAreLeft ([31m82.026[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testNowMoreExpandsInPlace] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.68s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     8.73s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testNowMoreExpandsInPlace ([31m56.828[0m seconds)
+Test Suite 'Selected tests' started at 2026-12-05 22:27:11.818.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-12-05 22:27:11.820.
+Test Suite 'StartScreenInteractionTests' started at 2026-12-05 22:27:11.820.
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testOpenRowShowsOpenAndParkedButNotDone] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     8.84s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     9.91s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testOpenRowShowsOpenAndParkedButNotDone ([31m85.410[0m seconds)
+    [32m✔[0m testOpenViewEmptySentence ([31m13.362[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testOpenViewOrdersDueThenUnweightedThenLaterThenParked] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.18s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     8.21s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testOpenViewOrdersDueThenUnweightedThenLaterThenParked ([31m60.730[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testPreviewRowSwipesToDoneAndBack] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.62s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     8.65s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testPreviewRowSwipesToDoneAndBack ([31m34.912[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testPreviewTaskMenuOffersRemoveAndPark] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.36s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     8.38s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testPreviewTaskMenuOffersRemoveAndPark ([31m38.876[0m seconds)
+    [32m✔[0m testProjectsLineOpensPage ([31m16.033[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testRemovingNextUpFromDueRowKeepsItInNow] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.68s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     8.71s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testRemovingNextUpFromDueRowKeepsItInNow ([31m39.426[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testSwipesOnParkedRowInOpenView] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.32s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     8.36s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testSwipesOnParkedRowInOpenView ([31m56.415[0m seconds)
+⚠️  <unknown>:0: [33m-[LooseEndsUITests.StartScreenInteractionTests testUndatedTaskKeepsTheNowHint] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.[0m
+    t =     7.33s Waiting 5.0s for "captureTextField" Any to exist
+[32m    t =     8.36s     Checking `Expect predicate `existsNoRetry == 1` for object "captureTextField" Any`[0m
+    [32m✔[0m testUndatedTaskKeepsTheNowHint ([31m13.044[0m seconds)
+Executed 9 tests, with 0 failures (0 unexpected) in 358.208 (358.218) seconds
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-12-05 22:33:10.038.
+Executed 9 tests, with 0 failures (0 unexpected) in 358.208 (358.218) seconds
+Executed 9 tests, with 0 failures (0 unexpected) in 358.208 (358.220) seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.05_22-20-29-+0100.xcresult
+[36;1mTesting started[0m

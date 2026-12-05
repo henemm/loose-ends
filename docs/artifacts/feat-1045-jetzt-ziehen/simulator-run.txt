@@ -1,0 +1,26 @@
+# Simulator-Beleg
+erzeugt: 2026-12-05T20:56:46+0100
+befehl: scripts/sim.sh test-proof StartNumberTests
+workflow: feat-1045-jetzt-ziehen
+head: 813416f088f367598571a6d6e7aa4cb4c00ece30
+basis: f8937412f8b9e09f09ca4cc862e01655c617c762 (merge-base origin/main HEAD)
+testklasse: StartNumberTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 12 gesamt, 12 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796500123.573  ende: 1796500602.881
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/feat-1045-jetzt-ziehen/simulator-run/summary.json  sha256:12bcc8f521ad4871a25e085f7ecbfbc74fc926f23818f3430370eb7671c78de3
+xcresult: docs/artifacts/feat-1045-jetzt-ziehen/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/feat-1045-jetzt-ziehen/simulator-run/*.png (14 Stück)
+
+## Geprüfte Dateien
+- sha256:b9ffa6671d12a6dfc8b15776de276852c5e1f32633db36d8e7359902fd2e519d  LooseEnds/Views/Beads.swift
+- sha256:b853f8e9f82f63eccc24aa14d19bf5b319a0891dd8e1e33ff6a87c7948980c51  LooseEnds/Views/SidebarView.swift
+- sha256:816cca89e628336f898b34c6dd31300e7963fa76d50686d6fcbe2cfc5e6f7b32  LooseEnds/Views/StartPage.swift
+- sha256:7cf2e5c429a19ad752dbf1b15823b8c6ac585555891f96911c5f964208fb5410  LooseEnds/Views/StartZones.swift
+- sha256:ad27e9e7436f47482475f2830a4e8ffc06fb5a959864cd2b049ac9663e221597  LooseEnds/Views/TaskInteractions.swift
+- sha256:5dcaa40c1e9a7a386b9f995fd39185ee5bca5b8ec7c0530501825f104d3144db  LooseEndsTests/NowMoveTests.swift
+- sha256:46a990196c98f56f745a97e71b577b33191ef44b47a1cf2a13c0b1197a1e622f  LooseEndsUITests/StartNumberTests.swift
+- sha256:a43f0c337fe7f0bb5b1442ecae13767cd47186a78a4f3c44119f79d0c9b1af71  Shared/Models/ViewRules.swift
+- sha256:010e36b6b50574168a36aa3758f8aa94d454b590187fd7cb96b22faa14975db7  Shared/Services/TaskActions.swift

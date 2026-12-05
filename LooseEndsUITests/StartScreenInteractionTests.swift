@@ -1,7 +1,7 @@
 import XCTest
 
 /// The start screen's "Now" rows act like the list (#303): swipe right is Done with Undo,
-/// the long-press menu holds the rest. Runs against an in-memory store (`--ui-testing`).
+/// the detail's "…" menu holds the rest (#1045: on iPhone and iPad the long press drags the row). Runs against an in-memory store (`--ui-testing`).
 final class StartScreenInteractionTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
@@ -95,23 +95,43 @@ final class StartScreenInteractionTests: XCTestCase {
         XCTAssertTrue(preview.waitForExistence(timeout: 5), "The task stays in the preview after Undo")
     }
 
+    /// The start screen's task offers Remove from Next up and Park in its menu; the row in "Now" holds no menu
+    /// on iPhone and iPad (#1045, proven in `StartNumberTests`), so the detail's "…" is the way there.
     @MainActor
-    func testPreviewRowHasLongPressMenu() throws {
+    func testPreviewTaskMenuOffersRemoveAndPark() throws {
         let app = launch()
         captureAndLineUp("Auto waschen", in: app)
 
         let preview = firstElement(prefix: "nowRow_", in: app)
         XCTAssertTrue(preview.waitForExistence(timeout: 5), "Start screen shows no Next up preview")
         let remove = app.buttons["Remove from Next up"]
-        // A slow runner can miss the first press (#114).
-        for duration in [1.2, 2.0, 3.0] where !remove.exists {
-            preview.press(forDuration: duration)
-            _ = remove.waitForExistence(timeout: 2)
-        }
-        XCTAssertTrue(remove.exists, "Long press on the start screen should open the task menu")
+        openDetailMenu(of: preview, expecting: remove, in: app)
         XCTAssertTrue(app.buttons["Park"].exists, "The menu should offer Park")
         remove.tap()
+        leaveDetail(in: app)
         XCTAssertTrue(preview.waitForNonExistence(timeout: 5), "Removed from Next up, the task leaves the preview")
+    }
+
+    /// Opens the task of a "Now" row and its "…" menu (`TaskInteractions.menu`, the same as the list's), until
+    /// `entry` shows.
+    @MainActor
+    private func openDetailMenu(of row: XCUIElement, expecting entry: XCUIElement, in app: XCUIApplication) {
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "Start screen shows no Now row")
+        row.tap()
+        XCTAssertTrue(element("detailTitleField", in: app).waitForExistence(timeout: 5), "The tap should open the detail")
+        let more = element("detailMoreMenu", in: app)
+        XCTAssertTrue(more.waitForExistence(timeout: 5), "The detail offers no … menu")
+        more.tap()
+        XCTAssertTrue(entry.waitForExistence(timeout: 5), "The detail's menu lacks \(entry.description)")
+    }
+
+    /// Back from the detail to the start screen.
+    @MainActor
+    private func leaveDetail(in app: XCUIApplication) {
+        let back = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "No back button")
+        back.tap()
+        XCTAssertTrue(element("detailTitleField", in: app).waitForNonExistence(timeout: 5), "Should have left the detail")
     }
 
     // MARK: - Now (#368)
@@ -160,12 +180,9 @@ final class StartScreenInteractionTests: XCTestCase {
 
         let row = firstElement(prefix: "nowRow_", in: app)
         let remove = app.buttons["Remove from Next up"]
-        for duration in [1.2, 2.0, 3.0] where !remove.exists {
-            row.press(forDuration: duration)
-            _ = remove.waitForExistence(timeout: 2)
-        }
-        XCTAssertTrue(remove.exists, "Long press should open the task menu")
+        openDetailMenu(of: row, expecting: remove, in: app)
         remove.tap()
+        leaveDetail(in: app)
         XCTAssertTrue(row.waitForExistence(timeout: 5), "Due today, the task stays in Now")
         XCTAssertEqual(nowRows(in: app).count, 1)
     }

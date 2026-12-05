@@ -1,0 +1,52 @@
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEnds.xcodeproj
+[0;32m[sim][0m Projekt erzeugt.
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m UI-Test mit Beleg: StartNumberTests → docs/artifacts/feat-1045-jetzt-ziehen/simulator-run.txt
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mCompiling[0m SidebarView.swift
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEnds.swiftsourceinfo
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEnds.abi.json
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds.debug.dylib
+[36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEnds' from project 'LooseEnds')
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsTests[0m] [1mLinking[0m LooseEndsTests
+[[36mLooseEndsTests[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEnds[0m] [1mValidate[0m LooseEnds.app
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-05 15:19:25.953.
+Test Suite 'LooseEndsUITests.xctest' started at 2026-12-05 15:19:25.953.
+Test Suite 'StartNumberTests' started at 2026-12-05 15:19:25.953.
+    [32m✔[0m testAnchorDoesNotMove ([31m10.859[0m seconds)
+    [32m✔[0m testDefaultOrderPutsTimedAppointmentsFirst ([31m7.113[0m seconds)
+    [32m✔[0m testDraggedRowStaysWhereItWasDropped ([31m11.979[0m seconds)
+    [32m✔[0m testLongPressWithoutMovingOpensNoMenu ([31m80.321[0m seconds)
+    [32m✔[0m testNewDateFromNowLowersTheNumber ([31m11.514[0m seconds)
+    [32m✔[0m testNumberOverNowIsTheNumberOfRows ([31m6.874[0m seconds)
+    [32m✔[0m testPressAndDragOpensNoMenu ([31m44.311[0m seconds)
+    [32m✔[0m testStruckThroughRowInNowOpensNoMenu ([31m28.283[0m seconds)
+    [32m✔[0m testSwipeStillCompletesInNow ([31m13.631[0m seconds)
+Executed 9 tests, with 0 failures (0 unexpected) in 214.886 (214.893) seconds
+Test Suite 'LooseEndsUITests.xctest' passed at 2026-12-05 15:23:00.855.
+Executed 9 tests, with 0 failures (0 unexpected) in 214.886 (214.901) seconds
+Executed 9 tests, with 0 failures (0 unexpected) in 214.886 (214.903) seconds
+[1mTest session results:[0m /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/docs/artifacts/feat-1045-jetzt-ziehen/simulator-run/run.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m UI-Test bestanden, Beleg: docs/artifacts/feat-1045-jetzt-ziehen/simulator-run.txt

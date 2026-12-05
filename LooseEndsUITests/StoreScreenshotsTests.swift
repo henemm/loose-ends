@@ -183,29 +183,21 @@ final class StoreScreenshotsTests: XCTestCase {
         XCTAssertTrue(dueRow.isHittable, "Not back on the start screen")
     }
 
-    /// Completes a "Jetzt" row from its long-press menu ("Erledigt" alone also names the view row);
+    /// Completes a "Jetzt" row by its swipe (#1045: on iPhone and iPad the long press drags the row, no menu);
     /// the three-second undo window has to run out before the row leaves.
     @MainActor
     private func complete(_ text: String, in app: XCUIApplication) {
         let row = rows(nowPrefix, containing: text, in: app).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 15), "Jetzt shows no \(text)")
-        let done = element("menuDone", in: app)
-        // A slow runner can miss the first press (#114).
-        for duration in [1.2, 2.0, 3.0] where !done.exists {
-            // A press taken as a tap opens the detail and the row is gone: back to the start first.
-            if !row.exists, element("detailRawTextMarker", in: app).exists {
-                backToStart(in: app)
-                // iPad (#870): back may leave the sidebar on screen with the start page behind it; choose it again.
-                if UIDevice.current.userInterfaceIdiom == .pad, !row.waitForExistence(timeout: 3) {
-                    element("viewRow_start", in: app).tap()
-                }
-                XCTAssertTrue(row.waitForExistence(timeout: 10), "Jetzt shows no \(text) after the detail")
-            }
-            row.press(forDuration: duration)
-            _ = done.waitForExistence(timeout: 2)
+        let undo = rows("undoComplete_", in: app).firstMatch
+        // A slow runner can miss the first swipe; a full swipe completes without the button.
+        for _ in 0..<3 where row.exists && !undo.exists {
+            row.swipeRight()
+            let done = rows("swipeDone_", in: app).firstMatch
+            if done.waitForExistence(timeout: 2) { done.tap() }
+            _ = undo.waitForExistence(timeout: 2)
         }
-        XCTAssertTrue(done.exists, "Long press opened no menu with Erledigt")
-        done.tap()
+        XCTAssertTrue(undo.exists || !row.exists, "Swipe right completed no \(text)")
         XCTAssertTrue(row.waitForNonExistence(timeout: 15), "\(text) did not leave Jetzt")
     }
 

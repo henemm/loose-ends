@@ -114,7 +114,7 @@ Eine Liste. Jede Zeile:
 - Blockiert-Zeichen, wenn eine andere Aufgabe vorher erledigt werden muss.
 - Wisch rechts: Erledigt. Wisch links: Zu "Als nächstes" oder daraus entfernen. In "Alt": Wisch links parkt.
   Die Ansicht „Neu“ mit dem Wisch „Passt“ (#318) entfiel mit #1000 (ADR-22).
-- Halten: Vorschau plus Menü mit Als nächstes, Erledigt, Verschieben (Morgen, Wochenende, nächste Woche, Datum), Parken, Löschen.
+- Halten: Vorschau plus Menü mit Als nächstes, Erledigt, Verschieben (Morgen, Wochenende, nächste Woche, Datum), Parken, Löschen. Ausnahme seit #1045: auf iPhone und iPad haben die Zeilen von „Jetzt“ (auch die durchgestrichene des Erledigt-Fensters) kein Halten-Menü, Halten und Ziehen setzt dort die Reihenfolge; die Aktionen stehen über Wisch und Detail. Der Mac behält das Menü.
 - "Als nächstes" ist manuell sortierbar (Drag), seit #1042 auch "Jetzt" um die festen Termine mit Uhrzeit herum (Feld `nowSlot`, Ziehen ab #1045). Alle anderen Ansichten haben feste Sortierung.
 - Leerzustand je Ansicht in einem Satz, ohne Illustration.
 

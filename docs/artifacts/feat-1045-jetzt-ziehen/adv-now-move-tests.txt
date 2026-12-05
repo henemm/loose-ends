@@ -1,0 +1,4 @@
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-05 13:14:08.137.
+[1mTest run started.[0m
+    [32m✔[0m "The anchors of Now are the rows due today at a time still ahead, not a time passed (AC-3)" (0.003 seconds)
+Suite "Dragging in Now" passed after 0.113 seconds
