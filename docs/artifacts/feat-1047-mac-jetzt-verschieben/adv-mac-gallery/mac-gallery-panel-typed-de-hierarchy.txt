@@ -1,0 +1,223 @@
+Attributes: Application, 0x75912370c0, pid: 38528, title: 'Loose Ends', Disabled
+Element subtree:
+ →Application, 0x75912370c0, pid: 38528, title: 'Loose Ends', Disabled
+    Dialog, 0x75912366c0, {{363.0, 32.0}, {440.0, 340.0}}, Disabled
+      Group, 0x7591236f80, {{363.0, 32.0}, {440.0, 340.0}}, Disabled
+        StaticText, 0x7591237d40, {{391.6, 54.3}, {125.4, 15.5}}, identifier: 'capturePanelHeader', value: Neue Aufgabe
+        TextField, 0x7591237980, {{386.0, 81.0}, {394.0, 132.0}}, identifier: 'captureTextField', placeholderValue: 'Was soll ich aufnehmen?', Keyboard Focused
+        Button, 0x7591236e40, {{387.0, 224.0}, {74.0, 74.0}}, identifier: 'micButton', label: 'Zuhören'
+        StaticText, 0x7591f60000, {{473.0, 245.0}, {134.0, 32.0}}, identifier: 'captureRestHint', value: Sprich los oder ti...
+        Button, 0x7591f60140, {{630.0, 253.0}, {67.0, 16.0}}, identifier: 'captureCancelButton', label: 'Abbrechen'
+        Button, 0x7591f60280, {{709.0, 246.0}, {70.0, 30.0}}, identifier: 'captureDoneButton', label: 'Fertig', Disabled
+        Button, 0x7591f603c0, {{387.0, 346.0}, {106.0, 15.0}}, identifier: 'menuBarOpenApp', label: 'Loose Ends öffnen'
+        Button, 0x7591f60500, {{661.0, 346.0}, {118.0, 15.0}}, identifier: 'menuBarQuit', label: 'Loose Ends beenden'
+    Window (Main), 0x7591f60640, {{0.0, 31.0}, {1024.0, 674.0}}, identifier: 'main-AppWindow-1', title: 'Loose Ends', Disabled
+      Group, 0x7591f60780, {{0.0, 31.0}, {1024.0, 674.0}}, Disabled
+        SplitGroup, 0x7591f608c0, {{0.0, 31.0}, {1024.0, 674.0}}, identifier: 'main-AppWindow-1, SidebarNavigationSplitView', Disabled
+          Group, 0x7591f60a00, {{0.0, 31.0}, {250.0, 674.0}}, Disabled
+            ScrollView, 0x7591f60b40, {{0.0, 83.0}, {250.0, 622.0}}, Disabled
+              Outline, 0x7591f60c80, {{-1.0, 82.0}, {252.0, 624.0}}, label: 'Seitenleiste'
+                OutlineRow, 0x7591f60dc0, {{0.0, 83.0}, {250.0, 0.0}}, Disabled
+                  Cell, 0x7591f60f00, {{10.0, 83.0}, {230.0, 0.0}}, Keyboard Focused
+                    Group, 0x7591f61040, {{14.0, 83.0}, {234.0, 0.0}}, Disabled
+                OutlineRow, 0x7591f61180, {{0.0, 83.0}, {250.0, 319.0}}, Disabled
+                  Cell, 0x7591f612c0, {{10.0, 83.0}, {230.0, 319.0}}, Keyboard Focused
+                    StaticText, 0x7591f61400, {{22.0, 105.0}, {49.0, 14.0}}, value: INHALT
+                    Button, 0x7591f61540, {{14.0, 123.0}, {222.0, 33.0}}, identifier: 'viewRow_start', label: 'Start', Selected
+                    Button, 0x7591f61680, {{22.0, 156.0}, {206.0, 33.0}}, identifier: 'viewRow_next', label: 'Als nächstes'
+                    Button, 0x7591f617c0, {{22.0, 189.0}, {206.0, 33.0}}, identifier: 'viewRow_due', label: 'Fällig'
+                    Button, 0x7591f61900, {{22.0, 232.0}, {206.0, 33.0}}, identifier: 'contextsToggle', label: 'Etiketten, 6'
+                    Button, 0x7591f61a40, {{22.0, 265.0}, {206.0, 33.0}}, identifier: 'projectsToggle', label: 'Projekte'
+                    Button, 0x7591f61b80, {{22.0, 308.0}, {206.0, 33.0}}, identifier: 'viewRow_open', label: 'Lose Enden'
+                    Button, 0x7591f61cc0, {{22.0, 341.0}, {206.0, 33.0}}, identifier: 'viewRow_done', label: 'Erledigt'
+                TableColumn, 0x7591f61e00, {{10.0, 83.0}, {230.0, 622.0}}, identifier: 'ListColumn', Disabled
+          Splitter, 0x7591f61f40, {{250.0, 83.0}, {1.0, 622.0}}, value: 250, Disabled
+          Group, 0x7591f62080, {{0.0, 31.0}, {1024.0, 674.0}}, Disabled
+            ScrollView, 0x7591f621c0, {{277.0, 83.0}, {720.0, 622.0}}, Disabled
+              Outline, 0x7591f62300, {{-1.0, 30.0}, {1026.0, 676.0}}, identifier: 'startPage'
+                OutlineRow, 0x7591f62440, {{277.0, 83.0}, {720.0, 78.0}}, Disabled
+                  Cell, 0x7591f62580, {{277.0, 83.0}, {720.0, 78.0}}, Keyboard Focused
+                    StaticText, 0x7591f626c0, {{308.0, 97.3}, {49.0, 53.7}}, identifier: 'startHeader', value: Sonntag, 6. Dez.
+                    StaticText, 0x7591f62800, {{369.0, 97.0}, {183.0, 31.0}}, identifier: 'startHeadline', label: 'Alles verknotet.'
+                OutlineRow, 0x7591f62940, {{277.0, 161.0}, {720.0, 33.0}}, Disabled
+                  Cell, 0x7591f62a80, {{277.0, 161.0}, {720.0, 33.0}}, Keyboard Focused
+                    TextField, 0x7591f62bc0, {{368.0, 164.0}, {601.0, 23.0}}, identifier: 'startCaptureField', label: 'Aufgabe schreiben', placeholderValue: 'Was soll ich aufnehmen?'
+                OutlineRow, 0x7591f62d00, {{277.0, 194.0}, {720.0, 41.0}}, Disabled
+                  Cell, 0x7591f62e40, {{277.0, 194.0}, {720.0, 41.0}}, Keyboard Focused
+                    Group, 0x7591f62f80, {{315.0, 216.0}, {42.0, 15.0}}
+                      StaticText, 0x7591f630c0, {{315.0, 216.0}, {30.0, 15.0}}, value: Jetzt
+                      StaticText, 0x7591f63200, {{349.0, 216.0}, {8.0, 15.0}}, identifier: 'nowCount', value: 0
+                OutlineRow, 0x7591f63340, {{277.0, 235.0}, {720.0, 38.0}}, Disabled
+                  Cell, 0x7591f63480, {{277.0, 235.0}, {720.0, 38.0}}, Keyboard Focused
+                    StaticText, 0x7591f635c0, {{305.0, 246.0}, {344.0, 16.0}}, value: Wisch eine Aufgabe...
+                TableColumn, 0x7591f63700, {{277.0, 83.0}, {720.0, 622.0}}, identifier: 'ListColumn', Disabled
+      Toolbar, 0x7591f63840, {{0.0, 31.0}, {1024.0, 52.0}}, Disabled
+        Button, 0x7591f63980, {{254.0, 31.0}, {44.0, 52.0}}, identifier: 'settingsButton', label: 'Einstellungen'
+        Button, 0x7591f63ac0, {{206.0, 31.0}, {40.0, 52.0}}, label: 'Seitenleiste ausblenden'
+        Button, 0x7591f63c00, {{976.0, 31.0}, {44.0, 52.0}}, identifier: 'captureButton', label: 'Erfassen'
+      Button, 0x7591f63d40, {{18.0, 49.0}, {16.0, 16.0}}, identifier: '_XCUI:CloseWindow'
+      Button, 0x7591f63e80, {{64.0, 49.0}, {16.0, 16.0}}, identifier: '_XCUI:FullScreenWindow'
+        Group, 0x7591f54000, {{65.0, 50.0}, {14.0, 14.0}}, Disabled
+      Button, 0x7591f54140, {{41.0, 49.0}, {16.0, 16.0}}, identifier: '_XCUI:MinimizeWindow'
+      StaticText, 0x7591f54280, {{298.0, 31.0}, {678.0, 52.0}}, value: Loose Ends
+    MenuBar, 0x7591f543c0, {{0.0, 0.0}, {1024.0, 30.0}}
+      MenuBarItem, 0x7591f54500, {{10.0, 0.0}, {34.0, 30.0}}, title: 'Apple'
+        Menu, 0x7591f54640, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591f54780, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_aboutThisMacRequested:', title: 'About This Mac'
+          MenuItem, 0x7591f548c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_systemInformationRequested:', title: 'System Information'
+          MenuItem, 0x7591f54a00, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f54b40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_systemSettingsRequested:', title: 'System Settings…, 1 update'
+          MenuItem, 0x7591f54c80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_appStoreRequested:', title: 'App Store'
+          MenuItem, 0x7591f54dc0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f54f00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentsRequested:', title: 'Recent Items'
+            Menu, 0x7591f55040, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591f55180, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Applications', Disabled
+              MenuItem, 0x7591f552c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Installer'
+              MenuItem, 0x7591f55400, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “Installer” in Finder'
+              MenuItem, 0x7591f55540, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'LooseEnds'
+              MenuItem, 0x7591f55680, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “LooseEnds” in Finder'
+              MenuItem, 0x7591f557c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'System Settings'
+              MenuItem, 0x7591f55900, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “System Settings” in Finder'
+              MenuItem, 0x7591f55a40, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591f55b80, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Documents', Disabled
+              MenuItem, 0x7591f55cc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'AnkaGuestAddons.pkg'
+              MenuItem, 0x7591f55e00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “AnkaGuestAddons.pkg” in Finder'
+              MenuItem, 0x7591f55f40, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591f56080, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Servers', Disabled
+              MenuItem, 0x7591f561c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591f56300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_clearRecentItemsRequested:', title: 'Clear Menu'
+          MenuItem, 0x7591f56440, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f56580, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_forceQuitPanelRequested:', title: 'Force Quit…'
+          MenuItem, 0x7591f566c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_forceQuitRequested:', title: 'Force Quit Loose Ends'
+          MenuItem, 0x7591f56800, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f56940, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_sleepRequested:', title: 'Sleep'
+          MenuItem, 0x7591f56a80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_restartRequested:', title: 'Restart…'
+          MenuItem, 0x7591f56bc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_restartNowRequested:', title: 'Restart'
+          MenuItem, 0x7591f56d00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shutDownRequested:', title: 'Shut Down…'
+          MenuItem, 0x7591f56e40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shutDownNowRequested:', title: 'Shut Down'
+          MenuItem, 0x7591f56f80, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f570c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_lockScreenRequested:', title: 'Lock Screen'
+          MenuItem, 0x7591f57200, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_logOutRequested:', title: 'Log Out Anka…'
+          MenuItem, 0x7591f57340, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_logOutNowRequested:', title: 'Log Out Anka'
+          MenuItem, 0x7591f57480, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+      MenuBarItem, 0x7591f575c0, {{43.0, 0.0}, {94.0, 30.0}}, title: 'Loose Ends'
+        Menu, 0x7591f57700, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591f57840, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'orderFrontStandardAboutPanel:', title: 'Über „Loose Ends“'
+          MenuItem, 0x7591f57980, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f57ac0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: 'Einstellungen …'
+          MenuItem, 0x7591f57c00, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f57d40, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Dienste'
+            Menu, 0x7591f57e80, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591dc4000, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Activity Monitor'
+              MenuItem, 0x7591dc4140, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Allocations & Leaks'
+              MenuItem, 0x7591dc4280, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'File Activity'
+              MenuItem, 0x7591dc43c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'System Trace'
+              MenuItem, 0x7591dc4500, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile Active Application'
+              MenuItem, 0x7591dc4640, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile App Under Mouse'
+              MenuItem, 0x7591dc4780, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile Entire System'
+              MenuItem, 0x7591dc48c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Toggle Instruments Recording'
+              MenuItem, 0x7591dc4a00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_configureServicesMenu:', title: 'Dienste-Einstellungen …'
+          MenuItem, 0x7591dc4b40, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dc4c80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'hide:', title: '„Loose Ends“ ausblenden'
+          MenuItem, 0x7591dc4dc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'hideOtherApplications:', title: 'Andere ausblenden'
+          MenuItem, 0x7591dc4f00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'unhideAllApplications:', title: 'Alle einblenden', Disabled
+          MenuItem, 0x7591dc5040, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dc5180, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'terminate:', title: '„Loose Ends“ beenden'
+          MenuItem, 0x7591dc52c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'NSAlternateQuitMenuItem', title: 'Beenden und Fenster beibehalten'
+      MenuBarItem, 0x7591dc5400, {{136.0, 0.0}, {63.0, 30.0}}, title: 'Ablage'
+        Menu, 0x7591dc5540, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dc5680, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: 'Neues Fenster'
+          MenuItem, 0x7591dc57c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dc5900, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dc5a40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performClose:', title: 'Schließen', Disabled
+          MenuItem, 0x7591dc5b80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'closeAll:', title: 'Alle schließen'
+      MenuBarItem, 0x7591dc5cc0, {{198.0, 0.0}, {87.0, 30.0}}, title: 'Bearbeiten'
+        Menu, 0x7591dc5e00, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dc5f40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'undo:', title: 'Widerrufen', Disabled
+          MenuItem, 0x7591dc6080, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'redo:', title: 'Wiederholen', Disabled
+          MenuItem, 0x7591dc61c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dc6300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'cut:', title: 'Ausschneiden', Disabled
+          MenuItem, 0x7591dc6440, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'copy:', title: 'Kopieren', Disabled
+          MenuItem, 0x7591dc6580, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'paste:', title: 'Einsetzen', Disabled
+          MenuItem, 0x7591dc66c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'delete:', title: 'Löschen', Disabled
+          MenuItem, 0x7591dc6800, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'selectAll:', title: 'Alles auswählen'
+          MenuItem, 0x7591dc6940, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dc6a80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_NSMenuItemAutoFillIdentifier', title: 'Automatisch ausfüllen'
+            Menu, 0x7591dc6bc0, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591dc6d00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromContactsCommand:', title: 'Kontakt …'
+              MenuItem, 0x7591dc6e40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromPasswordsCommand:', title: 'Passwörter …'
+              MenuItem, 0x7591dc6f80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromCreditCardsCommand:', title: 'Kreditkarte …'
+          MenuItem, 0x7591dc70c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'startDictation:', title: 'Diktat starten …'
+          MenuItem, 0x7591dc7200, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'orderFrontCharacterPalette:', title: 'Emoji & Symbole'
+      MenuBarItem, 0x7591dc7340, {{284.0, 0.0}, {90.0, 30.0}}, title: 'Darstellung'
+        Menu, 0x7591dc7480, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dc75c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'toggleTabBar:', title: 'Tableiste einblenden', Disabled
+          MenuItem, 0x7591dc7700, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'toggleTabOverview:', title: 'Alle Tabs einblenden', Disabled
+          MenuItem, 0x7591dc7840, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dc7980, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'toggleFullScreen:', title: 'Vollbildmodus', Disabled
+      MenuBarItem, 0x7591dc7ac0, {{373.0, 0.0}, {67.0, 30.0}}, title: 'Fenster'
+        Menu, 0x7591dc7c00, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dc7d40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performMiniaturize:', title: 'Im Dock ablegen', Disabled
+          MenuItem, 0x7591dc7e80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'miniaturizeAll:', title: 'Alle im Dock ablegen'
+          MenuItem, 0x7591f5c000, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performZoom:', title: 'Zoomen', Disabled
+          MenuItem, 0x7591f5c140, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'zoomAll:', title: 'Alle zoomen'
+          MenuItem, 0x7591f5c280, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomFill:', title: 'Füllen', Disabled
+          MenuItem, 0x7591f5c3c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomCenter:', title: 'Zentriert'
+          MenuItem, 0x7591f5c500, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f5c640, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Bewegen & Skalieren'
+            Menu, 0x7591f5c780, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591f5c8c0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Hälften', Disabled
+              MenuItem, 0x7591f5ca00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeft:', title: 'Links'
+              MenuItem, 0x7591f5cb40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRight:', title: 'Rechts'
+              MenuItem, 0x7591f5cc80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTop:', title: 'Oben'
+              MenuItem, 0x7591f5cdc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottom:', title: 'Unten'
+              MenuItem, 0x7591f5cf00, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591f5d040, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Viertel', Disabled
+              MenuItem, 0x7591f5d180, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopLeft:', title: 'Oben links'
+              MenuItem, 0x7591f5d2c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopRight:', title: 'Oben rechts'
+              MenuItem, 0x7591f5d400, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomLeft:', title: 'Unten links'
+              MenuItem, 0x7591f5d540, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomRight:', title: 'Unten rechts'
+              MenuItem, 0x7591f5d680, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591f5d7c0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Anordnen', Disabled
+              MenuItem, 0x7591f5d900, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeftAndRight:', title: 'Links & Rechts'
+              MenuItem, 0x7591f5da40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeftThreeUp:', title: 'Links & Viertel'
+              MenuItem, 0x7591f5db80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRightAndLeft:', title: 'Rechts & Links'
+              MenuItem, 0x7591f5dcc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRightThreeUp:', title: 'Rechts & Viertel'
+              MenuItem, 0x7591f5de00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopAndBottom:', title: 'Oben & Unten'
+              MenuItem, 0x7591f5df40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopThreeUp:', title: 'Oben & Viertel'
+              MenuItem, 0x7591f5e080, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomAndTop:', title: 'Unten & Oben'
+              MenuItem, 0x7591f5e1c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomThreeUp:', title: 'Unten & Viertel'
+              MenuItem, 0x7591f5e300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomQuarters:', title: 'Viertel'
+              MenuItem, 0x7591f5e440, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591f5e580, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomUntile:', title: 'Zur vorherigen Größe wechseln', Disabled
+          MenuItem, 0x7591f5e6c0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Vollbildkachel'
+            Menu, 0x7591f5e800, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591f5e940, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_tileLeft:', title: 'Linke Bildschirmseite', Disabled
+              MenuItem, 0x7591f5ea80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_tileRight:', title: 'Rechte Bildschirmseite', Disabled
+          MenuItem, 0x7591f5ebc0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f5ed00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'arrangeInFront:', title: 'Alle nach vorne bringen'
+          MenuItem, 0x7591f5ee40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'alternateArrangeInFront:', title: 'Aufräumen'
+          MenuItem, 0x7591f5ef80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_removeWindowFromStageManagerSet:', title: 'Fenster aus Satz entfernen', Disabled
+          MenuItem, 0x7591f5f0c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f5f200, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'makeKeyAndOrderFront:', title: 'Loose Ends'
+          MenuItem, 0x7591f5f340, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591f5f480, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'selectPreviousTab:', title: 'Vorherigen Tab anzeigen', Disabled
+          MenuItem, 0x7591f5f5c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'selectNextTab:', title: 'Nächsten Tab anzeigen', Disabled
+          MenuItem, 0x7591f5f700, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'moveTabToNewWindow:', title: 'Tab in ein neues Fenster bewegen', Disabled
+          MenuItem, 0x7591f5f840, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'mergeAllWindows:', title: 'Alle Fenster zusammenführen', Disabled
+          MenuItem, 0x7591f5f980, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+      MenuBarItem, 0x7591f5fac0, {{439.0, 0.0}, {48.0, 30.0}}, title: 'Hilfe'
+        Menu, 0x7591f5fc00, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591f5fd40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'showHelp:', title: 'Loose Ends-Hilfe'
+    TouchBar, 0x7591f5fe80, {{80.0, 0.0}, {685.0, 30.0}}, Disabled
+      PopUpButton, 0x7591f58000, {{79.0, -1.0}, {74.0, 32.0}}, label: 'Emojis & Symbole'
+      DisclosureTriangle, 0x7591f58140, {{320.0, 0.0}, {15.0, 30.0}}, title: 'Kandidatenleiste', value: 1, Disabled
+    MenuBar, 0x7591f58280, {{762.0, 3.0}, {42.0, 24.0}}
+      StatusItem, 0x7591f583c0, {{762.0, 3.0}, {42.0, 24.0}}, title: 'Loose Ends', value: round=1 0.037
+Path to element:
+ →Application, 0x75912370c0, pid: 38528, title: 'Loose Ends', Disabled
+Query chain:
+ →Find: Target Application 'com.henning.looseends'
+  Output: {
+    Application, 0x7591f58500, pid: 38528, title: 'Loose Ends', Disabled
+  }
