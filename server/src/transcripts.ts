@@ -16,7 +16,7 @@ export type Transcript = {
   version: 1;
   generatedAt: string;
   nowCount: number;
-  now: { knaeuel?: string; today: string[]; lined: string[]; waiting: string[] };
+  now: { knaeuel?: string; today: string[]; lined: string[]; waiting: string[]; order?: string[] };
   tasks: TranscriptTask[];
   // The ids of "Due", "Next up" and "Loose ends" as the app lists them; older apps do not send it.
   views?: { due: string[]; next: string[]; open: string[] };
@@ -106,7 +106,7 @@ function privacy(value: unknown, path: string): void {
   }
 }
 
-const now: Check = (v, p) => shape(v, p, { today: list(id), lined: list(id), waiting: list(id) }, { knaeuel: id });
+const now: Check = (v, p) => shape(v, p, { today: list(id), lined: list(id), waiting: list(id) }, { knaeuel: id, order: list(id) });
 const views: Check = (v, p) => shape(v, p, { due: list(id), next: list(id), open: list(id) });
 const task: Check = (v, p) =>
   shape(v, p, { id, title: text, status, dueHasTime: flag, isKnaeuel: flag, contexts: names }, { dueDate: time, project: text, nextRank: rank });

@@ -17,19 +17,31 @@ function account(ctx: ServerContext): string | undefined {
   return typeof value === "string" && value !== "" ? value : undefined;
 }
 
-// The rows of "Now" in the app's order: the Knäuel first, then today, lined, waiting; nothing is recounted or matched.
+// The ids of "Now" with their group: the Knäuel first, then now.order if the app sent it (duplicates and the Knäuel
+// dropped, group ids it lacks appended in group order), else today, lined, waiting. An id in no group has no group.
+function nowIds(now: Transcript["now"]): Array<[string, Group | undefined]> {
+  const groups: Array<[Group, string[]]> = [["today", now.today], ["lined", now.lined], ["waiting", now.waiting]];
+  const groupOf = new Map<string, Group>();
+  for (const [group, ids] of groups) for (const id of ids) if (!groupOf.has(id)) groupOf.set(id, group);
+  const head: Array<[string, Group | undefined]> = now.knaeuel === undefined ? [] : [[now.knaeuel, "knaeuel"]];
+  if (now.order === undefined) {
+    return [...head, ...groups.flatMap(([group, ids]) => ids.map((id): [string, Group] => [id, group]))];
+  }
+  const seen = new Set(now.knaeuel === undefined ? [] : [now.knaeuel]);
+  const ordered = [...now.order, ...groups.flatMap(([, ids]) => ids)].filter((id) => !seen.has(id) && seen.add(id));
+  return [...head, ...ordered.map((id): [string, Group | undefined] => [id, groupOf.get(id)])];
+}
+
+// The rows of "Now" in the app's order (nowIds); nothing is recounted or matched.
 function nowRows(doc: Transcript) {
-  const groups: Array<[Group, string[]]> = [
-    ["knaeuel", doc.now.knaeuel === undefined ? [] : [doc.now.knaeuel]],
-    ["today", doc.now.today], ["lined", doc.now.lined], ["waiting", doc.now.waiting],
-  ];
   const tasks = new Map(doc.tasks.map((task) => [task.id, task]));
-  return groups.flatMap(([group, ids]) => ids.map((id) => {
+  return nowIds(doc.now).map(([id, group]) => {
+    const tag = group === undefined ? {} : { group };
     const task = tasks.get(id);
-    if (task === undefined) return { id, group };
+    if (task === undefined) return { id, ...tag };
     const { title, dueDate, dueHasTime, status, isKnaeuel } = task;
-    return { id, title, ...(dueDate === undefined ? {} : { dueDate }), dueHasTime, status, isKnaeuel, group };
-  }));
+    return { id, title, ...(dueDate === undefined ? {} : { dueDate }), dueHasTime, status, isKnaeuel, ...tag };
+  });
 }
 
 type View = "now" | "due" | "next" | "open";

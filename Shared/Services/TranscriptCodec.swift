@@ -25,6 +25,8 @@ struct Transcript: Codable, Equatable, Sendable {
         var today: [UUID]
         var lined: [UUID]
         var waiting: [UUID]
+        /// The rows under the Knäuel in the app's own order (#1046); nil leaves the key out, as with `views`.
+        var order: [UUID]?
     }
 
     /// One task, only the fields the contract names.
@@ -56,7 +58,8 @@ enum TranscriptCodec {
                 knaeuel: rows.knaeuel?.id,
                 today: rows.today.map(\.id),
                 lined: rows.lined.map(\.id),
-                waiting: rows.waiting.map(\.id)
+                waiting: rows.waiting.map(\.id),
+                order: rows.all.map(\.id)
             ),
             tasks: all.filter { $0.status != .done && $0.status != .removed }.map(entry),
             views: Transcript.Views(

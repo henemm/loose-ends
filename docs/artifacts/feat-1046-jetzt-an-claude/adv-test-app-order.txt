@@ -1,0 +1,43 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/NowTranscriptOrderTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+[[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
+Test Suite 'Selected tests' started at 2026-12-06 07:29:35.326.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-06 07:29:35.331.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-06 07:29:35.331.
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+[1mTest run started.[0m
+Suite "Now's own order in the transcript" started
+    [32m✔[0m "order is Now's mixed order across the groups, without the Knäuel; the groups stay (AC-1)" ([33m0.054[0m seconds)
+    [32m✔[0m "order travels through JSON as the key now.order (AC-1)" (0.009 seconds)
+    [32m✔[0m "For any task set, now.order equals ViewRules.now(...).all and covers every group id once (AC-5)" ([31m1.056[0m seconds)
+Suite "Now's own order in the transcript" passed after 1.121 seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.06_07-29-25-+0100.xcresult
+[32;1mTest Succeeded[0m
+[36;1mTesting started[0m
+[0;32m[sim][0m Unit-Tests bestanden.
+[sim] Messstrecken: 6 von 6 übersprungen (nicht gemessen, nicht bestanden):
+[sim]   ContextWordLearningReportTests – fehlt: focusblox-corpus.json
+[sim]   RawSentenceReportTests – fehlt: loose-ends-rawtexts.json
+[sim]   RecognitionRuleCorpusTests – fehlt: focusblox-corpus.json
+[sim]   RuleLeaveOneOutReportTests – fehlt: focusblox-corpus.json
+[sim]   SelfConsistencyReportTests – fehlt: focusblox-corpus.json, selfconsistency-run.json
+[sim]   TextFormModelReportTests – fehlt: textform-run.json
+[sim] Latenzschutz (#274):
+[sim]   The first word arrives within 3 s of speech start – NICHT gemessen: nicht im Log
+[sim]   The final text keeps the key words – NICHT gemessen: nicht im Log
+exit 0

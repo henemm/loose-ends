@@ -1,0 +1,31 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/NowTranscriptOrderTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.SwiftFileList
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.LinkFileList
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.SwiftConstValuesFileList
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests-OutputFileMap.json
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowTranscriptOrderTests.swift:40:32: [31mvalue of type 'Transcript.Now' has no member 'order'[0m
+ 38 |         let transcript = TranscriptCodec.transcript(of: all, now: Self.morning, calendar: Self.calendar)
+[36m 39 | [0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowTranscriptOrderTests.swift:80:53: [31mvalue of type 'Transcript.Now' has no member 'order'[0m
+ 78 |             let rows = ViewRules.now(in: tasks, now: Self.morning, calendar: Self.calendar)
+[36m 79 |             let transcript = TranscriptCodec.transcript(of: tasks, now: Self.morning, calendar: Self.calendar)[0m
+⚠️  /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowTranscriptOrderTests.swift:80:25: [33mno calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker][0m
+ 78 |             let rows = ViewRules.now(in: tasks, now: Self.morning, calendar: Self.calendar)
+[32m 79 |             let transcript = TranscriptCodec.transcript(of: tasks, now: Self.morning, calendar: Self.calendar)[0m
+[[36mLooseEndsTests[0m] [1mCompiling[0m NowTranscriptOrderTests.swift
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.06_07-18-01-+0100.xcresult
