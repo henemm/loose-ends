@@ -79,4 +79,50 @@ Mögliche Ursachen: (1) `Button` um die Zeile, (2) `.onTapGesture` über der gan
 Diagnose-Lauf (Wegwerf-Zweig `probe-1047-mac-drag`, nie gemergt, Run 47627603236 über `mac-panel-repeat.yml`):
 Varianten heute / ohne Button+Tap / ohne Button / ohne Tap / ohne Menü / ohne Tasten / plain ohne Tasten /
 „Next up“-Liste (NavigationLink-Zeilen, eigenes `onMove`, Kontrolle für Ursache 5) / längeres Halten / Element-Zug.
-Ergebnis: siehe unten (wird nachgetragen).
+Erster Lauf 47627603236 brach vor den Tests ab (`-test-iterations` verlangt ≥ 2), zweiter Lauf 47628302367 mit 2 Iterationen.
+
+**Ergebnis (2/2 je Variante, Beleg `docs/artifacts/feat-1047-mac-jetzt-verschieben/diagnose-ziehen.md`):**
+ohne `Button` bewegt sich die Zeile (plain, nobutton, plain-nokeys: 2/2), mit `Button` nie (today, notap, nomenu,
+nokeys, längeres Halten, Element-Zug: 0/2). `onTapGesture`, `contextMenu` und die Tasten der Liste sind nicht die Ursache;
+XCUITest kann den Zug auf dem Mac auslösen (Ursache 5 widerlegt). Kein Lauf öffnete die Aufgabe.
+
+### Root Cause
+Der `Button { open(task) }` um die Zeile in `StartPage.macNowRow` (StartPage.swift ~L178) nimmt den Mausdruck als
+Klick an sich; die `List` (NSTableView darunter) beginnt daher keinen Zeilenzug, `onMove` in `NowBlock` wird nie gerufen.
+Nebenbefund: „Als Nächstes“ (`NavigationLink`-Zeilen in `TaskListView.openRow`) zieht ebenfalls nicht → eigenes Issue #1053.
+
+### Affected Files
+| Datei | Change | Warum |
+|---|---|---|
+| `LooseEnds/Views/StartPage.swift` | MODIFY | `macNowRow` ohne `Button`: Zeile + `contentShape` + `onTapGesture { open }` (wie Variante nobutton), Bedienhilfe `.isButton` + `accessibilityAction`; `keyed`: ⌥↑/⌥↓ annehmen (nur Wahltaste, sonst wie heute ignoriert), Rückfall in `onMoveCommand` über `NSEvent.modifierFlags`; Ausführung über `TaskActions.moveNow` + `onReorder`-Speichern |
+| `Shared/Models/NowKeyMove.swift` | CREATE | reine Regel: (Richtung, Auswahl, gezeigte IDs, Anker, Schreibfeld hat Fokus) → `(from, to)` für `moveNow` oder nichts |
+| `LooseEndsTests/NowKeyMoveTests.swift` | CREATE | Zufallstest mit festem Startwert (Listen, Anker, Faltung) + benannte Randfälle; Zusammenspiel mit `moveNow`/`ViewRules.now` |
+| `LooseEndsUITests/MacGalleryTests.swift` oder `MacKeyboardTests.swift` | MODIFY | `testNowRowDraggedWithTheMouse` zurück (Geste wie im Diagnose-Lauf), ⌥↓/⌥↑-Test, Klick öffnet weiter (#480) |
+| `RowKeyAction.swift`, `TaskListView.swift`, `TaskActions.swift` | — | unverändert |
+
+### Scope / Risk
+2 App-Dateien, ~80–110 LoC App-Code (Regel ~40, StartPage ~40–60), Tests extra. Risiko mittel: Ohne `Button` muss der
+Klick weiter öffnen und markieren (#480 AC-7/8) und VoiceOver die Zeile als bedienbar ansagen; die Mac-Tasten-Tests
+(`MacKeyboardTests`) decken das in der CI ab. Ob die `List` ⌥↑/⌥↓ vor `onKeyPress` nimmt, ist nicht dokumentiert →
+Rückfall über `onMoveCommand` von Anfang an eingebaut, Beleg im UI-Test.
+
+### Technical Approach
+1. Regel `NowKeyMove.resolve`: nur eine gewählte freie Zeile unter den gezeigten bewegt sich, um einen Platz; der
+   Nachbar darf ein Anker sein (dann landet die Zeile auf dessen anderer Seite, `moveNow` + `NowDrop` erlauben das, #1045).
+   Oben/unten am Rand der gezeigten Zeilen (gefaltet: fünf) passiert nichts – gleiche Grenze wie die Pfeilauswahl (#480 S2 AC-2).
+   Anker gewählt, keine Auswahl, Schreibfeld fokussiert → nichts. Die Auswahl bleibt auf der bewegten Zeile.
+2. `macNowRow` ohne `Button`.
+3. UI-Tests in der CI (Mac Gallery / Mac Keyboard).
+
+### Alternativen
+- **Kontextmenü „Nach oben“/„Nach unten“** statt Wahltaste+Pfeil: einfacher (~40 LoC), aber verfehlt die Bitte im Issue; keine ADR betroffen.
+- **Griff am Zeilenrand** (`draggable`-Griff) statt der ganzen Zeile: würde den `Button` behalten, aber `draggable` schaltet `onMove` ab (Apple-Forum 732970) und bräuchte eigenes Ablegen.
+- **Gefaltet automatisch aufklappen**, wenn die Zeile über die fünfte hinaus soll: +~6 LoC, ändert den Faltzustand als Nebenwirkung.
+
+### Dependencies
+`ViewRules.now` (`all`, `anchorIDs`), `TaskActions.moveNow`/`NowDrop`, `NowBlock.limit`, `ChosenRows.start` (Auswahl).
+`TranscriptCodec` folgt der neuen Reihenfolge von selbst (#1046).
+
+### Open Questions
+Keine für den PO: Verhalten an der Faltgrenze folgt der bestehenden Grenze der Pfeilauswahl (#480); sichtbar neu ist nur,
+dass Ziehen und ⌥-Pfeile auf dem Mac gehen, wie im Issue verlangt.
