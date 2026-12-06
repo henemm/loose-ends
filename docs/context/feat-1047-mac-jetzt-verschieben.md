@@ -48,3 +48,35 @@ Vorgänger: #1044 (Feld `nowSlot`, Regel), #1045 (Ziehen iPhone/iPad), #1046 (Re
 3. Gefaltete Liste (5 Zeilen): Verschieben aus der fünften nach unten zieht eine versteckte Zeile nach oben; Auswahl muss der Zeile folgen und sichtbar bleiben.
 4. Verschieben an einem Anker vorbei: `moveNow` erlaubt Ablage vor/nach Ankern; die Taste soll in einem Schritt über einen Anker springen können (sonst klemmt die Zeile).
 5. Mac-UI-Tests laufen nur in der CI (Job „Mac Gallery“), jede Runde kostet einen CI-Lauf.
+
+## Analysis
+
+### Type
+Feature (Tastatur, neu) + Bug-Anteil (Maus-Ziehen auf dem Mac geht nicht, #1045 AC-2).
+
+### Recherche (2026-12-06)
+- Apple-Foren: Gesten auf Zeilen/Liste können auf macOS das Zeilenverhalten der `List` blockieren
+  (https://developer.apple.com/forums/thread/680228 „onDrag conflicts with clicks on macOS“,
+  https://developer.apple.com/forums/thread/677707, https://developer.apple.com/forums/thread/719582);
+  `draggable` neben `onMove` schaltet `onMove` ab (https://developer.apple.com/forums/thread/732970).
+  Mehrfach-Ziehen in einer SwiftUI-`List` mit `onMove` funktioniert auf dem Mac grundsätzlich
+  (https://developer.apple.com/forums/thread/749089).
+- XCUITest: `click(forDuration:thenDragTo:withVelocity:thenHoldForDuration:)` ist die Mac-Variante
+  (https://developer.apple.com/documentation/xcuiautomation/xcuielement/click(forduration:thendragto:withvelocity:thenholdforduration:)).
+- Tasten: `onKeyPress` liefert `modifiers` (macOS 14+), `onMoveCommand` trägt keine Modifikatoren
+  (https://developer.apple.com/documentation/swiftui/view/onmovecommand(perform:)); ob die `List` ⌥↑/⌥↓ vorher
+  selbst nimmt, ist nicht dokumentiert → im CI-Test belegen; Rückfall wie heute über `onMoveCommand` + `NSEvent.modifierFlags`.
+
+### Reproduktion Maus-Ziehen
+Zwei CI-Läufe von #1045 (Runs 47553245123, 47557221405, Job „Mac Gallery“): `testNowRowDraggedWithTheMouse`
+(Koordinaten-Klickzug 0,5 s, langsam, 0,5 s halten) → Reihenfolge unverändert. Bild `mac-gallery-now-dragged.png`:
+„Anna anrufen“ nur im Hover-Grau, kein Detail geöffnet, keine Bewegung. Also: Der Zug startet gar nicht.
+
+Mögliche Ursachen: (1) `Button` um die Zeile, (2) `.onTapGesture` über der ganzen Zelle, (3) `.contextMenu`,
+(4) `.focused`/`onKeyPress`/`onMoveCommand` auf der Liste (`keyed`), (5) XCUITest kann auf macOS keinen
+`List`-Zug auslösen (Testproblem).
+
+Diagnose-Lauf (Wegwerf-Zweig `probe-1047-mac-drag`, nie gemergt, Run 47627603236 über `mac-panel-repeat.yml`):
+Varianten heute / ohne Button+Tap / ohne Button / ohne Tap / ohne Menü / ohne Tasten / plain ohne Tasten /
+„Next up“-Liste (NavigationLink-Zeilen, eigenes `onMove`, Kontrolle für Ursache 5) / längeres Halten / Element-Zug.
+Ergebnis: siehe unten (wird nachgetragen).
