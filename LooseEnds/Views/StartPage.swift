@@ -175,20 +175,20 @@ struct StartPage: View {
         if actions.isPending(task) {
             actions.pendingRow(task, row).wideListRow(selected: isChosen(task))
         } else {
-            Button { open(task) } label: {
-                row
-                    .contentShape(Rectangle())
-                    .accessibilityAddTraits(isChosen(task) ? .isSelected : [])
-            }
-            .buttonStyle(.plain)
-            .swipeActions(edge: .leading, allowsFullSwipe: true) { actions.leadingActions(task) }
-            .swipeActions(edge: .trailing, allowsFullSwipe: true) { actions.trailingActions(task) }
-            .contextMenu { actions.menu(task) }
-            .paperRow()
-            .wideListRow(selected: isChosen(task))
-            // The 11 pt above and below sit outside the button now: they open the task as before.
-            .contentShape(Rectangle())
-            .onTapGesture { open(task) }
+            // No `Button`: on the Mac it keeps the list's `onMove` from dragging the row (#1047). VoiceOver still
+            // hears a button and opens the task with the default action.
+            row
+                .contentShape(Rectangle())
+                .accessibilityAddTraits(isChosen(task) ? [.isButton, .isSelected] : .isButton)
+                .accessibilityAction { open(task) }
+                .swipeActions(edge: .leading, allowsFullSwipe: true) { actions.leadingActions(task) }
+                .swipeActions(edge: .trailing, allowsFullSwipe: true) { actions.trailingActions(task) }
+                .contextMenu { actions.menu(task) }
+                .paperRow()
+                .wideListRow(selected: isChosen(task))
+                // The whole row, the 11 pt above and below too, opens the task.
+                .contentShape(Rectangle())
+                .onTapGesture { open(task) }
         }
     }
 
@@ -220,6 +220,11 @@ struct StartPage: View {
                 .focused($listFocused)
                 // Only the bare keys: ⌘⌫, ⇧Space or ⌥↓ mean something else.
                 .onKeyPress(keys: [.upArrow, .downArrow, .space, .delete]) { press in
+                    // ⌥↑/⌥↓ with the Option key alone move the chosen row (#1047). Arrows may carry numericPad.
+                    if press.modifiers.intersection([.command, .shift, .option, .control]) == .option,
+                       press.key == .upArrow || press.key == .downArrow {
+                        return moveChosen(press.key == .upArrow ? .up : .down)
+                    }
                     guard press.modifiers.isDisjoint(with: [.command, .shift, .option, .control]) else { return .ignored }
                     switch press.key {
                     case .upArrow: return handle(.up)
@@ -230,6 +235,14 @@ struct StartPage: View {
                 }
                 // Fallbacks should the list take the keys before `onKeyPress` (Apple forums 667366, 772806).
                 .onMoveCommand { direction in
+                    if Self.optionOnly {
+                        switch direction {
+                        case .up: _ = moveChosen(.up)
+                        case .down: _ = moveChosen(.down)
+                        default: break
+                        }
+                        return
+                    }
                     guard Self.bareKey else { return }
                     switch direction {
                     case .up: _ = handle(.up)
@@ -277,9 +290,28 @@ struct StartPage: View {
         return .handled
     }
 
+    /// Moves the chosen free row one place in "Now" (#1047), as the drag does: `moveNow`, saved without a revision.
+    /// The choice stays on the moved row.
+    private func moveChosen(_ direction: NowKeyMove.Direction) -> KeyPress.Result {
+        let now = ViewRules.now(in: tasks)
+        guard let move = NowKeyMove.resolve(direction, selection: selectedID, shown: rowIDs, anchors: now.anchorIDs,
+                                            textFocused: writingFocused),
+              TaskActions.moveNow(now.all, anchors: now.anchorIDs, from: IndexSet(integer: move.from), to: move.to)
+        else { return .ignored }
+        actions.save("reorder")
+        return .handled
+    }
+
     /// The move and delete commands carry no key press; the modifiers come from the current event.
     private static var bareKey: Bool {
         NSEvent.modifierFlags.isDisjoint(with: [.command, .shift, .option, .control])
+    }
+
+    /// The Option key alone, for ⌥↑/⌥↓ should the list take them before `onKeyPress`. Arrow keys carry
+    /// `.function` and `.numericPad` in the device-independent flags, so only the four modifier keys count.
+    private static var optionOnly: Bool {
+        NSEvent.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            .intersection([.command, .shift, .option, .control]) == .option
     }
 
     /// The "Now" rows as shown, top to bottom: the first five while folded. Not "New" nor the right column.
