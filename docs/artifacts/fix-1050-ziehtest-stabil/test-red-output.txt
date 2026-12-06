@@ -1,0 +1,123 @@
+FFFFFFFFFFF
+======================================================================
+FAIL: test_foreign_tests_never_count (__main__.CountTests.test_foreign_tests_never_count)
+Test 5: Zeilen anderer Tests derselben Klasse zählen nicht mit.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 109, in test_foreign_tests_never_count
+    module = load_summary()
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 34, in load_summary
+    raise AssertionError(f"{SCRIPT.relative_to(ROOT)} fehlt")
+AssertionError: scripts/now_drag_repeat_summary.py fehlt
+
+======================================================================
+FAIL: test_random_logs_counted_exactly (__main__.CountTests.test_random_logs_counted_exactly)
+AC-7: 200 zufällige Durchgänge, je 1–4 Arme, je Test 1–60 Wiederholungen, gemischt mit Fremdzeilen.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 78, in test_random_logs_counted_exactly
+    module = load_summary()
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 34, in load_summary
+    raise AssertionError(f"{SCRIPT.relative_to(ROOT)} fehlt")
+AssertionError: scripts/now_drag_repeat_summary.py fehlt
+
+======================================================================
+FAIL: test_arm_with_only_failures (__main__.MainTests.test_arm_with_only_failures)
+Test 3: alle Wiederholungen ausgefallen → Rate 1; Ausfälle sind Messwert, Ausgang 0.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 135, in test_arm_with_only_failures
+    module = load_summary()
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 34, in load_summary
+    raise AssertionError(f"{SCRIPT.relative_to(ROOT)} fehlt")
+AssertionError: scripts/now_drag_repeat_summary.py fehlt
+
+======================================================================
+FAIL: test_arm_without_failure (__main__.MainTests.test_arm_without_failure)
+Test 2: kein Ausfall → Zähler 0, Rate 0, Ausgang 0.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 127, in test_arm_without_failure
+    module = load_summary()
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 34, in load_summary
+    raise AssertionError(f"{SCRIPT.relative_to(ROOT)} fehlt")
+AssertionError: scripts/now_drag_repeat_summary.py fehlt
+
+======================================================================
+FAIL: test_denominator_differs_from_expected (__main__.MainTests.test_denominator_differs_from_expected)
+Test 4: Nenner ungleich --expected wird genannt, ist aber kein Fehler (Ausgang 0).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 153, in test_denominator_differs_from_expected
+    module = load_summary()
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 34, in load_summary
+    raise AssertionError(f"{SCRIPT.relative_to(ROOT)} fehlt")
+AssertionError: scripts/now_drag_repeat_summary.py fehlt
+
+======================================================================
+FAIL: test_empty_file (__main__.MainTests.test_empty_file)
+Test 5: leere Datei → Nenner 0, Ausgang 1.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 162, in test_empty_file
+    module = load_summary()
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 34, in load_summary
+    raise AssertionError(f"{SCRIPT.relative_to(ROOT)} fehlt")
+AssertionError: scripts/now_drag_repeat_summary.py fehlt
+
+======================================================================
+FAIL: test_missing_test_is_named_and_fails (__main__.MainTests.test_missing_test_is_named_and_fails)
+Test 4: fehlt ein erwarteter Test in einem Arm, nennt der Bericht ihn, Ausgang 1.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 144, in test_missing_test_is_named_and_fails
+    module = load_summary()
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 34, in load_summary
+    raise AssertionError(f"{SCRIPT.relative_to(ROOT)} fehlt")
+AssertionError: scripts/now_drag_repeat_summary.py fehlt
+
+======================================================================
+FAIL: test_several_arms_reported_separately (__main__.MainTests.test_several_arms_reported_separately)
+Jeder Arm erscheint mit eigenen Zahlen; ein fehlender Test in einem Arm macht den Ausgang 1.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 170, in test_several_arms_reported_separately
+    module = load_summary()
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 34, in load_summary
+    raise AssertionError(f"{SCRIPT.relative_to(ROOT)} fehlt")
+AssertionError: scripts/now_drag_repeat_summary.py fehlt
+
+======================================================================
+FAIL: test_drag_tests_share_one_helper (__main__.SourceTests.test_drag_tests_share_one_helper) (test='testMiddleRowDraggedToTheEnd')
+AC-3: alle drei Ziehtests rufen `drag(` und keiner hat einen eigenen `press(forDuration:thenDragTo:`.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 203, in test_drag_tests_share_one_helper
+    self.assertIn("drag(", body, f"{test} ruft den Ziehhelfer drag( nicht auf")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: testMiddleRowDraggedToTheEnd ruft den Ziehhelfer drag( nicht auf
+
+======================================================================
+FAIL: test_hold_comes_from_one_place (__main__.SourceTests.test_hold_comes_from_one_place)
+Schnitt 2: die Haltedauer liest `LE_DRAG_HOLD`, der Helfer hält nicht mehr fest 0,5 s.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 209, in test_hold_comes_from_one_place
+    self.assertIn("LE_DRAG_HOLD", source, "LE_DRAG_HOLD fehlt in StartNumberTests.swift")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: LE_DRAG_HOLD fehlt in StartNumberTests.swift
+
+======================================================================
+FAIL: test_repeat_workflow_counts_every_iteration (__main__.SourceTests.test_repeat_workflow_counts_every_iteration)
+Schnitt 1: Wiederholung ohne Retry, Haltedauer je Arm an den Test, Auswertung durch das Skript.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/scripts/test_now_drag_repeat_summary.py", line 217, in test_repeat_workflow_counts_every_iteration
+    self.assertTrue(WORKFLOW.is_file(), f"{WORKFLOW.relative_to(ROOT)} fehlt")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: .github/workflows/now-drag-repeat.yml fehlt
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+FAILED (failures=11)
