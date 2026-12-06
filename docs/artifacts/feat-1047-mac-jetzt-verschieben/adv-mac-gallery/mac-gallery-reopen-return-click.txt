@@ -1,0 +1,169 @@
+click: 1796550426.728 (seconds since 1970)
+how: user: short click 0.1 s
+first click
+hold: not read (panel open)
+Attributes: Application, 0x7591dd03c0, pid: 31914, title: 'Loose Ends', Disabled
+Element subtree:
+ →Application, 0x7591dd03c0, pid: 31914, title: 'Loose Ends', Disabled
+    Dialog, 0x7591dd0640, {{363.0, 32.0}, {440.0, 340.0}}, Disabled
+      Group, 0x7591dd0c80, {{363.0, 32.0}, {440.0, 340.0}}, Disabled
+        StaticText, 0x7591dd0dc0, {{391.6, 54.3}, {95.4, 15.5}}, identifier: 'capturePanelHeader', value: New task
+        TextField, 0x7591dd1040, {{386.0, 81.0}, {394.0, 132.0}}, identifier: 'captureTextField', placeholderValue: 'What should I remember?', Keyboard Focused
+        Button, 0x7591dd1180, {{387.0, 224.0}, {74.0, 74.0}}, identifier: 'micButton', label: 'Listen'
+        StaticText, 0x7591dd12c0, {{473.0, 253.0}, {174.0, 16.0}}, identifier: 'captureRestHint', value: Speak or type. Ret...
+        Button, 0x7591dd1400, {{660.0, 253.0}, {42.0, 16.0}}, identifier: 'captureCancelButton', label: 'Cancel'
+        Button, 0x7591dd1540, {{714.0, 246.0}, {65.0, 30.0}}, identifier: 'captureDoneButton', label: 'Done', Disabled
+        Button, 0x7591dd1680, {{387.0, 346.0}, {99.0, 15.0}}, identifier: 'menuBarOpenApp', label: 'Open Loose Ends'
+        Button, 0x7591dd17c0, {{687.0, 346.0}, {92.0, 15.0}}, identifier: 'menuBarQuit', label: 'Quit Loose Ends'
+    MenuBar, 0x7591dd1900, {{0.0, 0.0}, {1024.0, 30.0}}
+      MenuBarItem, 0x7591dd1a40, {{0.0, 30.0}, {0.0, 0.0}}, title: 'Apple'
+        Menu, 0x7591dd1b80, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dd1cc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_aboutThisMacRequested:', title: 'About This Mac'
+          MenuItem, 0x7591dd1e00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_systemInformationRequested:', title: 'System Information'
+          MenuItem, 0x7591dd1f40, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dd2080, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_systemSettingsRequested:', title: 'System Settings…, 1 update'
+          MenuItem, 0x7591dd21c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_appStoreRequested:', title: 'App Store'
+          MenuItem, 0x7591dd2300, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dd2440, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentsRequested:', title: 'Recent Items'
+            Menu, 0x7591dd2580, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591dd26c0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Applications', Disabled
+              MenuItem, 0x7591dd2800, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Installer'
+              MenuItem, 0x7591dd2940, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “Installer” in Finder'
+              MenuItem, 0x7591dd2a80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'LooseEnds'
+              MenuItem, 0x7591dd2bc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “LooseEnds” in Finder'
+              MenuItem, 0x7591dd2d00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'System Settings'
+              MenuItem, 0x7591dd2e40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “System Settings” in Finder'
+              MenuItem, 0x7591dd2f80, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591dd30c0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Documents', Disabled
+              MenuItem, 0x7591dd3200, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'AnkaGuestAddons.pkg'
+              MenuItem, 0x7591dd3340, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “AnkaGuestAddons.pkg” in Finder'
+              MenuItem, 0x7591dd3480, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591dd35c0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Servers', Disabled
+              MenuItem, 0x7591dd3700, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591dd3840, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_clearRecentItemsRequested:', title: 'Clear Menu'
+          MenuItem, 0x7591dd3980, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dd3ac0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_forceQuitPanelRequested:', title: 'Force Quit…'
+          MenuItem, 0x7591dd3c00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_forceQuitRequested:', title: 'Force Quit Loose Ends'
+          MenuItem, 0x7591dd3d40, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dd3e80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_sleepRequested:', title: 'Sleep'
+          MenuItem, 0x7591237840, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_restartRequested:', title: 'Restart…'
+          MenuItem, 0x7591236a80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_restartNowRequested:', title: 'Restart'
+          MenuItem, 0x7591237ac0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shutDownRequested:', title: 'Shut Down…'
+          MenuItem, 0x7591dc7e80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shutDownNowRequested:', title: 'Shut Down'
+          MenuItem, 0x7591dc7480, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dc7340, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_lockScreenRequested:', title: 'Lock Screen'
+          MenuItem, 0x7591dc7ac0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_logOutRequested:', title: 'Log Out Anka…'
+          MenuItem, 0x7591dc7d40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_logOutNowRequested:', title: 'Log Out Anka'
+          MenuItem, 0x7591dc7c00, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+      MenuBarItem, 0x7591dcc000, {{0.0, 30.0}, {0.0, 0.0}}, title: 'Loose Ends'
+        Menu, 0x7591dcc140, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dcc280, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'orderFrontStandardAboutPanel:', title: 'About Loose Ends'
+          MenuItem, 0x7591dcc3c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dcc500, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: 'Settings…'
+          MenuItem, 0x7591dcc640, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dcc780, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Services'
+            Menu, 0x7591dcc8c0, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591dcca00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Activity Monitor'
+              MenuItem, 0x7591dccb40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Allocations & Leaks'
+              MenuItem, 0x7591dccc80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'File Activity'
+              MenuItem, 0x7591dccdc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'System Trace'
+              MenuItem, 0x7591dccf00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile Active Application'
+              MenuItem, 0x7591dcd040, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile App Under Mouse'
+              MenuItem, 0x7591dcd180, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile Entire System'
+              MenuItem, 0x7591dcd2c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Toggle Instruments Recording'
+              MenuItem, 0x7591dcd400, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_configureServicesMenu:', title: 'Services Settings…'
+          MenuItem, 0x7591dcd540, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dcd680, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'hide:', title: 'Hide Loose Ends', Disabled
+          MenuItem, 0x7591dcd7c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'hideOtherApplications:', title: 'Hide Others', Disabled
+          MenuItem, 0x7591dcd900, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'unhideAllApplications:', title: 'Show All', Disabled
+          MenuItem, 0x7591dcda40, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dcdb80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'terminate:', title: 'Quit Loose Ends'
+      MenuBarItem, 0x7591dcdcc0, {{0.0, 30.0}, {0.0, 0.0}}, title: 'File'
+        Menu, 0x7591dcde00, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dcdf40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: 'New Window'
+          MenuItem, 0x7591dce080, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dce1c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dce300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performClose:', title: 'Close', Disabled
+          MenuItem, 0x7591dce440, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'closeAll:', title: 'Close All'
+      MenuBarItem, 0x7591dce580, {{0.0, 30.0}, {0.0, 0.0}}, title: 'Edit'
+        Menu, 0x7591dce6c0, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dce800, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'undo:', title: 'Undo'
+          MenuItem, 0x7591dce940, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'redo:', title: 'Redo', Disabled
+          MenuItem, 0x7591dcea80, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dcebc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'cut:', title: 'Cut', Disabled
+          MenuItem, 0x7591dced00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'copy:', title: 'Copy', Disabled
+          MenuItem, 0x7591dcee40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'paste:', title: 'Paste', Disabled
+          MenuItem, 0x7591dcef80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'delete:', title: 'Delete', Disabled
+          MenuItem, 0x7591dcf0c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'selectAll:', title: 'Select All'
+          MenuItem, 0x7591dcf200, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591dcf340, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_NSMenuItemAutoFillIdentifier', title: 'AutoFill'
+            Menu, 0x7591dcf480, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591dcf5c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromContactsCommand:', title: 'Contact…'
+              MenuItem, 0x7591dcf700, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromPasswordsCommand:', title: 'Passwords…'
+              MenuItem, 0x7591dcf840, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromCreditCardsCommand:', title: 'Credit Card…'
+          MenuItem, 0x7591dcf980, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'startDictation:', title: 'Start Dictation…'
+          MenuItem, 0x7591dcfac0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'orderFrontCharacterPalette:', title: 'Emoji & Symbols'
+      MenuBarItem, 0x7591dcfc00, {{0.0, 30.0}, {0.0, 0.0}}, title: 'View'
+        Menu, 0x7591dcfd40, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591dcfe80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'toggleFullScreen:', title: 'Enter Full Screen', Disabled
+      MenuBarItem, 0x7591488000, {{0.0, 30.0}, {0.0, 0.0}}, title: 'Window'
+        Menu, 0x7591488140, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7591488280, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performMiniaturize:', title: 'Minimize', Disabled
+          MenuItem, 0x75914883c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'miniaturizeAll:', title: 'Minimize All', Disabled
+          MenuItem, 0x7591488500, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performZoom:', title: 'Zoom', Disabled
+          MenuItem, 0x7591488640, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'zoomAll:', title: 'Zoom All', Disabled
+          MenuItem, 0x7591488780, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomFill:', title: 'Fill', Disabled
+          MenuItem, 0x75914888c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomCenter:', title: 'Center'
+          MenuItem, 0x7591488a00, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7591488b40, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Move & Resize'
+            Menu, 0x7591488c80, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7591488dc0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Halves', Disabled
+              MenuItem, 0x7591488f00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeft:', title: 'Left'
+              MenuItem, 0x7591489040, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRight:', title: 'Right'
+              MenuItem, 0x7591489180, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTop:', title: 'Top'
+              MenuItem, 0x75914892c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottom:', title: 'Bottom'
+              MenuItem, 0x7591489400, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591489540, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Quarters', Disabled
+              MenuItem, 0x7591489680, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopLeft:', title: 'Top Left'
+              MenuItem, 0x75914897c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopRight:', title: 'Top Right'
+              MenuItem, 0x7591489900, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomLeft:', title: 'Bottom Left'
+              MenuItem, 0x7591489a40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomRight:', title: 'Bottom Right'
+              MenuItem, 0x7591489b80, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7591489cc0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Arrange', Disabled
+              MenuItem, 0x7591489e00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeftAndRight:', title: 'Left & Right'
+              MenuItem, 0x7591489f40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeftThreeUp:', title: 'Left & Quarters'
+              MenuItem, 0x759148a080, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRightAndLeft:', title: 'Right & Left'
+              MenuItem, 0x759148a1c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRightThreeUp:', title: 'Right & Quarters'
+              MenuItem, 0x759148a300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopAndBottom:', title: 'Top & Bottom'
+              MenuItem, 0x759148a440, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopThreeUp:', title: 'Top & Quarters'
+              MenuItem, 0x759148a580, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomAndTop:', title: 'Bottom & Top'
+              MenuItem, 0x759148a6c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomThreeUp:', title: 'Bottom & Quarters'
+              MenuItem, 0x759148a800, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomQuarters:', title: 'Quarters'
+              MenuItem, 0x759148a940, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x759148aa80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomUntile:', title: 'Return to Previous Size', Disabled
+          MenuItem, 0x759148abc0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Full Screen Tile', Disabled
+          MenuItem, 0x759148ad00, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x759148ae40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'arrangeInFront:', title: 'Bring All to Front'
+          MenuItem, 0x759148af80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'alternateArrangeInFront:', title: 'Arrange in Front'
+          MenuItem, 0x759148b0c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_removeWindowFromStageManagerSet:', title: 'Remove Window from Set', Disabled
+      MenuBarItem, 0x759148b200, {{0.0, 30.0}, {0.0, 0.0}}, title: 'Help'
+        Menu, 0x759148b340, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x759148b480, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'showHelp:', title: 'Loose Ends Help'
+    TouchBar, 0x759148b5c0, {{80.0, 0.0}, {685.0, 30.0}}, Disabled
+      PopUpButton, 0x759148b700, {{79.0, -1.0}, {74.0, 32.0}}, label: 'emoji & symbols'
+      DisclosureTriangle, 0x759148b840, {{320.0, 0.0}, {15.0, 30.0}}, title: 'Candidate Bar', value: 1, Disabled
+      Button, 0x759148b980, {{337.0, 0.0}, {141.5, 30.0}}, title: 'I', value: 0, Disabled
+      Button, 0x759148bac0, {{480.5, 0.0}, {141.0, 30.0}}, title: 'I'm', value: 0, Disabled
+      Button, 0x759148bc00, {{623.5, 0.0}, {141.5, 30.0}}, title: 'We', value: 0, Disabled
+    MenuBar, 0x759148bd40, {{762.0, 3.0}, {42.0, 24.0}}
+      StatusItem, 0x759148be80, {{762.0, 3.0}, {42.0, 24.0}}, title: 'Loose Ends', value: round=2 short
+Path to element:
+ →Application, 0x7591dd03c0, pid: 31914, title: 'Loose Ends', Disabled
+Query chain:
+ →Find: Target Application 'com.henning.looseends'
+  Output: {
+    Application, 0x7591236800, pid: 31914, title: 'Loose Ends', Disabled
+  }
+
+click duration: 5.615 s
+after: 9.89 s, panel open

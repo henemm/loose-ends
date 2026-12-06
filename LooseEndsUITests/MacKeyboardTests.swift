@@ -525,6 +525,116 @@ final class MacKeyboardTests: XCTestCase {
         app.terminate()
     }
 
+    // MARK: - ⌥↑/⌥↓ move a row of Now (#1047, Epic #1042 S4)
+
+    static let nowOrderTitles = ["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"]
+
+    /// The start page with the seed of `--ui-testing-now-order`: Zahnarzt (anchor 09:30), Anna anrufen, Telefonat
+    /// (anchor 14:00), Steuerbescheid, Wäsche; clock of "Now" fixed at 08:00. Five rows, nothing folded away.
+    @MainActor
+    private func openNowOrder() -> (XCUIApplication, XCUIElement) {
+        let app = macLaunch(dark: false, extra: ["--ui-testing-now-order"])
+        _ = macOpenMainWindowIfNeeded(app)
+        let window = macMainWindow(of: app)
+        XCTAssertTrue(macElement("startCaptureField", in: window).waitForExistence(timeout: 20), "No start page")
+        XCTAssertEqual(waitForNowRows(5, in: window).count, 5, "Now should show the five seeded tasks")
+        XCTAssertEqual(nowTitles(in: window), Self.nowOrderTitles, "The seed's order of Now")
+        return (app, window)
+    }
+
+    /// The titles of the Now rows from one snapshot, top to bottom.
+    @MainActor
+    private func nowTitles(in window: XCUIElement) -> [String] {
+        nowRowSnapshots(in: window).map { row in
+            let words = row.label + " " + ((row.value as? String) ?? "")
+            return Self.nowOrderTitles.first { words.contains($0) } ?? words
+        }
+    }
+
+    /// The row id of the Now row titled `title`.
+    @MainActor
+    private func nowRowID(_ title: String, in window: XCUIElement) -> String {
+        nowRowSnapshots(in: window).first { ($0.label + " " + (($0.value as? String) ?? "")).contains(title) }?.identifier ?? ""
+    }
+
+    /// Chooses the Now row titled `title` with the keys, as a person does: a click on the paper, then Down.
+    @MainActor
+    private func chooseNow(_ title: String, in app: XCUIApplication, window: XCUIElement) -> String {
+        guard let index = nowTitles(in: window).firstIndex(of: title) else {
+            XCTFail("Now shows no \(title): \(nowTitles(in: window))")
+            return ""
+        }
+        return chooseNow(index, in: app, window: window)[index]
+    }
+
+    @MainActor
+    func testStartOptionArrowsMoveOnePlace() throws {
+        let (app, window) = openNowOrder()
+        let anna = chooseNow("Anna anrufen", in: app, window: window)
+
+        app.typeKey(.downArrow, modifierFlags: .option)
+        let overAnchor = ["Zahnarzt", "Telefonat", "Anna anrufen", "Steuerbescheid", "Wäsche"]
+        XCTAssertTrue(waitUntil { nowTitles(in: window) == overAnchor },
+                      "⌥↓ should move Anna one place, over the anchor Telefonat: \(nowTitles(in: window)); \(keyNote(app, window))")
+        macShot(window, "mac-gallery-1047-option-down")
+        XCTAssertEqual(selectedNowRows(in: window), [anna], "The choice should stay on the moved row")
+
+        app.typeKey(.upArrow, modifierFlags: .option)
+        XCTAssertTrue(waitUntil { nowTitles(in: window) == Self.nowOrderTitles },
+                      "⌥↑ should move Anna back in front of Telefonat: \(nowTitles(in: window))")
+        app.typeKey(.upArrow, modifierFlags: .option)
+        let top = ["Anna anrufen", "Zahnarzt", "Telefonat", "Steuerbescheid", "Wäsche"]
+        XCTAssertTrue(waitUntil { nowTitles(in: window) == top },
+                      "⌥↑ should move Anna in front of the anchor Zahnarzt: \(nowTitles(in: window))")
+        app.typeKey(.upArrow, modifierFlags: .option)
+        XCTAssertFalse(waitUntil(1.5) { nowTitles(in: window) != top }, "⌥↑ at the top must not move anything")
+        XCTAssertEqual(selectedNowRows(in: window), [anna], "The choice should still be on Anna")
+        XCTAssertFalse(macElement("detailRawTextMarker", in: window).exists, "A key move must not open the task")
+        app.terminate()
+    }
+
+    @MainActor
+    func testStartOptionArrowsLeaveAnchorsAndEdges() throws {
+        let (app, window) = openNowOrder()
+        let dentist = chooseNow("Zahnarzt", in: app, window: window)
+        app.typeKey(.downArrow, modifierFlags: .option)
+        XCTAssertFalse(waitUntil(1.5) { nowTitles(in: window) != Self.nowOrderTitles }, "⌥↓ on an anchor must not move it")
+        XCTAssertEqual(selectedNowRows(in: window), [dentist], "The anchor should stay chosen")
+
+        // On from the anchor with the bare arrows to the last row.
+        for _ in 0..<4 { app.typeKey(.downArrow, modifierFlags: []) }
+        let laundry = nowRowID("Wäsche", in: window)
+        XCTAssertTrue(waitUntil { selectedNowRows(in: window) == [laundry] }, "Four downs should choose Wäsche: \(selectedNowRows(in: window))")
+        app.typeKey(.downArrow, modifierFlags: .option)
+        XCTAssertFalse(waitUntil(1.5) { nowTitles(in: window) != Self.nowOrderTitles }, "⌥↓ on the last row must not move it")
+        XCTAssertEqual(selectedNowRows(in: window), [laundry], "The last row should stay chosen")
+
+        // ⌥ with another modifier is not the move (AC-8).
+        app.typeKey(.upArrow, modifierFlags: [.option, .shift])
+        app.typeKey(.upArrow, modifierFlags: [.option, .command])
+        XCTAssertFalse(waitUntil(1.5) { nowTitles(in: window) != Self.nowOrderTitles }, "⌥ with ⇧ or ⌘ must not move the row")
+        XCTAssertFalse(undoButtons(in: window).firstMatch.exists, "Nothing should be finished")
+        app.terminate()
+    }
+
+    /// AC-7: without the `Button` the row still opens on a click and marks itself, and it stays a button for
+    /// VoiceOver.
+    @MainActor
+    func testStartClickOpensAndMarks() throws {
+        let (app, window) = openNowOrder()
+        let anna = nowRowID("Anna anrufen", in: window)
+        let row = macElement(anna, in: window)
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "Now shows no Anna anrufen")
+        let isButton = row.elementType == .button
+            || window.buttons.matching(NSPredicate(format: "identifier == %@ OR label CONTAINS %@", anna, "Anna anrufen")).count > 0
+        XCTAssertTrue(isButton, "The row should still be a button for VoiceOver, type \(row.elementType.rawValue)")
+        clickRow(row, in: window)
+        backToStart(in: window)
+        XCTAssertTrue(waitUntil { selectedNowRows(in: window) == [anna] }, "The opened row should be marked: \(selectedNowRows(in: window))")
+        XCTAssertEqual(nowTitles(in: window), Self.nowOrderTitles, "A click must not move a row")
+        app.terminate()
+    }
+
     @MainActor
     func testWindowMinimumSize() throws {
         let (app, window, _) = openStart(1)

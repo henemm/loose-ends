@@ -1,0 +1,78 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (FDD73D91-1508-4D38-95D8-EE1BFAD53F92)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/NowKeyMoveTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:19:48: [31mcannot find type 'NowKeyMove' in scope[0m
+ 17 |     /// What the rule must answer, written out from the spec (rules 1–5).
+[36m 18 |     static func expected(_ direction: NowKeyMove.Direction, selection: UUID?, shown: [UUID], anchors: Set<UUID>,[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:18:39: [31mcannot find type 'NowKeyMove' in scope[0m
+ 16 | 
+[36m 17 |     /// What the rule must answer, written out from the spec (rules 1–5).[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:131:80: [31mcannot find type 'NowKeyMove' in scope[0m
+129 | 
+[36m130 |     static func resolve(_ direction: NowKeyMove.Direction, _ selection: UUID?, shown: [UUID] = ids,[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:19:48: [31mcannot find type 'NowKeyMove' in scope[0m
+ 17 |     /// What the rule must answer, written out from the spec (rules 1–5).
+[36m 18 |     static func expected(_ direction: NowKeyMove.Direction, selection: UUID?, shown: [UUID], anchors: Set<UUID>,[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:18:39: [31mcannot find type 'NowKeyMove' in scope[0m
+ 16 | 
+[36m 17 |     /// What the rule must answer, written out from the spec (rules 1–5).[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:131:80: [31mcannot find type 'NowKeyMove' in scope[0m
+129 | 
+[36m130 |     static func resolve(_ direction: NowKeyMove.Direction, _ selection: UUID?, shown: [UUID] = ids,[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:130:38: [31mcannot find type 'NowKeyMove' in scope[0m
+128 |     static let ids = (0..<8).map { _ in UUID() }
+[36m129 | [0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:23:45: [31mcannot find 'NowKeyMove' in scope[0m
+ 21 |               !anchors.contains(selection) else { return nil }
+[36m 22 |         switch direction {[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:24:61: [31mcannot find 'NowKeyMove' in scope[0m
+ 22 |         switch direction {
+[36m 23 |         case .up: return index == 0 ? nil : NowKeyMove.Move(from: index, to: index - 1)[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:42:28: [31mcannot find type 'NowKeyMove' in scope[0m
+ 40 |             default: shown.randomElement(using: &rng)
+[36m 41 |             }[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:45:23: [31mcannot find 'NowKeyMove' in scope[0m
+ 43 |             let textFocused = Int.random(in: 0..<5, using: &rng) == 0
+[36m 44 | [0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:97:28: [31mcannot find type 'NowKeyMove' in scope[0m
+ 95 |             let shown = Bool.random(using: &rng) ? Array(ids.prefix(Self.limit)) : ids
+[36m 96 |             let selection = shown.randomElement(using: &rng)[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:101:30: [31mcannot find 'NowKeyMove' in scope[0m
+ 99 |             let context = "seed \(seed), step \(step), \(direction), slots \(now.all.map(\.nowSlot))"
+[36m100 | [0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:132:9: [31mcannot find 'NowKeyMove' in scope[0m
+130 |     static func resolve(_ direction: NowKeyMove.Direction, _ selection: UUID?, shown: [UUID] = ids,
+[36m131 |                         anchors: Set<UUID> = [], textFocused: Bool = false) -> NowKeyMove.Move? {[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:139:65: [31mcannot find 'NowKeyMove' in scope[0m
+137 |         let shown = Array(Self.ids.prefix(5))
+[36m138 |         #expect(Self.resolve(.down, Self.ids[4], shown: shown) == nil)[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:146:53: [31mcannot find 'NowKeyMove' in scope[0m
+144 |         #expect(Self.resolve(.up, Self.ids[0]) == nil)
+[36m145 |         #expect(Self.resolve(.down, Self.ids[7]) == nil)[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:156:25: [31mcannot find 'NowKeyMove' in scope[0m
+154 |         let now = ViewRules.now(in: all, now: NowMoveTests.morning, calendar: NowMoveTests.calendar)
+[36m155 |         let move = Self.resolve(.up, anna.id, shown: now.all.map(\.id), anchors: now.anchorIDs)[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:171:25: [31mcannot find 'NowKeyMove' in scope[0m
+169 |         let now = ViewRules.now(in: all, now: NowMoveTests.morning, calendar: NowMoveTests.calendar)
+[36m170 |         let move = Self.resolve(.down, anna.id, shown: now.all.map(\.id), anchors: now.anchorIDs)[0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:180:27: [31mcannot find 'NowKeyMove' in scope[0m
+178 |     func notTaken() {
+[36m179 |         let anchor = Self.ids[3][0m
+❌ /Users/hem/Developer/Loose_Ends/.claude/worktrees/frolicking-gliding-pike/LooseEndsTests/NowKeyMoveTests.swift:180:53: [31mreference to member 'down' cannot be resolved without a contextual type[0m
+178 |     func notTaken() {
+[36m179 |         let anchor = Self.ids[3][0m
+[[36mLooseEndsTests[0m] [1mCompiling[0m NowKeyMoveTests.swift
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-frolicking-gliding-pike/Logs/Test/Test-LooseEnds-2026.12.06_10-26-43-+0100.xcresult
