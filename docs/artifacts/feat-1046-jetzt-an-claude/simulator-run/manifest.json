@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "FDD73D91-1508-4D38-95D8-EE1BFAD53F92",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "6FBF7D30-B85A-40C9-8CB1-8797A236EB83.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "local-signed-out_0_9FFFF12B-B50B-4E58-BE66-159C0E75C560.png",
+        "timestamp" : 1796538883.85
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "FDD73D91-1508-4D38-95D8-EE1BFAD53F92",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "D1AEC813-AA8F-4819-83C3-5D25D97280CE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "local-signed-in_0_7FC7B628-0268-42F0-AEEF-ACECAE9095B8.png",
+        "timestamp" : 1796538876.847
+      }
+    ],
+    "testIdentifier" : "AccountLocalServiceTests/testSignOutEndsOnlyThisSession()",
+    "testIdentifierURL" : "test://com.apple.xcode/LooseEnds/LooseEndsUITests/AccountLocalServiceTests/testSignOutEndsOnlyThisSession"
+  }
+]

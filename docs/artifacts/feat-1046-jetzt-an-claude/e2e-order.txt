@@ -1,0 +1,8 @@
+# #1046 Durchlauf 2026-12-06 07:32 CET, Commit 468b92c6
+Dienst: http://localhost:53476 (Wegwerf-Postgres)
+Vorher: Abschriften in der Datenbank: 0
+test-proof Exit: 0
+Nachher: Abschriften: 1
+now-Schlüssel der Abschrift: lined,order,today,waiting
+now.order ist Liste: array
+Längen order / today+lined+waiting / nowCount: 0 / 0 / 0

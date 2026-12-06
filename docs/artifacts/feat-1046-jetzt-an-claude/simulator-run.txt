@@ -1,0 +1,22 @@
+# Simulator-Beleg
+erzeugt: 2026-12-06T07:34:45+0100
+befehl: scripts/sim.sh test-proof AccountLocalServiceTests/testSignOutEndsOnlyThisSession
+workflow: feat-1046-jetzt-an-claude
+head: 468b92c6ff81463a126a28cd579cd7c46929ca12
+basis: 6e6430f1aeb398b63ccf5c2792665c6cb23ad18b (merge-base origin/main HEAD)
+testklasse: AccountLocalServiceTests/testSignOutEndsOnlyThisSession
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 1 gesamt, 1 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796538848.517  ende: 1796538884.449
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/feat-1046-jetzt-an-claude/simulator-run/summary.json  sha256:886e3f9eecb8764fea12a67fca5b37fb24fa34281b9e4cb0f34147575e0314bb
+xcresult: docs/artifacts/feat-1046-jetzt-an-claude/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/feat-1046-jetzt-an-claude/simulator-run/*.png (2 Stück)
+
+## Geprüfte Dateien
+- sha256:b59293dbbc8e6fc27394d190925bab2b8f040cccd5847d27ec8f0df2fc04bbb2  LooseEndsTests/NowTranscriptOrderTests.swift
+- sha256:60de9eaf288f3db24269c2044c75e7add9b9c410781d126844a8e350584a58e2  LooseEndsTests/TranscriptCodecTests.swift
+- sha256:f6fa2b9fdd6bcc3651c73c166613a8fc50ce1fadd3476e109165db5b027e9757  Shared/Services/TranscriptCodec.swift
+- sha256:47fa36dd369ac037d83dcb776fcfc39e26508ce98d29ca250916af21d1568a1f  server/src/mcp.ts
+- sha256:9936ee0dd9a2a5c9de56a52ca0eccbe8b33fd0a627792a7bf54936fd925212bf  server/src/transcripts.ts
