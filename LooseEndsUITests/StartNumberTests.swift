@@ -122,14 +122,28 @@ final class StartNumberTests: XCTestCase {
         }
     }
 
+    /// How long a drag holds the row before it moves (#1050). With 0.5 s a slow CI runner lifted no row: the list
+    /// read the move as a scroll. Vorläufig 1,5 s, wird durch die Messung #1050 bestätigt oder ersetzt.
+    private static let defaultDragHold: TimeInterval = 1.5
+
+    /// The hold of every drag: `LE_DRAG_HOLD` (seconds, set by the repeat workflow as `TEST_RUNNER_LE_DRAG_HOLD`),
+    /// else `defaultDragHold`; a value that is not finite or not above 0 is ignored.
+    private var dragHold: TimeInterval {
+        guard let hold = ProcessInfo.processInfo.environment["LE_DRAG_HOLD"].flatMap(TimeInterval.init),
+              hold.isFinite, hold > 0 else { return Self.defaultDragHold }
+        return hold
+    }
+
     /// Hold a row, then drag it onto another row and drop it there (`onMove`, no edit mode). The rows of "Now"
-    /// carry no menu on iPhone and iPad (#1045), so the hold only lifts the row.
+    /// carry no menu on iPhone and iPad (#1045), so the hold only lifts the row. `targetOffsetY` is where on the
+    /// target row the drop lands (0.2 = its top, 0.9 = its bottom).
     @MainActor
-    private func drag(_ title: String, onto target: String, in app: XCUIApplication) {
+    private func drag(_ title: String, onto target: String, in app: XCUIApplication, targetOffsetY: CGFloat = 0.2) {
         let source = row(title, in: app)
         let destination = row(target, in: app)
         source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 0.5, thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)),
+            .press(forDuration: dragHold,
+                   thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: targetOffsetY)),
                    withVelocity: .slow, thenHoldForDuration: 0.5)
     }
 
@@ -158,11 +172,7 @@ final class StartNumberTests: XCTestCase {
         let app = launchNowOrder()
         assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], in: app, "Before the drag")
 
-        let source = row("Anna anrufen", in: app)
-        let destination = row("Wäsche", in: app)
-        source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 0.5, thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)),
-                   withVelocity: .slow, thenHoldForDuration: 0.5)
+        drag("Anna anrufen", onto: "Wäsche", in: app, targetOffsetY: 0.9)
 
         assertOrder(["Zahnarzt", "Telefonat", "Steuerbescheid", "Wäsche", "Anna anrufen"], in: app, "After the drag")
         _ = app.wait(for: .notRunning, timeout: 2)

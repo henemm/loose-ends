@@ -106,14 +106,14 @@ Keine ADR wird gekippt.
 
 ## Acceptance Criteria
 
-- **AC-1 (Ursache belegt):** GIVEN der Workflow `now-drag-repeat.yml` mit mindestens 20 Wiederholungen je Test im Arm 0,5 s (bei Bedarf erhöht oder unter Last, siehe Implementation Details) WHEN der Lauf ausgewertet wird THEN steht im Issue-Kommentar die Rate vorher je Arm und Test, und sie ist für 0,5 s größer als 0 oder die Abweichung davon ist ausdrücklich als Befund benannt.
-- **AC-2 (Haltedauer gemessen):** GIVEN die Messung aller Arme WHEN die Entscheidungsregel angewandt wird THEN ist die Haltedauer des Fixes die kleinste mit 0 Ausfällen bei mindestens 20 Wiederholungen je Test, und ihr Wert steht mit Messung in einem Kommentar an der Konstante.
+- **AC-1 (nachgelagert) (Ursache belegt):** GIVEN der Workflow `now-drag-repeat.yml` mit mindestens 20 Wiederholungen je Test im Arm 0,5 s (bei Bedarf erhöht oder unter Last, siehe Implementation Details) WHEN der Lauf ausgewertet wird THEN steht im Issue-Kommentar die Rate vorher je Arm und Test, und sie ist für 0,5 s größer als 0 oder die Abweichung davon ist ausdrücklich als Befund benannt.
+- **AC-2 (nachgelagert) (Haltedauer gemessen):** GIVEN die Messung aller Arme WHEN die Entscheidungsregel angewandt wird THEN ist die Haltedauer des Fixes die kleinste mit 0 Ausfällen bei mindestens 20 Wiederholungen je Test, und ihr Wert steht mit Messung in einem Kommentar an der Konstante.
 - **AC-3 (ein Helfer):** GIVEN `StartNumberTests.swift` WHEN der Diff geprüft wird THEN rufen alle drei Ziehtests denselben Ziehhelfer auf, und es gibt in diesen drei Tests keinen eigenen `press(forDuration:thenDragTo:…)`-Aufruf mehr.
 - **AC-4 (Aussage unverändert):** GIVEN die drei Ziehtests WHEN der Diff geprüft wird THEN sind ihre `assertOrder`-Erwartungen und die Prüfung der Zahl über „Jetzt“ unverändert, und es gibt keine Wiederholung und keine Abschwächung im Test.
-- **AC-5 (Rate nachher):** GIVEN der Nachher-Arm ohne `LE_DRAG_HOLD` WHEN mindestens 20 Wiederholungen je Ziehtest ohne Wiederholung bei Fehler laufen THEN sind es 0 Ausfälle bei Nenner 20 je Test, belegt durch Lauf-Nummer und Step Summary im Issue.
-- **AC-6 (reguläre CI):** GIVEN der PR WHEN die CI läuft THEN sind `ui-smoke-lang (de)`, `ui-smoke-lang (en)`, alle UI-Smoke-Teile und „Script tests“ grün.
+- **AC-5 (nachgelagert) (Rate nachher):** GIVEN der Nachher-Arm ohne `LE_DRAG_HOLD` WHEN mindestens 20 Wiederholungen je Ziehtest ohne Wiederholung bei Fehler laufen THEN sind es 0 Ausfälle bei Nenner 20 je Test, belegt durch Lauf-Nummer und Step Summary im Issue.
+- **AC-6 (nachgelagert) (reguläre CI):** GIVEN der PR WHEN die CI läuft THEN sind `ui-smoke-lang (de)`, `ui-smoke-lang (en)`, alle UI-Smoke-Teile und „Script tests“ grün.
 - **AC-7 (Auswerteskript generisch geprüft):** GIVEN `scripts/test_now_drag_repeat_summary.py` WHEN `scripts/run_script_tests.py` läuft THEN besteht der Test über zufällig erzeugte Ergebnisdaten (fester Startwert 1050, Eigenschaft: Summe der Zähler = Zahl der `failed`-Zeilen, Nenner = Zahl der Fälle, Rate = Zähler / Nenner) und über die benannten Randfälle aus Test 2 bis 5.
-- **AC-8 (Messung selbst ausgelöst):** GIVEN die Messläufe WHEN Claude sie über `gh workflow run now-drag-repeat.yml` startet THEN wird jeder Lauf sofort nach Ende ausgewertet und im Issue festgehalten; kein Ergebnis wird auf spätere Läufe vertagt.
+- **AC-8 (nachgelagert) (Messung selbst ausgelöst):** GIVEN die Messläufe WHEN Claude sie über `gh workflow run now-drag-repeat.yml` startet THEN wird jeder Lauf sofort nach Ende ausgewertet und im Issue festgehalten; kein Ergebnis wird auf spätere Läufe vertagt.
 - **AC-9 (Umfang):** GIVEN der Diff WHEN er geprüft wird THEN enthält er keinen App-Code, höchstens 4 Dateien (Workflow, Skript, Skripttest, `StartNumberTests.swift`), und der Nebenbefund `testStruckThroughRowInNowOpensNoMenu` ist unberührt und als eigenes Issue angelegt.
 - **AC-10 (Simulator-Stufe):** GIVEN der Fix WHEN `./scripts/sim.sh test-proof StartNumberTests` läuft THEN ist der Lauf grün und der Beleg registriert.
 
@@ -130,3 +130,4 @@ Keine ADR wird gekippt.
 ## Changelog
 
 - 2026-12-06: Initial spec created
+- 2026-12-06: AC-1, 2, 5, 6, 8 als nachgelagert gekennzeichnet: ihre Belege sind CI-Läufe, die erst nach dem ersten Commit starten können (Commit-Gate verlangt vorher den Dialog); Inhalt der ACs unverändert, Nachweis in Phase 7.

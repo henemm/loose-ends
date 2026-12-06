@@ -189,6 +189,23 @@ def function_body(source: str, name: str) -> str:
     return source[start:start + 1 + min(ends)] if ends else source[start:]
 
 
+class LineStartTests(unittest.TestCase):
+    """Randfall: gezählt wird nur, was am Zeilenanfang steht."""
+
+    def test_case_text_inside_an_error_line_is_not_counted(self):
+        """Eine Fehlermeldung, die mitten in der Zeile ein Fallende zitiert, zählt nicht."""
+        module = load_summary()
+        quoted = line("testDraggedRowStaysWhereItWasDropped", True, 1.0)
+        text = (line("testDraggedRowStaysWhereItWasDropped", False)
+                + "StartNumberTests.swift:42: error: unexpected output: " + quoted
+                + "    " + line("testMiddleRowDraggedToTheEnd", True))
+        counts = module.count(text)
+        dropped = counts["testDraggedRowStaysWhereItWasDropped"]
+        self.assertEqual((dropped.total, dropped.failed), (1, 1))
+        indented = counts["testMiddleRowDraggedToTheEnd"]
+        self.assertEqual((indented.total, indented.failed), (1, 0))
+
+
 class SourceTests(unittest.TestCase):
     """Gegenprobe am Quelltext für AC-3 und Schnitt 1; Wirkung belegen Simulator- und CI-Läufe."""
 
