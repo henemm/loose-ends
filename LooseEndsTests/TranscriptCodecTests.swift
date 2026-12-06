@@ -73,7 +73,7 @@ import Testing
         let views = try #require(json["views"] as? [String: Any])
         #expect(Set(views.keys) == ["due", "next", "open"])
         let now = try #require(json["now"] as? [String: Any])
-        #expect(Set(now.keys) == ["knaeuel", "today", "lined", "waiting"])
+        #expect(Set(now.keys) == ["knaeuel", "today", "lined", "waiting", "order"])
         let tasks = try #require(json["tasks"] as? [[String: Any]])
         let full = try #require(tasks.first { $0["id"] as? String == mixed.lined.id.uuidString })
         #expect(Set(full.keys) == [
@@ -160,7 +160,7 @@ import Testing
         let now = try #require(try Self.json(transcript)["now"] as? [String: Any])
 
         #expect(transcript.now.knaeuel == nil)
-        #expect(Set(now.keys) == ["today", "lined", "waiting"])
+        #expect(Set(now.keys) == ["today", "lined", "waiting", "order"])
         #expect(transcript.nowCount == 1)
     }
 

@@ -25,6 +25,8 @@ Der Dienst rechnet nichts nach: So zeigt Claude dieselbe Zahl wie das App-Symbol
 - `version`, `generatedAt` (Zeitpunkt der Berechnung), `nowCount` (die Zahl über „Jetzt“, das Knäuel eingerechnet).
 - `now`: die Zeilen von „Jetzt“ als Kennungen, in der Reihenfolge der App. `knaeuel` nur, solange eine Aufgabe das Knäuel ist;
   `today` (heute fällig), `lined` („Als nächstes“, nach Rang), `waiting` (von früher übrig, ohne Rang).
+  `now.order` (optional, #1046) listet die Zeilen von „Jetzt“ unter dem Knäuel in der Folge der App; fehlt er, gilt die Gruppenfolge
+  `today`, `lined`, `waiting`.
 - `tasks`: alle Aufgaben, die nicht erledigt und nicht gelöscht sind, geparkte eingeschlossen. Je Aufgabe genau diese Felder:
   `id`, `title`, `status` (`unprocessed`, `unverified`, `active`, `parked`), `dueDate` (optional), `dueHasTime`,
   `contexts` (Namen der Tags, alphabetisch), `project` (Name, optional), `nextRank` (optional), `isKnaeuel`.
