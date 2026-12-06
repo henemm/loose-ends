@@ -52,3 +52,11 @@ evidence_checks:
 herdr:
   auto_clear:
     enabled: true
+
+# qa_gate (Henning, 2026-12-06, approved while #1050 was blocked): the command `qa_gate.py --run`
+# starts itself (plugin #345/#404); without it the gate stops every workflow. The project's unit tests
+# in the iOS simulator, generated project first; the per-ticket simulator proof stays
+# `sim.sh test-proof` (evidence_checks above).
+qa_gate:
+  test_command: "./scripts/sim.sh generate && ./scripts/sim.sh unit"
+  run_timeout: 2400
