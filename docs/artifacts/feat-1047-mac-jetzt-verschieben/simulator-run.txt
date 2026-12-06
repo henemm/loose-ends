@@ -1,0 +1,22 @@
+# Simulator-Beleg
+erzeugt: 2026-12-06T12:48:26+0100
+befehl: scripts/sim.sh test-proof StartNumberTests
+workflow: feat-1047-mac-jetzt-verschieben
+head: 9d1bc9b0461f469063781b0daf763aa18ea0b2c2
+basis: df675ef16f6957574ec8402c60161ffde79875ad (merge-base origin/main HEAD)
+testklasse: StartNumberTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 12 gesamt, 12 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796557412.386  ende: 1796557704.917
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/feat-1047-mac-jetzt-verschieben/simulator-run/summary.json  sha256:1359e52db46bce4cdb67b9f68e44148c4ccea6ebed3e3c1a3665e1a58553f65d
+xcresult: docs/artifacts/feat-1047-mac-jetzt-verschieben/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/feat-1047-mac-jetzt-verschieben/simulator-run/*.png (14 Stück)
+
+## Geprüfte Dateien
+- sha256:1e5686c4727d0a493dcebfbf4fec19623c114ad596fb23b39111690568e32d87  LooseEnds/Views/StartPage.swift
+- sha256:639ef834f8453e673bc5da91a9520dcd68355339a742fd307e24917d96adb978  LooseEndsTests/NowKeyMoveTests.swift
+- sha256:1bbb407cc60f4466e08bd2d2314399a6277fbb16b5eae69c9aa6df8ad83d8581  LooseEndsUITests/MacGalleryTests.swift
+- sha256:552816c6f6edfe4020b122c05f0a852bfddc78737817692dee77b47f69e931dd  LooseEndsUITests/MacKeyboardTests.swift
+- sha256:f70a93a93988cb97f3bb134ffce10bd3c6f2de20e15ab546aa4f78d383401e26  Shared/Models/NowKeyMove.swift
