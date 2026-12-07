@@ -1,18 +1,18 @@
 # Simulator-Beleg
-erzeugt: 2026-12-06T17:58:37+0100
+erzeugt: 2026-12-07T04:21:53+0100
 befehl: scripts/sim.sh test-proof StartNumberTests
 workflow: fix-1050-ziehtest-stabil
-head: 56d42d8359c66fca4eb4ec7312e64acb83b7961f
-basis: 9dc6935c52d54b4b55f3649d273f70f5aa2f6354 (merge-base origin/main HEAD)
+head: ae572abb08ac03e08a943f089f0a4929391e21ec
+basis: 035526cf18b158ac8a9fb8b7bf51237ff52ead52 (merge-base origin/main HEAD)
 testklasse: StartNumberTests
 ergebnis: Passed
 xcodebuild: ** TEST SUCCEEDED **
 tests: 12 gesamt, 12 bestanden, 0 fehlgeschlagen, 0 übersprungen
-start: 1796576006.909  ende: 1796576316.291
+start: 1796613416.944  ende: 1796613712.404
 geraet: iPhone 17, iOS 27.2
-summary: docs/artifacts/fix-1050-ziehtest-stabil/simulator-run/summary.json  sha256:c7b031cfbd81dbd22a29202caa60cf80ea6e07ed7eaf3eeb34bd584dc3ac4116
+summary: docs/artifacts/fix-1050-ziehtest-stabil/simulator-run/summary.json  sha256:a115f084bd7f9e8bc7a22282b1bd3da70fa870004a88c6ac1c94be59f8685ae7
 xcresult: docs/artifacts/fix-1050-ziehtest-stabil/simulator-run/run.xcresult  (gitignored)
 screenshots: docs/artifacts/fix-1050-ziehtest-stabil/simulator-run/*.png (14 Stück)
 
 ## Geprüfte Dateien
-- sha256:fea709cc055a219b89242da592f1836d5f7978129636b96c22dabf79c9f57b97  LooseEndsUITests/StartNumberTests.swift
+- sha256:b7de2cfd7f750084184d56824ac87557706f17c035128327d6e43ac4a1c11228  LooseEndsUITests/StartNumberTests.swift
