@@ -1,31 +1,26 @@
----
-spec_file: docs/specs/bugfix/fix-1050-ziehtest-stabil.md
-spec_sha256: 084f6dbc551a3b962b1128cc5bd6e822c88b66e0c09cbbfde0b7c43887117206
-spec_frozen_sha256: afa3e3e6ae7ea49672a23671235c351ea1361babfbaf68b9b0b04ae710469283
----
-
 # PO-Briefing: fix-1050-ziehtest-stabil
 
 - **Spec:** docs/specs/bugfix/fix-1050-ziehtest-stabil.md
 - **Issue:** #1050
-- **Erstellt:** 2026-12-06
+- **Erstellt:** 2026-12-07
 
 ## Was gebaut wird
 
-Der automatische Test fürs Verschieben von Aufgaben in „Jetzt“ fällt auf langsamen Prüfrechnern nicht mehr zufällig aus.
+Die Ziehtests der Liste „Jetzt“ halten die Zeile länger gedrückt und fallen auf langsamen Testrechnern nicht mehr zufällig aus.
 
 ## Definition of Done
 
-Bei mindestens 20 Wiederholungen je Verschiebetest gibt es null Ausfälle, belegt mit Zahlen vorher und nachher, ohne abgeschwächte Prüfung.
+Nach der Umstellung bestehen alle drei Ziehtests in mindestens 20 Wiederholungen ohne einen Ausfall, und die reguläre Prüfstrecke ist grün.
 
 ## Wie geprüft wird
 
-Wiederholungsläufe messen die Ausfallrate vorher und nachher; die App selbst bleibt unverändert und wird nicht neu getestet.
+Wiederholungsmessungen vorher und nachher zählen Ausfälle, die Endreihenfolge wird weiter exakt geprüft.
 
 ## Kritische Anmerkungen
 
-- Ausfall vorher muss erst nachgestellt werden; gelingt das nicht, bleibt die Ursache nur am Fehllauf belegt, Fix läuft trotzdem.
-- Zusätzlich entstehen ein Mess-Workflow und Auswerteskript, die das Ticket nicht verlangt hat; kein App-Code betroffen.
+- Ursache ist nur am einen Fehllauf belegt; gelingt kein Nachstellen, wird trotzdem umgestellt und das offen so berichtet.
+- Die Belege für Ursache, Haltedauer und Erfolg entstehen erst nach Freigabe in Messläufen; die Haltedauer steht vorab nicht fest.
+- Ein zweiter ähnlicher Ausfall (Test mit durchgestrichener Zeile) bleibt bewusst ausgeklammert und bekommt ein eigenes Ticket.
 
 ## Freigabe-Frage
 
