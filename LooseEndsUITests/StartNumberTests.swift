@@ -122,15 +122,91 @@ final class StartNumberTests: XCTestCase {
         }
     }
 
-    /// Hold a row, then drag it onto another row and drop it there (`onMove`, no edit mode). The rows of "Now"
-    /// carry no menu on iPhone and iPad (#1045), so the hold only lifts the row.
+    /// How long a drag holds the row before it moves. Measured in #1050 with `now-drag-repeat.yml` on the CI runner
+    /// (iPhone 17, iOS 27.0, de). 1.5 s is the value against the first failure, "the row does not lift", under CPU
+    /// load (`last=true`): 0.5 s 62 of 84 (run 47684687229), 1.5 s 0 of 55 (run 47684701199). It does not cure the
+    /// second failure (the row lifts and reaches the target, the list makes no room, the row flies back): without
+    /// load 3 of 230 at 1.5 s, and the first iteration of the first arm failed in 7 of 10 runs. The extra attempts
+    /// of `drag` are there for that one.
+    private static let defaultDragHold: TimeInterval = 1.5
+
+    /// The hold of every drag: `LE_DRAG_HOLD` (seconds, set by the repeat workflow as `TEST_RUNNER_LE_DRAG_HOLD`),
+    /// else `defaultDragHold`; a value that is not finite or not above 0 is ignored.
+    private var dragHold: TimeInterval {
+        guard let hold = ProcessInfo.processInfo.environment["LE_DRAG_HOLD"].flatMap(TimeInterval.init),
+              hold.isFinite, hold > 0 else { return Self.defaultDragHold }
+        return hold
+    }
+
+    /// How fast the finger moves, in points per second: the first attempt as before (`.slow` = 250), then the two
+    /// extra attempts of `drag`.
+    private static let dragVelocities: [CGFloat] = [250, 100, 50]
+
+    /// The labels of the rows of "Now" top to bottom: what "the order" means to `drag`.
     @MainActor
-    private func drag(_ title: String, onto target: String, in app: XCUIApplication) {
-        let source = row(title, in: app)
-        let destination = row(target, in: app)
-        source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 0.5, thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)),
-                   withVelocity: .slow, thenHoldForDuration: 0.5)
+    private func nowOrder(in app: XCUIApplication) -> [String] {
+        nowRows(in: app).map(\.label)
+    }
+
+    /// Whether the drop changed the order. A drop that worked shows at once or within the animation, so this reads
+    /// for up to 1 s: changed counts once two reads in a row agree, unchanged only after the whole second.
+    @MainActor
+    private func orderChanged(from before: [String], in app: XCUIApplication) -> Bool {
+        let deadline = Date().addingTimeInterval(1)
+        var last = nowOrder(in: app)
+        repeat {
+            Thread.sleep(forTimeInterval: 0.1)
+            let next = nowOrder(in: app)
+            if next == last, next != before { return true }
+            last = next
+        } while Date() < deadline
+        return last != before
+    }
+
+    /// Waits until the rows lie again after a drop that did not take: all `count` rows there and two reads in a
+    /// row at the same places, for at most 3 s.
+    @MainActor
+    private func awaitRowsAtRest(count: Int, in app: XCUIApplication) {
+        let deadline = Date().addingTimeInterval(3)
+        var last: [CGRect] = []
+        while Date() < deadline {
+            let frames = nowRows(in: app).map(\.frame)
+            if frames.count == count, frames == last { return }
+            last = frames
+            Thread.sleep(forTimeInterval: 0.2)
+        }
+    }
+
+    /// Hold a row, then drag it onto another row and drop it there (`onMove`, no edit mode). The rows of "Now"
+    /// carry no menu on iPhone and iPad (#1045), so the hold only lifts the row. `targetOffsetY` is where on the
+    /// target row the drop lands (0.2 = its top, 0.9 = its bottom).
+    ///
+    /// #1050: in CI a drag sometimes lifts the row and reaches the target, but the list makes no room and the row
+    /// flies back. Only then, when the order is exactly the one before the drag, the drag is repeated with a slower
+    /// move, at most twice (`dragVelocities`). Any changed order ends it at once: a wrong drop is never repeated,
+    /// the test's `assertOrder` names it. Each extra attempt is the activity `LE_DRAG_EXTRA_ATTEMPT <n>`, one line
+    /// in xcodebuild's log, which `scripts/now_drag_repeat_summary.py` counts. `extraAttempts: false` is for a drag
+    /// that must leave the order as it was.
+    @MainActor
+    private func drag(_ title: String, onto target: String, in app: XCUIApplication, targetOffsetY: CGFloat = 0.2,
+                      extraAttempts: Bool = true) {
+        // One press, drag and drop; source and target are looked up afresh on every attempt.
+        let dragOnce = { (velocity: CGFloat) in
+            let source = self.row(title, in: app)
+            let destination = self.row(target, in: app)
+            source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .press(forDuration: self.dragHold,
+                       thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: targetOffsetY)),
+                       withVelocity: XCUIGestureVelocity(rawValue: velocity), thenHoldForDuration: 0.5)
+        }
+        let before = nowOrder(in: app)
+        dragOnce(Self.dragVelocities[0])
+        guard extraAttempts else { return }
+        for (attempt, velocity) in Self.dragVelocities.enumerated().dropFirst() {
+            if orderChanged(from: before, in: app) { return }
+            awaitRowsAtRest(count: before.count, in: app)
+            XCTContext.runActivity(named: "LE_DRAG_EXTRA_ATTEMPT \(attempt)") { _ in dragOnce(velocity) }
+        }
     }
 
     /// AC-1, AC-9: "Wäsche" (lined up, last) held and dropped on "Anna anrufen" stands there afterwards,
@@ -158,11 +234,7 @@ final class StartNumberTests: XCTestCase {
         let app = launchNowOrder()
         assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], in: app, "Before the drag")
 
-        let source = row("Anna anrufen", in: app)
-        let destination = row("Wäsche", in: app)
-        source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 0.5, thenDragTo: destination.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)),
-                   withVelocity: .slow, thenHoldForDuration: 0.5)
+        drag("Anna anrufen", onto: "Wäsche", in: app, targetOffsetY: 0.9)
 
         assertOrder(["Zahnarzt", "Telefonat", "Steuerbescheid", "Wäsche", "Anna anrufen"], in: app, "After the drag")
         _ = app.wait(for: .notRunning, timeout: 2)
@@ -209,7 +281,7 @@ final class StartNumberTests: XCTestCase {
     func testAnchorDoesNotMove() throws {
         let app = launchNowOrder()
 
-        drag("Zahnarzt", onto: "Steuerbescheid", in: app)
+        drag("Zahnarzt", onto: "Steuerbescheid", in: app, extraAttempts: false)
 
         assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Steuerbescheid", "Wäsche"], in: app, "Anchor dragged")
         attachScreenshot(of: app, named: "now-anchor-stays")

@@ -1,0 +1,18 @@
+# Simulator-Beleg
+erzeugt: 2026-12-07T07:44:45+0100
+befehl: scripts/sim.sh test-proof StartNumberTests
+workflow: fix-1050-ziehtest-stabil
+head: 474fd5b25a8b365230e26f9422bc5f0bc1c99c4d
+basis: 035526cf18b158ac8a9fb8b7bf51237ff52ead52 (merge-base origin/main HEAD)
+testklasse: StartNumberTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 12 gesamt, 12 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796625566.44  ende: 1796625884.248
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/fix-1050-ziehtest-stabil/simulator-run/summary.json  sha256:303f0d85a4e132c64dc1708ff1f37b96436461b24f2f3db76d9589ab35ef1653
+xcresult: docs/artifacts/fix-1050-ziehtest-stabil/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/fix-1050-ziehtest-stabil/simulator-run/*.png (14 Stück)
+
+## Geprüfte Dateien
+- sha256:d636ff8b568c6fd5ac22b492842eee15e47f9b92eed3517bd7f25cbabd143f21  LooseEndsUITests/StartNumberTests.swift

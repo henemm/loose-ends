@@ -1,0 +1,145 @@
+# #1050: measures how often the three drag tests of "Now" fail per hold duration, instead of waiting for the rare
+# failure in `ui-smoke-lang`. One build, then one `test-without-building` per arm with -test-iterations, so every
+# iteration counts, also after a failure (no retry: a retry would hide the failure we want to count). The hold goes
+# to the test as TEST_RUNNER_LE_DRAG_HOLD; the arm `standard` runs without it, so the test's own default is measured.
+# Same simulator as `ui-smoke-lang` (iPhone 17, iOS 27.0, language de). `last` adds CPU load during the arms.
+# Summary per arm and test (denominator, failures, rate, extra attempts of the drag helper) by
+# scripts/now_drag_repeat_summary.py; it reads the raw xcodebuild output (`drag-<arm>.log`, before xcbeautify), where
+# every activity `LE_DRAG_EXTRA_ATTEMPT <n>` of the test is one line. Started by hand only: on every push it held a
+# macOS runner for about 1.5 h.
+name: Now Drag Repeat (#1050)
+
+on:
+  workflow_dispatch:
+    inputs:
+      # Above 20 iterations spread the arms over single runs (one arm per run): the job's time limit.
+      iterationen:
+        description: Iterations per test (-test-iterations)
+        type: number
+        default: 20
+      arme:
+        description: Hold durations in seconds, comma separated; `standard` = without LE_DRAG_HOLD (the test's default)
+        type: string
+        default: '0.5,1.0,1.5'
+      last:
+        description: Put CPU load on the runner while the arms run (several `yes > /dev/null`)
+        type: boolean
+        default: false
+
+# #1050: every measuring run counts, so runs started one after another on the same branch never displace each other.
+concurrency:
+  group: now-drag-repeat-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  repeat:
+    name: Now Drag Repeat (iOS Simulator)
+    runs-on: xcode-27
+    timeout-minutes: 180
+    env:
+      ITERATIONS: ${{ inputs.iterationen || 20 }}
+      ARMS: ${{ inputs.arme || '0.5,1.0,1.5' }}
+      LOAD: ${{ inputs.last }}
+      TEST_RUNNER_LOOSEENDS_UI_LANG: de
+    steps:
+      - uses: actions/checkout@v7
+      - name: Select Xcode 27.0
+        uses: ./.github/actions/select-xcode-27
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Prepare the simulator
+        uses: ./.github/actions/prepare-ui-simulator
+      - name: Check the arms
+        run: |
+          for arm in ${ARMS//,/ }; do
+            if [ "$arm" != "standard" ] && ! [[ "$arm" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+              echo "::error::Arm '$arm' is neither seconds nor 'standard'"; exit 1
+            fi
+          done
+          if ! [[ "$ITERATIONS" =~ ^[1-9][0-9]*$ ]]; then echo "::error::iterationen '$ITERATIONS' is no count"; exit 1; fi
+          echo "iterations=$ITERATIONS arms=$ARMS load=$LOAD"
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project LooseEnds.xcodeproj \
+            -scheme LooseEnds \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -derivedDataPath build/drag \
+            CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM= \
+            2>&1 | tee drag-build.log | xcbeautify
+      - name: Run the drag tests per arm (-test-iterations)
+        run: |
+          load_pids=()
+          if [ "$LOAD" = "true" ]; then
+            cores=$(sysctl -n hw.ncpu)
+            for _ in $(seq 1 "$cores"); do yes > /dev/null & load_pids+=($!); done
+            echo "load: ${#load_pids[@]} yes processes"
+          fi
+          stop_load() { if [ ${#load_pids[@]} -gt 0 ]; then kill "${load_pids[@]}" 2>/dev/null || true; fi; }
+          trap stop_load EXIT
+          for arm in ${ARMS//,/ }; do
+            echo "::group::arm $arm"
+            if [ "$arm" = "standard" ]; then
+              unset TEST_RUNNER_LE_DRAG_HOLD
+            else
+              export TEST_RUNNER_LE_DRAG_HOLD="$arm"
+            fi
+            # A failing arm is a measurement, not the end: the other arms still run.
+            set +e
+            set -o pipefail
+            xcodebuild test-without-building \
+              -project LooseEnds.xcodeproj \
+              -scheme LooseEnds \
+              -destination "platform=iOS Simulator,id=$SIM_UDID" \
+              -derivedDataPath build/drag \
+              -only-testing:LooseEndsUITests/StartNumberTests/testDraggedRowStaysWhereItWasDropped \
+              -only-testing:LooseEndsUITests/StartNumberTests/testMiddleRowDraggedToTheEnd \
+              -only-testing:LooseEndsUITests/StartNumberTests/testMiddleRowDraggedToTheMiddle \
+              -test-iterations "$ITERATIONS" \
+              -parallel-testing-enabled NO \
+              -resultBundlePath "DragRepeat-$arm.xcresult" \
+              2>&1 | tee "drag-$arm.log" | xcbeautify
+            echo "arm $arm: xcodebuild exit ${PIPESTATUS[0]}"
+            set -e
+            echo "::endgroup::"
+          done
+          stop_load
+      - name: Summarize
+        if: always()
+        run: |
+          mkdir -p summary
+          args=()
+          for arm in ${ARMS//,/ }; do args+=(--arm "$arm=drag-$arm.log"); done
+          set +e
+          python3 scripts/now_drag_repeat_summary.py "${args[@]}" --expected "$ITERATIONS" > summary/now-drag-repeat-summary.md
+          code=$?
+          set -e
+          {
+            echo "iterations=$ITERATIONS arms=$ARMS load=$LOAD"
+            echo
+            cat summary/now-drag-repeat-summary.md
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat summary/now-drag-repeat-summary.md
+          exit "$code"
+      - name: Upload logs and results
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: NowDragRepeatResults
+          path: |
+            DragRepeat-*.xcresult
+            drag-*.log
+          if-no-files-found: warn
+      - name: Upload summary
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: NowDragRepeatSummary
+          path: summary
+          if-no-files-found: warn
