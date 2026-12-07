@@ -123,12 +123,12 @@ final class StartNumberTests: XCTestCase {
     }
 
     /// How long a drag holds the row before it moves. Measured in #1050 with `now-drag-repeat.yml` on the CI runner
-    /// (iPhone 17, iOS 27.0, de). Without load, 20 iterations per test and arm (run 47676645129): 0.5 s, 1.0 s and
-    /// 1.5 s all 0 failures of 60. Under CPU load (`last=true`), runs cut off by the 180 min limit: 0.5 s failed
-    /// 62 of 84 (run 47684687229: `testDraggedRowStaysWhereItWasDropped` 28/50, `testMiddleRowDraggedToTheEnd`
-    /// 34/34, the row stayed where it was); 1.0 s failed 0 of 112 (run 47684703871); 1.5 s 0 drag failures of 55,
-    /// one simulator hang (run 47684701199). 1.0 s is the smallest measured hold without a failure.
-    private static let defaultDragHold: TimeInterval = 1.0
+    /// (iPhone 17, iOS 27.0, de); a failure = the dragged row stayed where it was. Without load, 20 iterations per
+    /// test and arm: run 47676645129 no failure in any arm; run 47709172158: 0.5 s 1 of 60, 1.0 s 1 of 60, 1.5 s
+    /// 0 of 60. Under CPU load (`last=true`, runs cut off by the time limit): 0.5 s 62 of 84 (run 47684687229),
+    /// 1.0 s 0 of 112 (run 47684703871) but 1 of 11 in run 47709177330, and 1 of 60 without load (run 47709174128);
+    /// 1.5 s 0 of 55 (run 47684701199). 1.5 s is the smallest measured hold without a drag failure (0 of 175).
+    private static let defaultDragHold: TimeInterval = 1.5
 
     /// The hold of every drag: `LE_DRAG_HOLD` (seconds, set by the repeat workflow as `TEST_RUNNER_LE_DRAG_HOLD`),
     /// else `defaultDragHold`; a value that is not finite or not above 0 is ignored.

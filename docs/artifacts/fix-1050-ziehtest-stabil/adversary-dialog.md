@@ -82,3 +82,22 @@ Code reference: .github/workflows/now-drag-repeat.yml:31
 - fp:ea8b5baa8cf46c6a37d1e4e2108277421f4ea88e28f21d3b47147e24b392b625  LooseEndsUITests/StartNumberTests.swift
 - fp:d6eb999c974afc11fcd52d3941ff245289afbf00dc5050762acb78be45ad945a  scripts/now_drag_repeat_summary.py
 - fp:bd55695461a50a48fa585b8c98660dab45b216a0bac1d32f63f93d80578c5f48  scripts/test_now_drag_repeat_summary.py
+
+## Geprüfte Dateien
+
+- sha256:7e0d5127d6b016c2654b60c1f0469ecd33ac0309734230b834bbdced005da13f  .github/workflows/now-drag-repeat.yml
+- sha256:b7de2cfd7f750084184d56824ac87557706f17c035128327d6e43ac4a1c11228  LooseEndsUITests/StartNumberTests.swift
+- sha256:9202a57a1477b46e56b2daa5802194f0581ae9cd33638d66d57e1b37a0b4bcaf  scripts/now_drag_repeat_summary.py
+- sha256:f713afbac7f5b4dc24e330b5643a1253b4c23d75112160bd3a3839244d3756a0  scripts/test_now_drag_repeat_summary.py
+
+## Prüfbasis
+
+- base: 035526cf18b158ac8a9fb8b7bf51237ff52ead52
+- blob:0028ca8ee53db0b0f2ba2fcff9e4f42adb041ccd  .github/workflows/now-drag-repeat.yml
+- blob:c876b7b9ded85ca66ba56299426c754fa18825a0  LooseEndsUITests/StartNumberTests.swift
+- blob:466c4cf03ed527e2672c863d321e48322aca5660  scripts/now_drag_repeat_summary.py
+- blob:17b3a871fd46bea187048ce40115b8448ab69581  scripts/test_now_drag_repeat_summary.py
+- fp:f7202fc1640acc9fa59ab9f376cc81ce9337ce7bb6bc59ec7e8e729f15dcb762  .github/workflows/now-drag-repeat.yml
+- fp:0c4db4d5acdb3401038cf169b8baee903a6d1bde392ff7e436773172492f4948  LooseEndsUITests/StartNumberTests.swift
+- fp:d6eb999c974afc11fcd52d3941ff245289afbf00dc5050762acb78be45ad945a  scripts/now_drag_repeat_summary.py
+- fp:bd55695461a50a48fa585b8c98660dab45b216a0bac1d32f63f93d80578c5f48  scripts/test_now_drag_repeat_summary.py
