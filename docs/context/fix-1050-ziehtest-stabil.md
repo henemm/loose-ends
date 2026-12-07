@@ -86,3 +86,19 @@ DoD: Ursache belegt mit Wiederholungsläufen (Rate vorher/nachher), Test robust 
 
 ### Umfang
 Nur Testcode, ein Workflow und ein Auswerteskript; kein App-Code, kein Pfad der Geräteliste. Abnahme endet nach Stufe 2.
+
+### Zweite Analyse (2026-12-07, Issue-Kommentar 7473872850)
+
+**Allgemeine Aussage:** Ein Ziehen misslingt, wenn die Bewegung des Fingers endet, bevor das System die Ziehsitzung übernommen hat. Die Zeile hebt ab und erreicht das Ziel, die Liste macht aber keinen Platz; beim Loslassen fliegt die Zeile zurück, die Reihenfolge ist exakt die von vorher. Die Haltedauer ist dafür nicht die Ursache.
+
+- Bildfolgen der drei Fehlfälle aus Lauf 47740673490 (1,5 s Wdh. 1 und 14, 0,5 s Wdh. 1): in keinem das frühere Bild „Seite scrollt“. Gestendatei der 1,5-s-Fälle identisch mit gelungenen Läufen (1,5 s halten, 144 pt in 0,576 s, 0,5 s halten).
+- Lage: erste Wiederholung des ersten Arms in 7 von 10 Läufen ausgefallen (auch mit 1,5 s), sonst 5 in rund 600; die beiden anderen Ziehtests 0 von 1020, sie sind nie das erste Ziehen nach dem Simulatorstart.
+- Summen ohne Last für `testDraggedRowStaysWhereItWasDropped`: 0,5 s 8/140, 1,0 s 1/140, 1,5 s 3/230. Der scheinbare Vorteil längerer Haltedauer kommt daher, dass 0,5 s immer der erste Arm war.
+- Lokal nicht nachstellbar (3 von 3 grün, auch als erstes Ziehen nach Simulatorstart).
+- 1,5 s bleibt richtig gegen das erste Bild unter Last (Zeile hebt nicht ab; 0,5 s 62/84, 1,5 s 0/55).
+
+**Entscheidung:** Rückfall B der Spec wird gebaut (vom Issue-DoD gedeckt: staffeln wie die Menü-Tests). Nach dem Ziehen prüft der Helfer die Reihenfolge; ist sie exakt unverändert, höchstens zwei Zusatzversuche mit langsamerer Bewegung (100, dann 50 pt/s statt 250). Jeder Zusatzversuch wird im Protokoll gezählt und von der Auswertung je Arm und Test ausgewiesen, damit die Rate sichtbar bleibt.
+
+**Alternativen:** nur langsamer ziehen ohne Zusatzversuch (Annahme mit 20 Wiederholungen bei rund 1,3 % nicht belegbar); Aufwärm-Ziehen (deckt nur den Kaltstart); länger am Ziel halten (Liste rückte in 0,6 s nicht um). Keine ADR betroffen.
+
+**Messworkflow:** der `pull_request`-Auslöser von `now-drag-repeat.yml` entfällt; jeder Push startete einen langen Messlauf und hielt einen macOS-Runner rund 1,5 h.

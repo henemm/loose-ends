@@ -1,7 +1,7 @@
 ---
 spec_file: docs/specs/bugfix/fix-1050-ziehtest-stabil.md
-spec_sha256: d93cdc3e2d2cf2ef17df1f68b23e0d56779f02eb6442a8b56043253731218eb3
-spec_frozen_sha256: 2755b87596118f660b8e578e90b3ca7fa0335db5fef9a894a8e04b32324ce3eb
+spec_sha256: 4efa06ae76347e8b964170610df073e452b3a6e9c00186c17ef3ac870f7102b1
+spec_frozen_sha256: fa2006db59bedc04a03cd70b3b9007d8bf54ea2327fd7405091fa108529c7723
 ---
 
 # PO-Briefing: fix-1050-ziehtest-stabil
@@ -12,21 +12,21 @@ spec_frozen_sha256: 2755b87596118f660b8e578e90b3ca7fa0335db5fef9a894a8e04b32324c
 
 ## Was gebaut wird
 
-Die Ziehtests der Liste „Jetzt“ halten die Zeile länger gedrückt und fallen auf langsamen Testrechnern nicht mehr zufällig aus.
+Die App bleibt unverändert; nur die automatischen Tests der Liste „Jetzt“ versuchen ein misslungenes Ziehen bis zu zweimal langsamer erneut.
 
 ## Definition of Done
 
-Nach der Umstellung bestehen alle drei Ziehtests in mindestens 20 Wiederholungen ohne einen Ausfall, und die reguläre Prüfstrecke ist grün.
+In drei frischen Messläufen fällt kein Ziehtest aus, auch nicht beim ersten Ziehen, und die reguläre Prüfstrecke ist grün; die App bleibt unberührt.
 
 ## Wie geprüft wird
 
-Wiederholungsmessungen vorher und nachher zählen Ausfälle, die Endreihenfolge wird weiter exakt geprüft.
+Wiederholungsmessungen zählen Ausfälle und Zusatzversuche getrennt; die Endreihenfolge wird weiter exakt geprüft, die Ursache ist lokal nicht nachstellbar.
 
 ## Kritische Anmerkungen
 
-- Ursache ist nur am einen Fehllauf belegt; gelingt kein Nachstellen, wird trotzdem umgestellt und das offen so berichtet.
-- Die Belege für Ursache, Haltedauer und Erfolg entstehen erst nach Freigabe in Messläufen; die Haltedauer steht vorab nicht fest.
-- Ein zweiter ähnlicher Ausfall (Test mit durchgestrichener Zeile) bleibt bewusst ausgeklammert und bekommt ein eigenes Ticket.
+- Zusatzversuche können seltene Fehler verdecken; sie werden gezählt, Ausfallfreiheit wird nicht behauptet.
+- Die Ursache des zweiten Ausfallbilds ist lokal nicht nachstellbar; die Wirkung zeigt sich erst in Messläufen nach Freigabe.
+- Der Ausfall des Tests mit durchgestrichener Zeile bleibt ausgeklammert und bekommt ein eigenes Ticket.
 
 ## Freigabe-Frage
 

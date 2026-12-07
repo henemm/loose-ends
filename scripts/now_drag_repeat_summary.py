@@ -5,6 +5,10 @@ Liest je Arm (Haltedauer in Sekunden oder `standard` = ohne `LE_DRAG_HOLD`) das 
 „Test Case '-[… StartNumberTests <test>]' passed|failed“ je Ziehtest: Nenner (passed + failed), Zähler (failed)
 und Rate = Zähler / Nenner. Zeilen anderer Tests zählen nicht mit.
 
+Dazu zählt es je Ziehtest die Zusatzversuche des Ziehhelfers: Zeilen, die `LE_DRAG_EXTRA_ATTEMPT` enthalten und
+zwischen „Test Case '…' started“ und „passed|failed“ desselben Ziehtests stehen. Ein Zusatzversuch ist kein Ausfall
+und ändert Nenner, Zähler, Rate und Ausgang nicht; eine solche Zeile außerhalb eines Ziehtests zählt nicht.
+
 Mit `--expected N` nennt es jede Abweichung des Nenners von N. Ausgang 1, wenn in einem Arm ein Ziehtest fehlt
 (Nenner 0, auch bei leerer Datei), sonst 0: Ausfälle sind Messwert, kein Fehler des Skripts. Die Ausgabe enthält
 nur Arme, Testnamen und Zahlen.
@@ -23,15 +27,18 @@ DRAG_TESTS = (
     "testMiddleRowDraggedToTheMiddle",
 )
 # Nur Zeilen, die so beginnen: dieselbe Zeichenfolge mitten in einer Fehlermeldung zählt nicht.
-_CASE = re.compile(r"^[ \t]*Test Case '-\[(?:[\w.]+\.)?StartNumberTests (\w+)\]' (passed|failed)", re.M)
+_CASE = re.compile(r"^[ \t]*Test Case '-\[(?:[\w.]+\.)?StartNumberTests (\w+)\]' (started|passed|failed)")
+# Der Ziehhelfer schreibt je Zusatzversuch eine Aktivität dieses Namens (`StartNumberTests.drag`).
+EXTRA_ATTEMPT = "LE_DRAG_EXTRA_ATTEMPT"
 
 
 @dataclass
 class Count:
-    """Nenner und Zähler eines Ziehtests in einem Arm."""
+    """Nenner, Zähler und Zusatzversuche eines Ziehtests in einem Arm."""
 
     total: int = 0
     failed: int = 0
+    extra: int = 0
 
     @property
     def rate(self) -> float:
@@ -41,9 +48,16 @@ class Count:
 def count(text: str) -> dict:
     """Je Ziehtest ein `Count` aus dem Protokoll; fremde Tests fallen heraus."""
     counts = {test: Count() for test in DRAG_TESTS}
-    for match in _CASE.finditer(text):
+    running = None  # der Test, dessen „started“ zuletzt stand und der noch kein Ende hat
+    for line in text.splitlines():
+        match = _CASE.match(line)
+        if match is None:
+            if running in counts and EXTRA_ATTEMPT in line:
+                counts[running].extra += 1
+            continue
         test, verdict = match.groups()
-        if test not in counts:
+        running = test if verdict == "started" else None
+        if verdict == "started" or test not in counts:
             continue
         counts[test].total += 1
         if verdict == "failed":
@@ -66,13 +80,13 @@ def main(argv=None) -> int:
 
     missing = []
     deviations = []
-    print("| Arm (s) | Test | Nenner | Ausfälle | Rate |")
-    print("|---|---|---|---|---|")
+    print("| Arm (s) | Test | Nenner | Ausfälle | Rate | Zusatzversuche |")
+    print("|---|---|---|---|---|---|")
     for arm, path in args.arm:
         text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
         for test, got in count(text).items():
             rate = f"{got.rate:.3f}" if got.total else "–"
-            print(f"| {arm} | {test} | {got.total} | {got.failed} | {rate} |")
+            print(f"| {arm} | {test} | {got.total} | {got.failed} | {rate} | {got.extra} |")
             if got.total == 0:
                 missing.append((arm, test))
             elif args.expected is not None and got.total != args.expected:

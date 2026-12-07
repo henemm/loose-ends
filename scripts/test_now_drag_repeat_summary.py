@@ -7,7 +7,9 @@ Geprüft wird `scripts/now_drag_repeat_summary.py`:
 - generisch (AC-7): über zufällig erzeugte Protokolle mit festem Startwert 1050 gilt je Arm und Test
   Nenner = Zahl der Fälle, Zähler = Zahl der `failed`-Zeilen, Rate = Zähler / Nenner;
 - an benannten Randfällen (Test 2 bis 5 der Spec): kein Ausfall, nur Ausfälle, fehlender Test,
-  Nenner ungleich `--expected`, fremde Tests im Protokoll, leere Datei.
+  Nenner ungleich `--expected`, fremde Tests im Protokoll, leere Datei;
+- Zusatzversuche (Test 5b, AC-4c): Zeilen `LE_DRAG_EXTRA_ATTEMPT <n>` zwischen „started“ und „passed|failed“
+  eines Ziehtests werden je Arm und Test gezählt und ändern Nenner, Zähler und Ausgang nicht.
 """
 import importlib.util
 import io
@@ -173,6 +175,90 @@ class MainTests(unittest.TestCase):
         self.assertIn("0.5", out)
         self.assertIn("1.5", out)
         self.assertRegex(out, r"0\.25")
+
+
+def started(test: str) -> str:
+    """So schreibt xcodebuild den Beginn eines Testfalls ins Protokoll."""
+    return f"Test Case '-[LooseEndsUITests.StartNumberTests {test}]' started.\n"
+
+
+def marker(attempt: int, seconds: float = 31.07) -> str:
+    """So kommt eine Aktivität des Tests im Protokoll an: eingerückt, mit Zeitstempel davor."""
+    return f"    t = {seconds:8.2f}s LE_DRAG_EXTRA_ATTEMPT {attempt}\n"
+
+
+def repetition(test: str, passed: bool, extra: int) -> str:
+    """Eine Wiederholung: Beginn, Aktivitäten, darunter `extra` Zusatzversuche, Ende."""
+    lines = [started(test), "    t =     0.01s Start Test at 2026-12-07 07:25:12.975\n"]
+    lines += [marker(attempt) for attempt in range(1, extra + 1)]
+    lines.append("    t =    40.00s Tear Down\n")
+    return "".join(lines) + line(test, passed)
+
+
+class ExtraAttemptTests(unittest.TestCase):
+    """Test 5b: Zusatzversuche werden je Arm und Test gezählt und sind kein Ausfall."""
+
+    def test_random_logs_count_extra_attempts(self):
+        """200 zufällige Durchgänge: je Wiederholung 0–2 Markerzeilen; Nenner, Zähler, Ausgang wie ohne sie."""
+        module = load_summary()
+        rng = random.Random(1050)
+        for case in range(200):
+            arms_with, arms_without, truth = {}, {}, {}
+            for arm in [f"{0.5 * (n + 1)}" for n in range(rng.randint(1, 4))]:
+                with_markers, without = [], []
+                for test in DRAG_TESTS + OTHER_TESTS:
+                    extras = 0
+                    for _ in range(rng.randint(1, 30)):
+                        ok, extra = rng.random() < 0.8, rng.randint(0, 2)
+                        extras += extra
+                        with_markers.append(repetition(test, ok, extra))
+                        without.append(repetition(test, ok, 0))
+                    truth[(arm, test)] = extras
+                arms_with[arm], arms_without[arm] = "".join(with_markers), "".join(without)
+                counts, plain = module.count(arms_with[arm]), module.count(arms_without[arm])
+                for test in DRAG_TESTS:
+                    with self.subTest(case=case, arm=arm, test=test):
+                        self.assertEqual(counts[test].extra, truth[(arm, test)])
+                        self.assertEqual(plain[test].extra, 0)
+                        self.assertEqual((counts[test].total, counts[test].failed),
+                                         (plain[test].total, plain[test].failed))
+            code_with, _ = run(module, arms_with, expected=20)
+            code_without, _ = run(module, arms_without, expected=20)
+            self.assertEqual(code_with, code_without, f"Durchgang {case}")
+
+    def test_no_extra_attempt_is_reported_as_zero(self):
+        """Randfall: kein Zusatzversuch → die Spalte steht da und nennt 0."""
+        module = load_summary()
+        text = "".join(repetition(test, True, 0) * 20 for test in DRAG_TESTS)
+        code, out = run(module, {"standard": text}, expected=20)
+        self.assertEqual(code, 0, out)
+        self.assertIn("Zusatzversuche", out)
+        for test in DRAG_TESTS:
+            self.assertEqual(module.count(text)[test].extra, 0)
+            self.assertRegex(out, rf"\| standard \| {test} \| 20 \| 0 \| 0\.000 \| 0 \|")
+
+    def test_extra_attempt_in_a_failed_repetition_counts_as_both(self):
+        """Randfall: Zusatzversuche in einer ausgefallenen Wiederholung zählen als Zusatzversuch und als Ausfall."""
+        module = load_summary()
+        test = DRAG_TESTS[0]
+        text = repetition(test, False, 2) + repetition(test, True, 1) + repetition(test, True, 0)
+        got = module.count(text)[test]
+        self.assertEqual((got.total, got.failed, got.extra), (3, 1, 3))
+        others = "".join(repetition(other, True, 0) * 3 for other in DRAG_TESTS[1:])
+        code, out = run(module, {"1.5": text + others}, expected=3)
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, rf"\| 1\.5 \| {test} \| 3 \| 1 \| 0\.333 \| 3 \|")
+
+    def test_marker_outside_a_test_case_does_not_count(self):
+        """Randfall: Marker vor dem ersten Fall, zwischen zwei Fällen, nach dem letzten und in einem fremden Test."""
+        module = load_summary()
+        test = DRAG_TESTS[0]
+        text = (marker(1) + repetition(test, True, 1) + marker(2) + repetition(OTHER_TESTS[0], True, 2)
+                + repetition(test, False, 0) + marker(1))
+        got = module.count(text)[test]
+        self.assertEqual((got.total, got.failed, got.extra), (2, 1, 1))
+        for other in DRAG_TESTS[1:]:
+            self.assertEqual(module.count(text)[other].extra, 0)
 
 
 UI_TESTS = ROOT / "LooseEndsUITests" / "StartNumberTests.swift"
