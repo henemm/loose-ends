@@ -1,3 +1,9 @@
+---
+spec_file: docs/specs/bugfix/fix-1050-ziehtest-stabil.md
+spec_sha256: d93cdc3e2d2cf2ef17df1f68b23e0d56779f02eb6442a8b56043253731218eb3
+spec_frozen_sha256: 2755b87596118f660b8e578e90b3ca7fa0335db5fef9a894a8e04b32324ce3eb
+---
+
 # PO-Briefing: fix-1050-ziehtest-stabil
 
 - **Spec:** docs/specs/bugfix/fix-1050-ziehtest-stabil.md
