@@ -30,8 +30,7 @@ import Testing
     @discardableResult
     static func drag(_ all: [TaskItem], from: Int, to: Int) -> Bool {
         let now = ViewRules.now(in: all, now: morning, calendar: calendar)
-        return TaskActions.moveNow(now.all, anchors: now.anchorIDs, from: IndexSet(integer: from), to: to,
-                                   calendar: calendar)
+        return TaskActions.moveNow(now, from: IndexSet(integer: from), to: to, calendar: calendar)
     }
 
     @MainActor static func insert(_ tasks: [TaskItem], in store: TestStore) throws {
@@ -274,6 +273,36 @@ import Testing
         #expect(now.anchorIDs == [call.id])
     }
 
+    // MARK: A time that passed (#1060)
+
+    @Test("A row dragged between two rows whose shared time passed stands there, and so does the passed one when dragged (#1060 AC-2, AC-4)")
+    @MainActor func aroundPassedRows() throws {
+        let store = try TestStore()
+        let baker = Self.anchor("Bäcker", 9)
+        let post = Self.anchor("Post", 9)
+        baker.nextRank = 0
+        let anna = Self.free("Anna anrufen", slot: 540, rank: 1)
+        let laundry = Self.free("Wäsche", rank: 2)
+        let call = Self.anchor("Telefonat", 14)
+        let all = [laundry, call, anna, post, baker]
+        try Self.insert(all, in: store)
+        func now() -> ViewRules.NowTasks { ViewRules.now(in: all, now: NowOrderTests.ten, calendar: Self.calendar) }
+        let want1: [TaskItem] = [baker, post, anna, call, laundry]
+        #expect(now().all.map(\.id) == want1.map(\.id))
+
+        // Between the two passed rows of one minute.
+        #expect(TaskActions.moveNow(now(), from: IndexSet(integer: 4), to: 1, calendar: Self.calendar))
+        let want2: [TaskItem] = [baker, laundry, post, anna, call]
+        #expect(now().all.map(\.id) == want2.map(\.id))
+
+        // The passed row itself, behind the appointment: its own place counts from now on.
+        #expect(TaskActions.moveNow(now(), from: IndexSet(integer: 0), to: 5, calendar: Self.calendar))
+        let want3: [TaskItem] = [laundry, post, anna, call, baker]
+        #expect(now().all.map(\.id) == want3.map(\.id))
+        #expect(baker.nowSlot == 841)
+        #expect(!now().passedIDs.contains(baker.id))
+    }
+
     // MARK: Folded list (AC-8)
 
     @Test("Dropped behind the fifth row of a folded list, the row stands between the fifth and the sixth (AC-8)")
@@ -324,7 +353,8 @@ import Testing
 /// free rows due today without a time or lined up, with a slot from a few shared values (ties, slots below,
 /// between and after the anchors) or none; then many drags one after the other on the same list, so slots
 /// written by earlier drags are the neighbours of later ones. The one named limit (spec step 4): between two
-/// anchors of the same minute no row fits, it stands behind them.
+/// anchors of the same minute no row fits, it stands behind them. Each list runs at 08:00, with every time ahead,
+/// and at 12:00 (#1060), where the times of the morning have passed and their rows are free.
 @Suite("Dragging in Now, any list") struct NowMoveAnyListTests {
     static let calendar = NowOrderTests.calendar
     static let morning = NowOrderTests.morning
@@ -379,8 +409,9 @@ import Testing
     }
 
     @Test("Any list, any drag: the row stands where it was dropped, anchors stay, nothing joins or leaves",
-          arguments: 0..<300)
-    @MainActor func anyDrag(seed: Int) throws {
+          arguments: 0..<300, [8, 12])
+    @MainActor func anyDrag(seed: Int, hour: Int) throws {
+        let clock = NowOrderTests.at(hour)
         let store = try TestStore()
         var rng = Seeded(state: UInt64(seed))
         let tasks = Self.randomList(&rng)
@@ -388,7 +419,7 @@ import Testing
         try store.context.save()
 
         for step in 0..<25 {
-            let now = ViewRules.now(in: tasks, now: Self.morning, calendar: Self.calendar)
+            let now = ViewRules.now(in: tasks, now: clock, calendar: Self.calendar)
             let list = now.all
             let from = Int.random(in: 0..<list.count, using: &rng)
             let to = Int.random(in: 0...list.count, using: &rng)
@@ -397,11 +428,10 @@ import Testing
             let stays = isAnchor || to == from || to == from + 1
             let want = stays ? list.map(\.id) : Self.expected(list, from: from, to: to, anchors: now.anchorIDs)
 
-            let wrote = TaskActions.moveNow(list, anchors: now.anchorIDs, from: IndexSet(integer: from), to: to,
-                                            calendar: Self.calendar)
+            let wrote = TaskActions.moveNow(now, from: IndexSet(integer: from), to: to, calendar: Self.calendar)
 
-            let after = ViewRules.now(in: tasks, now: Self.morning, calendar: Self.calendar)
-            let context = "seed \(seed), step \(step), from \(from) to \(to), slots \(slotsBefore)"
+            let after = ViewRules.now(in: tasks, now: clock, calendar: Self.calendar)
+            let context = "seed \(seed), \(hour):00, step \(step), from \(from) to \(to), slots \(slotsBefore)"
             #expect(after.all.map(\.id) == want, "\(context)")
             #expect(after.count == now.count, "\(context)")
             #expect(after.anchorIDs == now.anchorIDs, "\(context)")

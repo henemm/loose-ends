@@ -80,8 +80,10 @@ import Testing
     }
 
     @Test("Any list, any key that is taken: the row swaps with its neighbour, nothing else changes (AC-3, AC-6)",
-          arguments: 0..<300)
-    @MainActor func anyTakenKeyMovesOnePlace(seed: Int) throws {
+          arguments: 0..<300, [8, 12])
+    @MainActor func anyTakenKeyMovesOnePlace(seed: Int, hour: Int) throws {
+        // At 12:00 the times of the morning have passed and their rows are free (#1060).
+        let clock = NowOrderTests.at(hour)
         let store = try TestStore()
         var rng = Seeded(state: UInt64(seed))
         let tasks = Self.randomList(&rng)
@@ -90,13 +92,13 @@ import Testing
         let revisions = try store.context.fetchCount(FetchDescriptor<Revision>())
 
         for step in 0..<12 {
-            let now = ViewRules.now(in: tasks, now: Self.morning, calendar: Self.calendar)
+            let now = ViewRules.now(in: tasks, now: clock, calendar: Self.calendar)
             let ids = now.all.map(\.id)
             let shown = Bool.random(using: &rng) ? Array(ids.prefix(Self.limit)) : ids
             let selection = shown.randomElement(using: &rng)
             let direction: NowKeyMove.Direction = Bool.random(using: &rng) ? .up : .down
             let slotsBefore = tasks.map(\.nowSlot)
-            let context = "seed \(seed), step \(step), \(direction), slots \(now.all.map(\.nowSlot))"
+            let context = "seed \(seed), \(hour):00, step \(step), \(direction), slots \(now.all.map(\.nowSlot))"
 
             guard let move = NowKeyMove.resolve(direction, selection: selection, shown: shown,
                                                 anchors: now.anchorIDs, textFocused: false) else {
@@ -104,11 +106,10 @@ import Testing
                 #expect(tasks.map(\.nowSlot) == slotsBefore, "\(context)")
                 continue
             }
-            let wrote = TaskActions.moveNow(now.all, anchors: now.anchorIDs, from: IndexSet(integer: move.from),
-                                            to: move.to, calendar: Self.calendar)
+            let wrote = TaskActions.moveNow(now, from: IndexSet(integer: move.from), to: move.to, calendar: Self.calendar)
             try store.context.save()
 
-            let after = ViewRules.now(in: tasks, now: Self.morning, calendar: Self.calendar)
+            let after = ViewRules.now(in: tasks, now: clock, calendar: Self.calendar)
             var want = ids
             let neighbour = direction == .up ? move.from - 1 : move.from + 1
             want.swapAt(move.from, neighbour)
@@ -117,7 +118,7 @@ import Testing
             #expect(after.anchorIDs == now.anchorIDs, "\(context)")
             #expect(after.count == now.count, "\(context)")
             #expect(after.knaeuel?.id == now.knaeuel?.id, "\(context)")
-            #expect(ViewRules.nowCount(in: tasks, now: Self.morning, calendar: Self.calendar) == now.count, "\(context)")
+            #expect(ViewRules.nowCount(in: tasks, now: clock, calendar: Self.calendar) == now.count, "\(context)")
         }
         #expect(try store.context.fetchCount(FetchDescriptor<Revision>()) == revisions, "A key move leaves no revision")
     }
@@ -172,6 +173,31 @@ import Testing
         guard let move else { return }
         #expect(NowMoveTests.drag(all, from: move.from, to: move.to))
         #expect(NowMoveTests.order(all) == [dentist.id, anna.id, call.id])
+    }
+
+    @Test("A row whose time passed today moves one place up and back down from where its time stood (#1060 AC-7)")
+    @MainActor func passedRowMovesOnePlace() throws {
+        let first = NowMoveTests.free("Wäsche", slot: 480)
+        let passed = NowMoveTests.anchor("Bäcker", 9)
+        let third = NowMoveTests.free("Angebot", slot: 660)
+        let all = [third, passed, first]
+        func now() -> ViewRules.NowTasks {
+            ViewRules.now(in: all, now: NowOrderTests.ten, calendar: NowMoveTests.calendar)
+        }
+        func press(_ direction: NowKeyMove.Direction) throws {
+            let now = now()
+            let move = try #require(Self.resolve(direction, passed.id, shown: now.all.map(\.id), anchors: now.anchorIDs))
+            #expect(TaskActions.moveNow(now, from: IndexSet(integer: move.from), to: move.to, calendar: NowMoveTests.calendar))
+        }
+        #expect(now().all.map(\.id) == [first.id, passed.id, third.id])
+
+        try press(.up)
+        #expect(now().all.map(\.id) == [passed.id, first.id, third.id])
+        #expect(passed.nowSlot != nil)
+        try press(.down)
+        #expect(now().all.map(\.id) == [first.id, passed.id, third.id])
+        try press(.down)
+        #expect(now().all.map(\.id) == [first.id, third.id, passed.id])
     }
 
     @Test("An anchor, no selection or a selection outside the shown rows is not moved (AC-2, AC-5)")

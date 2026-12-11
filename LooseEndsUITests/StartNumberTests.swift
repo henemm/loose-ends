@@ -287,6 +287,32 @@ final class StartNumberTests: XCTestCase {
         attachScreenshot(of: app, named: "now-anchor-stays")
     }
 
+    /// #1060: a time that passed keeps its place. `--ui-testing-now-passed` adds "Bäcker" (00:01 today, behind both
+    /// the fixed 08:00 and the real clock the margin reads) and "Blumen gießen" at the very top (slot 0): the passed
+    /// row stands second, not first and not behind "2 more", offers a new date, and stays where it is dropped.
+    @MainActor
+    func testPassedTimeKeepsItsPlaceAndCanBeDragged() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-now-order", "--ui-testing-now-passed"] + LaunchLanguage.arguments
+        app.launch()
+        let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
+        XCTAssertTrue(number.waitForExistence(timeout: 10), "Now shows no number")
+        XCTAssertEqual(number.label, "7", "The passed task does not count")
+        assertOrder(["Blumen gießen", "Bäcker", "Zahnarzt", "Anna anrufen", "Telefonat"], in: app, "Before the drag")
+        let newDate = elements(prefix: "newDate_", in: app)
+        XCTAssertEqual(newDate.count, 1, "Exactly the passed task offers a new date")
+        XCTAssertTrue(row("Bäcker", in: app).frame.insetBy(dx: -200, dy: 0).intersects(newDate.firstMatch.frame),
+                      "The new-date button does not stand at the passed task")
+        attachScreenshot(of: app, named: "now-passed-keeps-place")
+
+        drag("Bäcker", onto: "Anna anrufen", in: app, targetOffsetY: 0.9)
+
+        assertOrder(["Blumen gießen", "Zahnarzt", "Anna anrufen", "Bäcker", "Telefonat"], in: app, "After the drag")
+        XCTAssertEqual(number.label, "7", "The number over Now changed with the drag")
+        _ = app.wait(for: .notRunning, timeout: 2)
+        attachScreenshot(of: app, named: "now-passed-dragged")
+    }
+
     // MARK: No menu in "Now" (#1045, AC-10 as changed 2026-12-05)
 
     /// The holds of AC-10: below, at and beyond the point where the system used to open the menu.
