@@ -299,18 +299,29 @@ final class StartNumberTests: XCTestCase {
         XCTAssertTrue(number.waitForExistence(timeout: 10), "Now shows no number")
         XCTAssertEqual(number.label, "7", "The passed task does not count")
         assertOrder(["Blumen gießen", "Bäcker", "Zahnarzt", "Anna anrufen", "Telefonat"], in: app, "Before the drag")
-        let newDate = elements(prefix: "newDate_", in: app)
-        XCTAssertEqual(newDate.count, 1, "Exactly the passed task offers a new date")
-        XCTAssertTrue(row("Bäcker", in: app).frame.insetBy(dx: -200, dy: 0).intersects(newDate.firstMatch.frame),
-                      "The new-date button does not stand at the passed task")
+        // Asked row by row, not as one number: the margin reads `Date()`, so the seeded appointments (09:30, 14:00)
+        // pass during the day and offer a new date as well.
+        XCTAssertEqual(newDateCount(at: "Bäcker", in: app), 1, "The passed task does not offer a new date")
+        for title in ["Blumen gießen", "Anna anrufen"] {
+            XCTAssertEqual(newDateCount(at: title, in: app), 0, "\(title) has no time but offers a new date")
+        }
         attachScreenshot(of: app, named: "now-passed-keeps-place")
 
         drag("Bäcker", onto: "Anna anrufen", in: app, targetOffsetY: 0.9)
 
         assertOrder(["Blumen gießen", "Zahnarzt", "Anna anrufen", "Bäcker", "Telefonat"], in: app, "After the drag")
+        XCTAssertEqual(newDateCount(at: "Bäcker", in: app), 1, "The dragged task does not offer a new date")
         XCTAssertEqual(number.label, "7", "The number over Now changed with the drag")
         _ = app.wait(for: .notRunning, timeout: 2)
         attachScreenshot(of: app, named: "now-passed-dragged")
+    }
+
+    /// How many new-date buttons stand at the row: their middle lies within its height.
+    @MainActor
+    private func newDateCount(at title: String, in app: XCUIApplication) -> Int {
+        let frame = row(title, in: app).frame
+        return elements(prefix: "newDate_", in: app).allElementsBoundByIndex
+            .filter { (frame.minY...frame.maxY).contains($0.frame.midY) }.count
     }
 
     // MARK: No menu in "Now" (#1045, AC-10 as changed 2026-12-05)

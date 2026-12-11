@@ -296,7 +296,7 @@ struct StartPage: View {
         let now = ViewRules.now(in: tasks)
         guard let move = NowKeyMove.resolve(direction, selection: selectedID, shown: rowIDs, anchors: now.anchorIDs,
                                             textFocused: writingFocused),
-              TaskActions.moveNow(now.all, anchors: now.anchorIDs, from: IndexSet(integer: move.from), to: move.to)
+              TaskActions.moveNow(now, from: IndexSet(integer: move.from), to: move.to)
         else { return .ignored }
         actions.save("reorder")
         return .handled

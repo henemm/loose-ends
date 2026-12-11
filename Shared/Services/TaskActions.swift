@@ -89,13 +89,15 @@ enum TaskActions {
         }
     }
 
-    /// Drag in "Now" (#1045): `rows` is the whole list `NowTasks.all`, `from`/`to` as `onMove` gives them (the
+    /// Drag in "Now" (#1045): `now` as `ViewRules.now` built it, `from`/`to` as `onMove` gives them for `now.all` (the
     /// destination counts before the removal). Writes the `nowSlot` that makes `ViewRules.now` show the row
     /// exactly at the drop, and only where needed those of a few neighbours; no revision, as in `moveNext`.
+    /// A row whose time passed today moves like any free one; with its slot it leaves `passedIDs` (#1060).
     /// An anchor or a drop on its own place writes nothing and returns `false`, the caller saves on `true`.
     @discardableResult
-    static func moveNow(_ rows: [TaskItem], anchors: Set<UUID>, from source: IndexSet, to destination: Int,
+    static func moveNow(_ now: ViewRules.NowTasks, from source: IndexSet, to destination: Int,
                         calendar: Calendar = .current) -> Bool {
+        let (rows, anchors) = (now.all, now.anchorIDs)
         guard source.count == 1, let from = source.first, rows.indices.contains(from),
               (0...rows.count).contains(destination), destination != from, destination != from + 1,
               !anchors.contains(rows[from].id) else { return false }
@@ -103,7 +105,8 @@ enum TaskActions {
         let dragged = order.remove(at: from)
         let place = destination > from ? destination - 1 : destination
         order.insert(dragged, at: place)
-        let keys = order.map { ViewRules.nowKey($0, anchor: anchors.contains($0.id), calendar: calendar) }
+        let timed = anchors.union(now.passedIDs)
+        let keys = order.map { ViewRules.nowKey($0, timed: timed.contains($0.id), calendar: calendar) }
         let drop = NowDrop(order: order, keys: keys, anchors: anchors, place: place)
         for (task, slot) in drop.slots() { task.nowSlot = slot }
         return true
@@ -236,7 +239,7 @@ enum TaskActions {
 
 /// The keys a drop in "Now" writes (#1045, spec steps 3–6). `order` is the list after the move, `keys` its keys
 /// before it (`ViewRules.nowKey`), `place` the dragged row's index. Apart from the dragged row `order` is sorted
-/// as `ViewRules.mix` sorts: keys ascending, anchors first on a tie, rows without a key last. So the dragged row
+/// as `ViewRules.mix` sorts: keys ascending, timed rows first on a tie, rows without a key last. So the dragged row
 /// stands at the drop once its key lies between its neighbours'; only where none fits are neighbours rekeyed.
 private struct NowDrop {
     let order: [TaskItem]

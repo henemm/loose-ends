@@ -339,6 +339,7 @@ Aus FocusBlox übernommen: verzögertes Erledigen mit Abbrechen durch erneuten T
 Suche, Wiederherstellen aus Erledigt. Nicht übernommen: tippbare Badges in der Zeile, Kategoriefarben,
 Prioritäts-Score, Hygiene-Kartenstapel, Sprint-Button.
 *Nachtrag 2026-12-05 (#1042, #1044):* "Als nächstes" ist nicht mehr die einzige von Hand sortierte Ansicht. "Jetzt" hat eine eigene Reihenfolge: Termine mit Uhrzeit sind feste Anker in Zeitfolge, die übrigen Zeilen stehen nach `TaskItem.nowSlot` (Minuten des Tages, keine Revision) davor, dazwischen oder danach, ohne `nowSlot` am Ende. Mitgliedschaft und Zahl von "Jetzt" bleiben (#637).
+*Nachtrag 2026-12-11 (#1060, Entscheidung Henning):* Verstreicht die Uhrzeit heute, bleibt die Zeile für den Rest des Tages an ihrem Platz, zeigt "Neues Datum" und lässt sich ab dann ziehen; das Verstreichen allein ändert die Reihenfolge nie und schreibt nichts. "Ohne `nowSlot` am Ende" gilt für sie erst ab dem nächsten Tag. Verworfen: verstrichene Zeile nach oben; beim Verstreichen einen Platz schreiben (es gibt keinen Auslöser zur Uhrzeit).
 
 **ADR-18 Prüfkennung.** Jeder signierte Gerätebau (`./scripts/sim.sh device-build` und jeder
 künftige Geräte-Testweg) trägt die Kennung `com.henning.looseends.probe` samt eigener App-Gruppe
