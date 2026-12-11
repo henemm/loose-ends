@@ -205,7 +205,7 @@ struct NowBlock<Row: View, KnaeuelRow: View>: View {
             // The shown rows are the front of `all`, so the indices are the same in the whole list.
             .onMove(perform: onReorder.map { saved in
                 { source, destination in
-                    if TaskActions.moveNow(now.all, anchors: now.anchorIDs, from: source, to: destination) { saved() }
+                    if TaskActions.moveNow(now, from: source, to: destination) { saved() }
                 }
             })
             if tasks.count > Self.limit {

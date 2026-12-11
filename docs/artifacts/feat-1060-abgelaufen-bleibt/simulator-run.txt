@@ -1,0 +1,28 @@
+# Simulator-Beleg
+erzeugt: 2026-12-11T14:43:28+0100
+befehl: scripts/sim.sh test-proof StartNumberTests
+workflow: feat-1060-abgelaufen-bleibt
+head: 5f8e68d47babc178a98a9da9b614c73038db8e76
+basis: 9a7c70e567b2bc31015b22fad005fd1df76e34b1 (merge-base origin/main HEAD)
+testklasse: StartNumberTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 13 gesamt, 13 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1796996311.527  ende: 1796996608.026
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/feat-1060-abgelaufen-bleibt/simulator-run/summary.json  sha256:4a1526dd12fd2f6429411d8db328db36cd43355814baf7d68f67782ebdc43519
+xcresult: docs/artifacts/feat-1060-abgelaufen-bleibt/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/feat-1060-abgelaufen-bleibt/simulator-run/*.png (16 Stück)
+
+## Geprüfte Dateien
+- sha256:b2a992d57b292207eb1a6da9cc3f876ef84726b8296cd117198f6bcce5ba4b50  LooseEnds/App/LooseEndsApp.swift
+- sha256:3e10947052610ba1100052b1dbf1cce0279fa368d499312123ce549625dd6c3a  LooseEnds/Views/StartPage.swift
+- sha256:3a9dc69b8c4d7ea624c569d80a29dfb6c60e0a2de56ed30a37fb1c8173714130  LooseEnds/Views/StartZones.swift
+- sha256:d2fbdb6f7af1ebafa6b4a794cdc9449bd3fafee9cba2739566a04c1f2b50b8a9  LooseEndsTests/DueTodayTests.swift
+- sha256:9f24bc111742796d29f6ed62e8b39dfa27f5594c89a93ff72d44bc791d686107  LooseEndsTests/NowKeyMoveTests.swift
+- sha256:1d0b14c49e1b5b8cb281bb42d70abefa527a61e9ec6f3764b0275625d2b751d4  LooseEndsTests/NowMoveTests.swift
+- sha256:75a679a35e9ce5ee2f85e26d2b2efff382d668e6654a9597b7a49f20e1fbe8d0  LooseEndsTests/NowOrderTests.swift
+- sha256:c3b21f462781f2b6e5f835938203a033a0d9d364248a4daadc895c6ccb7f02f6  LooseEndsUITests/StartNumberTests.swift
+- sha256:d240ca488014a436ce3287c03530658e7aeb51fa68dde00493f9b8c74dfc66a0  Shared/Models/NewDateRule.swift
+- sha256:fbdccb53042ba7d32c9a2c1dccc6d8a0a429edc97c4844aa30d8b593564d0f81  Shared/Models/ViewRules.swift
+- sha256:0ea5a30f220661848bebbe17f83623b4ccdd4407cc4f2e74dfb0b96c792ebaa7  Shared/Services/TaskActions.swift

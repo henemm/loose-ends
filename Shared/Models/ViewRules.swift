@@ -57,8 +57,9 @@ enum ViewRules {
 
     /// Whose deadline passed (#518, #548): open tasks, subtasks among them, whose due time is behind
     /// or whose day is over, oldest first. Not carried on: each needs a new date (or parking, or Done).
-    /// Until then "Now" shows them last (lined up ones by rank, #637), "Due" and "Loose ends" on top,
-    /// all with the "New date" button; the app icon counts them (#584), the evening notification asks for them.
+    /// Until then "Now" shows them, a time that passed today at its place until the day ends (#1060), the others
+    /// last (lined up ones by rank, #637), "Due" and "Loose ends" on top, all with the "New date" button;
+    /// the app icon counts them (#584), the evening notification asks for them.
     static func leftovers(in all: [TaskItem], now: Date = clock(), calendar: Calendar = .current) -> [TaskItem] {
         NewDateRule.tasks(in: all, now: now, calendar: calendar)
     }
@@ -174,11 +175,15 @@ enum ViewRules {
         let lined: [TaskItem]
         /// Left from earlier without a rank, oldest deadline first (#637).
         var waiting: [TaskItem] = []
-        /// The rows under the Knäuel in their own order (#1044): anchors and slotted rows mixed by minute of
-        /// the day, then the rows without a slot as `today`, `lined`, `waiting` order them. Built only in `now`.
+        /// The rows under the Knäuel in their own order (#1044): anchors, passed and slotted rows mixed by
+        /// minute of the day, then the rows without a key as `today`, `lined`, `waiting` order them. Built only
+        /// in `now`.
         var all: [TaskItem] = []
         /// The anchors among `all` (#1045): due today at a time still ahead; they cannot be dragged.
         var anchorIDs: Set<UUID> = []
+        /// The rows among `all` whose time passed today and that have no slot of their own (#1060): they keep the
+        /// place of their time for the rest of the day, but can be dragged.
+        var passedIDs: Set<UUID> = []
         /// Every task "Now" shows, the Knäuel first: the number over "Now" and on the icon (#637, #703).
         var count: Int { all.count + (knaeuel == nil ? 0 : 1) }
     }
@@ -187,7 +192,8 @@ enum ViewRules {
     /// the same set the app icon counts. Due today first (earliest first), then everything lined up by
     /// rank (a task left from earlier that the user lined up stands there), then what was left from
     /// earlier without a rank, oldest deadline first; it asks for a new date (#518). A task lined up and
-    /// due today stands with the due ones: time pressure wins. A due time passed today makes it a left one.
+    /// due today stands with the due ones: time pressure wins. A due time passed today makes it a left one,
+    /// which keeps its place in `all` until the day ends (#1060). Reads the clock only, writes nothing.
     /// The Knäuel leads, on its own row and never again among the others (#643, #703).
     static func now(in all: [TaskItem], now: Date = clock(), calendar: Calendar = .current) -> NowTasks {
         let knaeuelTask = knaeuel(in: all)
@@ -204,29 +210,36 @@ enum ViewRules {
         let sortedLined = lined.sorted(by: byRank)
         let anchors = sortedToday.filter { $0.dueHasTime && $0.dueDate != nil }
         let anchorIDs = Set(anchors.map(\.id))
-        let free = sortedToday.filter { !anchorIDs.contains($0.id) } + sortedLined + waiting
+        // Only left ones: a blocked task was never an anchor, so its time gives it no place (#1060).
+        let passed = left.filter { task in
+            task.dueHasTime && task.nowSlot == nil && task.dueDate.map { calendar.isDate($0, inSameDayAs: now) } == true
+        }
+        let passedIDs = Set(passed.map(\.id))
+        let free = (sortedToday + sortedLined + waiting).filter { !anchorIDs.contains($0.id) && !passedIDs.contains($0.id) }
         return NowTasks(knaeuel: knaeuelTask, today: sortedToday, lined: sortedLined, waiting: waiting,
-                        all: mix(anchors: anchors, free: free, calendar: calendar), anchorIDs: anchorIDs)
+                        all: mix(timed: anchors + passed, free: free, calendar: calendar),
+                        anchorIDs: anchorIDs, passedIDs: passedIDs)
     }
 
-    /// The order of "Now" (#1042, #1044): anchors (due today at a time still ahead) keyed by the minute of
-    /// their time, free rows keyed by their `nowSlot`, both by key, the anchor first on a tie, free rows in
-    /// their given order among themselves; free rows without a slot follow in their given order.
-    static func mix(anchors: [TaskItem], free: [TaskItem], calendar: Calendar) -> [TaskItem] {
-        let keyed = anchors.compactMap { task in
-            nowKey(task, anchor: true, calendar: calendar).map { (key: $0, rank: 0, task: task) }
-        } + free.compactMap { task in nowKey(task, anchor: false, calendar: calendar).map { (key: $0, rank: 1, task: task) } }
-        // A stable sort keeps the given order among equals (anchors by `byDueThenRank`, free rows as given).
+    /// The order of "Now" (#1042, #1044): timed rows (anchors, and rows whose time passed today without a slot of
+    /// their own, #1060) keyed by the minute of their time, free rows keyed by their `nowSlot`, both by key, the
+    /// timed row first on a tie, so a passing time moves nothing. Timed rows stand by `byDueThenRank` among
+    /// themselves, free rows in their given order; free rows without a slot follow in their given order.
+    static func mix(timed: [TaskItem], free: [TaskItem], calendar: Calendar) -> [TaskItem] {
+        let keyed = timed.sorted(by: byDueThenRank).compactMap { task in
+            nowKey(task, timed: true, calendar: calendar).map { (key: $0, rank: 0, task: task) }
+        } + free.compactMap { task in nowKey(task, timed: false, calendar: calendar).map { (key: $0, rank: 1, task: task) } }
+        // A stable sort keeps the given order among equals (timed rows by `byDueThenRank`, free rows as given).
         let placed = keyed.enumerated()
             .sorted { ($0.element.key, $0.element.rank, $0.offset) < ($1.element.key, $1.element.rank, $1.offset) }
             .map(\.element.task)
         return placed + free.filter { $0.nowSlot == nil }
     }
 
-    /// The key a row of "Now" sorts by (#1044, #1045): an anchor the minute of its time, a free row its
-    /// `nowSlot`, a free row without a slot none.
-    static func nowKey(_ task: TaskItem, anchor: Bool, calendar: Calendar) -> Double? {
-        guard anchor else { return task.nowSlot }
+    /// The key a row of "Now" sorts by (#1044, #1045): a timed row (`anchorIDs` or `passedIDs`, #1060) the
+    /// minute of its time, a free row its `nowSlot`, a free row without a slot none.
+    static func nowKey(_ task: TaskItem, timed: Bool, calendar: Calendar) -> Double? {
+        guard timed else { return task.nowSlot }
         let time = calendar.dateComponents([.hour, .minute], from: task.dueDate ?? .distantPast)
         return Double((time.hour ?? 0) * 60 + (time.minute ?? 0))
     }

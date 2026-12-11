@@ -1,0 +1,45 @@
+# Gezielte Tests #1060, 2026-12-11T13:41:20+0100, HEAD 5f8e68d + Arbeitsstand (nicht committet)
+Zahlen aus den xcresult-Bündeln (Testfunktionen; Fälle = einzelne Argumente)
+
+== ./scripts/sim.sh sim-unit NowOrderTests
+Passed: 17 Testfunktionen, 17 bestanden, 0 fehlgeschlagen, 0 übersprungen; Fälle: 415 bestanden, 0 fehlgeschlagen
+Suite "Now in an order of its own" passed after 4.916 seconds
+[sim] Unit-Tests bestanden.
+
+== ./scripts/sim.sh sim-unit NowMoveTests
+Passed: 17 Testfunktionen, 17 bestanden, 0 fehlgeschlagen, 0 übersprungen; Fälle: 17 bestanden, 0 fehlgeschlagen
+Suite "Dragging in Now" passed after 0.109 seconds
+[sim] Unit-Tests bestanden.
+
+== ./scripts/sim.sh sim-unit NowMoveAnyListTests
+Passed: 1 Testfunktionen, 1 bestanden, 0 fehlgeschlagen, 0 übersprungen; Fälle: 600 bestanden, 0 fehlgeschlagen
+Suite "Dragging in Now, any list" passed after 8.769 seconds
+[sim] Unit-Tests bestanden.
+
+== ./scripts/sim.sh sim-unit NowKeyMoveTests
+Passed: 8 Testfunktionen, 8 bestanden, 0 fehlgeschlagen, 0 übersprungen; Fälle: 8 bestanden, 0 fehlgeschlagen
+Suite "⌥ arrows in Now, edges" passed after 0.005 seconds
+[sim] Unit-Tests bestanden.
+
+== ./scripts/sim.sh sim-unit NowKeyMoveAnyListTests
+Passed: 2 Testfunktionen, 2 bestanden, 0 fehlgeschlagen, 0 übersprungen; Fälle: 601 bestanden, 0 fehlgeschlagen
+Suite "⌥ arrows in Now, any list" passed after 9.991 seconds
+[sim] Unit-Tests bestanden.
+
+== ./scripts/sim.sh sim-unit DueTodayTests (14:30, nach Anpassung von badgeCountsEachTaskOnce)
+Passed: 3 Testfunktionen, 3 bestanden, 0 fehlgeschlagen, 0 übersprungen
+Suite "Due today and the app badge" passed after 0.018 seconds
+
+Seit den ersten fünf Unit-Läufen im App-Code nur Kommentare geändert (TaskActions, ViewRules, NewDateRule), dazu Erwartungen in StartNumberTests und DueTodayTests.
+
+== ./scripts/sim.sh test-proof StartNumberTests (rc=0, Endstand)
+erzeugt: 2026-12-11T14:43:28+0100
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 13 gesamt, 13 bestanden, 0 fehlgeschlagen, 0 übersprungen
+geraet: iPhone 17, iOS 27.2
+
+Frühere UI-Läufe:
+- 13:15, 12 von 13: testPassedTimeKeepsItsPlaceAndCanBeDragged rot, Erwartung hing an der echten Uhr (berichtigt).
+- 14:23, 13 von 13.
+- 14:35, 12 von 13, derselbe Code wie im Endstand: testAnchorDoesNotMove rot. Laut Aufnahme lag der Druckpunkt (y 384 pt) auf "Anna anrufen" statt "Zahnarzt", vermutlich Koordinate aus der laufenden Startanimation bei hoher Rechnerlast. Test unverändert, einmal wiederholt.

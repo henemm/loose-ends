@@ -143,19 +143,118 @@ import Testing
             == [knaeuel.id, other.id])
     }
 
-    @Test("A time passed today makes a free row: with a slot at its place, without one last (AC-6)")
+    // MARK: A time that passed (#1060)
+
+    @Test("A time passed today keeps its place for the rest of the day, free to drag; its own slot wins (#1060 AC-1, AC-2)")
     @MainActor func passedTimeIsFree() throws {
         let store = try TestStore()
         let passed = Self.anchor("Bäcker", 9)
+        let before = NowRuleTests.task("Wäsche", rank: 0)
+        before.nowSlot = 480
+        let behind = NowRuleTests.task("Angebot", rank: 1)
+        behind.nowSlot = 660
         let anchor = Self.anchor("Telefonat", 14)
-        let lined = NowRuleTests.task("Wäsche", rank: 0)
-        let all = [passed, anchor, lined]
+        let last = NowRuleTests.task("Keller", rank: 2)
+        let all = [passed, anchor, last, behind, before]
         try Self.insert(all, in: store)
 
-        #expect(Self.now(all, at: Self.ten).all.map(\.id) == [anchor.id, lined.id, passed.id])
+        let result = Self.now(all, at: Self.ten)
+        let want1: [TaskItem] = [before, passed, behind, anchor, last]
+        #expect(result.all.map(\.id) == want1.map(\.id))
+        #expect(result.anchorIDs == [anchor.id])
+        #expect(result.passedIDs == [passed.id])
+        #expect(passed.nowSlot == nil)
 
-        passed.nowSlot = 0
-        #expect(Self.now(all, at: Self.ten).all.map(\.id) == [passed.id, anchor.id, lined.id])
+        passed.nowSlot = 700
+        let slotted = Self.now(all, at: Self.ten)
+        let want2: [TaskItem] = [before, behind, passed, anchor, last]
+        #expect(slotted.all.map(\.id) == want2.map(\.id))
+        #expect(slotted.passedIDs.isEmpty)
+    }
+
+    /// Any list of "Now" for one day (#1060): times today with shared minutes, some half a minute apart, some
+    /// lined up too; rows due today without a time, lined up or left from yesterday, with a slot (some on the
+    /// minute of a time) or none; a blocked one among them. A row with a time today carries no slot (the spec's
+    /// named limit: a slot dragged before its day).
+    static func randomDay(_ rng: inout NowMoveAnyListTests.Seeded) -> [TaskItem] {
+        let minutes = [540, 570, 570, 600, 840, 1200]
+        let slots: [Double?] = [nil, nil, 0, 500, 570, 570, 600, 700, 840, 1300]
+        var tasks = (0..<Int.random(in: 1...10, using: &rng)).map { index -> TaskItem in
+            let task: TaskItem
+            switch Int.random(in: 0..<6, using: &rng) {
+            case 0, 1, 2:
+                let minute = minutes.randomElement(using: &rng)!
+                task = anchor("Uhrzeit \(index)", minute / 60, minute % 60)
+                task.dueDate = task.dueDate?.addingTimeInterval(Bool.random(using: &rng) ? 30 : 0)
+                task.nextRank = Bool.random(using: &rng) ? Double(Int.random(in: 0..<4, using: &rng)) : nil
+                return task
+            case 3: task = todayOnly("Heute \(index)")
+            case 4: task = NowRuleTests.task("Gestern \(index)", due: NowRuleTests.day(-1, hour: index))
+                task.dueHasTime = Bool.random(using: &rng)
+            default: task = NowRuleTests.task("Reihe \(index)", rank: Int.random(in: 0..<4, using: &rng))
+            }
+            task.nowSlot = slots.randomElement(using: &rng)!
+            return task
+        }
+        if Bool.random(using: &rng) {
+            let blocked = anchor("Wartet", 10)
+            blocked.nextRank = 1
+            blocked.blockedBy = [NowRuleTests.task("Zuerst das")]
+            tasks.append(blocked)
+        }
+        return tasks
+    }
+
+    @Test("Any list, the whole day: passing times change neither order, members nor number, and write nothing (#1060 AC-1, AC-5)",
+          arguments: 0..<300)
+    @MainActor func passingChangesNothing(seed: Int) throws {
+        let store = try TestStore()
+        var rng = NowMoveAnyListTests.Seeded(state: UInt64(seed))
+        let tasks = Self.randomDay(&rng)
+        try Self.insert(tasks, in: store)
+        let first = Self.now(tasks)
+        let slots = tasks.map(\.nowSlot)
+        let revisions = try store.context.fetchCount(FetchDescriptor<Revision>())
+
+        // Just before and just after every time of the day, then its last minute.
+        let times = tasks.filter(\.dueHasTime).compactMap(\.dueDate).filter { $0 >= Self.morning }
+        for moment in times.flatMap({ [$0, $0.addingTimeInterval(1)] }).sorted() + [Self.at(23, 59)] {
+            let now = Self.now(tasks, at: moment)
+            let context = "seed \(seed), at \(moment), slots \(slots)"
+            #expect(now.all.map(\.id) == first.all.map(\.id), "\(context)")
+            #expect(now.count == first.count, "\(context)")
+            #expect(now.anchorIDs.union(now.passedIDs) == first.anchorIDs, "\(context)")
+            #expect(now.anchorIDs.isDisjoint(with: now.passedIDs), "\(context)")
+            #expect(ViewRules.nowCount(in: tasks, now: moment, calendar: Self.calendar) == first.count, "\(context)")
+            let transcript = TranscriptCodec.transcript(of: tasks, now: moment, calendar: Self.calendar)
+            #expect(transcript.now.order == now.all.map(\.id), "\(context)")
+            #expect(ViewRules.nowRows(in: tasks, now: moment, calendar: Self.calendar).map(\.id) == now.all.map(\.id), "\(context)")
+        }
+        #expect(tasks.map(\.nowSlot) == slots)
+        #expect(!store.context.hasChanges, "Reading the order writes nothing")
+        #expect(try store.context.fetchCount(FetchDescriptor<Revision>()) == revisions)
+    }
+
+    @Test("Any list, the next day: a passed time without a slot stands last, the oldest first; a slot keeps its place (#1060 AC-3)",
+          arguments: 0..<100)
+    @MainActor func nextDay(seed: Int) throws {
+        let store = try TestStore()
+        var rng = NowMoveAnyListTests.Seeded(state: UInt64(seed))
+        let minutes = Array(stride(from: 480, to: 1200, by: 15)).shuffled(using: &rng).prefix(Int.random(in: 1...8, using: &rng))
+        var slots = Array(stride(from: 0.0, to: 1400, by: 50)).shuffled(using: &rng)
+        let tasks = minutes.map { minute in
+            let task = Self.anchor("Uhrzeit \(minute)", minute / 60, minute % 60)
+            task.nowSlot = Bool.random(using: &rng) ? slots.removeLast() : nil
+            return task
+        }
+        try Self.insert(tasks, in: store)
+
+        let next = Self.now(tasks, at: Self.morning.addingTimeInterval(24 * 3600))
+
+        let slotted = tasks.filter { $0.nowSlot != nil }.sorted { $0.nowSlot! < $1.nowSlot! }
+        let rest = tasks.filter { $0.nowSlot == nil }.sorted { $0.dueDate! < $1.dueDate! }
+        #expect(next.all.map(\.id) == (slotted + rest).map(\.id), "seed \(seed)")
+        #expect(next.anchorIDs.isEmpty && next.passedIDs.isEmpty, "seed \(seed)")
     }
 
     @Test("An anchor's own slot does nothing while it is an anchor (AC-3)")

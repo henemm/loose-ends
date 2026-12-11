@@ -155,6 +155,8 @@ struct LooseEndsApp: App {
     /// in the in-memory store: two appointments today at 09:30 and 14:00, "Anna anrufen" lined up with the slot
     /// 10:00, a deadline today without a time and one more lined up. Times on the day of `ViewRules.clock()`,
     /// which stands at 08:00 under this argument, so both appointments lie ahead at any hour.
+    /// `--ui-testing-now-passed` adds (#1060) "Bäcker" at 00:01, passed for this clock and for the real one the
+    /// margin reads, and "Blumen gießen" lined up with slot 0 above it.
     private static func seedNowOrderIfAsked(in container: ModelContainer) {
         guard ModelContainerFactory.isUITesting,
               ProcessInfo.processInfo.arguments.contains("--ui-testing-now-order") else { return }
@@ -162,13 +164,16 @@ struct LooseEndsApp: App {
         let clock = ViewRules.clock()
         let today = calendar.startOfDay(for: clock)
         func at(_ minutes: Int) -> Date { calendar.date(byAdding: .minute, value: minutes, to: today) ?? today }
-        let seeds: [(title: String, due: Date?, hasTime: Bool, rank: Double?, slot: Double?)] = [
+        var seeds: [(title: String, due: Date?, hasTime: Bool, rank: Double?, slot: Double?)] = [
             ("Telefonat", at(14 * 60), true, nil, nil),
             ("Wäsche", nil, false, 2, nil),
             ("Steuerbescheid", today, false, nil, nil),
             ("Anna anrufen", nil, false, 1, 600),
             ("Zahnarzt", at(9 * 60 + 30), true, nil, nil),
         ]
+        if ProcessInfo.processInfo.arguments.contains("--ui-testing-now-passed") {
+            seeds += [("Bäcker", at(1), true, nil, nil), ("Blumen gießen", nil, false, 3, 0)]
+        }
         for seed in seeds {
             let task = TaskItem(rawText: seed.title)
             task.title = seed.title

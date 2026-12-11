@@ -4,7 +4,8 @@ import Foundation
 /// heute Mittag zu erledigen. Hat nicht geklappt. Nun muss ich mir eine neue Deadline überlegen, denn die
 /// alte kann ich nicht mehr einhalten."). The old time stays in the revisions; the views treat it as
 /// over: no red, a "New date" button with a grey trace of what was planned, until the user decides.
-/// "Now" shows it (last, or by rank when lined up) and the app icon counts it, one number (#637).
+/// "Now" shows it and the app icon counts it, one number (#637): a time that passed today keeps its place
+/// until the day ends (#1060); from the next day on it stands last, or by rank when lined up.
 /// Subtasks count like tasks. Pure rules, no model.
 ///
 /// Two readings of "passed", on purpose: in the lists a day-only date is today's until the day ends, so
