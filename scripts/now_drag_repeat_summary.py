@@ -45,9 +45,9 @@ class Count:
         return self.failed / self.total if self.total else 0.0
 
 
-def count(text: str) -> dict:
-    """Je Ziehtest ein `Count` aus dem Protokoll; fremde Tests fallen heraus."""
-    counts = {test: Count() for test in DRAG_TESTS}
+def count(text: str, tests=DRAG_TESTS) -> dict:
+    """Je gezählter Test (Standard: die Ziehtests) ein `Count` aus dem Protokoll; fremde Tests fallen heraus."""
+    counts = {test: Count() for test in tests}
     running = None  # der Test, dessen „started“ zuletzt stand und der noch kein Ende hat
     for line in text.splitlines():
         match = _CASE.match(line)
@@ -75,6 +75,8 @@ def _arm(value: str):
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--arm", type=_arm, action="append", required=True, help="<Sekunden>=<Protokoll>")
+    parser.add_argument("--test", action="append", default=None,
+                        help="Testname aus StartNumberTests, wiederholbar; ohne: die drei Ziehtests (#1057)")
     parser.add_argument("--expected", type=int, default=None, help="erwarteter Nenner je Test (Iterationen)")
     args = parser.parse_args(argv)
 
@@ -84,7 +86,7 @@ def main(argv=None) -> int:
     print("|---|---|---|---|---|---|")
     for arm, path in args.arm:
         text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
-        for test, got in count(text).items():
+        for test, got in count(text, tuple(args.test or DRAG_TESTS)).items():
             rate = f"{got.rate:.3f}" if got.total else "–"
             print(f"| {arm} | {test} | {got.total} | {got.failed} | {rate} | {got.extra} |")
             if got.total == 0:
