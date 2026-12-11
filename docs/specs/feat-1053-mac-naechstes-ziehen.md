@@ -3,11 +3,15 @@ entity_id: feat-1053-mac-naechstes-ziehen
 type: feature
 created: 2026-12-11
 updated: 2026-12-11
-status: draft
+status: superseded
 workflow: feat-1053-mac-naechstes-ziehen
 ---
 
 # Spec: #1053 (Epic #1042) Mac: Zeilen in „Als Nächstes“ mit der Maus ziehen
+
+> **Überholt am 2026-12-11, vor dem Bauen:** Die Ursachenannahme ist widerlegt. Das Ziehen geht mit dem heutigen Code an jeden Platz
+> (`docs/artifacts/feat-1053-mac-naechstes-ziehen/messung-ziehen.md`). Variante A wird nicht gebaut, kein App-Code ändert sich; geblieben
+> sind die Tests dieser Spec (Mac-Ziehen, Klick, Listenwechsel, Tasten, „Neues Datum“, Zufallstest `moveNext`) als Absicherung.
 
 ## Approval
 
@@ -152,3 +156,4 @@ Henning bekommt keine Testpunkte.
 ## Changelog
 
 - 2026-12-11: Initial spec created
+- 2026-12-11: Überholt: Messung widerlegt die Annahme, nur die Tests bleiben
