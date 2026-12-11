@@ -288,6 +288,66 @@ final class MacGalleryTests: XCTestCase {
         app.terminate()
     }
 
+    /// #1053 (Epic #1042): the rows of "Next up" can be dragged with the mouse, up and down, and no drag opens a
+    /// task. The seed with `--ui-testing-now-passed` lines up three: Anna anrufen, Wäsche, Blumen gießen.
+    @MainActor
+    func testNextUpRowDraggedWithTheMouse() throws {
+        let app = macLaunch(dark: false, extra: ["--ui-testing-now-order", "--ui-testing-now-passed"])
+        _ = macOpenMainWindowIfNeeded(app)
+        let window = macMainWindow(of: app)
+        let nextUp = macElement("viewRow_next", in: window)
+        XCTAssertTrue(nextUp.waitForExistence(timeout: 20), "Sidebar shows no Next up")
+        nextUp.click()
+        let titles = ["Anna anrufen", "Wäsche", "Blumen gießen"]
+        func title(_ row: XCUIElement) -> String {
+            let words = row.label + " " + ((row.value as? String) ?? "")
+            return titles.first { words.contains($0) } ?? words
+        }
+        func rows() -> [XCUIElement] {
+            window.descendants(matching: .any)
+                .matching(NSPredicate(format: "identifier BEGINSWITH %@", "taskRow_")).allElementsBoundByIndex
+                .filter { $0.exists }
+                .sorted { $0.frame.minY < $1.frame.minY }
+        }
+        func order() -> [String] { rows().map(title) }
+        /// Drops `source` near the upper edge of `target` (it lands before it) or on its lower part (after it). The list
+        /// puts the line above a row only in about its top quarter: measured in run 48837135744, 8 of 44 pt before, 11
+        /// after. The words begin 11 pt below the row's edge, so "before" aims 7 pt above them.
+        func drag(_ source: String, to target: String, after: Bool, expecting expected: [String]) {
+            guard let from = rows().first(where: { title($0) == source }),
+                  let onto = rows().first(where: { title($0) == target }) else {
+                return XCTFail("Next up shows no \(source) or no \(target): \(order())")
+            }
+            from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .click(forDuration: 0.5,
+                       thenDragTo: onto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: after ? 0.8 : 0))
+                           .withOffset(CGVector(dx: 0, dy: after ? 0 : -7)),
+                       withVelocity: .slow, thenHoldForDuration: 0.5)
+            macWait(timeout: 5) { order() == expected }
+            XCTAssertFalse(macElement("detailRawTextMarker", in: window).waitForExistence(timeout: 1.5),
+                           "Dragging \(source) opened the task instead")
+            XCTAssertEqual(order(), expected, "\(source) does not stand where it was dropped")
+        }
+
+        macWait(timeout: 10) { order() == titles }
+        macShot(window, "mac-gallery-next-before-drag")
+        XCTAssertEqual(order(), titles, "Before the drag")
+        drag("Blumen gießen", to: "Anna anrufen", after: false, expecting: ["Blumen gießen", "Anna anrufen", "Wäsche"])
+        macShot(window, "mac-gallery-next-dragged-up")
+        drag("Blumen gießen", to: "Wäsche", after: true, expecting: titles)
+        let final = ["Wäsche", "Anna anrufen", "Blumen gießen"]
+        drag("Anna anrufen", to: "Wäsche", after: true, expecting: final)
+        macShot(window, "mac-gallery-next-dragged-down")
+
+        // The order is written, not only shown: another list and back.
+        macElement("viewRow_open", in: window).click()
+        XCTAssertTrue(macWait(timeout: 10) { rows().count > titles.count }, "Loose ends did not open")
+        nextUp.click()
+        macWait(timeout: 10) { order() == final }
+        XCTAssertEqual(order(), final, "The order did not outlive the change of list")
+        app.terminate()
+    }
+
     @MainActor
     func testLooseEndsTopLight() throws {
         photographLooseEnds(dark: false)

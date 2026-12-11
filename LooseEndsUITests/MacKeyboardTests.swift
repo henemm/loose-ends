@@ -635,6 +635,138 @@ final class MacKeyboardTests: XCTestCase {
         app.terminate()
     }
 
+    // MARK: - Next up (#1053)
+
+    static let nextTitles = ["Anna anrufen", "Wäsche", "Blumen gießen"]
+
+    /// "Next up" with the three lined-up tasks of `--ui-testing-now-order --ui-testing-now-passed`.
+    @MainActor
+    private func openNextUp() -> (XCUIApplication, XCUIElement, [XCUIElement]) {
+        let app = macLaunch(dark: false, extra: ["--ui-testing-now-order", "--ui-testing-now-passed"])
+        _ = macOpenMainWindowIfNeeded(app)
+        let window = macMainWindow(of: app)
+        chooseList("viewRow_next", in: window)
+        let rows = waitForRows(3, in: window)
+        XCTAssertEqual(nextOrder(in: window), Self.nextTitles, "The seed's order of Next up")
+        return (app, window, rows)
+    }
+
+    @MainActor
+    private func chooseList(_ id: String, in window: XCUIElement) {
+        let entry = macElement(id, in: window)
+        XCTAssertTrue(entry.waitForExistence(timeout: 20), "Sidebar shows no \(id)")
+        entry.click()
+    }
+
+    /// The titles of the list's rows from one snapshot, top to bottom.
+    @MainActor
+    private func nextOrder(in window: XCUIElement) -> [String] {
+        taskRowSnapshots(in: window).map { row in
+            let words = row.label + " " + ((row.value as? String) ?? "")
+            return Self.nextTitles.first { words.contains($0) } ?? words
+        }
+    }
+
+    /// AC-2, AC-5: a click opens the task and it stays open, "Back" leads to the list with the row marked and
+    /// nothing moved; the row is a button for VoiceOver.
+    @MainActor
+    func testNextUpClickOpensAndMarks() throws {
+        let (app, window, rows) = openNextUp()
+        guard rows.count == 3 else { return XCTFail("Next up should show three rows") }
+        let laundry = id(of: rows[1])
+        let isButton = rows[1].elementType == .button
+            || window.buttons.matching(NSPredicate(format: "identifier == %@ OR label CONTAINS %@", laundry, "Wäsche")).count > 0
+        XCTAssertTrue(isButton, "The row should be a button for VoiceOver, type \(rows[1].elementType.rawValue)")
+
+        clickRow(rows[1], in: window)
+        let title = macElement("detailTitleField", in: window)
+        XCTAssertTrue(title.waitForExistence(timeout: 5), "The click should open the task")
+        XCTAssertFalse(waitUntil(2) { !title.exists }, "The detail closed by itself")
+        macShot(window, "mac-gallery-1053-detail")
+        goBack(in: window)
+        XCTAssertTrue(waitUntil { selectedRows(in: window) == [laundry] },
+                      "The opened row should be marked on the way back: \(selectedRows(in: window))")
+        XCTAssertEqual(nextOrder(in: window), Self.nextTitles, "A click must not move a row")
+        app.terminate()
+    }
+
+    /// AC-3: one view instance serves every list of the sidebar, so the open detail must not outlive the change.
+    @MainActor
+    func testNextUpDetailClosesWithAnotherList() throws {
+        let (app, window, rows) = openNextUp()
+        guard let first = rows.first else { return XCTFail("Next up shows no row") }
+        clickRow(first, in: window)
+        chooseList("viewRow_open", in: window)
+        let marker = macElement("detailRawTextMarker", in: window)
+        XCTAssertTrue(marker.waitForNonExistence(timeout: 10), "The other list should take the detail's place")
+        XCTAssertTrue(waitUntil(10) { taskRowSnapshots(in: window).count > 3 }, "Loose ends should show its tasks")
+
+        chooseList("viewRow_next", in: window)
+        XCTAssertTrue(waitUntil(10) { nextOrder(in: window) == Self.nextTitles }, "Next up should show its list: \(nextOrder(in: window))")
+        XCTAssertFalse(marker.waitForExistence(timeout: 1.5), "The old detail came back with the list")
+        app.terminate()
+    }
+
+    /// AC-4: the keys of #480 hold in "Next up", after a drag with the mouse too.
+    @MainActor
+    func testNextUpKeysAfterDrag() throws {
+        let (app, window, rows) = openNextUp()
+        guard rows.count == 3 else { return XCTFail("Next up should show three rows") }
+        rows[2].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            // 7 pt above the words: only the row's top quarter means "before it" (see `MacGalleryTests`).
+            .click(forDuration: 0.5, thenDragTo: rows[0].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0))
+                       .withOffset(CGVector(dx: 0, dy: -7)),
+                   withVelocity: .slow, thenHoldForDuration: 0.5)
+        let dragged = ["Blumen gießen", "Anna anrufen", "Wäsche"]
+        XCTAssertTrue(waitUntil { nextOrder(in: window) == dragged }, "The drag should move the row: \(nextOrder(in: window))")
+        let moved = taskRows(in: window)
+        let ids = moved.map { id(of: $0) }
+        focusList(moved, in: window)
+
+        app.typeKey(.downArrow, modifierFlags: [])
+        XCTAssertTrue(waitUntil { selectedRows(in: window) == [ids[0]] }, "Down should choose the first row: \(selectedRows(in: window))")
+        app.typeKey(.downArrow, modifierFlags: [])
+        app.typeKey(.downArrow, modifierFlags: [])
+        app.typeKey(.upArrow, modifierFlags: [])
+        XCTAssertTrue(waitUntil { selectedRows(in: window) == [ids[1]] }, "The arrows should choose the second row: \(selectedRows(in: window))")
+
+        app.typeKey(.delete, modifierFlags: [])
+        let confirm = macElement("confirmDeleteButton", in: app)
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "Delete should ask first")
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 5), "Escape should close the question")
+        XCTAssertEqual(nextOrder(in: window), dragged, "Cancelling deletes nothing")
+
+        app.typeKey(" ", modifierFlags: [])
+        let undo = undoButtons(in: window).firstMatch
+        XCTAssertTrue(undo.waitForExistence(timeout: 5), "Space should start the Done window with Undo")
+        XCTAssertEqual(undo.identifier, "undoComplete_" + String(ids[1].dropFirst("taskRow_".count)), "Undo should belong to the chosen row")
+        macShot(window, "mac-gallery-1053-space-undo-window")
+        let left = waitForRows(2, in: window, timeout: 12).map { id(of: $0) }
+        XCTAssertEqual(left, [ids[0], ids[2]], "Only the chosen task should be done")
+        app.terminate()
+    }
+
+    /// AC-6: "New date" in the margin keeps its own click; the row around it must not open the task. The row is one
+    /// combined element, so the click goes to the margin (54 pt wide) at its left edge.
+    @MainActor
+    func testNextUpNewDateButtonKeepsItsClick() throws {
+        let app = macLaunch(dark: false, extra: ["--ui-testing-leftovers"])
+        _ = macOpenMainWindowIfNeeded(app)
+        let window = macMainWindow(of: app)
+        chooseList("viewRow_next", in: window)
+        let rows = waitForRows(2, in: window)
+        guard let row = rows.first else { return XCTFail("Next up shows no row") }
+        XCTAssertTrue(row.label.contains("Altpapier") || ((row.value as? String) ?? "").contains("Altpapier"),
+                      "The first row should be the passed one: \(row.label)")
+        row.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: 30, dy: row.frame.height / 2)).click()
+        XCTAssertTrue(macElement("newDateTomorrow", in: app).waitForExistence(timeout: 10), "New date should open its sheet")
+        macShot(window, "mac-gallery-1053-new-date")
+        XCTAssertFalse(macElement("detailRawTextMarker", in: window).exists, "The button must not open the task")
+        app.terminate()
+    }
+
     @MainActor
     func testWindowMinimumSize() throws {
         let (app, window, _) = openStart(1)

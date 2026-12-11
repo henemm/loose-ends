@@ -17,6 +17,11 @@ Geste je Variante: Koordinaten-Klickzug von „Wäsche“ auf „Anna anrufen“
 | today-hold1.5 | heute, 1,5 s halten | 0/2 |
 | today-element-fast | heute, Element-Zug, Standardtempo | 0/2 |
 
+
+**Korrektur (#1053, 2026-12-11):** Die Zeile `nextup` 0/2 ist ein Messfehler. Die Liste hatte zwei Zeilen, und der Ablagepunkt lag unter der
+Schwelle für „davor“: „Wäsche“ landete hinter „Anna anrufen“, also an ihrer alten Stelle. Das Ziehen geht dort
+(`docs/artifacts/feat-1053-mac-naechstes-ziehen/messung-ziehen.md`).
+
 Kein Lauf öffnete die Aufgabe. Rohzeilen:
 
 ```
