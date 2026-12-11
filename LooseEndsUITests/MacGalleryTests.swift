@@ -310,7 +310,9 @@ final class MacGalleryTests: XCTestCase {
                 .sorted { $0.frame.minY < $1.frame.minY }
         }
         func order() -> [String] { rows().map(title) }
-        /// Drops `source` on the upper part of `target` (it lands before it) or on the lower part (after it).
+        /// Drops `source` near the upper edge of `target` (it lands before it) or on its lower part (after it). The list
+        /// puts the line above a row only in about its top quarter: measured in run 48837135744, 8 of 44 pt before, 11
+        /// after. The words begin 11 pt below the row's edge, so "before" aims 7 pt above them.
         func drag(_ source: String, to target: String, after: Bool, expecting expected: [String]) {
             guard let from = rows().first(where: { title($0) == source }),
                   let onto = rows().first(where: { title($0) == target }) else {
@@ -318,7 +320,8 @@ final class MacGalleryTests: XCTestCase {
             }
             from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
                 .click(forDuration: 0.5,
-                       thenDragTo: onto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: after ? 0.8 : 0.2)),
+                       thenDragTo: onto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: after ? 0.8 : 0))
+                           .withOffset(CGVector(dx: 0, dy: after ? 0 : -7)),
                        withVelocity: .slow, thenHoldForDuration: 0.5)
             macWait(timeout: 5) { order() == expected }
             XCTAssertFalse(macElement("detailRawTextMarker", in: window).waitForExistence(timeout: 1.5),

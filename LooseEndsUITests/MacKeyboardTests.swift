@@ -635,7 +635,7 @@ final class MacKeyboardTests: XCTestCase {
         app.terminate()
     }
 
-    // MARK: - Next up without a link (#1053)
+    // MARK: - Next up (#1053)
 
     static let nextTitles = ["Anna anrufen", "Wäsche", "Blumen gießen"]
 
@@ -713,7 +713,9 @@ final class MacKeyboardTests: XCTestCase {
         let (app, window, rows) = openNextUp()
         guard rows.count == 3 else { return XCTFail("Next up should show three rows") }
         rows[2].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .click(forDuration: 0.5, thenDragTo: rows[0].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)),
+            // 7 pt above the words: only the row's top quarter means "before it" (see `MacGalleryTests`).
+            .click(forDuration: 0.5, thenDragTo: rows[0].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0))
+                       .withOffset(CGVector(dx: 0, dy: -7)),
                    withVelocity: .slow, thenHoldForDuration: 0.5)
         let dragged = ["Blumen gießen", "Anna anrufen", "Wäsche"]
         XCTAssertTrue(waitUntil { nextOrder(in: window) == dragged }, "The drag should move the row: \(nextOrder(in: window))")
