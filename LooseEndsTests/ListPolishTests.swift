@@ -24,6 +24,49 @@ import Testing
         #expect(ordered.map(\.nextRank) == [1, 2, 3, 4])
     }
 
+    /// #1053: the rule behind every drag in "Next up", for any length, any dragged rows and any drop. The expectation
+    /// is built apart from `moveNext`: the rows above the drop that stayed, the dragged ones, the rows below it.
+    @Test("Any drag in Next up takes the rows out and puts them in at the drop, ranks 1 to n")
+    @MainActor func moveNextForAnyDrag() async throws {
+        let store = try TestStore()
+        let pool = (0..<12).map { TaskItem(rawText: "Aufgabe \($0)") }
+        let bystander = TaskItem(rawText: "Nicht aufgereiht")
+        for task in pool + [bystander] {
+            task.status = .active
+            store.context.insert(task)
+        }
+        var random = NowTranscriptOrderTests.Seeded(state: 1053)
+        for round in 0..<600 {
+            let items = Array(pool.shuffled(using: &random).prefix(Int.random(in: 1...pool.count, using: &random)))
+            pool.forEach { $0.nextRank = nil }
+            var rank = Double.random(in: -5...5, using: &random)
+            for task in items {
+                task.nextRank = rank
+                rank += Double.random(in: 0.1...20, using: &random)
+            }
+            let all = (pool + [bystander]).shuffled(using: &random)
+            let ordered = ViewRules.tasks(for: .next, in: all)
+            #expect(ordered.map(\.id) == items.map(\.id), "round \(round): the start order")
+
+            // Mostly one row as with the mouse, now and then several.
+            let count = round.isMultiple(of: 4) ? Int.random(in: 1...items.count, using: &random) : 1
+            let source = IndexSet(items.indices.shuffled(using: &random).prefix(count))
+            let drop = Int.random(in: 0...items.count, using: &random)
+            let above = items.indices.filter { $0 < drop && !source.contains($0) }
+            let below = items.indices.filter { $0 >= drop && !source.contains($0) }
+            let expected = (above + source.sorted() + below).map { items[$0].id }
+
+            TaskActions.moveNext(ordered, from: source, to: drop)
+
+            let after = ViewRules.tasks(for: .next, in: all)
+            #expect(after.map(\.id) == expected, "round \(round): \(source.sorted()) to \(drop) of \(items.count)")
+            #expect(after.map(\.nextRank) == (1...items.count).map { Double($0) }, "round \(round): ranks 1 to n")
+            #expect(bystander.nextRank == nil, "round \(round): a task not lined up stays so")
+        }
+        try store.context.save()
+        #expect(try store.context.fetchCount(FetchDescriptor<Revision>()) == 0, "a drag writes no revision")
+    }
+
     @Test("Postponed counts only the user's moves to a later date")
     @MainActor func postponeCount() async throws {
         let store = try TestStore()
