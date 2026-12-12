@@ -1,0 +1,42 @@
+test_default_window_is_three_seconds (__main__.DoneWindowFlagsTests.test_default_window_is_three_seconds) ... ok
+test_held_flag_gives_600_seconds (__main__.DoneWindowFlagsTests.test_held_flag_gives_600_seconds) ... FAIL
+test_long_flag_still_gives_20_seconds (__main__.DoneWindowFlagsTests.test_long_flag_still_gives_20_seconds) ... ok
+test_without_flag_the_real_window (__main__.DoneWindowFlagsTests.test_without_flag_the_real_window) ... ok
+test_missing_name_falls_back (__main__.ShotNameSanitizingTests.test_missing_name_falls_back) ... ok
+test_quoted_debug_description (__main__.ShotNameSanitizingTests.test_quoted_debug_description) ... ok
+test_random_names_only_keep_allowed_characters (__main__.ShotNameSanitizingTests.test_random_names_only_keep_allowed_characters) ... ok
+test_struck_through_test_keeps_its_checks (__main__.StruckThroughTestTests.test_struck_through_test_keeps_its_checks) ... ok
+test_struck_through_test_uses_held_flag (__main__.StruckThroughTestTests.test_struck_through_test_uses_held_flag) ... FAIL
+test_swipe_test_waits_30_seconds_for_four (__main__.StruckThroughTestTests.test_swipe_test_waits_30_seconds_for_four) ... FAIL
+
+======================================================================
+FAIL: test_held_flag_gives_600_seconds (__main__.DoneWindowFlagsTests.test_held_flag_gives_600_seconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/polymorphic-drifting-mountain/scripts/test_done_window_flags.py", line 74, in test_held_flag_gives_600_seconds
+    self.assertEqual(_done_window({"--ui-testing", HELD}), 600.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3.0 != 600.0
+
+======================================================================
+FAIL: test_struck_through_test_uses_held_flag (__main__.StruckThroughTestTests.test_struck_through_test_uses_held_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/polymorphic-drifting-mountain/scripts/test_done_window_flags.py", line 98, in test_struck_through_test_uses_held_flag
+    self.assertIn(f'"{HELD}"', launch.group(1))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '"--ui-testing-held-done-window"' not found in '"--ui-testing", "--ui-testing-now-order", "--ui-testing-long-done-window"'
+
+======================================================================
+FAIL: test_swipe_test_waits_30_seconds_for_four (__main__.StruckThroughTestTests.test_swipe_test_waits_30_seconds_for_four)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hem/Developer/loose-ends/.claude/worktrees/polymorphic-drifting-mountain/scripts/test_done_window_flags.py", line 120, in test_swipe_test_waits_30_seconds_for_four
+    self.assertEqual(int(wait.group(1)), 30)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10 != 30
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.053s
+
+FAILED (failures=3)

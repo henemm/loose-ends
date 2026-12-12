@@ -1,0 +1,56 @@
+test_default_window_is_three_seconds (__main__.DoneWindowFlagsTests.test_default_window_is_three_seconds) ... ok
+test_held_flag_gives_600_seconds (__main__.DoneWindowFlagsTests.test_held_flag_gives_600_seconds) ... ok
+test_long_flag_still_gives_20_seconds (__main__.DoneWindowFlagsTests.test_long_flag_still_gives_20_seconds) ... ok
+test_without_flag_the_real_window (__main__.DoneWindowFlagsTests.test_without_flag_the_real_window) ... ok
+test_missing_name_falls_back (__main__.ShotNameSanitizingTests.test_missing_name_falls_back) ... ok
+test_quoted_debug_description (__main__.ShotNameSanitizingTests.test_quoted_debug_description) ... ok
+test_random_names_only_keep_allowed_characters (__main__.ShotNameSanitizingTests.test_random_names_only_keep_allowed_characters) ... ok
+test_struck_through_test_keeps_its_checks (__main__.StruckThroughTestTests.test_struck_through_test_keeps_its_checks) ... ok
+test_struck_through_test_uses_held_flag (__main__.StruckThroughTestTests.test_struck_through_test_uses_held_flag) ... ok
+test_swipe_test_waits_30_seconds_for_four (__main__.StruckThroughTestTests.test_swipe_test_waits_30_seconds_for_four) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.052s
+
+OK
+test_main_reports_the_chosen_tests (__main__.ChosenTestsTests.test_main_reports_the_chosen_tests)
+`main --test …`: Bericht nennt die gewählten Tests, keinen Ziehtest; ein fehlender bricht mit 1 ab. ... ok
+test_random_logs_count_only_the_chosen_tests (__main__.ChosenTestsTests.test_random_logs_count_only_the_chosen_tests)
+Beliebige Mischungen: je genanntem Test Nenner und Ausfälle exakt, Ziehtests fallen heraus. ... ok
+test_foreign_tests_never_count (__main__.CountTests.test_foreign_tests_never_count)
+Test 5: Zeilen anderer Tests derselben Klasse zählen nicht mit. ... ok
+test_random_logs_counted_exactly (__main__.CountTests.test_random_logs_counted_exactly)
+AC-7: 200 zufällige Durchgänge, je 1–4 Arme, je Test 1–60 Wiederholungen, gemischt mit Fremdzeilen. ... ok
+test_extra_attempt_in_a_failed_repetition_counts_as_both (__main__.ExtraAttemptTests.test_extra_attempt_in_a_failed_repetition_counts_as_both)
+Randfall: Zusatzversuche in einer ausgefallenen Wiederholung zählen als Zusatzversuch und als Ausfall. ... ok
+test_marker_outside_a_test_case_does_not_count (__main__.ExtraAttemptTests.test_marker_outside_a_test_case_does_not_count)
+Randfall: Marker vor dem ersten Fall, zwischen zwei Fällen, nach dem letzten und in einem fremden Test. ... ok
+test_no_extra_attempt_is_reported_as_zero (__main__.ExtraAttemptTests.test_no_extra_attempt_is_reported_as_zero)
+Randfall: kein Zusatzversuch → die Spalte steht da und nennt 0. ... ok
+test_random_logs_count_extra_attempts (__main__.ExtraAttemptTests.test_random_logs_count_extra_attempts)
+200 zufällige Durchgänge: je Wiederholung 0–2 Markerzeilen; Nenner, Zähler, Ausgang wie ohne sie. ... ok
+test_case_text_inside_an_error_line_is_not_counted (__main__.LineStartTests.test_case_text_inside_an_error_line_is_not_counted)
+Eine Fehlermeldung, die mitten in der Zeile ein Fallende zitiert, zählt nicht. ... ok
+test_arm_with_only_failures (__main__.MainTests.test_arm_with_only_failures)
+Test 3: alle Wiederholungen ausgefallen → Rate 1; Ausfälle sind Messwert, Ausgang 0. ... ok
+test_arm_without_failure (__main__.MainTests.test_arm_without_failure)
+Test 2: kein Ausfall → Zähler 0, Rate 0, Ausgang 0. ... ok
+test_denominator_differs_from_expected (__main__.MainTests.test_denominator_differs_from_expected)
+Test 4: Nenner ungleich --expected wird genannt, ist aber kein Fehler (Ausgang 0). ... ok
+test_empty_file (__main__.MainTests.test_empty_file)
+Test 5: leere Datei → Nenner 0, Ausgang 1. ... ok
+test_missing_test_is_named_and_fails (__main__.MainTests.test_missing_test_is_named_and_fails)
+Test 4: fehlt ein erwarteter Test in einem Arm, nennt der Bericht ihn, Ausgang 1. ... ok
+test_several_arms_reported_separately (__main__.MainTests.test_several_arms_reported_separately)
+Jeder Arm erscheint mit eigenen Zahlen; ein fehlender Test in einem Arm macht den Ausgang 1. ... ok
+test_drag_tests_share_one_helper (__main__.SourceTests.test_drag_tests_share_one_helper)
+AC-3: alle drei Ziehtests rufen `drag(` und keiner hat einen eigenen `press(forDuration:thenDragTo:`. ... ok
+test_hold_comes_from_one_place (__main__.SourceTests.test_hold_comes_from_one_place)
+Schnitt 2: die Haltedauer liest `LE_DRAG_HOLD`, der Helfer hält nicht mehr fest 0,5 s. ... ok
+test_repeat_workflow_counts_every_iteration (__main__.SourceTests.test_repeat_workflow_counts_every_iteration)
+Schnitt 1: Wiederholung ohne Retry, Haltedauer je Arm an den Test, Auswertung durch das Skript. ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.501s
+
+OK
