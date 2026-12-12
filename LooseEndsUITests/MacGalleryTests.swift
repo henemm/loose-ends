@@ -348,6 +348,57 @@ final class MacGalleryTests: XCTestCase {
         app.terminate()
     }
 
+    /// #1067 AC-1 (Epic #1064 S3): in "Loose ends" a row of the block "no date" is dragged with the mouse and stays
+    /// where it was dropped; the drag opens no task, and the dated row above the block keeps its place.
+    /// `--ui-testing-loose-order` seeds "Steuer abgeben" (dated) above Fenster putzen, Rad flicken, Keller räumen and
+    /// Buch zurückgeben. "Buch zurückgeben" dropped above "Rad flicken" (its top quarter means "before it", #1053).
+    @MainActor
+    func testLooseRowDraggedWithTheMouse() throws {
+        let app = macLaunch(dark: false, extra: ["--ui-testing-loose-order"])
+        _ = macOpenMainWindowIfNeeded(app)
+        let window = macMainWindow(of: app)
+        let titles = ["Steuer abgeben", "Fenster putzen", "Rad flicken", "Keller räumen", "Buch zurückgeben"]
+        func words(_ row: XCUIElement) -> String { row.label + " " + ((row.value as? String) ?? "") }
+        func rows() -> [XCUIElement] {
+            window.descendants(matching: .any)
+                .matching(NSPredicate(format: "identifier BEGINSWITH %@", "taskRow_")).allElementsBoundByIndex
+                .filter { $0.exists }
+                .sorted { $0.frame.minY < $1.frame.minY }
+        }
+        func order() -> [String] { rows().map { row in titles.first { words(row).contains($0) } ?? words(row) } }
+        let open = macElement("viewRow_open", in: window)
+        XCTAssertTrue(open.waitForExistence(timeout: 20), "Sidebar shows no Loose ends")
+        open.click()
+        macWait(timeout: 10) { order() == titles }
+        XCTAssertEqual(order(), titles, "Before the drag")
+        macShot(window, "mac-gallery-1067-loose-before-drag")
+
+        let source = rows().first { words($0).contains("Buch zurückgeben") }
+        let target = rows().first { words($0).contains("Rad flicken") }
+        XCTAssertNotNil(source, "Loose ends shows no Buch zurückgeben")
+        XCTAssertNotNil(target, "Loose ends shows no Rad flicken")
+        guard let source, let target else { return }
+        source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .click(forDuration: 0.5, thenDragTo: target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0))
+                       .withOffset(CGVector(dx: 0, dy: -7)),
+                   withVelocity: .slow, thenHoldForDuration: 0.5)
+
+        let expected = ["Steuer abgeben", "Fenster putzen", "Buch zurückgeben", "Rad flicken", "Keller räumen"]
+        macWait(timeout: 5) { order() == expected }
+        macShot(window, "mac-gallery-1067-loose-dragged")
+        XCTAssertFalse(macElement("detailRawTextMarker", in: window).waitForExistence(timeout: 1.5),
+                       "The drag opened the task instead")
+        XCTAssertEqual(order(), expected, "The dragged row does not stand where it was dropped")
+
+        // Written, not only shown: another list and back.
+        macElement("viewRow_next", in: window).click()
+        _ = macWait(timeout: 5) { order() != expected }
+        open.click()
+        macWait(timeout: 10) { order() == expected }
+        XCTAssertEqual(order(), expected, "The order did not outlive the change of list")
+        app.terminate()
+    }
+
     @MainActor
     func testLooseEndsTopLight() throws {
         photographLooseEnds(dark: false)

@@ -828,5 +828,77 @@ final class MacKeyboardTests: XCTestCase {
     func testStartSelectionPhotoDark() throws {
         photographStartSelection(dark: true, name: "mac-gallery-480-start-selection-dark")
     }
+
+    // MARK: - ⌥↑/⌥↓ move a row of "no date" in Loose ends (#1067, Epic #1064 S3)
+
+    static let looseTitles = ["Steuer abgeben", "Fenster putzen", "Rad flicken", "Keller räumen", "Buch zurückgeben"]
+
+    /// "Loose ends" with the seed of `--ui-testing-loose-order`: the dated "Steuer abgeben" above the block "no date"
+    /// (Fenster putzen, Rad flicken, Keller räumen, Buch zurückgeben).
+    @MainActor
+    private func openLooseOrder() -> (XCUIApplication, XCUIElement) {
+        let app = macLaunch(dark: false, extra: ["--ui-testing-loose-order"])
+        _ = macOpenMainWindowIfNeeded(app)
+        let window = macMainWindow(of: app)
+        chooseList("viewRow_open", in: window)
+        XCTAssertTrue(waitUntil(10) { looseOrder(in: window) == Self.looseTitles },
+                      "The seed's order of Loose ends: \(looseOrder(in: window))")
+        return (app, window)
+    }
+
+    @MainActor
+    private func looseOrder(in window: XCUIElement) -> [String] {
+        taskRowSnapshots(in: window).map { row in
+            let words = row.label + " " + ((row.value as? String) ?? "")
+            return Self.looseTitles.first { words.contains($0) } ?? words
+        }
+    }
+
+    /// Chooses the row at `index` with the keys, as a person does: a click on the paper, then Down `index + 1` times.
+    @MainActor
+    private func chooseLoose(_ index: Int, in app: XCUIApplication, window: XCUIElement) -> String {
+        let rows = taskRows(in: window)
+        focusList(rows, in: window)
+        for _ in 0...index { app.typeKey(.downArrow, modifierFlags: []) }
+        let id = rows[index].identifier
+        XCTAssertTrue(waitUntil { selectedRows(in: window) == [id] },
+                      "Down should choose row \(index): \(selectedRows(in: window)); \(keyNote(app, window))")
+        return id
+    }
+
+    /// AC-2, AC-3: ⌥↓/⌥↑ move the chosen row of "no date" one place, the choice stays on it; the block's top edge
+    /// (the dated row above) stops it, a dated row does not move, ⌥ with ⇧ or ⌘ moves nothing.
+    @MainActor
+    func testLooseOptionArrowsMoveOnePlace() throws {
+        let (app, window) = openLooseOrder()
+        let bike = chooseLoose(2, in: app, window: window)
+
+        app.typeKey(.downArrow, modifierFlags: .option)
+        let down = ["Steuer abgeben", "Fenster putzen", "Keller räumen", "Rad flicken", "Buch zurückgeben"]
+        XCTAssertTrue(waitUntil { looseOrder(in: window) == down },
+                      "⌥↓ should move Rad flicken one place: \(looseOrder(in: window)); \(keyNote(app, window))")
+        macShot(window, "mac-gallery-1067-option-down")
+        XCTAssertEqual(selectedRows(in: window), [bike], "The choice should stay on the moved row")
+
+        app.typeKey(.upArrow, modifierFlags: .option)
+        app.typeKey(.upArrow, modifierFlags: .option)
+        let top = ["Steuer abgeben", "Rad flicken", "Fenster putzen", "Keller räumen", "Buch zurückgeben"]
+        XCTAssertTrue(waitUntil { looseOrder(in: window) == top }, "Two ⌥↑ should lead to the top: \(looseOrder(in: window))")
+        app.typeKey(.upArrow, modifierFlags: .option)
+        XCTAssertFalse(waitUntil(1.5) { looseOrder(in: window) != top }, "⌥↑ at the block's top must not cross into the dated rows")
+        app.typeKey(.upArrow, modifierFlags: [.option, .shift])
+        app.typeKey(.downArrow, modifierFlags: [.option, .command])
+        XCTAssertFalse(waitUntil(1.5) { looseOrder(in: window) != top }, "⌥ with ⇧ or ⌘ must not move the row")
+        XCTAssertEqual(selectedRows(in: window), [bike], "The choice should still be on Rad flicken")
+
+        // The dated row: chosen with the bare arrow, ⌥↓ leaves it.
+        app.typeKey(.upArrow, modifierFlags: [])
+        XCTAssertTrue(waitUntil { selectedRows(in: window).count == 1 && selectedRows(in: window) != [bike] }, "Up should choose the dated row")
+        app.typeKey(.downArrow, modifierFlags: .option)
+        XCTAssertFalse(waitUntil(1.5) { looseOrder(in: window) != top }, "⌥↓ on a dated row must not move anything")
+        XCTAssertFalse(macElement("detailRawTextMarker", in: window).exists, "A key move must not open the task")
+        XCTAssertFalse(undoButtons(in: window).firstMatch.exists, "Nothing should be finished")
+        app.terminate()
+    }
 }
 #endif
