@@ -1,0 +1,92 @@
+# #1066 GREEN, gezielte Unit-Läufe (./scripts/sim.sh sim-unit <Suite>), iOS-Simulator, 2026-12-12 12:56:12
+# Parametrisierte Swift-Testing-Tests (ownPlace, anyDrag 0..<500) zeigt der Formatter nicht als Zeile; Zahlen aus dem xcresult, soweit noch vorhanden.
+
+== sim-unit LooseMoveTests
+    ✔ "Three rows without a place: Z dropped between X and Y gives X, Z, Y; Y keeps no place (AC-5)" (0.010 seconds)
+    ✔ "Places 1, 2, 3: the last dragged to the top stands first, the others unchanged (AC-5)" (0.002 seconds)
+    ✔ "Places 1, 2, 3: the first dragged to the bottom stands last (AC-5)" (0.002 seconds)
+    ✔ "Two rows of place 5: a third dropped between them stands between them (AC-5)" (0.002 seconds)
+    ✔ "A whole block without places, dropped at the very top: -1, the rest stays without a place (AC-5)" (0.002 seconds)
+    ✔ "More than one source or an index outside writes nothing (AC-4)" (0.002 seconds)
+    ✔ "Saved and read again through a fresh context, the dragged order stands; no revision (AC-1, AC-3)" (0.023 seconds)
+Suite "Dragging in Loose ends (#1066)" passed after 0.057 seconds
+Test Succeeded
+[sim] Unit-Tests bestanden.
+Zeilen: 7 bestanden, 0 fehlgeschlagen; xcresult: 8/8 bestanden, 0 fehlgeschlagen
+
+== sim-unit LooseMoveAnyBlockTests
+Suite "Dragging in Loose ends, any block (#1066)" passed after 3.285 seconds
+Test Succeeded
+[sim] Unit-Tests bestanden.
+Zeilen: 0 bestanden, 0 fehlgeschlagen; xcresult: 1/1 (anyDrag, 500 Argumente) bestanden, 0 fehlgeschlagen
+
+== sim-unit NowMoveTests
+    ✔ "A free row dragged above another lands between the anchor and it (AC-1, AC-5)" (0.020 seconds)
+    ✔ "Saved and read again through a fresh context, the dragged order stands (AC-1)" (0.006 seconds)
+    ✔ "Between two slots the mean (AC-5)" (0.004 seconds)
+    ✔ "Dropped above the first row, an anchor, the row stands first (AC-5)" (0.003 seconds)
+    ✔ "Dropped at the end after a slotted row, the row stands last (AC-5)" (0.003 seconds)
+    ✔ "Above an anchor that ties with a free row, the row stands before the anchor (AC-5)" (0.004 seconds)
+    ✔ "Between an anchor and a free row of the same minute the row stands at the drop (AC-5)" (0.003 seconds)
+    ✔ "Between two free rows of the same slot from different groups the row stands at the drop (AC-5)" (0.004 seconds)
+    ✔ "Between two anchors of the same minute the row stands behind both (AC-5, named limit)" (0.003 seconds)
+    ✔ "Dropped among rows without a slot, the ones above get slots, the ones below keep none (AC-6)" (0.004 seconds)
+    ✔ "A list without any slot: the first row dragged to the end stands last, the rest keep their order (AC-6)" (0.004 seconds)
+    ✔ "Dropped on its own place nothing is written (AC-7)" (0.003 seconds)
+    ✔ "An anchor dragged moves nowhere and nothing is written (AC-3, AC-7)" (0.004 seconds)
+    ✔ "The anchors of Now are the rows due today at a time still ahead, not a time passed (AC-3)" (0.004 seconds)
+    ✔ "A row dragged between two rows whose shared time passed stands there, and so does the passed one when dragged (#1060 AC-2, AC-4)" (0.005 seconds)
+    ✔ "Dropped behind the fifth row of a folded list, the row stands between the fifth and the sixth (AC-8)" (0.005 seconds)
+    ✔ "A drag keeps the number, the members and the Knäuel, and leaves no revision (AC-4, AC-9)" (0.005 seconds)
+Suite "Dragging in Now" passed after 0.092 seconds
+Test Succeeded
+[sim] Unit-Tests bestanden.
+Zeilen: 17 bestanden, 0 fehlgeschlagen
+
+== sim-unit NowMoveAnyListTests
+Suite "Dragging in Now, any list" passed after 6.786 seconds
+Test Succeeded
+[sim] Unit-Tests bestanden.
+Zeilen: 0 bestanden, 0 fehlgeschlagen
+
+== sim-unit NowKeyMoveTests
+    ✔ "Folded, the fifth of eight rows does not move down into the hidden ones (AC-4)" (0.001 seconds)
+    ✔ "The first row does not move up; the last shown row does not move down (AC-4)" (0.001 seconds)
+    ✔ "Below an anchor at the top, up moves the row in front of it (AC-3)" (0.001 seconds)
+    ✔ "Above two anchors side by side, down puts the row between them in one step (AC-3)" (0.001 seconds)
+    ✔ "A row whose time passed today moves one place up and back down from where its time stood (#1060 AC-7)" (0.001 seconds)
+    ✔ "An anchor, no selection or a selection outside the shown rows is not moved (AC-2, AC-5)" (0.001 seconds)
+    ✔ "While the writing line holds the focus, the key stays there (AC-5)" (0.001 seconds)
+    ✔ "A list of one row moves neither way (AC-4)" (0.001 seconds)
+Suite "⌥ arrows in Now, edges" passed after 0.004 seconds
+Test Succeeded
+[sim] Unit-Tests bestanden.
+Zeilen: 8 bestanden, 0 fehlgeschlagen
+
+== sim-unit NowKeyMoveAnyListTests
+    ✔ "Any list, any folding, any selection, any key: nil exactly at the rule's limits, else one place" (0.006 seconds)
+Suite "⌥ arrows in Now, any list" passed after 7.774 seconds
+Test Succeeded
+[sim] Unit-Tests bestanden.
+Zeilen: 1 bestanden, 0 fehlgeschlagen
+
+== sim-unit NowOrderTests
+    ✔ "Anchors stand in time order, whatever order they were captured in (AC-3)" (0.026 seconds)
+    ✔ "A free row with a slot stands between the anchors (AC-4)" (0.004 seconds)
+    ✔ "On the same minute the anchor stands first (AC-4)" (0.003 seconds)
+    ✔ "Without any slot: anchors, then today without a time, then lined up, then left over (AC-5)" (0.004 seconds)
+    ✔ "Free rows without a slot stand after the slotted ones, in their old order (AC-5)" (0.004 seconds)
+    ✔ "A slot changes the order, never the members or the number (AC-2)" (0.004 seconds)
+    ✔ "The Knäuel with a date and a slot keeps its own row and counts (AC-2)" (0.003 seconds)
+    ✔ "A time passed today keeps its place for the rest of the day, free to drag; its own slot wins (#1060 AC-1, AC-2)" (0.004 seconds)
+    ✔ "An anchor's own slot does nothing while it is an anchor (AC-3)" (0.003 seconds)
+    ✔ "Every surface reads the mixed order: nowRows is the Knäuel plus all (AC-8)" (0.003 seconds)
+    ✔ "Completing clears the slot, a rolling repeat too (AC-7)" (0.010 seconds)
+    ✔ "Parking and deleting a task with subtasks clear the slot (AC-7)" (0.005 seconds)
+    ✔ "A new due date clears the slot; the same date again keeps it (AC-7)" (0.004 seconds)
+    ✔ "Orders from Claude clear the slot: complete, park, set the due date (AC-7)" (0.009 seconds)
+    ✔ "The transcript keeps the old group order until S3, the number still matches (AC-9)" (0.004 seconds)
+Suite "Now in an order of its own" passed after 5.557 seconds
+Test Succeeded
+[sim] Unit-Tests bestanden.
+Zeilen: 15 bestanden, 0 fehlgeschlagen

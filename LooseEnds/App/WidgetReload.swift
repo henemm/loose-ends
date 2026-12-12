@@ -21,6 +21,8 @@ import AppKit
     private static let logger = Logger(subsystem: "com.henning.looseends", category: "Widget")
 
     private let debounce: Duration
+    /// Where `start()` listens; the app's default, a test its own (#1069: other suites post on the default).
+    private let center: NotificationCenter
     private let reload: @MainActor () -> Void
     private var pending: Task<Void, Never>?
     private var saveObserver: (any NSObjectProtocol)?
@@ -41,8 +43,10 @@ import AppKit
         ModelContainerFactory.isRunningTests || ModelContainerFactory.isUITesting
     }
 
-    init(debounce: Duration = .seconds(1), reload: (@MainActor () -> Void)? = nil) {
+    init(debounce: Duration = .seconds(1), center: NotificationCenter = .default,
+         reload: (@MainActor () -> Void)? = nil) {
         self.debounce = debounce
+        self.center = center
         if let reload {
             self.reload = reload
         } else if Self.suppressed {
@@ -58,14 +62,14 @@ import AppKit
     /// Call once at launch; a second call changes nothing.
     func start() {
         guard saveObserver == nil else { return }
-        saveObserver = NotificationCenter.default.addObserver(
+        saveObserver = center.addObserver(
             forName: ModelContext.didSave, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.reloadSoon() }
         }
         #if canImport(CoreData)
         // A change from another device arrives as a CloudKit import, not as a save of this process.
-        importObserver = NotificationCenter.default.addObserver(
+        importObserver = center.addObserver(
             forName: NSPersistentCloudKitContainer.eventChangedNotification, object: nil, queue: .main
         ) { [weak self] notification in
             guard let raw = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey]
@@ -81,7 +85,7 @@ import AppKit
         }
         #endif
         // A widget may have missed a change while the app was away; coming back draws it fresh (Schnitt 2).
-        activeObserver = NotificationCenter.default.addObserver(
+        activeObserver = center.addObserver(
             forName: Self.becameActive, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.reloadSoon() }

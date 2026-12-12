@@ -327,22 +327,19 @@ final class StartScreenInteractionTests: XCTestCase {
     }
 
     /// Captures one task, opens "Loose ends" (#1000: no "New"; an earlier parked task may stand there too, so the
-    /// row is found by its text), long-presses it and picks a menu entry; waits until the row no longer stands
+    /// row is found by its text), opens its detail and picks the entry (identifier or label) from the "…" menu:
+    /// #1066, an undated row of "Loose ends" has no long-press menu on iPhone and iPad, a long press lifts it to drag.
+    /// Back in the list (Complete leaves the detail itself, Park keeps it open), waits until the row no longer stands
     /// there as an open task (Complete takes it out, Park marks it with the moon), then goes back to the start screen.
     @MainActor
-    private func captureAndPick(_ text: String, _ entry: (XCUIApplication) -> XCUIElement, in app: XCUIApplication) {
+    private func captureAndPick(_ text: String, _ entry: String, in app: XCUIApplication) {
         capture(text, in: app)
         scrollTo("viewRow_open", in: app).tap()
         let row = taskRow(containing: text, in: app)
         XCTAssertTrue(row.waitForExistence(timeout: 10), "Loose ends shows no \(text)")
-        let item = entry(app)
-        // A slow runner can miss the first press (#114).
-        for duration in [1.2, 2.0, 3.0] where !item.exists {
-            row.press(forDuration: duration)
-            _ = item.waitForExistence(timeout: 2)
-        }
-        XCTAssertTrue(item.exists, "The long-press menu lacks the entry")
-        item.tap()
+        let detail = DetailMenu(app: app)
+        detail.choose(entry, on: row)
+        if entry != "menuDone" { detail.leave() }
         let stillOpen = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH 'taskRow_' AND label CONTAINS %@ AND NOT (label CONTAINS 'Parked')", text))
         let picked = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 0"), object: stillOpen)
@@ -391,8 +388,8 @@ final class StartScreenInteractionTests: XCTestCase {
     @MainActor
     func testOpenRowShowsOpenAndParkedButNotDone() throws {
         let app = launchWithShortDoneWindow()
-        captureAndPick("Müll rausbringen", { self.element("menuDone", in: $0) }, in: app)
-        captureAndPick("Fahrrad verkaufen", { $0.buttons["Park"] }, in: app)
+        captureAndPick("Müll rausbringen", "menuDone", in: app)
+        captureAndPick("Fahrrad verkaufen", "Park", in: app)
         capture("Rechnung bezahlen", in: app)
 
         let openRow = scrollTo("viewRow_open", in: app)
@@ -436,7 +433,7 @@ final class StartScreenInteractionTests: XCTestCase {
     @MainActor
     func testSwipesOnParkedRowInOpenView() throws {
         let app = launchWithShortDoneWindow()
-        captureAndPick("Fahrrad verkaufen", { $0.buttons["Park"] }, in: app)
+        captureAndPick("Fahrrad verkaufen", "Park", in: app)
         capture("Rechnung bezahlen", in: app)
         scrollTo("viewRow_open", in: app).tap()
 
@@ -498,7 +495,7 @@ final class StartScreenInteractionTests: XCTestCase {
     @MainActor
     func testOpenViewOrdersDueThenUnweightedThenLaterThenParked() throws {
         let app = launchWithShortDoneWindow()
-        captureAndPick("Fahrrad verkaufen", { $0.buttons["Park"] }, in: app)
+        captureAndPick("Fahrrad verkaufen", "Park", in: app)
         capture("Übermorgen Reifen wechseln", in: app)
         capture("Blumen gießen", in: app)
         capture("Heute die Rechnung bezahlen", in: app)
