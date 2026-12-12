@@ -102,3 +102,6 @@ unten/oben.
 ### Risiken
 Modelländerung → nach Merge Schema-Deploy nach Production (Hennings Anmeldung), dann TestFlight. Ältere Builds ignorieren
 das Feld (harmlos). LoC klein, keine Teilung nötig.
+
+### PO-Entscheidungen (Henning, 2026-12-12)
+Entwurf A · Halten und ziehen (B verworfen); neue Aufgabe ohne Platz unten; Reihenfolge überall gleich (Lose Enden, Quick, Tags, Projekte); Platz fällt bei Datum, Parken, Erledigen, Löschen. → V1. Issue-Kommentar mit Wortlaut.
