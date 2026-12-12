@@ -403,31 +403,44 @@ struct TaskListView: View {
         if !needsDate.isEmpty {
             needsDateSection(needsDate)
         }
-        stagedSections(rest, stage: { ViewRules.looseEndsStage($0) }, extraBlocks: needsDate.isEmpty ? 0 : 1) { row($0) }
+        // On iPhone and iPad the block "no date" is dragged (#1066); the Mac follows in #1067.
+        #if os(iOS)
+        let move: (([TaskItem], IndexSet, Int) -> Void)? = { moveLoose($0, from: $1, to: $2) }
+        #else
+        let move: (([TaskItem], IndexSet, Int) -> Void)? = nil
+        #endif
+        stagedSections(rest, stage: { ViewRules.looseEndsStage($0) }, extraBlocks: needsDate.isEmpty ? 0 : 1,
+                       moveUndated: move) { task in
+            row(task, dragsInBlock: move != nil && ViewRules.looseEndsStage(task) == .undated)
+        }
     }
 
     /// The blocks of #657 (today, no date, later, parked) in "Loose ends", "Quick", a tag and a project
     /// (Henning, 2026-10-27), each under a grey head once more than one block shows: apart, but no
-    /// colour of its own (grey is hierarchy). `items` already stand in the blocks' order.
+    /// colour of its own (grey is hierarchy). `items` already stand in the blocks' order. `moveUndated` lets
+    /// only the rows of the block "no date" be dragged, within their own section (#1066).
     @ViewBuilder
     private func stagedSections<Item: Identifiable, Row: View>(
         _ items: [Item], stage: (Item) -> ViewRules.LooseEndsStage, extraBlocks: Int = 0,
+        moveUndated: (([Item], IndexSet, Int) -> Void)? = nil,
         @ViewBuilder row: @escaping (Item) -> Row
     ) -> some View {
         let stages = Dictionary(grouping: items, by: stage)
         let shownBlocks = stages.count + extraBlocks
         ForEach([ViewRules.LooseEndsStage.today, .undated, .later, .parked], id: \.self) { step in
             if let block = stages[step] {
+                let move: ((IndexSet, Int) -> Void)? = step == .undated
+                    ? moveUndated.map { move in { move(block, $0, $1) } } : nil
                 if shownBlocks > 1 {
                     Section {
-                        ForEach(block) { row($0) }
+                        ForEach(block) { row($0) }.onMove(perform: move)
                     } header: {
                         head(Text(step.headKey))
                             .accessibilityIdentifier(step.headIdentifier)
                     }
                 } else {
                     Section {
-                        ForEach(block) { row($0) }
+                        ForEach(block) { row($0) }.onMove(perform: move)
                     }
                 }
             }
@@ -549,21 +562,24 @@ struct TaskListView: View {
         .wideListRow()
     }
 
+    /// `dragsInBlock`: a row of the block "no date" in "Loose ends" on iPhone and iPad (#1066), where the long press
+    /// drags it: no menu there (the swipes and the detail's "…" keep every action), the struck-through row stays put.
     @ViewBuilder
-    private func row(_ task: TaskItem, marginWords: String? = nil) -> some View {
+    private func row(_ task: TaskItem, marginWords: String? = nil, dragsInBlock: Bool = false) -> some View {
         if actions.isPending(task) {
-            pendingRow(task).wideListRow(selected: isChosen(task))
+            pendingRow(task, dragsInBlock: dragsInBlock).wideListRow(selected: isChosen(task))
+                .moveDisabled(dragsInBlock)
         } else {
-            openRow(task, marginWords: marginWords)
+            openRow(task, marginWords: marginWords, dragsInBlock: dragsInBlock)
         }
     }
 
-    private func pendingRow(_ task: TaskItem) -> some View {
-        actions.pendingRow(task, TaskRow(task: task, hidesContext: context != nil, note: note(for: task), marksParked: kind == .open, nextRank: nextRank(of: task)))
+    private func pendingRow(_ task: TaskItem, dragsInBlock: Bool = false) -> some View {
+        actions.pendingRow(task, TaskRow(task: task, hidesContext: context != nil, note: note(for: task), marksParked: kind == .open, nextRank: nextRank(of: task)), inNow: dragsInBlock)
     }
 
-    private func openRow(_ task: TaskItem, marginWords: String? = nil) -> some View {
-        NavigationLink {
+    private func openRow(_ task: TaskItem, marginWords: String? = nil, dragsInBlock: Bool = false) -> some View {
+        let link = NavigationLink {
             detail(task)
         } label: {
             TaskRow(task: task, hidesContext: context != nil, note: note(for: task), marksParked: kind == .open,
@@ -574,7 +590,9 @@ struct TaskListView: View {
         .navigationLinkIndicatorVisibility(.hidden)
         .swipeActions(edge: .leading, allowsFullSwipe: true) { actions.leadingActions(task) }
         .swipeActions(edge: .trailing, allowsFullSwipe: true) { trailingActions(task) }
-        .contextMenu { actions.menu(task) }
+        return Group {
+            if dragsInBlock { link.nowRowMenu { actions.menu(task) } } else { link.contextMenu { actions.menu(task) } }
+        }
         .paperRow()
         .wideListRow(selected: isChosen(task))
     }
@@ -615,6 +633,11 @@ struct TaskListView: View {
     private func moveNext(from source: IndexSet, to destination: Int) {
         TaskActions.moveNext(shown, from: source, to: destination)
         actions.save("reorder")
+    }
+
+    /// A drag in the block "no date" of "Loose ends" (#1066): saved only when a place was written.
+    private func moveLoose(_ block: [TaskItem], from source: IndexSet, to destination: Int) {
+        if TaskActions.moveLoose(block, from: source, to: destination) { actions.save("reorder") }
     }
 }
 
