@@ -431,7 +431,8 @@ jobs:
     needs: [changes, languages]
     if: needs.changes.outputs.app == 'true'
     runs-on: xcode-27
-    timeout-minutes: 40
+    # #1057: Runner brauchte 25 min bis zum Teststart, 40 min schnitten einen grünen Lauf ab.
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
