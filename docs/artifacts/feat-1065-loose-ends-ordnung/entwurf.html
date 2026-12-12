@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lose Enden: ohne Datum selbst sortieren</title>
+<meta name="claude:search" content="Produktentwurf für eine Aufgaben-App: die Liste „Lose Enden“ heute neben zwei Entwürfen, wie sich Aufgaben ohne Datum per Halten und Ziehen oder über einen Ordnen-Knopf selbst sortieren lassen. Handy-Rahmen hell und dunkel nebeneinander, dazu die Frage, wo eine neue Aufgabe steht.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday, a product draft for one person deciding
+   IDEA the app's own "Lose Enden" list, drawn true to size, side by side with the real screenshot
+   PICTURE phone frames: today (screenshot), draft A, alternative B, then the question where a new task stands
+   COLOUR the app's paper, ink, teal accent, red for today; page ground follows the viewer's theme
+   TYPE New York (ui-serif) for titles of tasks, SF (system) for heads, margins and text
+   LAYOUT a row of phones per variant that wraps; text beside on wide screens, above on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ECEBE5,#0E0F0D);--ink:light-dark(#1B1C19,#ECEBE5);--quiet:light-dark(#5F6058,#A3A49C);--rule:light-dark(#D3D2CA,#2C2D29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,44px)/1.05 ui-serif,"New York",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 26px/1.15 ui-serif,"New York",Georgia,serif;margin:0 0 6px}
+.lead{max-width:70ch;font-size:17px;margin:0}
+section{border-top:1px solid var(--rule)}
+.v{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
+.v p{margin:0 0 10px}
+.v .note{color:var(--quiet);font-size:14px}
+.phones{display:flex;flex-wrap:wrap;gap:24px}
+@media(max-width:860px){.v{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--quiet);margin-top:8px;text-align:center}
+.shot{width:300px;max-width:100%;border-radius:34px;border:1px solid var(--rule);display:block}
+/* phone: fixed app palettes */
+.ph{width:390px;zoom:.77;border-radius:34px;padding:22px 16px 22px 14px;border:1px solid var(--rule);--paper:#F4F3EE;--pi:#1B1C19;--pq:#8A8B84;--pr:#DAD9D1;--acc:#0F6E73;--red:#E5332A;--lift:#FFFFFF;background:var(--paper);color:var(--pi)}
+.ph.dk{--paper:#1B1B1A;--pi:#ECEBE5;--pq:#8E8F88;--pr:#3A3B37;--acc:#5FC4C9;--red:#FF453A;--lift:#2A2B28}
+.ttl{font:700 34px/1.1 -apple-system,system-ui,sans-serif;margin:8px 0 10px 4px;display:flex;justify-content:space-between;align-items:baseline}
+.ttl .act{font:500 15px -apple-system,system-ui,sans-serif;color:var(--acc)}
+.hd{font:600 17px -apple-system,system-ui,sans-serif;color:var(--pq);margin:16px 0 2px 4px}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) 18px;column-gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--pr);margin-left:0}
+.row .m{text-align:right;font-size:13px;color:var(--pq);white-space:nowrap}
+.row .m.r{color:var(--red)}
+.row .t{font:20px/1.25 ui-serif,"New York",Georgia,serif}
+.row .s{grid-column:2;font-size:12px;color:var(--pq);margin-top:1px}
+.row.u{border-bottom-color:var(--pr)}
+.grip{color:var(--pq);align-self:center}
+.lifted{background:var(--lift);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.2);transform:translateX(5px) rotate(-.6deg);border-bottom:none;margin:2px 0}
+.ins{margin-left:70px;height:3px;border-radius:2px;background:var(--acc);margin-block:1px}
+.ghost{opacity:.28}
+.new{outline:2px dashed var(--acc);outline-offset:-1px;border-radius:8px}
+svg.i{width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.q div{border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.q h3{margin:0 0 6px;font-size:17px}
+.q p{margin:0;color:var(--quiet);font-size:15px}
+.keep{columns:2 280px;column-gap:32px;padding-left:20px;margin:0}
+.keep li{margin-bottom:6px;break-inside:avoid}
+</style>
+</head>
+<body>
+
+<div class="band">
+<h1>„Lose Enden“: Aufgaben ohne Datum selbst ordnen</h1>
+<p class="lead">Wie in „Jetzt“: Aufgaben ohne Datum lassen sich halten und an einen anderen Platz ziehen, und die Reihenfolge bleibt. Was heute fällig ist und was ein späteres Datum hat, bleibt nach Datum geordnet. Beispiel: sieben Aufgaben, fünf davon ohne Datum.</p>
+</div>
+
+<section><div class="band v">
+<div><h2>Heute</h2>
+<p>Im Block „Kein Datum“ legt die App die Folge fest: erst Dringendes, dann Wichtiges, dann nach Erfassungszeit. Verschieben geht nicht.</p>
+<p class="note">Echte App im Simulator, hell und dunkel.</p></div>
+<div class="phones">
+<figure><img class="shot" src="heute-light.png" alt="Lose Enden heute, hell"><figcaption>Heute · hell</figcaption></figure>
+<figure><img class="shot" src="heute-dark.png" alt="Lose Enden heute, dunkel"><figcaption>Heute · dunkel</figcaption></figure>
+</div>
+</div></section>
+
+<section><div class="band v">
+<div><h2>Entwurf A · Halten und ziehen</h2>
+<p>Genau wie in „Jetzt“: keine neuen Zeichen. Eine Zeile unter „Kein Datum“ lange halten, sie hebt sich ab, eine Linie zeigt, wo sie landet. Zeilen unter „Heute“ und „Später“ lassen sich nicht ziehen, sie bleiben nach Datum geordnet.</p>
+<p class="note">Bild: „Geschenk für Jule überlegen“ wird gerade nach oben über „Heizungsmonteur zurückrufen“ gezogen.</p></div>
+<div class="phones" id="a"></div>
+</div></section>
+
+<section><div class="band v">
+<div><h2>Alternative B · Ordnen-Knopf</h2>
+<p>Rechts neben dem Titel steht „Ordnen“. Ein Tipp zeigt Griffe an den Zeilen ohne Datum, dann wird gezogen, „Fertig“ beendet es. Langes Halten bleibt wie bisher dem Menü vorbehalten.</p>
+<p class="note">Ein Schritt mehr, dafür sieht man, was sich ziehen lässt.</p></div>
+<div class="phones" id="b"></div>
+</div></section>
+
+<section><div class="band v">
+<div><h2>Frage: Wo steht eine neue Aufgabe?</h2>
+<p>Nach dem Ordnen kommt „Zeitung kündigen“ dazu, ohne Datum und noch nie verschoben (im Bild gestrichelt umrandet, nur zur Erklärung).</p>
+<p><b>Unten</b> (Empfehlung, wie in „Jetzt“): die eigene Reihenfolge bleibt oben ungestört, Neues sammelt sich darunter nach der bisherigen Regel.</p>
+<p><b>Oben</b>: Neues fällt sofort ins Auge, schiebt aber die eigene Reihenfolge nach unten.</p></div>
+<div class="phones" id="c"></div>
+</div></section>
+
+<section><div class="band">
+<h2>Was gleich bleibt</h2>
+<ul class="keep">
+<li>„Heute“ und „Später“ bleiben nach Datum geordnet, „Geparkt“ am Ende.</li>
+<li>Welche Aufgaben in der Liste stehen und die Zahlen ändern sich nicht.</li>
+<li>„Jetzt“ und „Als Nächstes“ behalten ihre eigene Reihenfolge.</li>
+<li>Bekommt eine Aufgabe ein Datum, wird sie geparkt oder erledigt, verliert sie ihren Platz; ohne Datum steht sie danach wieder wie neu.</li>
+<li>Claude sieht „Lose Enden“ in derselben Reihenfolge wie die App.</li>
+</ul>
+</div></section>
+
+<script>
+const grip='<svg class="i grip" viewBox="0 0 16 16"><path d="M3 5h10M3 8h10M3 11h10"/></svg>';
+const today=[["Heute","Steuerbescheid prüfen","!!!",1]];
+const later=[["20. Dez.","Reifen wechseln","",0]];
+function row(m,t,s,red,cls="",g=""){return `<div class="row ${cls}"><span class="m${red?' r':''}">${m}</span><span class="t">${t}</span><span>${g}</span>${s?`<span class="s">${s}</span>`:""}</div>`}
+function phone(dk,undated,{act="",grips=false}={}){
+  let h=`<div class="ph${dk?' dk':''}"><div class="ttl">Lose Enden${act?`<span class="act">${act}</span>`:""}</div>`;
+  h+=`<div class="hd">Heute</div>`+today.map(r=>row(...r)).join("");
+  h+=`<div class="hd">Kein Datum</div>`+undated.map(u=>u==="INS"?'<div class="ins"></div>':row("",u.t,u.s||"",0,u.c||"",grips?grip:"")).join("");
+  h+=`<div class="hd">Später</div>`+later.map(r=>row(...r)).join("");
+  return h+"</div>";
+}
+const fig=(p,c)=>`<figure>${p}<figcaption>${c}</figcaption></figure>`;
+const heiz={t:"Heizungsmonteur zurückrufen",s:"Telefon"},voll={t:"Vollmacht für Mama unterschreiben",s:"!!!"},rad={t:"Fahrrad zur Werkstatt bringen"},fot={t:"Fotos vom Sommer sortieren"},jule={t:"Geschenk für Jule überlegen"};
+const drag=[{...jule,c:"lifted"},"INS",heiz,voll,rad,fot,{...jule,c:"ghost"}];
+const after=[jule,heiz,rad,voll,fot];
+document.getElementById("a").innerHTML=fig(phone(0,drag),"A · beim Ziehen, hell")+fig(phone(1,drag),"A · beim Ziehen, dunkel")+fig(phone(0,after),"A · danach: eigene Reihenfolge");
+document.getElementById("b").innerHTML=fig(phone(0,[heiz,voll,rad,fot,jule],{act:"Ordnen"}),"B · normal, hell")+fig(phone(1,drag,{act:"Fertig",grips:true}),"B · beim Ordnen, dunkel");
+const neu={t:"Zeitung kündigen",c:"new"};
+document.getElementById("c").innerHTML=fig(phone(0,[...after,neu]),"Unten (Empfehlung), hell")+fig(phone(1,[neu,...after]),"Oben, dunkel");
+</script>
+</body>
+</html>

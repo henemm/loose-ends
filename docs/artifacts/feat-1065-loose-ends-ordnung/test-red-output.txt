@@ -1,0 +1,105 @@
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[0;32m[sim][0m Simulator bereit (iPhone 17).
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/LooseOrderTests
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+[36;1mnote: [0mBuilding targets in dependency order
+[36;1mnote: [0mTarget dependency graph (7 targets)
+[[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mCopy[0m LooseEndsWatchWidgets.appex -> LooseEndsWatchWidgets.appex
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mValidate Embedded Binary[0m LooseEndsWatchWidgets.appex
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mCopy[0m LooseEndsShare.appex -> LooseEndsShare.appex
+[[36mLooseEnds[0m] [1mCopy[0m LooseEndsWidgets.appex -> LooseEndsWidgets.appex
+[[36mLooseEnds[0m] [1mCopy[0m LooseEndsWatch.app -> LooseEndsWatch.app
+[[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.LinkFileList
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests-OutputFileMap.json
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.SwiftConstValuesFileList
+[[36mLooseEndsTests[0m] [1mWrite Auxiliary File[0m LooseEndsTests.SwiftFileList
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:23:14: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 21 |     ) -> TaskItem {
+[36m 22 |         let task = PressureOrderTests.task(text, due: due, urgency: urgency, importance: importance, minute: minute, in: store)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:29:41: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 27 |     /// The block "no date" as the rule wants it, built without the comparator under test.
+[36m 28 |     static func expectedUndated(_ tasks: [TaskItem]) -> [UUID] {[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:30:15: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 28 |     static func expectedUndated(_ tasks: [TaskItem]) -> [UUID] {
+[36m 29 |         let slotted = tasks.filter { $0.looseSlot != nil }.sorted { a, b in[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:30:31: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 28 |     static func expectedUndated(_ tasks: [TaskItem]) -> [UUID] {
+[36m 29 |         let slotted = tasks.filter { $0.looseSlot != nil }.sorted { a, b in[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:30:46: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 28 |     static func expectedUndated(_ tasks: [TaskItem]) -> [UUID] {
+[36m 29 |         let slotted = tasks.filter { $0.looseSlot != nil }.sorted { a, b in[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:30:61: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 28 |     static func expectedUndated(_ tasks: [TaskItem]) -> [UUID] {
+[36m 29 |         let slotted = tasks.filter { $0.looseSlot != nil }.sorted { a, b in[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:32:38: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 30 |             a.looseSlot! != b.looseSlot! ? a.looseSlot! < b.looseSlot! : ViewRules.byUrgencyThenImportance(a, b)
+[36m 31 |         }[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:33:37: [31mcannot infer key path type from context; consider explicitly specifying a root type[0m
+ 31 |         }
+[36m 32 |         let rest = tasks.filter { $0.looseSlot == nil }.sorted(by: ViewRules.byUrgencyThenImportance)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:63:86: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 61 | 
+[36m 62 |         #expect(ids.count == tasks.count && Set(ids) == Set(tasks.map(\.id)), "seed \(seed): a permutation")[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:64:53: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 62 |         #expect(ids.count == tasks.count && Set(ids) == Set(tasks.map(\.id)), "seed \(seed): a permutation")
+[36m 63 |         #expect(ids == Self.expectedUndated(tasks), "seed \(seed), slots \(tasks.map(\.looseSlot))")[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:66:38: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+ 64 |         let firstUnslotted = sorted.firstIndex { $0.looseSlot == nil } ?? sorted.count
+[36m 65 |         #expect(sorted[firstUnslotted...].allSatisfy { $0.looseSlot == nil }, "seed \(seed): slotted before unslotted")[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:67:111: [31mcannot infer key path type from context; consider explicitly specifying a root type[0m
+ 65 |         #expect(sorted[firstUnslotted...].allSatisfy { $0.looseSlot == nil }, "seed \(seed): slotted before unslotted")
+[36m 66 |         let rest = tasks.filter { $0.looseSlot == nil }[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:67:47: [31mcannot infer key path type from context; consider explicitly specifying a root type[0m
+ 65 |         #expect(sorted[firstUnslotted...].allSatisfy { $0.looseSlot == nil }, "seed \(seed): slotted before unslotted")
+[36m 66 |         let rest = tasks.filter { $0.looseSlot == nil }[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:114:22: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+112 |             if Int.random(in: 0..<4, using: &rng) == 0 {
+[36m113 |                 TaskActions.park(task, now: day(-Int.random(in: 1...9, using: &rng)))[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:130:31: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+128 | 
+[36m129 |         let withSlots = tasks.sorted(by: Self.order)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:131:28: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+129 |         let withSlots = tasks.sorted(by: Self.order)
+[36m130 |         let slots = tasks.map(\.looseSlot)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:133:40: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+131 |         tasks.forEach { $0.looseSlot = nil }
+[36m132 |         let without = tasks.sorted(by: Self.order)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:193:42: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+191 |     @Test("A new task has no slot (AC-1)")
+[36m192 |     @MainActor func newTaskHasNoSlot() {[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:207:22: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+205 |         TaskActions.complete(repeating, now: Self.now, calendar: Self.calendar)
+[36m206 | [0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:209:27: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+207 |         #expect(once.looseSlot == nil)
+[36m208 |         #expect(repeating.status == .active)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:224:24: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+222 |         _ = try TaskActions.delete(parent, in: store.context)
+[36m223 | [0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:226:24: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+224 |         #expect(parked.looseSlot == nil)
+[36m225 |         #expect(parent.status == .removed)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:240:23: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+238 |         RevisionService.set(.dueDate, to: same.dueDate?.ISO8601Format(), on: same, contexts: [], projects: [], now: Self.now)
+[36m239 | [0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:241:22: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+239 | 
+[36m240 |         #expect(dated.looseSlot == nil)[0m
+❌ /Users/hem/Developer/loose-ends/.claude/worktrees/feat-1065-loose-ends-ordnung/LooseEndsTests/LooseOrderTests.swift:245:23: [31mvalue of type 'TaskItem' has no member 'looseSlot'[0m
+243 |         RevisionService.set(.dueDate, to: nil, on: dated, contexts: [], projects: [], now: Self.now)
+[36m244 |         #expect(dated.dueDate == nil)[0m
+[[36mLooseEndsTests[0m] [1mCompiling[0m LooseOrderTests.swift
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEndsTests.swiftdoc
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsTests.swiftmodule
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsTests.swiftsourceinfo
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsTests.abi.json
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-feat-1065-loose-ends-ordnung/Logs/Test/Test-LooseEnds-2026.12.12_09-40-12-+0100.xcresult

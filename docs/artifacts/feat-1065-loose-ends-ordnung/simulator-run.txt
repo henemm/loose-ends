@@ -1,0 +1,22 @@
+# Simulator-Beleg
+erzeugt: 2026-12-12T10:02:36+0100
+befehl: scripts/sim.sh test-proof CaptureSmokeTests
+workflow: feat-1065-loose-ends-ordnung
+head: 48ad961a3d393d45515a19fd94e88943d537014e
+basis: c5c68eb7e39f5002062d27301feaab430fa00e13 (merge-base origin/main HEAD)
+testklasse: CaptureSmokeTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 29 gesamt, 29 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1797065358.056  ende: 1797066155.929
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/feat-1065-loose-ends-ordnung/simulator-run/summary.json  sha256:ce8648c6d4e993bf6af3ae46f05da6623f1375c72f30f88b912889ce806f6fdf
+xcresult: docs/artifacts/feat-1065-loose-ends-ordnung/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/feat-1065-loose-ends-ordnung/simulator-run/*.png (18 Stück)
+
+## Geprüfte Dateien
+- sha256:2d806e38b8a26dd457c1367cdbaadbd2842aeedbb252abadaaa5a299dd0b84b7  LooseEndsTests/LooseOrderTests.swift
+- sha256:9278c6f63ef90135a6c42ab3e30cad98dd4a7b53826b7af07bcd01c03fec4f2c  Shared/Models/TaskItem.swift
+- sha256:c3f84a316ad5aaf7214de5272890d21ad1d7f13cbf4c5cb79c908e4bdc09fbef  Shared/Models/ViewRules.swift
+- sha256:d6beaa0209d36005eccf4f2092e8b4cb5c251adb744a6944a90bc0d8942c646e  Shared/Services/FieldCodec.swift
+- sha256:914f8bb4e24c829fe0580b54acf2508af54fc6203bf4cf8fc0db42e681ae508f  Shared/Services/TaskActions.swift

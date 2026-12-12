@@ -36,6 +36,10 @@ final class TaskItem {
     /// time. A placement like `nextRank`, no revision; it falls on completion, parking and a new due date.
     /// Added 2026-12-05, additive for CloudKit.
     var nowSlot: Double?
+    /// Where the user put this row in the undated block of "Loose ends" (#1064, #1065), smaller first.
+    /// A placement like `nowSlot`, no revision; it falls on completion, parking and a new due date.
+    /// Added 2026-12-12, additive for CloudKit.
+    var looseSlot: Double?
 
     // Calendar (ADR-13)
     var showInCalendar: Bool = false
