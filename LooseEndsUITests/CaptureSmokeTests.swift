@@ -136,6 +136,17 @@ final class CaptureSmokeTests: XCTestCase {
         confirm.tap()
     }
 
+    /// #1066: an undated row of "Loose ends" has no long-press menu on iPhone and iPad (a long press lifts it to drag);
+    /// Delete is taken from the detail's "…" menu, then confirmed. Delete leaves the detail. The caller checks that the
+    /// row left the list.
+    @MainActor
+    private func deleteFromDetail(_ row: XCUIElement, in app: XCUIApplication) {
+        DetailMenu(app: app).choose("menuDelete", on: row)
+        let confirm = app.buttons["confirmDeleteButton"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "Delete should ask first")
+        confirm.tap()
+    }
+
     /// True once the element reports the value, so a switch is read after it moved, not before.
     @MainActor
     private func waitForValue(_ expected: String, of element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
@@ -372,12 +383,8 @@ final class CaptureSmokeTests: XCTestCase {
 
         let row = taskRow(in: app)
         XCTAssertTrue(row.waitForExistence(timeout: 5), "Task row should be listed in Loose ends")
-        let done = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier == %@ OR label == %@", "menuDone", "Complete"))
-            .firstMatch
-        openMenu(on: row, expecting: done)
-        XCTAssertTrue(done.waitForExistence(timeout: 5), "Long press should open the menu with Complete")
-        done.tap()
+        // #1066: the undated row's menu is the detail's "…"; Complete leaves the detail.
+        DetailMenu(app: app).choose("menuDone", on: row)
 
         // Done waits out its three seconds with Undo before the task leaves (#32).
         XCTAssertTrue(element("emptyViewLabel", in: app).waitForExistence(timeout: 10), "Loose ends should be empty after Done")
@@ -675,12 +682,8 @@ final class CaptureSmokeTests: XCTestCase {
         looseEnds.tap()
         let row = taskRow(in: app)
         XCTAssertTrue(row.waitForExistence(timeout: 5))
-        let complete = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier == %@ OR label == %@", "menuDone", "Complete"))
-            .firstMatch
-        openMenu(on: row, expecting: complete)
-        XCTAssertTrue(complete.waitForExistence(timeout: 5), "Long press should open the menu with Complete")
-        complete.tap()
+        // #1066: the undated row's menu is the detail's "…"; Complete leaves the detail.
+        DetailMenu(app: app).choose("menuDone", on: row)
         XCTAssertTrue(element("emptyViewLabel", in: app).waitForExistence(timeout: 10))
 
         let back = app.navigationBars.buttons.firstMatch
@@ -812,7 +815,7 @@ final class CaptureSmokeTests: XCTestCase {
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         back.tap()
         XCTAssertTrue(row.waitForExistence(timeout: 5), "Back in Loose ends, the task should be listed")
-        deleteFromMenu(row, in: app)
+        deleteFromDetail(row, in: app)
         XCTAssertTrue(row.waitForNonExistence(timeout: 5), "The deleted task should leave Loose ends")
 
         let toSidebar = app.navigationBars.buttons.firstMatch
@@ -969,12 +972,9 @@ final class CaptureSmokeTests: XCTestCase {
         let app = launch()
         let row = captureIntoLooseEnds("Garage aufräumen", in: app)
 
-        let move = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == %@", "Move"))
-            .firstMatch
-        openMenu(on: row, expecting: move)
-        XCTAssertTrue(move.waitForExistence(timeout: 5), "Long press should open the menu with Move")
-        move.tap()
+        // #1066: the undated row's menu is the detail's "…"; Move keeps the detail open.
+        let detail = DetailMenu(app: app)
+        detail.choose("Move", on: row)
 
         let chooseDate = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier == %@ OR label == %@", "menuMoveDate", "Date…"))
@@ -987,6 +987,7 @@ final class CaptureSmokeTests: XCTestCase {
         XCTAssertTrue(element("moveDatePicker", in: app).exists, "The sheet should show the calendar")
         confirm.tap()
         XCTAssertTrue(confirm.waitForNonExistence(timeout: 5), "Move should close the sheet")
+        detail.leave()
 
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
@@ -1002,12 +1003,8 @@ final class CaptureSmokeTests: XCTestCase {
         let app = launch(extra: ["--ui-testing-long-done-window"])
         let row = captureIntoLooseEnds("Briefkasten leeren", in: app)
 
-        let complete = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier == %@ OR label == %@", "menuDone", "Complete"))
-            .firstMatch
-        openMenu(on: row, expecting: complete)
-        XCTAssertTrue(complete.waitForExistence(timeout: 5), "Long press should open the menu with Complete")
-        complete.tap()
+        // #1066: the undated row's menu is the detail's "…"; Complete leaves the detail.
+        DetailMenu(app: app).choose("menuDone", on: row)
 
         let undo = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'undoComplete_'"))
