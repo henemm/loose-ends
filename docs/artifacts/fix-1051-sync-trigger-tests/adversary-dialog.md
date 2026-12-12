@@ -68,7 +68,7 @@ kein Sprachprofil konfiguriert (`precondition_origins.default_lang`)
 
 ## Verdict
 
-VERIFIED (Tests: 19 passed, 0 failed, 0 übersprungen im Klassenlauf; nachher-last.txt 380/0; voller Lauf folgt im QA-Gate. Findings F001, F002 nur LOW, nicht blockierend.)
+**VERIFIED** (Tests: 19 passed, 0 failed, 0 übersprungen im Klassenlauf; nachher-last.txt 380/0; voller Lauf folgt im QA-Gate. Findings F001, F002 nur LOW, nicht blockierend.)
 
 ## Geprüfte Dateien
 
