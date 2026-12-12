@@ -1,16 +1,16 @@
 # Simulator-Beleg
-erzeugt: 2026-12-12T13:07:32+0100
+erzeugt: 2026-12-12T13:16:38+0100
 befehl: scripts/sim.sh test-proof LooseOrderTests
 workflow: feat-1066-loose-ends-ziehen
-head: 6865b5dd8b10493d789ee9e482abda05516edb58
+head: cb9727c47aff307c52ddc8b2324f70fa0fa3480b
 basis: 3aba2417138c35b970f48ab840eb75a2f14b7098 (merge-base origin/main HEAD)
 testklasse: LooseOrderTests
 ergebnis: Passed
 xcodebuild: ** TEST SUCCEEDED **
 tests: 6 gesamt, 6 bestanden, 0 fehlgeschlagen, 0 übersprungen
-start: 1797077091.591  ende: 1797077251.564
+start: 1797077635.965  ende: 1797077797.738
 geraet: iPhone 17, iOS 27.2
-summary: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run/summary.json  sha256:2f011816e9f17f4ebac6e1c30735461b5e07ddc2c8ce364aaa208a0b0ebb4c16
+summary: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run/summary.json  sha256:d3fbd8336a179a8954346cbc545e6c6fb65654604d36aa6885decacf854da924
 xcresult: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run/run.xcresult  (gitignored)
 screenshots: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run/*.png (6 Stück)
 
