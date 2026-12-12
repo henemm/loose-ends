@@ -130,6 +130,17 @@ enum TaskActions {
         return true
     }
 
+    /// ⌥↑/⌥↓ on the Mac in the block "no date" of "Loose ends" (#1067): `block` as the list renders it, the rule of
+    /// "Now" (`NowKeyMove.resolve`, `locked` rows such as the struck-through one in its Done window in place of
+    /// anchors), then `moveLoose`. No revision; the caller saves on `true`.
+    @discardableResult
+    static func moveLooseByKey(_ block: [TaskItem], selection: UUID?, direction: NowKeyMove.Direction,
+                               locked: Set<UUID>, textFocused: Bool) -> Bool {
+        guard let move = NowKeyMove.resolve(direction, selection: selection, shown: block.map(\.id), anchors: locked,
+                                            textFocused: textFocused) else { return false }
+        return moveLoose(block, from: IndexSet(integer: move.from), to: move.to)
+    }
+
     /// Parking takes the Knäuel mark (#643): a parked task is not the one being avoided today.
     static func park(_ task: TaskItem, now: Date = Date()) {
         task.status = .parked

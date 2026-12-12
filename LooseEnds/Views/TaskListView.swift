@@ -166,6 +166,11 @@ struct TaskListView: View {
                 .onAppear { listFocused = true }
                 // Only the bare keys: ⌘⌫, ⇧Space or ⌥↓ mean something else.
                 .onKeyPress(keys: [.upArrow, .downArrow, .space, .delete]) { press in
+                    // ⌥↑/⌥↓ with the Option key alone move the chosen row of "no date" (#1067), as in "Now" (#1047).
+                    if press.modifiers.intersection([.command, .shift, .option, .control]) == .option,
+                       press.key == .upArrow || press.key == .downArrow {
+                        return moveChosenLoose(press.key == .upArrow ? .up : .down)
+                    }
                     guard press.modifiers.isDisjoint(with: [.command, .shift, .option, .control]) else { return .ignored }
                     switch press.key {
                     case .upArrow: return handle(.up)
@@ -177,6 +182,14 @@ struct TaskListView: View {
                 // Fallbacks should the list take the keys before `onKeyPress` (Apple forums 667366, 772806):
                 // a key that `onKeyPress` handled never turns into one of these commands.
                 .onMoveCommand { direction in
+                    if Self.optionOnly {
+                        switch direction {
+                        case .up: _ = moveChosenLoose(.up)
+                        case .down: _ = moveChosenLoose(.down)
+                        default: break
+                        }
+                        return
+                    }
                     guard Self.bareKey else { return }
                     switch direction {
                     case .up: _ = handle(.up)
@@ -229,6 +242,31 @@ struct TaskListView: View {
     /// The move and delete commands carry no key press; the modifiers come from the current event.
     private static var bareKey: Bool {
         NSEvent.modifierFlags.isDisjoint(with: [.command, .shift, .option, .control])
+    }
+
+    /// The Option key alone, for ⌥↑/⌥↓ should the list take them before `onKeyPress`. Arrow keys carry
+    /// `.function` and `.numericPad` in the device-independent flags, so only the four modifier keys count.
+    private static var optionOnly: Bool {
+        NSEvent.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            .intersection([.command, .shift, .option, .control]) == .option
+    }
+
+    /// Moves the chosen row of the block "no date" one place in "Loose ends" (#1067), as the drag does: `moveLoose`,
+    /// saved without a revision. Only there; the struck-through row in its Done window stays put. The choice stays.
+    private func moveChosenLoose(_ direction: NowKeyMove.Direction) -> KeyPress.Result {
+        guard kind == .open, project == nil else { return .ignored }
+        let block = looseUndatedBlock
+        let locked = Set(block.filter { actions.isPending($0) }.map(\.id))
+        guard TaskActions.moveLooseByKey(block, selection: selectedID, direction: direction, locked: locked,
+                                         textFocused: false) else { return .ignored }
+        actions.save("reorder")
+        return .handled
+    }
+
+    /// The block "no date" of "Loose ends" exactly as `looseEndsSections` shows it, top to bottom.
+    private var looseUndatedBlock: [TaskItem] {
+        let left = Set(ViewRules.leftovers(in: tasks).map(\.id))
+        return shown.filter { !left.contains($0.id) && ViewRules.looseEndsStage($0) == .undated }
     }
 
     /// The rows as the sections below show them, top to bottom; subtask lines are no rows.
@@ -403,12 +441,8 @@ struct TaskListView: View {
         if !needsDate.isEmpty {
             needsDateSection(needsDate)
         }
-        // On iPhone and iPad the block "no date" is dragged (#1066); the Mac follows in #1067.
-        #if os(iOS)
+        // The block "no date" is dragged on iPhone and iPad (#1066) and with the mouse on the Mac (#1067).
         let move: (([TaskItem], IndexSet, Int) -> Void)? = { moveLoose($0, from: $1, to: $2) }
-        #else
-        let move: (([TaskItem], IndexSet, Int) -> Void)? = nil
-        #endif
         stagedSections(rest, stage: { ViewRules.looseEndsStage($0) }, extraBlocks: needsDate.isEmpty ? 0 : 1,
                        moveUndated: move) { task in
             row(task, dragsInBlock: move != nil && ViewRules.looseEndsStage(task) == .undated)
@@ -562,7 +596,7 @@ struct TaskListView: View {
         .wideListRow()
     }
 
-    /// `dragsInBlock`: a row of the block "no date" in "Loose ends" on iPhone and iPad (#1066), where the long press
+    /// `dragsInBlock`: a row of the block "no date" in "Loose ends" (#1066, Mac #1067); on iPhone and iPad the long press
     /// drags it: no menu there (the swipes and the detail's "…" keep every action), the struck-through row stays put.
     @ViewBuilder
     private func row(_ task: TaskItem, marginWords: String? = nil, dragsInBlock: Bool = false) -> some View {
