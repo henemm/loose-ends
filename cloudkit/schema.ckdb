@@ -194,6 +194,7 @@ DEFINE SCHEMA
         CD_importanceSourceRaw         STRING QUERYABLE SEARCHABLE SORTABLE,
         CD_importanceSourceRaw_ckAsset ASSET,
         CD_knaeuelAt                   TIMESTAMP QUERYABLE SORTABLE,
+        CD_looseSlot                   DOUBLE QUERYABLE SORTABLE,
         CD_moveReceipt                 BYTES QUERYABLE SORTABLE,
         CD_moveReceipt_ckAsset         ASSET,
         CD_nextRank                    DOUBLE QUERYABLE SORTABLE,

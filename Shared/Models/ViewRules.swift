@@ -534,11 +534,22 @@ enum ViewRules {
                 let (pa, pb) = (a.parkedAt ?? .distantPast, b.parkedAt ?? .distantPast)
                 return pa != pb ? pa > pb : a.capturedAt < b.capturedAt
             case .undated:
-                return byUrgencyThenImportance(a, b)
+                return bySlotThenWeight(a, b)
             case .today, .later:
                 let (da, db) = (a.dueDate ?? .distantFuture, b.dueDate ?? .distantFuture)
                 return da != db ? da < db : a.capturedAt < b.capturedAt
             }
+        }
+    }
+
+    /// The undated block (#1065): a task with a `looseSlot` before any without, by slot ascending;
+    /// where the slot is missing or equal, urgency, importance and capture time as before.
+    static func bySlotThenWeight(_ a: TaskItem, _ b: TaskItem) -> Bool {
+        switch (a.looseSlot, b.looseSlot) {
+        case let (sa?, sb?) where sa != sb: return sa < sb
+        case (.some, nil): return true
+        case (nil, .some): return false
+        default: return byUrgencyThenImportance(a, b)
         }
     }
 
