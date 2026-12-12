@@ -21,6 +21,10 @@ on:
         description: Hold durations in seconds, comma separated; `standard` = without LE_DRAG_HOLD (the test's default)
         type: string
         default: '0.5,1.0,1.5'
+      tests:
+        description: Tests of StartNumberTests, comma separated (#1057); empty = the three drag tests
+        type: string
+        default: ''
       last:
         description: Put CPU load on the runner while the arms run (several `yes > /dev/null`)
         type: boolean
@@ -40,6 +44,7 @@ jobs:
       ITERATIONS: ${{ inputs.iterationen || 20 }}
       ARMS: ${{ inputs.arme || '0.5,1.0,1.5' }}
       LOAD: ${{ inputs.last }}
+      TESTS: ${{ inputs.tests || 'testDraggedRowStaysWhereItWasDropped,testMiddleRowDraggedToTheEnd,testMiddleRowDraggedToTheMiddle' }}
       TEST_RUNNER_LOOSEENDS_UI_LANG: de
     steps:
       - uses: actions/checkout@v7
@@ -58,8 +63,11 @@ jobs:
               echo "::error::Arm '$arm' is neither seconds nor 'standard'"; exit 1
             fi
           done
+          for test in ${TESTS//,/ }; do
+            if ! [[ "$test" =~ ^test[A-Za-z0-9]+$ ]]; then echo "::error::Test '$test' is no test name"; exit 1; fi
+          done
           if ! [[ "$ITERATIONS" =~ ^[1-9][0-9]*$ ]]; then echo "::error::iterationen '$ITERATIONS' is no count"; exit 1; fi
-          echo "iterations=$ITERATIONS arms=$ARMS load=$LOAD"
+          echo "iterations=$ITERATIONS arms=$ARMS load=$LOAD tests=$TESTS"
       - name: Build for testing
         run: |
           set -o pipefail
@@ -81,6 +89,8 @@ jobs:
           fi
           stop_load() { if [ ${#load_pids[@]} -gt 0 ]; then kill "${load_pids[@]}" 2>/dev/null || true; fi; }
           trap stop_load EXIT
+          only=()
+          for test in ${TESTS//,/ }; do only+=("-only-testing:LooseEndsUITests/StartNumberTests/$test"); done
           for arm in ${ARMS//,/ }; do
             echo "::group::arm $arm"
             if [ "$arm" = "standard" ]; then
@@ -96,9 +106,7 @@ jobs:
               -scheme LooseEnds \
               -destination "platform=iOS Simulator,id=$SIM_UDID" \
               -derivedDataPath build/drag \
-              -only-testing:LooseEndsUITests/StartNumberTests/testDraggedRowStaysWhereItWasDropped \
-              -only-testing:LooseEndsUITests/StartNumberTests/testMiddleRowDraggedToTheEnd \
-              -only-testing:LooseEndsUITests/StartNumberTests/testMiddleRowDraggedToTheMiddle \
+              "${only[@]}" \
               -test-iterations "$ITERATIONS" \
               -parallel-testing-enabled NO \
               -resultBundlePath "DragRepeat-$arm.xcresult" \
@@ -114,6 +122,7 @@ jobs:
           mkdir -p summary
           args=()
           for arm in ${ARMS//,/ }; do args+=(--arm "$arm=drag-$arm.log"); done
+          for test in ${TESTS//,/ }; do args+=(--test "$test"); done
           set +e
           python3 scripts/now_drag_repeat_summary.py "${args[@]}" --expected "$ITERATIONS" > summary/now-drag-repeat-summary.md
           code=$?

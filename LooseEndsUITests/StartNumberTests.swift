@@ -449,18 +449,19 @@ final class StartNumberTests: XCTestCase {
 
         let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
         let four = NSPredicate(format: "label == %@", "4")
-        wait(for: [XCTNSPredicateExpectation(predicate: four, object: number)], timeout: 10)
+        wait(for: [XCTNSPredicateExpectation(predicate: four, object: number)], timeout: 30)
         assertOrder(["Zahnarzt", "Anna anrufen", "Telefonat", "Wäsche"], in: app, "After the swipe")
         attachScreenshot(of: app, named: "now-swipe-completes")
     }
 
     /// AC-10 (#1045): the struck-through row of the Done window in "Now" holds no menu either. The window is
-    /// 20 s here (`--ui-testing-long-done-window`) so the hold falls inside it on any runner; afterwards
-    /// "Undo" still takes the completion back and the number is 5 again.
+    /// 600 s here (`--ui-testing-held-done-window`): with 20 s the lookups alone used up the window on a slow
+    /// runner and the row was gone before the check (#1057). Afterwards "Undo" still takes the completion back
+    /// and the number is 5 again.
     @MainActor
     func testStruckThroughRowInNowOpensNoMenu() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-now-order", "--ui-testing-long-done-window"]
+        app.launchArguments = ["--ui-testing", "--ui-testing-now-order", "--ui-testing-held-done-window"]
             + LaunchLanguage.arguments
         app.launch()
         let number = app.descendants(matching: .any).matching(identifier: "nowCount").firstMatch
@@ -481,7 +482,7 @@ final class StartNumberTests: XCTestCase {
             assertNoMenuAppears(in: app, "Struck-through row held \(hold) s")
             if hold == 3.0 { attachScreenshot(of: app, named: "now-struck-through-no-menu") }
             let took = String(format: "%.1f", Date().timeIntervalSince(began))
-            XCTAssertTrue(undo.exists, "Held \(hold) s: the struck-through row is gone \(took) s into its 20 s window")
+            XCTAssertTrue(undo.exists, "Held \(hold) s: the struck-through row is gone \(took) s into its 600 s window")
 
             undo.tap()
             XCTAssertTrue(undo.waitForNonExistence(timeout: 5), "Undo did not take the completion back")

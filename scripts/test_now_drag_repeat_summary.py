@@ -58,10 +58,12 @@ def noise(rng: random.Random) -> str:
     ])
 
 
-def run(module, arms: dict[str, str], expected: int) -> tuple[int, str]:
+def run(module, arms: dict[str, str], expected: int, tests=()) -> tuple[int, str]:
     """Schreibt je Arm eine Protokolldatei und ruft `main` wie die CI; liefert Ausgang und Ausgabe."""
     with tempfile.TemporaryDirectory() as folder:
         argv = ["--expected", str(expected)]
+        for test in tests:
+            argv += ["--test", test]
         for index, (arm, text) in enumerate(arms.items()):
             path = Path(folder) / f"drag-{index}.log"
             path.write_text(text, encoding="utf-8")
@@ -195,6 +197,42 @@ def repetition(test: str, passed: bool, extra: int) -> str:
     return "".join(lines) + line(test, passed)
 
 
+class ChosenTestsTests(unittest.TestCase):
+    """#1057: `--test` zählt genau die genannten Tests, ohne `--test` bleiben es die Ziehtests."""
+
+    CHOSEN = ("testStruckThroughRowInNowOpensNoMenu", "testSwipeStillCompletesInNow")
+
+    def test_random_logs_count_only_the_chosen_tests(self):
+        """Beliebige Mischungen: je genanntem Test Nenner und Ausfälle exakt, Ziehtests fallen heraus."""
+        module = load_summary()
+        rng = random.Random(1057)
+        for _ in range(200):
+            expected = {t: [0, 0] for t in self.CHOSEN}
+            parts = []
+            for _ in range(rng.randint(0, 40)):
+                test = rng.choice(self.CHOSEN + DRAG_TESTS)
+                passed = rng.random() < 0.7
+                parts.append(line(test, passed))
+                if test in expected:
+                    expected[test][0] += 1
+                    expected[test][1] += 0 if passed else 1
+            counts = module.count("".join(parts), self.CHOSEN)
+            self.assertEqual(set(counts), set(self.CHOSEN))
+            for test, (total, failed) in expected.items():
+                self.assertEqual((counts[test].total, counts[test].failed), (total, failed), test)
+
+    def test_main_reports_the_chosen_tests(self):
+        """`main --test …`: Bericht nennt die gewählten Tests, keinen Ziehtest; ein fehlender bricht mit 1 ab."""
+        module = load_summary()
+        text = line(self.CHOSEN[0], True) * 19 + line(self.CHOSEN[0], False)
+        code, out = run(module, {"standard": text}, expected=20, tests=self.CHOSEN)
+        self.assertEqual(code, 1, out)
+        self.assertRegex(out, rf"standard\s.*{self.CHOSEN[0]}.*\b20\b.*\b1\b.*0\.050")
+        self.assertIn(f"Fehlt: Arm standard {self.CHOSEN[1]}", out)
+        for test in DRAG_TESTS:
+            self.assertNotIn(test, out)
+
+
 class ExtraAttemptTests(unittest.TestCase):
     """Test 5b: Zusatzversuche werden je Arm und Test gezählt und sind kein Ausfall."""
 
@@ -324,8 +362,10 @@ class SourceTests(unittest.TestCase):
         self.assertNotIn("-retry-tests-on-failure", text)
         self.assertIn("TEST_RUNNER_LE_DRAG_HOLD", text)
         self.assertIn("now_drag_repeat_summary.py", text)
+        self.assertIn("-only-testing:LooseEndsUITests/StartNumberTests/$test", text)
         for test in DRAG_TESTS:
-            self.assertIn(f"StartNumberTests/{test}", text)
+            self.assertIn(test, text, "ohne Eingabe `tests` laufen die drei Ziehtests")
+        self.assertIn('args+=(--test "$test")', text, "die Auswertung zählt die gewählten Tests (#1057)")
 
 
 if __name__ == "__main__":
