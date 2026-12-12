@@ -43,6 +43,7 @@ struct LooseEndsApp: App {
         Self.seedOldSeriesIfAsked(in: container)
         Self.seedClaudeChangeIfAsked(in: container)
         Self.seedNowOrderIfAsked(in: container)
+        Self.seedLooseOrderIfAsked(in: container)
         // Rules only, no on-device model in the product path (ADR-22, #982).
         enrichment = EnrichmentCoordinator(container: container, savedPlaces: { SavedPlacesStore.shared.places })
         #if os(iOS)
@@ -192,6 +193,42 @@ struct LooseEndsApp: App {
         } catch {
             Logger(subsystem: "com.henning.looseends", category: "App")
                 .error("Seeding the now order test tasks failed: \(error, privacy: .public)")
+        }
+    }
+
+    /// The block "no date" of "Loose ends" for `LooseOrderTests` (#1066), only under `--ui-testing-loose-order` and
+    /// only in the in-memory store: "Fenster putzen" (place 1), "Rad flicken" (place 2), "Keller räumen" (no place,
+    /// urgent) and "Buch zurückgeben" (no place), in that order, and "Steuer abgeben", due today without a time,
+    /// in the block above for the menu of a dated row.
+    private static func seedLooseOrderIfAsked(in container: ModelContainer) {
+        guard ModelContainerFactory.isUITesting,
+              ProcessInfo.processInfo.arguments.contains("--ui-testing-loose-order") else { return }
+        let now = Date()
+        let seeds: [(title: String, due: Date?, slot: Double?, urgency: Urgency?)] = [
+            ("Fenster putzen", nil, 1, nil),
+            ("Rad flicken", nil, 2, nil),
+            ("Keller räumen", nil, nil, .high),
+            ("Buch zurückgeben", nil, nil, nil),
+            ("Steuer abgeben", Calendar.current.startOfDay(for: now), nil, nil),
+        ]
+        for (index, seed) in seeds.enumerated() {
+            let task = TaskItem(rawText: seed.title)
+            task.title = seed.title
+            task.status = .active
+            task.dueDate = seed.due
+            task.looseSlot = seed.slot
+            task.urgency = seed.urgency
+            task.capturedAt = now.addingTimeInterval(Double(index - seeds.count) * 60)
+            // Enriched already, so the rule step leaves the seeded fields alone.
+            task.processedAt = now
+            task.rulesAppliedAt = now
+            container.mainContext.insert(task)
+        }
+        do {
+            try container.mainContext.save()
+        } catch {
+            Logger(subsystem: "com.henning.looseends", category: "App")
+                .error("Seeding the loose order test tasks failed: \(error, privacy: .public)")
         }
     }
 

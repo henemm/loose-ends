@@ -1,0 +1,24 @@
+# Simulator-Beleg
+erzeugt: 2026-12-12T13:07:32+0100
+befehl: scripts/sim.sh test-proof LooseOrderTests
+workflow: feat-1066-loose-ends-ziehen
+head: 6865b5dd8b10493d789ee9e482abda05516edb58
+basis: 3aba2417138c35b970f48ab840eb75a2f14b7098 (merge-base origin/main HEAD)
+testklasse: LooseOrderTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 6 gesamt, 6 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1797077091.591  ende: 1797077251.564
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run/summary.json  sha256:2f011816e9f17f4ebac6e1c30735461b5e07ddc2c8ce364aaa208a0b0ebb4c16
+xcresult: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run/*.png (6 Stück)
+
+## Geprüfte Dateien
+- sha256:2e0a601fb4299ffeaf70071d09c29045a39c01db64163f18bc802f69ac715272  LooseEnds/App/LooseEndsApp.swift
+- sha256:1314ceeace76c8071a2ae3b9ef412d68fd28b3f15ed5ad0684fbeeac4141071a  LooseEnds/Views/TaskListView.swift
+- sha256:d229eef343d376800aebbae2de26fdb5c19d3c696464410251357d5e49cb305b  LooseEndsTests/LooseMoveTests.swift
+- sha256:1fb50ee5b38c374f0792333bb15daefd4330968f13ffd4e52ff003208af593e9  LooseEndsUITests/ListDrag.swift
+- sha256:61a5c304ed1e8b3cc381d1bc60ba9bcd8fc16bda035445be24499ed4223a1410  LooseEndsUITests/LooseOrderTests.swift
+- sha256:90717a9b3cb21cc31a893cc2db9b2a8f76da754ed2881e434cfeddfb22967b04  LooseEndsUITests/StartNumberTests.swift
+- sha256:6d5dfb9e816b1c6d6f6fb10c9123ccc6a37f7853978a672deb198f9293393c12  Shared/Services/TaskActions.swift
