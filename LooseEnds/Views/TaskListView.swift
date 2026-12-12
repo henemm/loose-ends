@@ -259,8 +259,26 @@ struct TaskListView: View {
         let locked = Set(block.filter { actions.isPending($0) }.map(\.id))
         guard TaskActions.moveLooseByKey(block, selection: selectedID, direction: direction, locked: locked,
                                          textFocused: false) else { return .ignored }
+        let responder = NSApp.keyWindow?.firstResponder
         actions.save("reorder")
+        retakeFocus(from: responder)
         return .handled
+    }
+
+    /// After the save the Mac replaces the list's table view and the window keeps the focus, so the next key went
+    /// nowhere (probe run 49040462267: first responder `AppKitWindow`, the old view out of the window, `listFocused`
+    /// false). Once the old view has gone, at most half a second, the list takes the focus back.
+    private func retakeFocus(from old: NSResponder?) {
+        Task { @MainActor in
+            for _ in 0..<20 where NSApp.keyWindow?.firstResponder === old {
+                do { try await Task.sleep(for: .milliseconds(25)) } catch { return }
+            }
+            guard NSApp.keyWindow?.firstResponder !== old else { return }
+            // Off, then on: SwiftUI may still hold `true` from the old view, and the same value changes nothing.
+            listFocused = false
+            do { try await Task.sleep(for: .milliseconds(25)) } catch { return }
+            listFocused = true
+        }
     }
 
     /// The block "no date" of "Loose ends" exactly as `looseEndsSections` shows it, top to bottom.
