@@ -15,8 +15,11 @@ import AppKit
         var count = 0
     }
 
-    private func make(_ counter: Counter) -> WidgetReload {
-        WidgetReload(debounce: .milliseconds(60)) { counter.count += 1 }
+    /// This test's own center (#1069): suites running alongside save and post "became active" on the default one.
+    private let center = NotificationCenter()
+
+    private func make(_ counter: Counter, center: NotificationCenter? = nil) -> WidgetReload {
+        WidgetReload(debounce: .milliseconds(60), center: center ?? self.center) { counter.count += 1 }
     }
 
     private func settle() async throws {
@@ -51,7 +54,8 @@ import AppKit
     @Test("A save in the app's context reloads with no ContentView around (AC-2)")
     func testDidSaveReloadsWithoutAnyView() async throws {
         let counter = Counter()
-        let reload = make(counter)
+        // The real save on the process's center, as in the app; `>= 1`, so a save of another suite does no harm.
+        let reload = make(counter, center: .default)
         reload.start()
         let store = try TestStore()
         store.context.insert(TaskItem(rawText: "Milch kaufen"))
@@ -82,7 +86,7 @@ import AppKit
         let counter = Counter()
         let reload = make(counter)
         reload.start()
-        NotificationCenter.default.post(name: becameActive, object: nil)
+        center.post(name: becameActive, object: nil)
         try await settle()
         #expect(counter.count == 1)
     }
@@ -92,9 +96,22 @@ import AppKit
         let counter = Counter()
         let reload = make(counter)
         reload.start()
-        for _ in 0..<10 { NotificationCenter.default.post(name: becameActive, object: nil) }
+        for _ in 0..<10 { center.post(name: becameActive, object: nil) }
         try await settle()
         #expect(counter.count == 1)
+    }
+
+    @Test("Saves and active messages of other suites on the default center reload nothing here (#1069)")
+    func testPostsOfOtherTestsDoNotReachIt() async throws {
+        let counter = Counter()
+        let reload = make(counter)
+        reload.start()
+        let other = try TestStore()
+        other.context.insert(TaskItem(rawText: "Fremde Aufgabe"))
+        try other.context.save()
+        NotificationCenter.default.post(name: becameActive, object: nil)
+        try await settle()
+        #expect(counter.count == 0)
     }
 
     private func source(_ relative: String) throws -> String {

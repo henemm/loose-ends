@@ -262,6 +262,7 @@ class ExtraAttemptTests(unittest.TestCase):
 
 
 UI_TESTS = ROOT / "LooseEndsUITests" / "StartNumberTests.swift"
+DRAG_HELPER = ROOT / "LooseEndsUITests" / "ListDrag.swift"  # der gemeinsame Ziehhelfer seit #1066
 WORKFLOW = ROOT / ".github" / "workflows" / "now-drag-repeat.yml"
 
 
@@ -308,12 +309,16 @@ class SourceTests(unittest.TestCase):
 
     def test_hold_comes_from_one_place(self):
         """Schnitt 2: die Haltedauer liest `LE_DRAG_HOLD`, der Helfer hält nicht mehr fest 0,5 s."""
-        source = UI_TESTS.read_text(encoding="utf-8")
-        self.assertIn("LE_DRAG_HOLD", source, "LE_DRAG_HOLD fehlt in StartNumberTests.swift")
-        helper = function_body(source, "drag")
+        source = DRAG_HELPER.read_text(encoding="utf-8")
+        self.assertIn("LE_DRAG_HOLD", source, "LE_DRAG_HOLD fehlt in ListDrag.swift")
+        helper = source[source.index("func drag(_ title: String, onto target:"):]
         self.assertNotIn("forDuration: 0.5", helper, "drag( hält noch fest 0,5 s")
         self.assertIn("dragHold", helper, "drag( nutzt dragHold nicht")
         self.assertIn("#1050", source, "Kommentar mit #1050 an der Konstante fehlt")
+        # #1066 AC-13: StartNumberTests zieht nur über den gemeinsamen Helfer.
+        tests = UI_TESTS.read_text(encoding="utf-8")
+        self.assertIn("ListDrag(", tests, "StartNumberTests nutzt ListDrag nicht")
+        self.assertNotIn("thenDragTo", tests.split("// MARK: No menu")[0], "StartNumberTests hat einen eigenen Ziehcode")
 
     def test_repeat_workflow_counts_every_iteration(self):
         """Schnitt 1: Wiederholung ohne Retry, Haltedauer je Arm an den Test, Auswertung durch das Skript."""

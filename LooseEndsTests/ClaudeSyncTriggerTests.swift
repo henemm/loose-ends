@@ -73,18 +73,24 @@ import AppKit
         #endif
     }
 
+    /// This test's own center (#1069): suites running alongside save and post "became active" on the default one,
+    /// so every trigger here listens only here and every notification it should see is posted here.
+    private let center = NotificationCenter()
+
     private func make(_ calls: Calls) -> ClaudeSyncTrigger {
-        ClaudeSyncTrigger(send: { await calls.send() }, pull: { await calls.pull() }, debounce: Self.debounce)
+        ClaudeSyncTrigger(send: { await calls.send() }, pull: { await calls.pull() }, debounce: Self.debounce,
+                          center: center)
     }
 
     private func becomeActive() {
-        NotificationCenter.default.post(name: Self.becameActive, object: nil)
+        center.post(name: Self.becameActive, object: nil)
     }
 
-    /// A real save of an in-memory store posts `ModelContext.didSave` the way the app does.
+    /// A real save of an in-memory store, and its `ModelContext.didSave` on this test's center.
     private func save(_ store: TestStore, _ text: String = "Milch kaufen") throws {
         store.context.insert(TaskItem(rawText: text))
         try store.context.save()
+        center.post(name: ModelContext.didSave, object: store.context)
     }
 
     private func importEvent(ended: Date?, error: String? = nil, kind: SyncStatus.Kind = .imported) -> SyncStatus.Event {
@@ -150,6 +156,22 @@ import AppKit
         XCTAssertEqual(calls.entries, Self.startPass + Self.startPass)
     }
 
+    // MARK: #1069
+
+    /// Other suites run alongside this class (Swift Testing next to XCTest) and save their own stores or post
+    /// "became active" on the process's default center; none of that may reach this class's trigger (#1069).
+    func testPostsOfOtherTestsDoNotReachIt() async throws {
+        let calls = Calls()
+        let trigger = try await started(calls)
+        let other = try TestStore()
+        other.context.insert(TaskItem(rawText: "Fremde Aufgabe"))
+        try other.context.save()
+        NotificationCenter.default.post(name: Self.becameActive, object: nil)
+        try await settle()
+        XCTAssertEqual(calls.entries, Self.startPass)
+        _ = trigger
+    }
+
     // MARK: AC-4
 
     func testBecomingActiveSendsThenPulls() async throws {
@@ -180,7 +202,7 @@ import AppKit
         let calls = Calls()
         let store = try TestStore()
         let trigger = ClaudeSyncTrigger(send: { await calls.send() }, pull: { await calls.pull() },
-                                        debounce: .milliseconds(250))
+                                        debounce: .milliseconds(250), center: center)
         trigger.start()
         try await waitUntil("start pass") { calls.entries == Self.startPass }
         try save(store)
@@ -253,7 +275,7 @@ import AppKit
     func testWithoutClosuresItIsSilentUnderTests() async throws {
         XCTAssertTrue(ModelContainerFactory.isRunningTests)
         let store = try TestStore()
-        let trigger = ClaudeSyncTrigger(debounce: Self.debounce)
+        let trigger = ClaudeSyncTrigger(debounce: Self.debounce, center: center)
         trigger.start()
         becomeActive()
         try save(store)
@@ -449,7 +471,7 @@ import AppKit
         try await settle()
         XCTAssertEqual(unstarted.entries, Self.startPass, "wake() left observers behind")
 
-        let empty = ClaudeSyncTrigger(debounce: Self.debounce)
+        let empty = ClaudeSyncTrigger(debounce: Self.debounce, center: center)
         let marks = Calls()
         wake(empty, marks, "empty")
         try await waitWoken(marks, ["empty"])

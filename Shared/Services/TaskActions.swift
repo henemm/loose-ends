@@ -110,8 +110,23 @@ enum TaskActions {
         order.insert(dragged, at: place)
         let timed = anchors.union(now.passedIDs)
         let keys = order.map { ViewRules.nowKey($0, timed: timed.contains($0.id), calendar: calendar) }
-        let drop = NowDrop(order: order, keys: keys, anchors: anchors, place: place)
-        for (task, slot) in drop.slots() { task.nowSlot = slot }
+        NowDrop(order: order, keys: keys, anchors: anchors, place: place, slot: \.nowSlot).write()
+        return true
+    }
+
+    /// Drag in the block "no date" of "Loose ends" (#1066): `block` is that block exactly as the list renders it
+    /// (`ViewRules.bySlotThenWeight`), `from`/`to` as `onMove` gives them. Writes the `looseSlot` that shows the row
+    /// exactly at the drop, and only where needed those of a few neighbours; no anchors, no revision (ADR-6).
+    /// A drop on its own place or an invalid move writes nothing and returns `false`, the caller saves on `true`.
+    @discardableResult
+    static func moveLoose(_ block: [TaskItem], from source: IndexSet, to destination: Int) -> Bool {
+        guard source.count == 1, let from = source.first, block.indices.contains(from),
+              (0...block.count).contains(destination), destination != from, destination != from + 1 else { return false }
+        var order = block
+        let dragged = order.remove(at: from)
+        let place = destination > from ? destination - 1 : destination
+        order.insert(dragged, at: place)
+        NowDrop(order: order, keys: order.map(\.looseSlot), anchors: [], place: place, slot: \.looseSlot).write()
         return true
     }
 
@@ -245,11 +260,19 @@ enum TaskActions {
 /// before it (`ViewRules.nowKey`), `place` the dragged row's index. Apart from the dragged row `order` is sorted
 /// as `ViewRules.mix` sorts: keys ascending, timed rows first on a tie, rows without a key last. So the dragged row
 /// stands at the drop once its key lies between its neighbours'; only where none fits are neighbours rekeyed.
-private struct NowDrop {
+/// Without anchors it is the general form of `ViewRules.bySlotThenWeight` (#1066); `slot` is the field it writes
+/// (`nowSlot` for "Now", `looseSlot` for "Loose ends").
+struct NowDrop {
     let order: [TaskItem]
     let keys: [Double?]
     let anchors: Set<UUID>
     let place: Int
+    let slot: ReferenceWritableKeyPath<TaskItem, Double?>
+
+    /// Writes the keys of `slots()` into `slot`.
+    func write() {
+        for (task, key) in slots() { task[keyPath: slot] = key }
+    }
 
     private var dragged: TaskItem { order[place] }
     private func key(_ index: Int) -> Double? { order.indices.contains(index) ? keys[index] : nil }

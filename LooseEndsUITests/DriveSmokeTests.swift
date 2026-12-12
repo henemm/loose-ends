@@ -1,9 +1,9 @@
 import XCTest
 
-/// Das Knäuel and the beads (#643, #645): one task marked from the long-press menu stands under the
-/// date; a second one asks first; completing it takes the row away. A counting task shows the bead
-/// and, once completed, the week's string; the sixth mark is not offered. Runs against the in-memory
-/// store (`--ui-testing`), where every field is on.
+/// Das Knäuel and the beads (#643, #645): one task marked from the menu (for an undated task the detail's "…"
+/// since #1066) stands under the date; a second one asks first; completing it takes the row away. A counting
+/// task shows the bead and, once completed, the week's string; the sixth mark is not offered. Runs against the
+/// in-memory store (`--ui-testing`), where every field is on.
 final class DriveSmokeTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
@@ -78,6 +78,25 @@ final class DriveSmokeTests: XCTestCase {
         return entry
     }
 
+    /// The row in the open list whose title contains `title`.
+    @MainActor
+    private func row(titled title: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "taskRow_", title))
+            .firstMatch
+    }
+
+    /// Picks `menuID` for the undated task `title` in "Loose ends". #1066: such a row has no long-press menu on
+    /// iPhone and iPad (a long press lifts it to drag), so the way is the detail's "…" menu, the same entries.
+    /// `stay` leaves the detail open for a question or a second entry; else it goes back to the list, unless the
+    /// entry left the detail itself (Complete).
+    @MainActor
+    private func pick(_ menuID: String, for title: String, in app: XCUIApplication, stay: Bool = false) {
+        let detail = DetailMenu(app: app)
+        detail.choose(menuID, on: row(titled: title, in: app))
+        if !stay, menuID != "menuDone" { detail.leave() }
+    }
+
     /// Opens "Loose ends" from the start page (#1000: "New" is gone); it stands low in the index.
     @MainActor
     private func openLooseEnds(in app: XCUIApplication) {
@@ -103,7 +122,7 @@ final class DriveSmokeTests: XCTestCase {
         capture("Hecke schneiden", in: app)
 
         openLooseEnds(in: app)
-        holdRow(titled: "Steuerberater", until: "menuKnaeuel", in: app).tap()
+        pick("menuKnaeuel", for: "Steuerberater", in: app)
         back(in: app)
 
         let rows = elements(prefix: "knaeuelRow_", in: app)
@@ -123,10 +142,11 @@ final class DriveSmokeTests: XCTestCase {
 
         // The second task asks first and then takes the mark.
         openLooseEnds(in: app)
-        holdRow(titled: "Hecke", until: "menuKnaeuel", in: app).tap()
+        pick("menuKnaeuel", for: "Hecke", in: app, stay: true)
         let move = element("confirmKnaeuelMove", in: app)
         XCTAssertTrue(move.waitForExistence(timeout: 5), "No question before the Tangle moves")
         move.tap()
+        DetailMenu(app: app).leave()
         back(in: app)
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5), "No Tangle under Now after the move")
         XCTAssertTrue(rows.firstMatch.label.contains("Hecke"), "The Tangle did not move: \(rows.firstMatch.label)")
@@ -152,8 +172,8 @@ final class DriveSmokeTests: XCTestCase {
         // One bead first: without it the sentence stays in Settings (Henning, build 110).
         capture("Apfel kaufen", in: app)
         openLooseEnds(in: app)
-        holdRow(titled: "Apfel", until: "menuCounts", in: app).tap()
-        holdRow(titled: "Apfel", until: "menuDone", in: app).tap()
+        pick("menuCounts", for: "Apfel", in: app, stay: true)
+        DetailMenu(app: app).entry("menuDone").tap()
         back(in: app)
         XCTAssertTrue(scrolledTo("weekString", in: app).exists, "No string with the bead")
 
@@ -191,17 +211,17 @@ final class DriveSmokeTests: XCTestCase {
         }
         openLooseEnds(in: app)
         for title in titles.prefix(5) {
-            holdRow(titled: title, until: "menuCounts", in: app).tap()
+            pick("menuCounts", for: title, in: app)
             XCTAssertTrue(elements(prefix: "countsMarker_", in: app).firstMatch.waitForExistence(timeout: 5), "No bead in the row of \(title)")
         }
         XCTAssertEqual(elements(prefix: "countsMarker_", in: app).count, 5)
 
         // The sixth takes a bead like the first.
-        holdRow(titled: "Feige", until: "menuCounts", in: app).tap()
+        pick("menuCounts", for: "Feige", in: app)
         XCTAssertEqual(elements(prefix: "countsMarker_", in: app).count, 6)
 
         // Complete a counting task from the menu: the bead appears on the week's string.
-        holdRow(titled: "Apfel", until: "menuDone", in: app).tap()
+        pick("menuDone", for: "Apfel", in: app)
         back(in: app)
         let string = scrolledTo("weekString", in: app)
         XCTAssertTrue(string.exists, "No week string at the end of the start page")
