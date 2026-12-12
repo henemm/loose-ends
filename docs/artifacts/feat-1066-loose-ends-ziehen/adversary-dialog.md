@@ -30,6 +30,10 @@ Testsaat: `guard ModelContainerFactory.isUITesting` plus Argument, In-Memory. Ne
 **Adversary:** Gezielt auf Schwächen der Belege: (a) simulator-run.txt nennt `head: 6865b5d` (RED-Stand), die App-Änderung stand damals unversioniert im Arbeitsbaum; ich habe deshalb den Lauf selbst auf cb9727c wiederholt (grün). (b) AC-6/AC-10 verlangen eine "Quelltext-Prüfung", es gibt aber keinen automatisierten Test dafür (grep nach `onMove` in Tests/Skripten: kein Treffer); die Gewähr liegt allein im Lesen. (c) UI-Test deckt die Blockgrenze nur zu "Heute" ab, nicht zu Später/Geparkt/Neues Datum nötig; dort fehlt `.onMove` im Code, also strukturell sicher. (d) Kommentar in LooseOrderTests.swift (Kopf) sagt, "Steuer abgeben" sei "due in three days (block later, above no date)", die Saat setzt aber heute (Block Heute); `later` stünde außerdem darunter. (e) Pending-Zeile im Block: `.moveDisabled(dragsInBlock)` plus `inNow:`-Weiche; UI-Test für Haltezeiten 1,0/3,0 s grün; Wischen und Undo im Test grün. (f) Mac-Rechtsklick/Quick/Tag/Projekt-Menü: nicht per UI-Test belegt, aber Code unverändert (`contextMenu` bleibt im else-Zweig; `nowRowMenu` unter macOS = `contextMenu`). Keine Spec-Verletzung gefunden.
 **Implementierer:** (keine Rückfrage.)
 
+### Runde 3 (Nachtrag, Commit 77ad665 `fix: #1069`)
+**Adversary:** `git show 77ad665` gelesen (WidgetReload, ClaudeSyncTrigger, beide Testdateien). (1) App-Verhalten: `center` hat Standard `.default` (WidgetReload.swift:46, ClaudeSyncTrigger.swift:49); `LooseEndsApp` ruft `WidgetReload()` (Zeile 57), `ClaudeSyncTrigger.forApp` ruft `ClaudeSyncTrigger(send:pull:)` ohne Center, beide landen auf `.default`: unverändert. (2) Beobachter: `grep NotificationCenter` in beiden Dateien findet nur noch die Deklaration und den Default; alle `addObserver` (didSave, CloudKit-Import, becameActive) laufen über `center`, keiner bleibt auf `.default`. (3) Abschwächung: im Diff der Tests keine entfernte `XCTAssert`/`#expect`-Zeile; Erwartungen unverändert, nur die Postquelle wechselt auf das eigene Center. Einzige inhaltliche Lockerung: `ClaudeSyncTriggerTests.save` löst `ModelContext.didSave` jetzt von Hand auf dem eigenen Center aus (das echte Save postet auf `.default`); der echte Save-Weg bleibt nur im WidgetReload-Test (`center: .default`, `>= 1`) belegt, für den Trigger nicht mehr (F005). (4) `testPostsOfOtherTestsDoNotReachIt` (beide Klassen) legt einen fremden Store an, speichert und postet `becameActive` auf `.default` und erwartet keinen zusätzlichen Durchgang: das belegt die Isolation und damit die vermutete Ursache (Fremdpost auf dem Standard-Center), aber nicht, dass der Test vor der Änderung rot war (kein Vorher-Lauf im Beleg, F006). Belege: `claude-sync-trigger-20x-1069.txt` 20 von 20 Läufen exit 0, je 18 Tests 0 Fehler; `test-run-output.txt` zeigt 0 Fehler. Keine Spec-Verletzung.
+**Implementierer:** (keine Rückfrage.)
+
 ## Befunde
 
 Finding:
@@ -71,6 +75,26 @@ Finding:
   Spec requirement: Definition of Done — Simulator-Beleg
   Conflict: Beleg nicht an den Commit gebunden; ich habe `LooseOrderTests` auf cb9727c selbst wiederholt, grün.
   Remediation: Beleg nach dem Commit neu erzeugen (`test-proof`), falls das Gate es verlangt.
+
+Finding:
+  ID: F005
+  Severity: LOW
+  Category: edge_case
+  Code reference: LooseEnds/Claude/ClaudeSyncTrigger.swift:77
+  Description: `start()` hängt den didSave-Beobachter an `center`. Die Tests posten `didSave` von Hand auf dem eigenen Center; die Verdrahtung auf das echte `.default` mit einem echten Save ist für den Trigger nicht mehr getestet (nur für WidgetReload).
+  Spec requirement: #1069 — App-Verhalten unverändert
+  Conflict: Ein Rückbau auf ein falsches Center im Produktionspfad würde kein Test bemerken.
+  Remediation: Ein Test mit `center: .default` und `>= 1`-Prüfung wie bei WidgetReload.
+
+Finding:
+  ID: F006
+  Severity: LOW
+  Category: anti_pattern
+  Code reference: LooseEnds/App/WidgetReload.swift:65
+  Description: `testPostsOfOtherTestsDoNotReachIt` beweist die Isolation, aber es gibt keinen Vorher-Lauf, der zeigt, dass er ohne die Änderung rot wäre.
+  Spec requirement: #1069 — Test belegt die Ursache
+  Conflict: Ursache plausibel, nicht nachgewiesen.
+  Remediation: Test einmal gegen 77ad665^ laufen lassen und das Ergebnis ablegen.
 
 ## Bestätigungen
 
@@ -170,6 +194,18 @@ Confirmation:
   Evidence: nutzt `ListDrag`, eigener Ziehcode entfernt.
   Status: CONFIRMED
 
+Confirmation:
+  AC: #1069 App unverändert (Zusatz)
+  Code reference: LooseEnds/App/WidgetReload.swift:46
+  Evidence: Standard `.default`; `LooseEndsApp` ruft `WidgetReload()`; alle drei Beobachter (Zeilen 65, 72, 88) über `center`.
+  Status: CONFIRMED
+
+Confirmation:
+  AC: #1069 App unverändert (Zusatz)
+  Code reference: LooseEnds/Claude/ClaudeSyncTrigger.swift:49
+  Evidence: Standard `.default`; `forApp` reicht kein Center durch; `start()` nutzt `center`; 20/20 Läufe grün.
+  Status: CONFIRMED
+
 ## Herkunft der Vorbedingungen
 
 kein Sprachprofil konfiguriert (`precondition_origins.default_lang`). Neues Schreibfeld `looseSlot` wird nur in `NowDrop.write()` (TaskActions.swift) von `moveLoose` geschrieben; Bedingung davor: genau eine gültige Quelle, Ablage nicht auf eigenem Platz. Test für diesen Weg: `LooseMoveAnyBlockTests.anyDrag`, `LooseMoveTests`.
@@ -179,74 +215,14 @@ kein Sprachprofil konfiguriert (`precondition_origins.default_lang`). Neues Schr
 ═══════════════════════════════════════
 VERDICT: VERIFIED
 ═══════════════════════════════════════
-Alle 13 ACs bewiesen; zwei Runden; nur LOW-Befunde (F001 fehlender Quelltext-Test, F002 falscher Kommentar, F003 Hinweis, F004 Beleg-Head), keine Spec-Verletzung.
+Alle 13 ACs bewiesen; drei Runden; nur LOW-Befunde (F001 fehlender Quelltext-Test, F002 falscher Kommentar, F003 Hinweis, F004 Beleg-Head, F005 Save-Weg des Triggers nicht mehr echt getestet, F006 kein Vorher-Lauf), keine Spec-Verletzung.
 Tests (eigene Läufe): LooseMoveAnyBlockTests (500 x 20 Züge), NowMoveTests, LooseOrderTests 6/6, Skript-Tests 9 + 16 grün, 0 fehlgeschlagen, 0 übersprungen in den gezielten Läufen; Mac-Build erfolgreich.
 
 ## Geprüfte Dateien
 
 - sha256:2e0a601fb4299ffeaf70071d09c29045a39c01db64163f18bc802f69ac715272  LooseEnds/App/LooseEndsApp.swift
-- sha256:1314ceeace76c8071a2ae3b9ef412d68fd28b3f15ed5ad0684fbeeac4141071a  LooseEnds/Views/TaskListView.swift
-- sha256:d229eef343d376800aebbae2de26fdb5c19d3c696464410251357d5e49cb305b  LooseEndsTests/LooseMoveTests.swift
-- sha256:1fb50ee5b38c374f0792333bb15daefd4330968f13ffd4e52ff003208af593e9  LooseEndsUITests/ListDrag.swift
-- sha256:61a5c304ed1e8b3cc381d1bc60ba9bcd8fc16bda035445be24499ed4223a1410  LooseEndsUITests/LooseOrderTests.swift
-- sha256:90717a9b3cb21cc31a893cc2db9b2a8f76da754ed2881e434cfeddfb22967b04  LooseEndsUITests/StartNumberTests.swift
-- sha256:6d5dfb9e816b1c6d6f6fb10c9123ccc6a37f7853978a672deb198f9293393c12  Shared/Services/TaskActions.swift
-- sha256:e4520e70672e20e6a3cbaff475f3dec61510663017f410c1771a08ae0342ed10  docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
-
-## Prüfbasis
-
-- base: 3aba2417138c35b970f48ab840eb75a2f14b7098
-- blob:d40916efb8edfdfd3f09108a157ab54cac93b213  LooseEnds/App/LooseEndsApp.swift
-- blob:3de6293132a3633c99509c067e6605b1000ea10b  LooseEnds/Views/TaskListView.swift
-- blob:5981d035db6a42314641cd5d0e78bfd736317c33  LooseEndsTests/LooseMoveTests.swift
-- blob:e602cb6a7adaae7720fc9495f72568a013cf7a1e  LooseEndsUITests/ListDrag.swift
-- blob:0b3dc03916ad7b36b4e74693d10b404ab21e0697  LooseEndsUITests/LooseOrderTests.swift
-- blob:88eb1bbc9f20252c78c9666a7e06eed1b9db1eb0  LooseEndsUITests/StartNumberTests.swift
-- blob:d932a5b64dc79665793acb9eab75112b45f2fcfe  Shared/Services/TaskActions.swift
-- blob:c6e5cbcabf426f7cbaa3ec09cab38c26fead5191  docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
-- fp:06ad39f4573540bc66b73c2e3e246ac15453090f78582e9b5adebeeff6c85be0  LooseEnds/App/LooseEndsApp.swift
-- fp:510c6ec848f35102a64814c7d0ad8066c20c5957feaafdeac0f2af248753dea5  LooseEnds/Views/TaskListView.swift
-- fp:9a7d96a052e9b6996c395b502ba11c038df6f1e051e9ac5e137f724ef77b1335  LooseEndsTests/LooseMoveTests.swift
-- fp:a550ba2ca76a4932b3908157386987e6b7c42d74e250899b528962449bdc48d9  LooseEndsUITests/ListDrag.swift
-- fp:916176849ab7ce61d35a87522000d5d7b3000c1dd68f9ccfb5967f66272b888e  LooseEndsUITests/LooseOrderTests.swift
-- fp:088f5dc4e6e07fd7f3cde0148af707342d322d7e2d48e2dc566e953c315565c8  LooseEndsUITests/StartNumberTests.swift
-- fp:ffde01e090a68dba061dc610a97007a0ede9026ba66db7672fa93ca246e07d36  Shared/Services/TaskActions.swift
-- fp:017ebe659829897b031d1de0347e920e11d4eb3ece8042bd4fa35536cd072507  docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
-
-## Geprüfte Dateien
-
-- sha256:2e0a601fb4299ffeaf70071d09c29045a39c01db64163f18bc802f69ac715272  LooseEnds/App/LooseEndsApp.swift
-- sha256:1314ceeace76c8071a2ae3b9ef412d68fd28b3f15ed5ad0684fbeeac4141071a  LooseEnds/Views/TaskListView.swift
-- sha256:d229eef343d376800aebbae2de26fdb5c19d3c696464410251357d5e49cb305b  LooseEndsTests/LooseMoveTests.swift
-- sha256:1fb50ee5b38c374f0792333bb15daefd4330968f13ffd4e52ff003208af593e9  LooseEndsUITests/ListDrag.swift
-- sha256:61a5c304ed1e8b3cc381d1bc60ba9bcd8fc16bda035445be24499ed4223a1410  LooseEndsUITests/LooseOrderTests.swift
-- sha256:90717a9b3cb21cc31a893cc2db9b2a8f76da754ed2881e434cfeddfb22967b04  LooseEndsUITests/StartNumberTests.swift
-- sha256:6d5dfb9e816b1c6d6f6fb10c9123ccc6a37f7853978a672deb198f9293393c12  Shared/Services/TaskActions.swift
-- sha256:e4520e70672e20e6a3cbaff475f3dec61510663017f410c1771a08ae0342ed10  docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
-
-## Prüfbasis
-
-- base: 3aba2417138c35b970f48ab840eb75a2f14b7098
-- blob:d40916efb8edfdfd3f09108a157ab54cac93b213  LooseEnds/App/LooseEndsApp.swift
-- blob:3de6293132a3633c99509c067e6605b1000ea10b  LooseEnds/Views/TaskListView.swift
-- blob:5981d035db6a42314641cd5d0e78bfd736317c33  LooseEndsTests/LooseMoveTests.swift
-- blob:e602cb6a7adaae7720fc9495f72568a013cf7a1e  LooseEndsUITests/ListDrag.swift
-- blob:0b3dc03916ad7b36b4e74693d10b404ab21e0697  LooseEndsUITests/LooseOrderTests.swift
-- blob:88eb1bbc9f20252c78c9666a7e06eed1b9db1eb0  LooseEndsUITests/StartNumberTests.swift
-- blob:d932a5b64dc79665793acb9eab75112b45f2fcfe  Shared/Services/TaskActions.swift
-- blob:c6e5cbcabf426f7cbaa3ec09cab38c26fead5191  docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
-- fp:06ad39f4573540bc66b73c2e3e246ac15453090f78582e9b5adebeeff6c85be0  LooseEnds/App/LooseEndsApp.swift
-- fp:510c6ec848f35102a64814c7d0ad8066c20c5957feaafdeac0f2af248753dea5  LooseEnds/Views/TaskListView.swift
-- fp:9a7d96a052e9b6996c395b502ba11c038df6f1e051e9ac5e137f724ef77b1335  LooseEndsTests/LooseMoveTests.swift
-- fp:a550ba2ca76a4932b3908157386987e6b7c42d74e250899b528962449bdc48d9  LooseEndsUITests/ListDrag.swift
-- fp:916176849ab7ce61d35a87522000d5d7b3000c1dd68f9ccfb5967f66272b888e  LooseEndsUITests/LooseOrderTests.swift
-- fp:088f5dc4e6e07fd7f3cde0148af707342d322d7e2d48e2dc566e953c315565c8  LooseEndsUITests/StartNumberTests.swift
-- fp:ffde01e090a68dba061dc610a97007a0ede9026ba66db7672fa93ca246e07d36  Shared/Services/TaskActions.swift
-- fp:017ebe659829897b031d1de0347e920e11d4eb3ece8042bd4fa35536cd072507  docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
-
-## Geprüfte Dateien
-
-- sha256:2e0a601fb4299ffeaf70071d09c29045a39c01db64163f18bc802f69ac715272  LooseEnds/App/LooseEndsApp.swift
+- sha256:6fe5fc19c2ed666f80f7a621340e93a02e92b6a2680057c6bb8480bbdf4ef925  LooseEnds/App/WidgetReload.swift
+- sha256:fa5e95d73f42d2d420249cf1ed2bca145555126f1757f7a410488c1a26e7c443  LooseEnds/Claude/ClaudeSyncTrigger.swift
 - sha256:1314ceeace76c8071a2ae3b9ef412d68fd28b3f15ed5ad0684fbeeac4141071a  LooseEnds/Views/TaskListView.swift
 - sha256:d229eef343d376800aebbae2de26fdb5c19d3c696464410251357d5e49cb305b  LooseEndsTests/LooseMoveTests.swift
 - sha256:1fb50ee5b38c374f0792333bb15daefd4330968f13ffd4e52ff003208af593e9  LooseEndsUITests/ListDrag.swift
@@ -259,6 +235,8 @@ Tests (eigene Läufe): LooseMoveAnyBlockTests (500 x 20 Züge), NowMoveTests, Lo
 
 - base: 3aba2417138c35b970f48ab840eb75a2f14b7098
 - blob:d40916efb8edfdfd3f09108a157ab54cac93b213  LooseEnds/App/LooseEndsApp.swift
+- blob:2657a2d2d5df8b93591feb14c0ca3590a232d03f  LooseEnds/App/WidgetReload.swift
+- blob:fa3ab25122e8cbd23b836d74cee21aa3b6e69174  LooseEnds/Claude/ClaudeSyncTrigger.swift
 - blob:3de6293132a3633c99509c067e6605b1000ea10b  LooseEnds/Views/TaskListView.swift
 - blob:5981d035db6a42314641cd5d0e78bfd736317c33  LooseEndsTests/LooseMoveTests.swift
 - blob:e602cb6a7adaae7720fc9495f72568a013cf7a1e  LooseEndsUITests/ListDrag.swift
@@ -267,6 +245,8 @@ Tests (eigene Läufe): LooseMoveAnyBlockTests (500 x 20 Züge), NowMoveTests, Lo
 - blob:d932a5b64dc79665793acb9eab75112b45f2fcfe  Shared/Services/TaskActions.swift
 - blob:866dadff4e95ddcc87141bc56db1957b9596ef85  docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
 - fp:06ad39f4573540bc66b73c2e3e246ac15453090f78582e9b5adebeeff6c85be0  LooseEnds/App/LooseEndsApp.swift
+- fp:7040fd4139845b56fab28a82dcf53a9fb16d4dd52c56cab63a299b09b39fa2fe  LooseEnds/App/WidgetReload.swift
+- fp:9bc94b4e634e1a476d8e871154008f6c8b3f389fa6daa6edcf82a3e0ac9510b0  LooseEnds/Claude/ClaudeSyncTrigger.swift
 - fp:510c6ec848f35102a64814c7d0ad8066c20c5957feaafdeac0f2af248753dea5  LooseEnds/Views/TaskListView.swift
 - fp:9a7d96a052e9b6996c395b502ba11c038df6f1e051e9ac5e137f724ef77b1335  LooseEndsTests/LooseMoveTests.swift
 - fp:a550ba2ca76a4932b3908157386987e6b7c42d74e250899b528962449bdc48d9  LooseEndsUITests/ListDrag.swift
