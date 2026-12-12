@@ -31,6 +31,8 @@ import AppKit
     private let send: Action
     private let pull: Action
     private let debounce: Duration
+    /// Where `start()` listens; the app's default, a test its own (#1069: other suites post on the default).
+    private let center: NotificationCenter
     private var started = false
     private var observers: [any NSObjectProtocol] = []
     private var pending: Task<Void, Never>?
@@ -43,10 +45,12 @@ import AppKit
 
     /// A missing action is an empty one: unit and UI tests never reach a real pass unless they hand in their own,
     /// and the app builds the trigger only through `forApp`, which hands in both outside tests.
-    init(send: Action? = nil, pull: Action? = nil, debounce: Duration = .seconds(2)) {
+    init(send: Action? = nil, pull: Action? = nil, debounce: Duration = .seconds(2),
+         center: NotificationCenter = .default) {
         self.send = send ?? {}
         self.pull = pull ?? {}
         self.debounce = debounce
+        self.center = center
     }
 
     /// The one place of the rule "only with an account". Under tests (`silent`) the trigger gets no actions and never
@@ -70,7 +74,6 @@ import AppKit
     func start() {
         guard !started else { return }
         started = true
-        let center = NotificationCenter.default
         observers.append(center.addObserver(forName: Self.becameActive, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.sendThenPull() }
         })

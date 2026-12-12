@@ -1,0 +1,21 @@
+Lauf 1: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.073 (16.083) seconds
+Lauf 2: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.062 (16.074) seconds
+Lauf 3: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.046 (16.057) seconds
+Lauf 4: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.036 (16.045) seconds
+Lauf 5: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.060 (16.069) seconds
+Lauf 6: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.134 (16.144) seconds
+Lauf 7: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.106 (16.120) seconds
+Lauf 8: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.117 (16.129) seconds
+Lauf 9: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.085 (16.095) seconds
+Lauf 10: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.063 (16.072) seconds
+Lauf 11: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.090 (16.099) seconds
+Lauf 12: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.081 (16.091) seconds
+Lauf 13: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.116 (16.126) seconds
+Lauf 14: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.070 (16.078) seconds
+Lauf 15: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.133 (16.145) seconds
+Lauf 16: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.083 (16.094) seconds
+Lauf 17: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.118 (16.129) seconds
+Lauf 18: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.057 (16.066) seconds
+Lauf 19: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.105 (16.115) seconds
+Lauf 20: exit 0; Executed 18 tests, with 0 failures (0 unexpected) in 16.070 (16.079) seconds
+FERTIG
