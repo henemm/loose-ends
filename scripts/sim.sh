@@ -632,9 +632,13 @@ cmd_status() {
 cmd_sim_unit() {
     acquire_testlock "sim-unit"; ensure_project; cmd_boot
     local id; id=$(sim_id)
-    local only="$UNIT_TARGET"; [ -n "${1:-}" ] && only="$UNIT_TARGET/$1"
-    info "Unit-Tests (iOS-Simulator): $only"
-    run_xcodebuild test -project "$PROJECT" -scheme "$SCHEME" -destination "platform=iOS Simulator,id=$id" -only-testing:"$only" -parallel-testing-enabled NO
+    # Mehrere Klassen nebeneinander, LOOSEENDS_TEST_ITERATIONS=N wiederholt sie in einem Prozess (#1051).
+    local only=() name
+    if [ $# -eq 0 ]; then only=(-only-testing:"$UNIT_TARGET"); fi
+    for name in "$@"; do only+=(-only-testing:"$UNIT_TARGET/$name"); done
+    local repeat=(); [ -n "${LOOSEENDS_TEST_ITERATIONS:-}" ] && repeat=(-test-iterations "$LOOSEENDS_TEST_ITERATIONS")
+    info "Unit-Tests (iOS-Simulator): ${*:-$UNIT_TARGET}${repeat[*]+ (${repeat[*]})}"
+    run_xcodebuild test -project "$PROJECT" -scheme "$SCHEME" -destination "platform=iOS Simulator,id=$id" "${only[@]}" ${repeat[@]+"${repeat[@]}"} -parallel-testing-enabled NO
     success "Unit-Tests bestanden."
     measurement_status
 }

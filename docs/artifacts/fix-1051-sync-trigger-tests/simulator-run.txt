@@ -1,0 +1,19 @@
+# Simulator-Beleg
+erzeugt: 2026-12-12T16:42:56+0100
+befehl: scripts/sim.sh test-proof AccountSettingsTests
+workflow: fix-1051-sync-trigger-tests
+head: d2ac70f04e624b95c2186dd88c0a313220ee4dcc
+basis: 3aba2417138c35b970f48ab840eb75a2f14b7098 (merge-base origin/main HEAD)
+testklasse: AccountSettingsTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 8 gesamt, 8 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1797089969.67  ende: 1797090176.171
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/fix-1051-sync-trigger-tests/simulator-run/summary.json  sha256:60cf9353488d26300f75f3a529a0e90371b40b8969fa733fd1a2c3878ce0c5f8
+xcresult: docs/artifacts/fix-1051-sync-trigger-tests/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/fix-1051-sync-trigger-tests/simulator-run/*.png (7 Stück)
+
+## Geprüfte Dateien
+- sha256:170bd8aa8473d9b23d3a1285c7eeeec3206a5847896ea0af47b351964b7e2841  LooseEnds/Claude/ClaudeSyncTrigger.swift
+- sha256:f90d819d053277105a9414a90506f886cfbf6f91b35fd060d5df6564d113f025  LooseEndsTests/ClaudeSyncTriggerTests.swift

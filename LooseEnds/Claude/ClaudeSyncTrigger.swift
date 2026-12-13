@@ -16,6 +16,8 @@ import AppKit
 /// overlap and none is lost on `ClaudeSync`'s busy lock.
 @MainActor final class ClaudeSyncTrigger {
     typealias Action = @MainActor () async -> Void
+    /// The debounce's waiting; throws when cancelled, like `Task.sleep`.
+    typealias Sleep = @MainActor (Duration) async throws -> Void
 
     private static let logger = Logger(subsystem: "com.henning.looseends", category: "claude-sync")
 
@@ -31,8 +33,8 @@ import AppKit
     private let send: Action
     private let pull: Action
     private let debounce: Duration
-    /// Where `start()` listens; the app's default, a test its own (#1069: other suites post on the default).
     private let center: NotificationCenter
+    private let sleep: Sleep
     private var started = false
     private var observers: [any NSObjectProtocol] = []
     private var pending: Task<Void, Never>?
@@ -44,13 +46,16 @@ import AppKit
     private var waiters: [CheckedContinuation<Void, Never>] = []
 
     /// A missing action is an empty one: unit and UI tests never reach a real pass unless they hand in their own,
-    /// and the app builds the trigger only through `forApp`, which hands in both outside tests.
+    /// and the app builds the trigger only through `forApp`, which hands in both outside tests. `center` and `sleep`
+    /// are the seam for tests (#1051): their own center and a debounce by hand; the app keeps the defaults.
     init(send: Action? = nil, pull: Action? = nil, debounce: Duration = .seconds(2),
-         center: NotificationCenter = .default) {
+         center: NotificationCenter = .default,
+         sleep: @escaping Sleep = { try await Task.sleep(for: $0) }) {
         self.send = send ?? {}
         self.pull = pull ?? {}
         self.debounce = debounce
         self.center = center
+        self.sleep = sleep
     }
 
     /// The one place of the rule "only with an account". Under tests (`silent`) the trigger gets no actions and never
@@ -123,9 +128,9 @@ import AppKit
     /// Saves and imports come in bursts; one send `debounce` after the last. Only the waiting is cancelled.
     private func sendSoon() {
         pending?.cancel()
-        pending = Task { [weak self, debounce] in
+        pending = Task { [weak self, debounce, sleep] in
             do {
-                try await Task.sleep(for: debounce)
+                try await sleep(debounce)
             } catch {
                 return
             }

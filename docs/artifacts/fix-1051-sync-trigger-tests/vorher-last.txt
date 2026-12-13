@@ -1,0 +1,1241 @@
+# Vorher-Messung alter Stand, 6x yes als Last, LOOSEENDS_TEST_ITERATIONS=10, ClaudeSyncTriggerTests + WidgetReloadTests
+# Lauf beim Schließen der Vorgänger-Sitzung abgebrochen (Terminated), Teilergebnis
+
+Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
+[sim] Simulator bereit (iPhone 17).
+[sim] Unit-Tests (iOS-Simulator): ClaudeSyncTriggerTests WidgetReloadTests (-test-iterations 10)
+
+----- xcbeautify -----
+Version: 3.2.1
+----------------------
+
+note: Building targets in dependency order
+note: Target dependency graph (7 targets)
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets.hmap
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets.DependencyStaticMetadataFileList
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets.DependencyMetadataFileList
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets_const_extract_protocols.json
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-OutputFileMap.json
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets.LinkFileList
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets.SwiftConstValuesFileList
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets.SwiftFileList
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-project-headers.hmap
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-own-target-headers.hmap
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-generated-files.hmap
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-all-target-headers.hmap
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-all-non-framework-target-headers.hmap
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-DebugDylibPath-normal-arm64.txt
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-DebugEntryPoint-normal-arm64.txt
+[LooseEndsWidgets] Write Auxiliary File LooseEndsWidgets-DebugDylibInstallName-normal-arm64.txt
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-OutputFileMap.json
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.SwiftConstValuesFileList
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.LinkFileList
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.SwiftFileList
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets_const_extract_protocols.json
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets_const_extract_protocols.json
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.SwiftFileList
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.SwiftConstValuesFileList
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.LinkFileList
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-OutputFileMap.json
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.hmap
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.DependencyStaticMetadataFileList
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets.DependencyMetadataFileList
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-project-headers.hmap
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-own-target-headers.hmap
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-generated-files.hmap
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-all-target-headers.hmap
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-all-non-framework-target-headers.hmap
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-DebugEntryPoint-normal-x86_64.txt
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-DebugEntryPoint-normal-arm64.txt
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-DebugDylibPath-normal-x86_64.txt
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-DebugDylibPath-normal-arm64.txt
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-DebugDylibInstallName-normal-x86_64.txt
+[LooseEndsWatchWidgets] Write Auxiliary File LooseEndsWatchWidgets-DebugDylibInstallName-normal-arm64.txt
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch_const_extract_protocols.json
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.SwiftFileList
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.SwiftConstValuesFileList
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.LinkFileList
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-OutputFileMap.json
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch_const_extract_protocols.json
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.SwiftFileList
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.SwiftConstValuesFileList
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.LinkFileList
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-OutputFileMap.json
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.hmap
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.DependencyStaticMetadataFileList
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch.DependencyMetadataFileList
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-project-headers.hmap
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-own-target-headers.hmap
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-generated-files.hmap
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-all-target-headers.hmap
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-all-non-framework-target-headers.hmap
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-DebugDylibPath-normal-x86_64.txt
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-DebugDylibPath-normal-arm64.txt
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-DebugDylibInstallName-normal-x86_64.txt
+[LooseEndsWatch] Write Auxiliary File LooseEndsWatch-DebugDylibInstallName-normal-arm64.txt
+[LooseEndsUITests] Write Auxiliary File empty-LooseEndsUITests.plist
+[LooseEndsUITests] Write Auxiliary File ProductTypeInfoPlistAdditions.plist
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests_const_extract_protocols.json
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests.SwiftFileList
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests.SwiftConstValuesFileList
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests.LinkFileList
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests-OutputFileMap.json
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests.hmap
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests.DependencyStaticMetadataFileList
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests.DependencyMetadataFileList
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests-project-headers.hmap
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests-own-target-headers.hmap
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests-generated-files.hmap
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests-all-target-headers.hmap
+[LooseEndsUITests] Write Auxiliary File LooseEndsUITests-all-non-framework-target-headers.hmap
+[LooseEndsTests] Write Auxiliary File empty-LooseEndsTests.plist
+[LooseEndsTests] Write Auxiliary File LooseEndsTests_const_extract_protocols.json
+[LooseEndsTests] Write Auxiliary File LooseEndsTests.SwiftFileList
+[LooseEndsTests] Write Auxiliary File LooseEndsTests.SwiftConstValuesFileList
+[LooseEndsTests] Write Auxiliary File LooseEndsTests.LinkFileList
+[LooseEndsTests] Write Auxiliary File LooseEndsTests-OutputFileMap.json
+[LooseEndsTests] Write Auxiliary File LooseEndsTests.hmap
+[LooseEndsTests] Write Auxiliary File LooseEndsTests.DependencyMetadataFileList
+[LooseEndsTests] Write Auxiliary File LooseEndsTests.DependencyStaticMetadataFileList
+[LooseEndsTests] Write Auxiliary File LooseEndsTests-project-headers.hmap
+[LooseEndsTests] Write Auxiliary File LooseEndsTests-own-target-headers.hmap
+[LooseEndsTests] Write Auxiliary File LooseEndsTests-generated-files.hmap
+[LooseEndsTests] Write Auxiliary File LooseEndsTests-all-target-headers.hmap
+[LooseEndsTests] Write Auxiliary File LooseEndsTests-all-non-framework-target-headers.hmap
+[LooseEndsShare] Write Auxiliary File LooseEndsShare.SwiftConstValuesFileList
+[LooseEndsShare] Write Auxiliary File LooseEndsShare.SwiftFileList
+[LooseEndsShare] Write Auxiliary File LooseEndsShare_const_extract_protocols.json
+[LooseEndsShare] Write Auxiliary File LooseEndsShare.LinkFileList
+[LooseEndsShare] Write Auxiliary File LooseEndsShare.hmap
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-OutputFileMap.json
+[LooseEndsShare] Write Auxiliary File LooseEndsShare.DependencyStaticMetadataFileList
+[LooseEndsShare] Write Auxiliary File LooseEndsShare.DependencyMetadataFileList
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-project-headers.hmap
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-own-target-headers.hmap
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-generated-files.hmap
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-all-target-headers.hmap
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-all-non-framework-target-headers.hmap
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-DebugEntryPoint-normal-arm64.txt
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-DebugDylibPath-normal-arm64.txt
+[LooseEndsShare] Write Auxiliary File LooseEndsShare-DebugDylibInstallName-normal-arm64.txt
+[LooseEnds] Write Auxiliary File LooseEnds_const_extract_protocols.json
+[LooseEnds] Write Auxiliary File LooseEnds.SwiftFileList
+[LooseEnds] Write Auxiliary File LooseEnds.SwiftConstValuesFileList
+[LooseEnds] Write Auxiliary File LooseEnds.LinkFileList
+[LooseEnds] Write Auxiliary File LooseEnds-OutputFileMap.json
+[LooseEnds] Write Auxiliary File LooseEnds.hmap
+[LooseEnds] Write Auxiliary File LooseEnds.DependencyStaticMetadataFileList
+[LooseEnds] Write Auxiliary File LooseEnds.DependencyMetadataFileList
+[LooseEnds] Write Auxiliary File LooseEnds-project-headers.hmap
+[LooseEnds] Write Auxiliary File LooseEnds-own-target-headers.hmap
+[LooseEnds] Write Auxiliary File LooseEnds-generated-files.hmap
+[LooseEnds] Write Auxiliary File LooseEnds-all-target-headers.hmap
+[LooseEnds] Write Auxiliary File LooseEnds-all-non-framework-target-headers.hmap
+[LooseEnds] Write Auxiliary File LooseEnds-DebugDylibPath-normal-arm64.txt
+[LooseEnds] Write Auxiliary File LooseEnds-DebugDylibInstallName-normal-arm64.txt
+[LooseEndsWidgets] Linking __preview.dylib
+[LooseEndsWidgets] Copying PrivacyInfo.xcprivacy
+[LooseEndsShare] Linking __preview.dylib
+[LooseEndsWatchWidgets] Linking __preview.dylib
+[LooseEndsWidgets] Generate Asset Symbols Assets.xcassets
+[LooseEndsWidgets] Compile XCStrings Localizable.xcstrings
+[LooseEndsWatchWidgets] Linking __preview.dylib
+[LooseEndsWatchWidgets] Processing Info.plist
+[LooseEndsWatchWidgets] Copying PrivacyInfo.xcprivacy
+[LooseEndsWatchWidgets] Compile XCStrings Localizable.xcstrings
+[LooseEndsShare] Processing Info.plist
+[LooseEndsShare] Copying PrivacyInfo.xcprivacy
+[LooseEndsShare] Compile XCStrings Localizable.xcstrings
+[LooseEndsWatchWidgets] Copying Localizable.strings
+[LooseEndsShare] Copying Localizable.strings
+[LooseEndsWidgets] Copying Localizable.strings
+[LooseEndsWatchWidgets] Create Universal Binary __preview.dylib
+note: Emplaced /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-fix-1051-sync-trigger-tests/Build/Products/Debug-iphonesimulator/LooseEndsWidgets.appex/Assets.car (in target 'LooseEndsWidgets' from project 'LooseEnds')
+[LooseEndsWidgets] Processing Info.plist
+[LooseEndsWidgets] Compiling SavedPlaces.swift
+[LooseEndsWidgets] Compiling SavedView.swift
+[LooseEndsWidgets] Compiling SharedAttachment.swift
+[LooseEndsWidgets] Compiling SharedAttachmentFile.swift
+[LooseEndsWidgets] Compiling SharedContent.swift
+[LooseEndsWidgets] Compiling Project.swift
+[LooseEndsWidgets] Compiling ProjectNameRule.swift
+[LooseEndsWidgets] Compiling QuickDue.swift
+[LooseEndsWidgets] Compiling RawTextWords.swift
+[LooseEndsWidgets] Compiling RecognitionRule.swift
+[LooseEndsWidgets] Compiling RepeatRule.swift
+[LooseEndsWidgets] Compiling Revision.swift
+[LooseEndsWidgets] Compiling RevisionService.swift
+[LooseEndsWidgets] Compiling RowKeyAction.swift
+[LooseEndsWidgets] Compiling RuleTrigger.swift
+[LooseEndsWidgets] Compiling TranscriptCodec.swift
+[LooseEndsWidgets] Compiling ViewRules.swift
+[LooseEndsWidgets] Compiling ViewSelection.swift
+[LooseEndsWidgets] Compiling WaitingOn.swift
+[LooseEndsWidgets] Compiling GeneratedAssetSymbols.swift
+[LooseEndsWidgets] Compiling PlaceDelivery.swift
+[LooseEndsWidgets] Compiling PlaceEditing.swift
+[LooseEndsWidgets] Compiling PlaceNotifications.swift
+[LooseEndsWidgets] Compiling PlaceReminders.swift
+[LooseEndsWidgets] Compiling PlaceWordRule.swift
+[LooseEndsWidgets] Compiling ProcessCache.swift
+[LooseEndsWidgets] Compiling TaskItem.swift
+[LooseEndsWidgets] Compiling TaskPlace.swift
+[LooseEndsWidgets] Compiling Thread.swift
+[LooseEndsWidgets] Compiling TimeExpressionParser.swift
+[LooseEndsWidgets] Compiling TitleRule.swift
+[LooseEndsWidgets] Compiling Subtasks.swift
+[LooseEndsWidgets] Compiling SyncStatus.swift
+[LooseEndsWidgets] Compiling TaskActions.swift
+[LooseEndsWidgets] Compiling TaskAttachment.swift
+[LooseEndsWidgets] Compiling TaskContext.swift
+[LooseEndsWidgets] Compiling SideColumn.swift
+[LooseEndsWidgets] Compiling SiriCapture.swift
+[LooseEndsWidgets] Compiling SiriFields.swift
+[LooseEndsWidgets] Compiling SiriRepeatMapping.swift
+[LooseEndsWidgets] Compiling StartHeadline.swift
+[LooseEndsWidgets] Compiling LanguagePack.swift
+[LooseEndsWidgets] Compiling LooseEndsWidgetsBundle.swift
+[LooseEndsWidgets] Compiling MarginText.swift
+[LooseEndsWidgets] Compiling ModelContainerFactory.swift
+[LooseEndsWidgets] Compiling NewDateRule.swift
+[LooseEndsWidgets] Compiling NextUpWidget.swift
+[LooseEndsWidgets] Compiling NextUpWidgetIntents.swift
+[LooseEndsWidgets] Compiling NoteLinks.swift
+[LooseEndsWidgets] Compiling NowKeyMove.swift
+[LooseEndsWidgets] Compiling OrderExecutor.swift
+[LooseEndsWidgets] Compiling PendingCompletions.swift
+[LooseEndsWidgets] Compiling PhoneRule.swift
+[LooseEndsWidgets] Compiling FieldGlyph.swift
+[LooseEndsWidgets] Compiling GermanPack.swift
+[LooseEndsWidgets] Compiling GuessedProjects.swift
+[LooseEndsWidgets] Compiling ImportanceUrgencyRule.swift
+[LooseEndsWidgets] Compiling InboxDrawer.swift
+[LooseEndsWidgets] Compiling IndexSettings.swift
+[LooseEndsWidgets] Compiling AppVersion.swift
+[LooseEndsWidgets] Compiling AttachmentKind.swift
+[LooseEndsWidgets] Compiling CalendarAsk.swift
+[LooseEndsWidgets] Compiling CalendarSync.swift
+[LooseEndsWidgets] Compiling CaptureService.swift
+[LooseEndsWidgets] Compiling CarryReminders.swift
+[LooseEndsWatchWidgets] Copy x86_64-apple-watchos-simulator.swiftmodule -> LooseEndsWatchWidgets.swiftmodule
+[LooseEndsWatchWidgets] Copy x86_64-apple-watchos-simulator.swiftdoc -> LooseEndsWatchWidgets.swiftdoc
+[LooseEndsWatchWidgets] Copy x86_64-apple-watchos-simulator.abi.json -> LooseEndsWatchWidgets.abi.json
+[LooseEndsWatchWidgets] Copy arm64-apple-watchos-simulator.swiftmodule -> LooseEndsWatchWidgets.swiftmodule
+[LooseEndsWatchWidgets] Copy arm64-apple-watchos-simulator.swiftdoc -> LooseEndsWatchWidgets.swiftdoc
+[LooseEndsWatchWidgets] Copy arm64-apple-watchos-simulator.abi.json -> LooseEndsWatchWidgets.abi.json
+[LooseEndsWatchWidgets] Copy x86_64-apple-watchos-simulator.swiftsourceinfo -> LooseEndsWatchWidgets.swiftsourceinfo
+[LooseEndsWatchWidgets] Copy arm64-apple-watchos-simulator.swiftsourceinfo -> LooseEndsWatchWidgets.swiftsourceinfo
+[LooseEndsWidgets] Compiling DateExpressionParser.swift
+[LooseEndsWidgets] Compiling DetailBack.swift
+[LooseEndsWidgets] Compiling DetailFields.swift
+[LooseEndsWidgets] Compiling DueDateRule.swift
+[LooseEndsWidgets] Compiling DueReminders.swift
+[LooseEndsWidgets] Compiling DurationRule.swift
+[LooseEndsWidgets] Compiling CatalogService.swift
+[LooseEndsWidgets] Compiling CloudKitSchemaInitializer.swift
+[LooseEndsWidgets] Compiling CompletionRecord.swift
+[LooseEndsWidgets] Compiling ContextSeeder.swift
+[LooseEndsWidgets] Compiling ContextWordLearning.swift
+[LooseEndsWidgets] Compiling ContextWordRule.swift
+[LooseEndsWidgets] Compiling EnglishPack.swift
+[LooseEndsWidgets] Compiling EnrichmentCoordinator.swift
+[LooseEndsWidgets] Compiling EnrichmentDraft.swift
+[LooseEndsWidgets] Compiling EnrichmentWriter.swift
+[LooseEndsWidgets] Compiling Enums.swift
+[LooseEndsWidgets] Compiling FieldCodec.swift
+[LooseEndsWidgets] Copy arm64-apple-ios-simulator.swiftmodule -> LooseEndsWidgets.swiftmodule
+[LooseEndsWidgets] Copy arm64-apple-ios-simulator.swiftdoc -> LooseEndsWidgets.swiftdoc
+[LooseEndsWidgets] Copy arm64-apple-ios-simulator.abi.json -> LooseEndsWidgets.abi.json
+[LooseEndsWidgets] Copy arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsWidgets.swiftsourceinfo
+[LooseEndsShare] Copy arm64-apple-ios-simulator.swiftmodule -> LooseEndsShare.swiftmodule
+[LooseEndsShare] Copy arm64-apple-ios-simulator.swiftdoc -> LooseEndsShare.swiftdoc
+[LooseEndsShare] Copy arm64-apple-ios-simulator.abi.json -> LooseEndsShare.abi.json
+[LooseEndsShare] Copy arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsShare.swiftsourceinfo
+[LooseEndsWatchWidgets] Compiling CaptureComplication.swift
+[LooseEndsWatchWidgets] Compiling Thread.swift
+[LooseEndsWatchWidgets] Compiling LooseEndsWatchWidgetsBundle.swift
+[LooseEndsWatchWidgets] Compiling LooseEndsWatchWidgetsBundle.swift
+[LooseEndsWatchWidgets] Compiling Thread.swift
+[LooseEndsWatchWidgets] Compiling CaptureComplication.swift
+[LooseEndsShare] Compiling RepeatRule.swift
+[LooseEndsShare] Compiling Revision.swift
+[LooseEndsShare] Compiling RevisionService.swift
+[LooseEndsShare] Compiling RowKeyAction.swift
+[LooseEndsShare] Compiling RuleTrigger.swift
+[LooseEndsShare] Compiling TaskAttachment.swift
+[LooseEndsShare] Compiling TaskContext.swift
+[LooseEndsShare] Compiling TaskItem.swift
+[LooseEndsShare] Compiling TaskPlace.swift
+[LooseEndsShare] Compiling TimeExpressionParser.swift
+[LooseEndsShare] Compiling TitleRule.swift
+[LooseEndsShare] Compiling TranscriptCodec.swift
+[LooseEndsShare] Compiling ViewRules.swift
+[LooseEndsShare] Compiling ViewSelection.swift
+[LooseEndsShare] Compiling WaitingOn.swift
+[LooseEndsShare] Compiling PlaceEditing.swift
+[LooseEndsShare] Compiling PlaceNotifications.swift
+[LooseEndsShare] Compiling PlaceReminders.swift
+[LooseEndsShare] Compiling PlaceWordRule.swift
+[LooseEndsShare] Compiling ProcessCache.swift
+[LooseEndsShare] Compiling Project.swift
+[LooseEndsShare] Compiling ProjectNameRule.swift
+[LooseEndsShare] Compiling QuickDue.swift
+[LooseEndsShare] Compiling RawTextWords.swift
+[LooseEndsShare] Compiling RecognitionRule.swift
+[LooseEndsShare] Compiling FieldGlyph.swift
+[LooseEndsShare] Compiling GermanPack.swift
+[LooseEndsShare] Compiling GuessedProjects.swift
+[LooseEndsShare] Compiling ImportanceUrgencyRule.swift
+[LooseEndsShare] Compiling InboxDrawer.swift
+[LooseEndsShare] Compiling IndexSettings.swift
+[LooseEndsShare] Compiling AppVersion.swift
+[LooseEndsShare] Compiling AttachmentKind.swift
+[LooseEndsShare] Compiling CalendarAsk.swift
+[LooseEndsShare] Compiling CalendarSync.swift
+[LooseEndsShare] Compiling CaptureService.swift
+[LooseEndsShare] Compiling CarryReminders.swift
+[LooseEndsShare] Compiling NowKeyMove.swift
+[LooseEndsShare] Compiling OrderExecutor.swift
+[LooseEndsShare] Compiling PendingCompletions.swift
+[LooseEndsShare] Compiling PhoneRule.swift
+[LooseEndsShare] Compiling PlaceDelivery.swift
+[LooseEndsShare] Compiling SharedAttachmentFile.swift
+[LooseEndsShare] Compiling SharedContent.swift
+[LooseEndsShare] Compiling SideColumn.swift
+[LooseEndsShare] Compiling SiriCapture.swift
+[LooseEndsShare] Compiling SiriFields.swift
+[LooseEndsShare] Compiling CatalogService.swift
+[LooseEndsShare] Compiling CloudKitSchemaInitializer.swift
+[LooseEndsShare] Compiling CompletionRecord.swift
+[LooseEndsShare] Compiling ContextSeeder.swift
+[LooseEndsShare] Compiling ContextWordLearning.swift
+[LooseEndsShare] Compiling ContextWordRule.swift
+[LooseEndsShare] Compiling DateExpressionParser.swift
+[LooseEndsShare] Compiling DetailBack.swift
+[LooseEndsShare] Compiling DetailFields.swift
+[LooseEndsShare] Compiling DueDateRule.swift
+[LooseEndsShare] Compiling DueReminders.swift
+[LooseEndsShare] Compiling DurationRule.swift
+[LooseEndsShare] Compiling SavedPlaces.swift
+[LooseEndsShare] Compiling SavedView.swift
+[LooseEndsShare] Compiling ShareCaptureView.swift
+[LooseEndsShare] Compiling ShareViewController.swift
+[LooseEndsShare] Compiling SharedAttachment.swift
+[LooseEndsShare] Compiling SiriRepeatMapping.swift
+[LooseEndsShare] Compiling StartHeadline.swift
+[LooseEndsShare] Compiling Subtasks.swift
+[LooseEndsShare] Compiling SyncStatus.swift
+[LooseEndsShare] Compiling TaskActions.swift
+[LooseEndsShare] Compiling LanguagePack.swift
+[LooseEndsShare] Compiling MarginText.swift
+[LooseEndsShare] Compiling ModelContainerFactory.swift
+[LooseEndsShare] Compiling NewDateRule.swift
+[LooseEndsShare] Compiling NoteLinks.swift
+[LooseEndsShare] Compiling EnglishPack.swift
+[LooseEndsShare] Compiling EnrichmentCoordinator.swift
+[LooseEndsShare] Compiling EnrichmentDraft.swift
+[LooseEndsShare] Compiling EnrichmentWriter.swift
+[LooseEndsShare] Compiling Enums.swift
+[LooseEndsShare] Compiling FieldCodec.swift
+[LooseEndsWatch] Generate Asset Symbols Assets.xcassets
+[LooseEndsWidgets] Linking LooseEndsWidgets.debug.dylib
+note: Using stub executor library with Swift entry point. (in target 'LooseEndsWidgets' from project 'LooseEnds')
+[LooseEndsWidgets] Linking LooseEndsWidgets
+[LooseEndsWidgets] Extract App Intents Metadata
+[LooseEndsWidgets] RegisterExecutionPolicyException LooseEndsWidgets.appex
+note: Emplaced /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-fix-1051-sync-trigger-tests/Build/Products/Debug-watchsimulator/LooseEndsWatch.app/Assets.car (in target 'LooseEndsWatch' from project 'LooseEnds')
+[LooseEndsWidgets] Touching LooseEndsWidgets.appex
+[LooseEndsWatchWidgets] Linking LooseEndsWatchWidgets.debug.dylib
+[LooseEndsWatchWidgets] Linking LooseEndsWatchWidgets.debug.dylib
+note: Using stub executor library with Swift entry point. (in target 'LooseEndsWatchWidgets' from project 'LooseEnds')
+[LooseEndsWatchWidgets] Create Universal Binary LooseEndsWatchWidgets.debug.dylib
+note: Using stub executor library with Swift entry point. (in target 'LooseEndsWatchWidgets' from project 'LooseEnds')
+[LooseEndsWatchWidgets] Linking LooseEndsWatchWidgets
+[LooseEndsWatchWidgets] Linking LooseEndsWatchWidgets
+[LooseEndsWatchWidgets] Create Universal Binary LooseEndsWatchWidgets
+[LooseEndsWatchWidgets] Extract App Intents Metadata
+[LooseEndsWatchWidgets] RegisterExecutionPolicyException LooseEndsWatchWidgets.appex
+[LooseEndsWatchWidgets] Touching LooseEndsWatchWidgets.appex
+[LooseEndsWatch] Copying PrivacyInfo.xcprivacy
+[LooseEndsWatch] Copying InfoPlist.strings
+[LooseEndsWatch] Compile XCStrings AppShortcuts.xcstrings
+[LooseEndsWatch] Copying InfoPlist.strings
+[LooseEndsWatch] Compile XCStrings Localizable.xcstrings
+[LooseEndsWatch] Linking __preview.dylib
+[LooseEndsWatch] Linking __preview.dylib
+[LooseEndsWatch] Copying AppShortcuts.strings
+[LooseEndsWatch] Create Universal Binary __preview.dylib
+[LooseEndsShare] Linking LooseEndsShare.debug.dylib
+[LooseEndsWatch] Copying Localizable.strings
+[LooseEndsWatch] Copying Localizable.strings
+note: Using stub executor library without Swift entry point. (in target 'LooseEndsShare' from project 'LooseEnds')
+[LooseEndsShare] Linking LooseEndsShare
+[LooseEndsShare] Extract App Intents Metadata
+[LooseEndsShare] RegisterExecutionPolicyException LooseEndsShare.appex
+[LooseEndsShare] Touching LooseEndsShare.appex
+[LooseEndsWatch] Compiling SiriCapture.swift
+[LooseEndsWatch] Compiling SiriFields.swift
+[LooseEndsWatch] Compiling SiriRepeatMapping.swift
+[LooseEndsWatch] Compiling StartHeadline.swift
+[LooseEndsWatch] Compiling Subtasks.swift
+[LooseEndsWatch] Compiling Revision.swift
+[LooseEndsWatch] Compiling RevisionService.swift
+[LooseEndsWatch] Compiling RowKeyAction.swift
+[LooseEndsWatch] Compiling RuleTrigger.swift
+[LooseEndsWatch] Compiling SavedPlaces.swift
+[LooseEndsWatch] Compiling SavedView.swift
+[LooseEndsWatch] Compiling SharedAttachment.swift
+[LooseEndsWatch] Compiling SharedAttachmentFile.swift
+[LooseEndsWatch] Compiling SharedContent.swift
+[LooseEndsWatch] Compiling SideColumn.swift
+[LooseEndsWatch] Compiling Project.swift
+[LooseEndsWatch] Compiling ProjectNameRule.swift
+[LooseEndsWatch] Compiling QuickDue.swift
+[LooseEndsWatch] Compiling RawTextWords.swift
+[LooseEndsWatch] Compiling RecognitionRule.swift
+[LooseEndsWatch] Compiling RepeatRule.swift
+[LooseEndsWatch] Compiling ViewSelection.swift
+[LooseEndsWatch] Compiling WaitingOn.swift
+[LooseEndsWatch] Compiling WatchCaptureView.swift
+[LooseEndsWatch] Compiling WatchNowView.swift
+[LooseEndsWatch] Compiling GeneratedAssetSymbols.swift
+[LooseEndsWatch] Compiling TaskPlace.swift
+[LooseEndsWatch] Compiling TimeExpressionParser.swift
+[LooseEndsWatch] Compiling TitleRule.swift
+[LooseEndsWatch] Compiling TranscriptCodec.swift
+[LooseEndsWatch] Compiling ViewRules.swift
+[LooseEndsWatch] Compiling NextUpWidgetIntents.swift
+[LooseEndsWatch] Compiling NoteLinks.swift
+[LooseEndsWatch] Compiling NowKeyMove.swift
+[LooseEndsWatch] Compiling OrderExecutor.swift
+[LooseEndsWatch] Compiling PendingCompletions.swift
+[LooseEndsWatch] Compiling PhoneRule.swift
+[LooseEndsWatch] Compiling PlaceDelivery.swift
+[LooseEndsWatch] Compiling PlaceEditing.swift
+[LooseEndsWatch] Compiling PlaceNotifications.swift
+[LooseEndsWatch] Compiling PlaceReminders.swift
+[LooseEndsWatch] Compiling PlaceWordRule.swift
+[LooseEndsWatch] Compiling ProcessCache.swift
+[LooseEndsWatch] Compiling SyncStatus.swift
+[LooseEndsWatch] Compiling TaskActions.swift
+[LooseEndsWatch] Compiling TaskAttachment.swift
+[LooseEndsWatch] Compiling TaskContext.swift
+[LooseEndsWatch] Compiling TaskItem.swift
+[LooseEndsWatch] Compiling IndexSettings.swift
+[LooseEndsWatch] Compiling LanguagePack.swift
+[LooseEndsWatch] Compiling LooseEndsWatchApp.swift
+[LooseEndsWatch] Compiling MarginText.swift
+[LooseEndsWatch] Compiling ModelContainerFactory.swift
+[LooseEndsWatch] Compiling NewDateRule.swift
+[LooseEndsWatch] Compiling DurationRule.swift
+[LooseEndsWatch] Compiling EnglishPack.swift
+[LooseEndsWatch] Compiling EnrichmentCoordinator.swift
+[LooseEndsWatch] Compiling EnrichmentDraft.swift
+[LooseEndsWatch] Compiling EnrichmentWriter.swift
+[LooseEndsWatch] Compiling Enums.swift
+[LooseEndsWatch] Compiling CarryReminders.swift
+[LooseEndsWatch] Compiling CatalogService.swift
+[LooseEndsWatch] Compiling CloudKitSchemaInitializer.swift
+[LooseEndsWatch] Compiling CompletionRecord.swift
+[LooseEndsWatch] Compiling ContextSeeder.swift
+[LooseEndsWatch] Compiling ContextWordLearning.swift
+[LooseEndsWatch] Compiling AppVersion.swift
+[LooseEndsWatch] Compiling AttachmentKind.swift
+[LooseEndsWatch] Compiling CalendarAsk.swift
+[LooseEndsWatch] Compiling CalendarSync.swift
+[LooseEndsWatch] Compiling CaptureService.swift
+[LooseEndsWatch] Compiling CaptureTextIntent.swift
+[LooseEndsWatch] Compiling ContextWordRule.swift
+[LooseEndsWatch] Compiling DateExpressionParser.swift
+[LooseEndsWatch] Compiling DetailBack.swift
+[LooseEndsWatch] Compiling DetailFields.swift
+[LooseEndsWatch] Compiling DueDateRule.swift
+[LooseEndsWatch] Compiling DueReminders.swift
+[LooseEndsWatch] Compiling SyncStatus.swift
+[LooseEndsWatch] Compiling TaskActions.swift
+[LooseEndsWatch] Compiling TaskAttachment.swift
+[LooseEndsWatch] Compiling TaskContext.swift
+[LooseEndsWatch] Compiling TaskItem.swift
+[LooseEndsWatch] Compiling DurationRule.swift
+[LooseEndsWatch] Compiling EnglishPack.swift
+[LooseEndsWatch] Compiling EnrichmentCoordinator.swift
+[LooseEndsWatch] Compiling EnrichmentDraft.swift
+[LooseEndsWatch] Compiling EnrichmentWriter.swift
+[LooseEndsWatch] Compiling Enums.swift
+[LooseEndsWatch] Compiling CarryReminders.swift
+[LooseEndsWatch] Compiling CatalogService.swift
+[LooseEndsWatch] Compiling CloudKitSchemaInitializer.swift
+[LooseEndsWatch] Compiling CompletionRecord.swift
+[LooseEndsWatch] Compiling ContextSeeder.swift
+[LooseEndsWatch] Compiling ContextWordLearning.swift
+[LooseEndsWatch] Compiling FieldCodec.swift
+[LooseEndsWatch] Compiling FieldGlyph.swift
+[LooseEndsWatch] Compiling GermanPack.swift
+[LooseEndsWatch] Compiling GuessedProjects.swift
+[LooseEndsWatch] Compiling ImportanceUrgencyRule.swift
+[LooseEndsWatch] Compiling InboxDrawer.swift
+[LooseEndsWatch] Compiling PlaceDelivery.swift
+[LooseEndsWatch] Compiling PlaceEditing.swift
+[LooseEndsWatch] Compiling PlaceNotifications.swift
+[LooseEndsWatch] Compiling PlaceReminders.swift
+[LooseEndsWatch] Compiling PlaceWordRule.swift
+[LooseEndsWatch] Compiling ProcessCache.swift
+[LooseEndsWatch] Compiling Revision.swift
+[LooseEndsWatch] Compiling RevisionService.swift
+[LooseEndsWatch] Compiling RowKeyAction.swift
+[LooseEndsWatch] Compiling RuleTrigger.swift
+[LooseEndsWatch] Compiling SavedPlaces.swift
+[LooseEndsWatch] Compiling Project.swift
+[LooseEndsWatch] Compiling ProjectNameRule.swift
+[LooseEndsWatch] Compiling QuickDue.swift
+[LooseEndsWatch] Compiling RawTextWords.swift
+[LooseEndsWatch] Compiling RecognitionRule.swift
+[LooseEndsWatch] Compiling RepeatRule.swift
+[LooseEndsWatch] Compiling SavedView.swift
+[LooseEndsWatch] Compiling SharedAttachment.swift
+[LooseEndsWatch] Compiling SharedAttachmentFile.swift
+[LooseEndsWatch] Compiling SharedContent.swift
+[LooseEndsWatch] Compiling SideColumn.swift
+[LooseEndsWatch] Compiling TaskPlace.swift
+[LooseEndsWatch] Compiling TimeExpressionParser.swift
+[LooseEndsWatch] Compiling TitleRule.swift
+[LooseEndsWatch] Compiling TranscriptCodec.swift
+[LooseEndsWatch] Compiling ViewRules.swift
+[LooseEndsWatch] Compiling ViewSelection.swift
+[LooseEndsWatch] Compiling WaitingOn.swift
+[LooseEndsWatch] Compiling WatchCaptureView.swift
+[LooseEndsWatch] Compiling WatchNowView.swift
+[LooseEndsWatch] Compiling GeneratedAssetSymbols.swift
+[LooseEndsWatch] Copy x86_64-apple-watchos-simulator.swiftmodule -> LooseEndsWatch.swiftmodule
+[LooseEndsWatch] Copy x86_64-apple-watchos-simulator.swiftdoc -> LooseEndsWatch.swiftdoc
+[LooseEndsWatch] Copy x86_64-apple-watchos-simulator.abi.json -> LooseEndsWatch.abi.json
+[LooseEndsWatch] Copy x86_64-apple-watchos-simulator.swiftsourceinfo -> LooseEndsWatch.swiftsourceinfo
+[LooseEndsWatch] Compiling AppVersion.swift
+[LooseEndsWatch] Compiling AttachmentKind.swift
+[LooseEndsWatch] Compiling CalendarAsk.swift
+[LooseEndsWatch] Compiling CalendarSync.swift
+[LooseEndsWatch] Compiling CaptureService.swift
+[LooseEndsWatch] Compiling CaptureTextIntent.swift
+[LooseEndsWatch] Compiling SiriCapture.swift
+[LooseEndsWatch] Compiling SiriFields.swift
+[LooseEndsWatch] Compiling SiriRepeatMapping.swift
+[LooseEndsWatch] Compiling StartHeadline.swift
+[LooseEndsWatch] Compiling Subtasks.swift
+[LooseEndsWatch] Compiling IndexSettings.swift
+[LooseEndsWatch] Compiling LanguagePack.swift
+[LooseEndsWatch] Compiling LooseEndsWatchApp.swift
+[LooseEndsWatch] Compiling MarginText.swift
+[LooseEndsWatch] Compiling ModelContainerFactory.swift
+[LooseEndsWatch] Compiling NewDateRule.swift
+[LooseEndsWatch] Compiling NextUpWidgetIntents.swift
+[LooseEndsWatch] Compiling NoteLinks.swift
+[LooseEndsWatch] Compiling NowKeyMove.swift
+[LooseEndsWatch] Compiling OrderExecutor.swift
+[LooseEndsWatch] Compiling PendingCompletions.swift
+[LooseEndsWatch] Compiling PhoneRule.swift
+[LooseEndsWatch] Compiling ContextWordRule.swift
+[LooseEndsWatch] Compiling DateExpressionParser.swift
+[LooseEndsWatch] Compiling DetailBack.swift
+[LooseEndsWatch] Compiling DetailFields.swift
+[LooseEndsWatch] Compiling DueDateRule.swift
+[LooseEndsWatch] Compiling DueReminders.swift
+[LooseEndsWatch] Compiling FieldCodec.swift
+[LooseEndsWatch] Compiling FieldGlyph.swift
+[LooseEndsWatch] Compiling GermanPack.swift
+[LooseEndsWatch] Compiling GuessedProjects.swift
+[LooseEndsWatch] Compiling ImportanceUrgencyRule.swift
+[LooseEndsWatch] Compiling InboxDrawer.swift
+[LooseEndsWatch] Copy arm64-apple-watchos-simulator.swiftdoc -> LooseEndsWatch.swiftdoc
+[LooseEndsWatch] Copy arm64-apple-watchos-simulator.swiftmodule -> LooseEndsWatch.swiftmodule
+[LooseEndsWatch] Copy arm64-apple-watchos-simulator.abi.json -> LooseEndsWatch.abi.json
+[LooseEndsWatch] Copy arm64-apple-watchos-simulator.swiftsourceinfo -> LooseEndsWatch.swiftsourceinfo
+[LooseEnds] Generate Asset Symbols Assets.xcassets
+[LooseEndsWatch] Linking LooseEndsWatch.debug.dylib
+note: Using stub executor library with Swift entry point. (in target 'LooseEndsWatch' from project 'LooseEnds')
+[LooseEndsWatch] Linking LooseEndsWatch.debug.dylib
+[LooseEndsWatch] Create Universal Binary LooseEndsWatch.debug.dylib
+note: Using stub executor library with Swift entry point. (in target 'LooseEndsWatch' from project 'LooseEnds')
+[LooseEndsWatch] Linking LooseEndsWatch
+[LooseEndsWatch] Linking LooseEndsWatch
+[LooseEndsWatch] Create Universal Binary LooseEndsWatch
+[LooseEndsWatch] Copy LooseEndsWatchWidgets.appex -> LooseEndsWatchWidgets.appex
+[LooseEndsWatch] Processing Info.plist
+[LooseEndsWatch] Extract App Intents Metadata
+[LooseEndsWatch] Validate Embedded Binary LooseEndsWatchWidgets.appex
+note: Emplaced /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-fix-1051-sync-trigger-tests/Build/Products/Debug-iphonesimulator/LooseEnds.app/AppIcon60x60@2x.png (in target 'LooseEnds' from project 'LooseEnds')
+note: Emplaced /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-fix-1051-sync-trigger-tests/Build/Products/Debug-iphonesimulator/LooseEnds.app/AppIcon76x76@2x~ipad.png (in target 'LooseEnds' from project 'LooseEnds')
+note: Emplaced /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-fix-1051-sync-trigger-tests/Build/Products/Debug-iphonesimulator/LooseEnds.app/Assets.car (in target 'LooseEnds' from project 'LooseEnds')
+[LooseEndsWatch] RegisterExecutionPolicyException LooseEndsWatch.app
+[LooseEndsWatch] Validate LooseEndsWatch.app
+[LooseEndsWatch] Touching LooseEndsWatch.app
+[LooseEnds] Copying PrivacyInfo.xcprivacy
+[LooseEnds] Linking __preview.dylib
+[LooseEnds] Copying InfoPlist.strings
+[LooseEnds] Compile XCStrings AppShortcuts.xcstrings
+[LooseEnds] Compile XCStrings Localizable.xcstrings
+[LooseEnds] Copying InfoPlist.strings
+[LooseEnds] Copying AppShortcuts.strings
+[LooseEnds] Copying Localizable.strings
+[LooseEnds] Copying Localizable.strings
+[LooseEnds] Compiling SpeechReadiness.swift
+[LooseEnds] Compiling StartHeadline.swift
+[LooseEnds] Compiling StartHeadlineText.swift
+[LooseEnds] Compiling StartMetrics.swift
+[LooseEnds] Compiling StartPage.swift
+[LooseEnds] Compiling StartZones.swift
+[LooseEnds] Compiling SubtaskCompletionDialog.swift
+[LooseEnds] Compiling Subtasks.swift
+[LooseEnds] Compiling SubtasksSection.swift
+[LooseEnds] Compiling SyncStatus.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/SubtasksSection.swift:110:37: '+' was deprecated in iOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")` [#DeprecatedDeclaration]
+108 |         traits.enumerated().reduce(Text(verbatim: "")) { line, item in
+109 |             let separator = item.offset == 0 ? Text(verbatim: "") : Text(verbatim: " · ").foregroundStyle(.secondary)
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/SubtasksSection.swift:110:25: '+' was deprecated in iOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")` [#DeprecatedDeclaration]
+108 |         traits.enumerated().reduce(Text(verbatim: "")) { line, item in
+109 |             let separator = item.offset == 0 ? Text(verbatim: "") : Text(verbatim: " · ").foregroundStyle(.secondary)
+[LooseEnds] Compiling TimeExpressionParser.swift
+[LooseEnds] Compiling TitleRule.swift
+[LooseEnds] Compiling TranscriptCodec.swift
+[LooseEnds] Compiling ViewRules.swift
+[LooseEnds] Compiling ViewSelection.swift
+[LooseEnds] Compiling WaitingOn.swift
+[LooseEnds] Compiling WaitingOnSection.swift
+[LooseEnds] Compiling Waveform.swift
+[LooseEnds] Compiling WidgetReload.swift
+[LooseEnds] Compiling GeneratedAssetSymbols.swift
+[LooseEnds] Compiling ProcessCache.swift
+[LooseEnds] Compiling Project.swift
+[LooseEnds] Compiling ProjectNameRule.swift
+[LooseEnds] Compiling PushWakeUp.swift
+[LooseEnds] Compiling QuickDue.swift
+[LooseEnds] Compiling RawTextWords.swift
+[LooseEnds] Compiling RecognitionRule.swift
+[LooseEnds] Compiling ReminderSchema.swift
+[LooseEnds] Compiling ReminderTranslation.swift
+[LooseEnds] Compiling RepeatRule.swift
+[LooseEnds] Compiling Revision.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Places/SavedPlacesStore.swift:44:23: result of call to 'assumeIsolated(_:file:line:)' is unused [#NoUsage]
+42 |             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: NSUbiquitousKeyValueStore.default, queue: .main
+43 |         ) { [weak self] _ in
+[LooseEnds] Compiling RevisionService.swift
+[LooseEnds] Compiling RowKeyAction.swift
+[LooseEnds] Compiling RuleTrigger.swift
+[LooseEnds] Compiling SavedPlaces.swift
+[LooseEnds] Compiling SavedPlacesStore.swift
+[LooseEnds] Compiling SavedView.swift
+[LooseEnds] Compiling ScanPDF.swift
+[LooseEnds] Compiling ServiceClient.swift
+[LooseEnds] Compiling SessionStore.swift
+[LooseEnds] Compiling SettingsView.swift
+[LooseEnds] Compiling SharedAttachment.swift
+[LooseEnds] Compiling SharedAttachmentFile.swift
+[LooseEnds] Compiling SharedContent.swift
+[LooseEnds] Compiling SideColumn.swift
+[LooseEnds] Compiling SideColumnView.swift
+[LooseEnds] Compiling SidebarView.swift
+[LooseEnds] Compiling SiriCapture.swift
+[LooseEnds] Compiling SiriFields.swift
+[LooseEnds] Compiling SiriRepeatMapping.swift
+[LooseEnds] Compiling SpeechAccess.swift
+[LooseEnds] Compiling SpeechCapture.swift
+[LooseEnds] Compiling SpeechDiagnosis.swift
+[LooseEnds] Compiling Paper.swift
+[LooseEnds] Compiling PendingCompletions.swift
+[LooseEnds] Compiling PhoneRule.swift
+[LooseEnds] Compiling PlaceDelivery.swift
+[LooseEnds] Compiling PlaceEditing.swift
+[LooseEnds] Compiling PlaceNotificationCenter.swift
+[LooseEnds] Compiling PlaceNotifications.swift
+[LooseEnds] Compiling PlaceReminders.swift
+[LooseEnds] Compiling PlaceSearch.swift
+[LooseEnds] Compiling PlaceSection.swift
+[LooseEnds] Compiling PlaceWordRule.swift
+[LooseEnds] Compiling TaskActions.swift
+[LooseEnds] Compiling TaskAttachment.swift
+[LooseEnds] Compiling TaskContext.swift
+[LooseEnds] Compiling TaskDetailView.swift
+[LooseEnds] Compiling TaskInteractions.swift
+[LooseEnds] Compiling TaskItem.swift
+[LooseEnds] Compiling TaskListView.swift
+[LooseEnds] Compiling TaskPlace.swift
+[LooseEnds] Compiling TaskRow.swift
+[LooseEnds] Compiling Thread.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/App/FieldSettingsStore.swift:86:23: result of call to 'assumeIsolated(_:file:line:)' is unused [#NoUsage]
+ 84 |             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: NSUbiquitousKeyValueStore.default, queue: .main
+ 85 |         ) { [weak self] _ in
+[LooseEnds] Compiling EnrichmentDraft.swift
+[LooseEnds] Compiling EnrichmentWriter.swift
+[LooseEnds] Compiling Enums.swift
+[LooseEnds] Compiling FieldCodec.swift
+[LooseEnds] Compiling FieldEditorView.swift
+[LooseEnds] Compiling FieldFormatting.swift
+[LooseEnds] Compiling FieldGlyph.swift
+[LooseEnds] Compiling FieldSettingsStore.swift
+[LooseEnds] Compiling FieldSettingsView.swift
+[LooseEnds] Compiling FlowLayout.swift
+[LooseEnds] Compiling FoundationModelsEnricher.swift
+[LooseEnds] Compiling ClaudeSyncTrigger.swift
+[LooseEnds] Compiling CloudKitSchemaInitializer.swift
+[LooseEnds] Compiling CompletionRecord.swift
+[LooseEnds] Compiling ContentView.swift
+[LooseEnds] Compiling ContextSeeder.swift
+[LooseEnds] Compiling ContextWordLearning.swift
+[LooseEnds] Compiling ContextWordRule.swift
+[LooseEnds] Compiling CurrentLocation.swift
+[LooseEnds] Compiling DateExpressionParser.swift
+[LooseEnds] Compiling DetailBack.swift
+[LooseEnds] Compiling DetailFields.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Claude/ClaudeSync.swift:69:17: constant 'sent' inferred to have type '()?', which may be unexpected
+ 67 |         let transcript = TranscriptCodec.transcript(of: tasks, now: now(), calendar: calendar)
+ 68 |         do {
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Claude/ClaudeSync.swift:123:17: constant 'sent' inferred to have type '()?', which may be unexpected
+121 |     private func report(_ result: OrderResult, device: UUID) async -> Ending? {
+122 |         do {
+[LooseEnds] Compiling CalendarPickerSheet.swift
+[LooseEnds] Compiling CalendarSync.swift
+[LooseEnds] Compiling CaptureService.swift
+[LooseEnds] Compiling CaptureTextIntent.swift
+[LooseEnds] Compiling CaptureView.swift
+[LooseEnds] Compiling CarryReminders.swift
+[LooseEnds] Compiling CarryReviewSheet.swift
+[LooseEnds] Compiling CatalogEditing.swift
+[LooseEnds] Compiling CatalogPage.swift
+[LooseEnds] Compiling CatalogService.swift
+[LooseEnds] Compiling ClaudeSync.swift
+[LooseEnds] Compiling GermanPack.swift
+[LooseEnds] Compiling GuessedProjects.swift
+[LooseEnds] Compiling IOSAppDelegate.swift
+[LooseEnds] Compiling ImportanceUrgencyRule.swift
+[LooseEnds] Compiling InboxDrawer.swift
+[LooseEnds] Compiling InboxDrawerView.swift
+[LooseEnds] Compiling IndexSettings.swift
+[LooseEnds] Compiling KeychainSessionStore.swift
+[LooseEnds] Compiling Knaeuel.swift
+[LooseEnds] Compiling KnaeuelThread.swift
+[LooseEnds] Compiling LanguagePack.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:107:34: main actor-isolated static property 'inset' can not be referenced from a nonisolated context
+ 43 |     static let height: CGFloat = 47
+ 44 |     /// The string's ends sit 10 pt in; the beads start 40 pt in and stand 40 pt apart while there is room.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:108:50: main actor-isolated static property 'inset' can not be referenced from a nonisolated context
+ 43 |     static let height: CGFloat = 47
+ 44 |     /// The string's ends sit 10 pt in; the beads start 40 pt in and stand 40 pt apart while there is room.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:116:28: main actor-isolated static property 'firstBead' can not be referenced from a nonisolated context
+ 44 |     /// The string's ends sit 10 pt in; the beads start 40 pt in and stand 40 pt apart while there is room.
+ 45 |     private static let inset: CGFloat = 10
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:116:40: main actor-isolated static property 'inset' can not be referenced from a nonisolated context
+ 43 |     static let height: CGFloat = 47
+ 44 |     /// The string's ends sit 10 pt in; the beads start 40 pt in and stand 40 pt apart while there is room.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:116:48: main actor-isolated static property 'radius' can not be referenced from a nonisolated context
+ 46 |     private static let firstBead: CGFloat = 40
+ 47 |     private static let spacing: CGFloat = 40
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:117:36: main actor-isolated static property 'spacing' can not be referenced from a nonisolated context
+ 45 |     private static let inset: CGFloat = 10
+ 46 |     private static let firstBead: CGFloat = 40
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:117:74: main actor-isolated static property 'spacing' can not be referenced from a nonisolated context
+ 45 |     private static let inset: CGFloat = 10
+ 46 |     private static let firstBead: CGFloat = 40
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:119:21: main actor-isolated static property 'firstBead' can not be referenced from a nonisolated context
+ 44 |     /// The string's ends sit 10 pt in; the beads start 40 pt in and stand 40 pt apart while there is room.
+ 45 |     private static let inset: CGFloat = 10
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:120:26: main actor-isolated static property 'inset' can not be referenced from a nonisolated context
+ 43 |     static let height: CGFloat = 47
+ 44 |     /// The string's ends sit 10 pt in; the beads start 40 pt in and stand 40 pt apart while there is room.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Views/Beads.swift:120:48: main actor-isolated static property 'inset' can not be referenced from a nonisolated context
+ 43 |     static let height: CGFloat = 47
+ 44 |     /// The string's ends sit 10 pt in; the beads start 40 pt in and stand 40 pt apart while there is room.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Calendar/CalendarBridge.swift:66:106: type 'EKEventStore' does not conform to the 'Sendable' protocol
+ 64 |         // after it finds the duplicates (#691). Its own commits come back too and change nothing.
+ 65 |         storeChanges = Task { [weak self, store] in
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Calendar/CalendarBridge.swift:2:1: add '@preconcurrency' to treat 'Sendable'-related errors from module 'EventKit' as warnings [#AddPreconcurrencyImport]
+  1 | import CoreGraphics
+  2 | import EventKit
+[LooseEnds] Compiling AccountSection.swift
+[LooseEnds] Compiling AccountState.swift
+[LooseEnds] Compiling AccountWiring.swift
+[LooseEnds] Compiling AppVersion.swift
+[LooseEnds] Compiling AttachmentKind.swift
+[LooseEnds] Compiling AttachmentsSection.swift
+[LooseEnds] Compiling BackgroundRefresh.swift
+[LooseEnds] Compiling Beads.swift
+[LooseEnds] Compiling CalendarAsk.swift
+[LooseEnds] Compiling CalendarAskSheet.swift
+[LooseEnds] Compiling CalendarBridge.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Claude/DeviceRegistration.swift:67:17: constant 'sent' inferred to have type '()?', which may be unexpected
+ 65 |         defer { running = false }
+ 66 |         do {
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEnds/Notifications/DueNotificationCenter.swift:73:23: result of call to 'assumeIsolated(_:file:line:)' is unused [#NoUsage]
+ 71 |             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: NSUbiquitousKeyValueStore.default, queue: .main
+ 72 |         ) { [weak self] _ in
+[LooseEnds] Compiling DetailLayout.swift
+[LooseEnds] Compiling DeviceIdentity.swift
+[LooseEnds] Compiling DeviceRegistration.swift
+[LooseEnds] Compiling DocumentScanner.swift
+[LooseEnds] Compiling DueDateRule.swift
+[LooseEnds] Compiling DueNotificationCenter.swift
+[LooseEnds] Compiling DueReminders.swift
+[LooseEnds] Compiling DurationRule.swift
+[LooseEnds] Compiling EditorPage.swift
+[LooseEnds] Compiling EnglishPack.swift
+[LooseEnds] Compiling EnrichmentCoordinator.swift
+[LooseEnds] Compiling LaunchTimings.swift
+[LooseEnds] Compiling LearnedWordsSheet.swift
+[LooseEnds] Compiling ListSummary.swift
+[LooseEnds] Compiling ListeningHint.swift
+[LooseEnds] Compiling LooseEndsApp.swift
+[LooseEnds] Compiling MainThreadWatchdog.swift
+[LooseEnds] Compiling MainWindowPlacement.swift
+[LooseEnds] Compiling MarginText.swift
+[LooseEnds] Compiling MenuBarCapture.swift
+[LooseEnds] Compiling MenuBarThreadImage.swift
+[LooseEnds] Compiling ModelContainerFactory.swift
+[LooseEnds] Compiling MoveDateSheet.swift
+[LooseEnds] Compiling NewDateRule.swift
+[LooseEnds] Compiling NewDateSheet.swift
+[LooseEnds] Compiling NextUpWidgetIntents.swift
+[LooseEnds] Compiling Nonce.swift
+[LooseEnds] Compiling NoteLinks.swift
+[LooseEnds] Compiling NoteSection.swift
+[LooseEnds] Compiling NowKeyMove.swift
+[LooseEnds] Compiling OnboardingFlow.swift
+[LooseEnds] Compiling OnboardingView.swift
+[LooseEnds] Compiling OrderExecutor.swift
+[LooseEnds] Copy arm64-apple-ios-simulator.swiftmodule -> LooseEnds.swiftmodule
+[LooseEnds] Copy arm64-apple-ios-simulator.abi.json -> LooseEnds.abi.json
+[LooseEnds] Copy arm64-apple-ios-simulator.swiftsourceinfo -> LooseEnds.swiftsourceinfo
+[LooseEnds] Copy arm64-apple-ios-simulator.swiftdoc -> LooseEnds.swiftdoc
+[LooseEndsUITests] Compiling PlaceNotificationTapTests.swift
+[LooseEndsUITests] Compiling PlaceSmokeTests.swift
+[LooseEndsUITests] Compiling ProjectSubtasksTests.swift
+[LooseEndsUITests] Compiling MacKeyboardTests.swift
+[LooseEndsUITests] Compiling MacPanelHold.swift
+[LooseEndsUITests] Compiling MacStoreScreenshotsTests.swift
+[LooseEndsUITests] Compiling OldSeriesTests.swift
+[LooseEndsUITests] Compiling OnboardingTests.swift
+[LooseEndsUITests] Compiling PaperGroundTests.swift
+[LooseEndsUITests] Compiling InboxDrawerSmokeTests.swift
+[LooseEndsUITests] Compiling LaunchArgumentTests.swift
+[LooseEndsUITests] Compiling LaunchLanguage.swift
+[LooseEndsUITests] Compiling RawSentenceColumn.swift
+[LooseEndsUITests] Compiling RawTextExport.swift
+[LooseEndsUITests] Compiling RawTextWords.swift
+[LooseEndsUITests] Compiling SettingsSmokeTests.swift
+[LooseEndsUITests] Compiling SpeechDiagnosisLineTests.swift
+[LooseEndsUITests] Compiling SpeechListeningIndicatorTests.swift
+[LooseEndsUITests] Compiling StoreScreenshotsTests.swift
+[LooseEndsUITests] Compiling TextFormColumn.swift
+[LooseEndsUITests] Compiling UIWait.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/SpeechListeningTests.swift:19:47: call to main actor-isolated instance method 'screenshot()' in a synchronous nonisolated context [#ActorIsolatedCall]
+16 |     }
+17 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/StartScreenInteractionTests.swift:386:16: main actor-isolated property 'label' can not be referenced from a nonisolated context
+383 | 
+384 |     /// The row count as the badge shows it, read from the combined row ("All open, 2").
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/StartScreenInteractionTests.swift:386:29: main actor-isolated property 'value' can not be referenced from a nonisolated context
+383 | 
+384 |     /// The row count as the badge shows it, read from the combined row ("All open, 2").
+[LooseEndsUITests] Compiling SpeechListeningTests.swift
+[LooseEndsUITests] Compiling StartNumberTests.swift
+[LooseEndsUITests] Compiling StartScreenInteractionTests.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/NoModelCaptureTests.swift:16:66: main actor-isolated property 'firstMatch' can not be referenced from a nonisolated context
+ 13 |     }
+ 14 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/NoModelCaptureTests.swift:16:41: call to main actor-isolated instance method 'matching(identifier:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 13 |     }
+ 14 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/NoModelCaptureTests.swift:16:13: call to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 13 |     }
+ 14 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/NoModelCaptureTests.swift:34:41: call to main actor-isolated instance method 'matching' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 31 | 
+ 32 |     /// Anything on screen that names the model: the field's mark or the old reanalysis line.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/NoModelCaptureTests.swift:34:13: call to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 31 | 
+ 32 |     /// Anything on screen that names the model: the field's mark or the old reanalysis line.
+[LooseEndsUITests] Compiling MacUITestSupport.swift
+[LooseEndsUITests] Compiling MeasurementRun.swift
+[LooseEndsUITests] Compiling NoModelCaptureTests.swift
+[LooseEndsUITests] Compiling LeaveOneOut.swift
+[LooseEndsUITests] Compiling MacDetailClickTests.swift
+[LooseEndsUITests] Compiling MacGalleryTests.swift
+[LooseEndsUITests] Compiling RecognitionWalkthroughTests.swift
+[LooseEndsUITests] Compiling RuleBaseline.swift
+[LooseEndsUITests] Compiling SelfConsistency.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountLocalServiceTests.swift:42:66: main actor-isolated property 'firstMatch' can not be referenced from a nonisolated context
+ 39 |     }
+ 40 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountLocalServiceTests.swift:42:41: call to main actor-isolated instance method 'matching(identifier:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 39 |     }
+ 40 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountLocalServiceTests.swift:42:13: call to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 39 |     }
+ 40 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountSettingsTests.swift:38:66: main actor-isolated property 'firstMatch' can not be referenced from a nonisolated context
+ 35 |     }
+ 36 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountSettingsTests.swift:38:41: call to main actor-isolated instance method 'matching(identifier:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 35 |     }
+ 36 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountSettingsTests.swift:38:13: call to main actor-isolated instance method 'descendants(matching:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 35 |     }
+ 36 | 
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountSettingsTests.swift:58:21: main actor-isolated property 'identifier' can not be referenced from a nonisolated context
+ 55 | 
+ 56 |     /// The element with `id` in a snapshot tree, depth first.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountSettingsTests.swift:59:31: main actor-isolated property 'children' can not be referenced from a nonisolated context
+ 55 | 
+ 56 |     /// The element with `id` in a snapshot tree, depth first.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountSettingsTests.swift:67:18: main actor-isolated property 'label' can not be referenced from a nonisolated context
+ 64 | 
+ 65 |     /// Label and value of a combined row, so a check does not depend on how the system splits them.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/AccountSettingsTests.swift:67:33: main actor-isolated property 'value' can not be referenced from a nonisolated context
+ 64 | 
+ 65 |     /// Label and value of a combined row, so a check does not depend on how the system splits them.
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:386:87: main actor-isolated property 'firstMatch' can not be referenced from a nonisolated context
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:386:80: main actor-isolated property 'alerts' can not be referenced from a nonisolated context
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:386:21: call to main actor-isolated initializer 'init(bundleIdentifier:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:387:21: call to main actor-isolated instance method 'waitForExistence(timeout:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:388:98: main actor-isolated property 'exists' can not be referenced from a nonisolated context
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:388:90: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:388:83: main actor-isolated property 'buttons' can not be referenced from a nonisolated context
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:389:34: call to main actor-isolated instance method 'tap()' in a synchronous nonisolated context [#ActorIsolatedCall]
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:389:26: main actor-isolated subscript 'subscript(_:)' can not be referenced from a nonisolated context
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/CalendarTargetTests.swift:389:19: main actor-isolated property 'buttons' can not be referenced from a nonisolated context
+383 |     /// 3 s search for the prompt stays as a fallback only: under iOS 27 the interruption handler does not see
+384 |     /// SpringBoard alerts reliably (https://developer.apple.com/forums/thread/737880).
+[LooseEndsUITests] Compiling AccountLocalServiceTests.swift
+[LooseEndsUITests] Compiling AccountSettingsTests.swift
+[LooseEndsUITests] Compiling CalendarTargetTests.swift
+[LooseEndsUITests] Compiling CaptureCancelCrashTests.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/IPadSidebarTests.swift:13:27: main actor-isolated property 'orientation' can not be mutated from a nonisolated context
+11 | 
+12 |     override func tearDown() {
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsUITests/IPadSidebarTests.swift:13:20: main actor-isolated class property 'shared' can not be mutated from a nonisolated context
+11 | 
+12 |     override func tearDown() {
+[LooseEndsUITests] Compiling DueNotificationTapTests.swift
+[LooseEndsUITests] Compiling FieldsSmokeTests.swift
+[LooseEndsUITests] Compiling GuardrailReport.swift
+[LooseEndsUITests] Compiling IPadSidebarTests.swift
+[LooseEndsUITests] Compiling Corpus.swift
+[LooseEndsUITests] Compiling DayPartTitleUITests.swift
+[LooseEndsUITests] Compiling DesignGalleryTests.swift
+[LooseEndsUITests] Compiling DriveSmokeTests.swift
+[LooseEndsUITests] Compiling CaptureSmokeTests.swift
+[LooseEndsUITests] Compiling ClaudeChangeTests.swift
+[LooseEndsUITests] Compiling ContextUniquenessTests.swift
+[LooseEndsUITests] Compiling ConventionCorpus.swift
+[LooseEndsTests] Compiling LanguagePackConformanceTests.swift
+[LooseEndsTests] Compiling LanguagePackPluggingTests.swift
+[LooseEndsTests] Compiling LanguagePackTests.swift
+[LooseEndsTests] Compiling LaunchTimingsTests.swift
+[LooseEndsTests] Compiling LeaveOneOut.swift
+[LooseEndsTests] Compiling LeftoversTests.swift
+[LooseEndsTests] Compiling ListPolishTests.swift
+[LooseEndsTests] Compiling ListSummaryTests.swift
+[LooseEndsTests] Compiling LooseOrderTests.swift
+[LooseEndsTests] Compiling MainWindowPlacementTests.swift
+[LooseEndsTests] Compiling MarginMarkTests.swift
+[LooseEndsTests] Compiling MeasurementData.swift
+[LooseEndsTests] Compiling RecognitionRuleTests.swift
+[LooseEndsTests] Compiling ReminderEntityTests.swift
+[LooseEndsTests] Compiling ReminderTranslationTests.swift
+[LooseEndsTests] Compiling RepeatAnchorTests.swift
+[LooseEndsTests] Compiling RepeatEditTests.swift
+[LooseEndsTests] Compiling RepeatRuleTests.swift
+[LooseEndsTests] Compiling RevisionServiceClaudeTests.swift
+[LooseEndsTests] Compiling RevisionServiceTests.swift
+[LooseEndsTests] Compiling RowKeyActionTests.swift
+[LooseEndsTests] Compiling RuleBaseline.swift
+[LooseEndsTests] Compiling RuleGoldenTests.swift
+[LooseEndsTests] Compiling RuleLeaveOneOutTests.swift
+[LooseEndsTests] Compiling MeasurementDataTests.swift
+[LooseEndsTests] Compiling MeasurementFieldScopeTests.swift
+[LooseEndsTests] Compiling MeasurementRun.swift
+[LooseEndsTests] Compiling MeasurementRunTests.swift
+[LooseEndsTests] Compiling MenuBarTests.swift
+[LooseEndsTests] Compiling MenuBarThreadImageTests.swift
+[LooseEndsTests] Compiling ModelContainerFactoryTests.swift
+[LooseEndsTests] Compiling ModelPromptLanguagesTests.swift
+[LooseEndsTests] Compiling ModelSeamTests.swift
+[LooseEndsTests] Compiling ModelTests.swift
+[LooseEndsTests] Compiling NewDateRuleTests.swift
+[LooseEndsTests] Compiling NextRankTests.swift
+[LooseEndsUITests] Copy arm64-apple-ios-simulator.swiftmodule -> LooseEndsUITests.swiftmodule
+[LooseEndsUITests] Copy arm64-apple-ios-simulator.swiftdoc -> LooseEndsUITests.swiftdoc
+[LooseEndsUITests] Copy arm64-apple-ios-simulator.abi.json -> LooseEndsUITests.abi.json
+[LooseEndsUITests] Copy arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsUITests.swiftsourceinfo
+[LooseEndsTests] Compiling NextUpWidgetTests.swift
+[LooseEndsTests] Compiling NoModelCoordinatorTests.swift
+[LooseEndsTests] Compiling NoteLinksTests.swift
+[LooseEndsTests] Compiling NowKeyMoveTests.swift
+[LooseEndsTests] Compiling NowMoveTests.swift
+[LooseEndsTests] Compiling NowOrderTests.swift
+[LooseEndsTests] Compiling NowRuleTests.swift
+[LooseEndsTests] Compiling NowTranscriptOrderTests.swift
+[LooseEndsTests] Compiling OnboardingFlowTests.swift
+[LooseEndsTests] Compiling OrderExecutorRepeatTests.swift
+[LooseEndsTests] Compiling OrderExecutorTests.swift
+[LooseEndsTests] Compiling PendingCompletionsTests.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/NowMoveTests.swift:453:33: call to main actor-isolated static method 'hasLine(at:shown:total:lineUnderLast:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+451 | 
+452 |     static func lines(shown: Int, total: Int, lineUnderLast: Bool) -> [Bool] {
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/NowMoveTests.swift:463:47: main actor-isolated static property 'limit' can not be referenced from a nonisolated context
+456 |     @Test("Any count, folded or not, any host: a line under every row but the last; the last only when the host asks and no fold button follows",
+457 |           arguments: 0..<300)
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/NowMoveTests.swift:470:40: main actor-isolated static property 'limit' can not be referenced from a nonisolated context
+456 |     @Test("Any count, folded or not, any host: a line under every row but the last; the last only when the host asks and no fold button follows",
+457 |           arguments: 0..<300)
+[LooseEndsTests] Compiling AccountSectionTests.swift
+[LooseEndsTests] Compiling AccountStateTests.swift
+[LooseEndsTests] Compiling AppVersionTests.swift
+[LooseEndsTests] Compiling AttachmentKindTests.swift
+[LooseEndsTests] Compiling BackgroundRefreshTests.swift
+[LooseEndsTests] Compiling CalendarAskTests.swift
+[LooseEndsTests] Compiling CalendarSyncTests.swift
+[LooseEndsTests] Compiling CaptureComplication.swift
+[LooseEndsTests] Compiling CaptureComplicationTests.swift
+[LooseEndsTests] Compiling CaptureServiceTests.swift
+[LooseEndsTests] Compiling CarryRemindersTests.swift
+[LooseEndsTests] Compiling CatalogServiceTests.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/SubtaskTests.swift:108:35: '#require(_:_:)' is redundant because 'TaskPlace(name: "Markt", latitude: 53.55, longitude: 9.93, event: .arrive)' never equals 'nil' (from macro 'require')
+106 |         milk.dueHasTime = true
+107 |         milk.contexts = [garden, phone]
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/TaskActionsTests.swift:172:37: '#require(_:_:)' is redundant because 'calendar.date(byAdding: .hour, value: 5, to: wednesday)' never equals 'nil' (from macro 'require')
+170 |         let task = TaskItem(rawText: "Zahnarzt anrufen")
+171 |         let wednesday = try day(2026, 9, 16, in: calendar)
+[LooseEndsTests] Compiling SubtaskRulesTests.swift
+[LooseEndsTests] Compiling SubtaskTests.swift
+[LooseEndsTests] Compiling SyncStatusTests.swift
+[LooseEndsTests] Compiling TaskActionsTests.swift
+[LooseEndsTests] Compiling TaskAttachmentModelTests.swift
+[LooseEndsTests] Compiling TaskPlaceTests.swift
+[LooseEndsTests] Compiling TestPack.swift
+[LooseEndsTests] Compiling TextFormColumn.swift
+[LooseEndsTests] Compiling TextFormColumnTests.swift
+[LooseEndsTests] Compiling TextFormModelReportTests.swift
+[LooseEndsTests] Compiling TextFormRuleReportTests.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/DueNotificationCenterTests.swift:65:39: '#require(_:_:)' is redundant because 'TaskPlace(name: "Büro", latitude: 51.99563, longitude: 7.71357, event: .arrive)' never equals 'nil' (from macro 'require')
+ 63 |         func placed(_ raw: String) throws -> TaskItem {
+ 64 |             let task = try task(raw)
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/DueNotificationCenterTests.swift:74:45: '#require(_:_:)' is redundant because 'calendar.date(bySettingHour: hour, minute: minute, second: 0, of: tomorrow)' never equals 'nil' (from macro 'require')
+ 72 |             task.status = .active
+ 73 |             if let hour {
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/DueNotificationCenterTests.swift:173:37: '#require(_:_:)' is redundant because 'fixture.calendar.date(byAdding: .day, value: -2, to: fixture.tomorrow)' never equals 'nil' (from macro 'require')
+171 |         let task = TaskItem(rawText: raw)
+172 |         task.status = .active
+[LooseEndsTests] Compiling DueDateRuleTests.swift
+[LooseEndsTests] Compiling DueNotificationCenterTests.swift
+[LooseEndsTests] Compiling DueRemindersTests.swift
+[LooseEndsTests] Compiling DueStateTests.swift
+[LooseEndsTests] Compiling DueTodayTests.swift
+[LooseEndsTests] Compiling DueWordsTests.swift
+[LooseEndsTests] Compiling DurationRuleCoordinatorTests.swift
+[LooseEndsTests] Compiling DurationRuleTests.swift
+[LooseEndsTests] Compiling EnergyTests.swift
+[LooseEndsTests] Compiling EnrichmentTests.swift
+[LooseEndsTests] Compiling FieldEditTests.swift
+[LooseEndsTests] Compiling FieldGlyphTests.swift
+[LooseEndsTests] Compiling PushWakeUpTests.swift
+[LooseEndsTests] Compiling QuickDueTests.swift
+[LooseEndsTests] Compiling RawSentenceColumn.swift
+[LooseEndsTests] Compiling RawSentenceReportTests.swift
+[LooseEndsTests] Compiling RawTextExport.swift
+[LooseEndsTests] Compiling RawTextExportTests.swift
+[LooseEndsTests] Compiling RawTextWords.swift
+[LooseEndsTests] Compiling RealModelGateTests.swift
+[LooseEndsTests] Compiling RealModelGuardrailTests.swift
+[LooseEndsTests] Compiling RealModelLatencyTests.swift
+[LooseEndsTests] Compiling RealModelTests.swift
+[LooseEndsTests] Compiling ReanalysisTests.swift
+[LooseEndsTests] Compiling ConventionCorpus.swift
+[LooseEndsTests] Compiling Corpus.swift
+[LooseEndsTests] Compiling CorpusTests.swift
+[LooseEndsTests] Compiling DateExpressionParserTests.swift
+[LooseEndsTests] Compiling DateParserCorpusTests.swift
+[LooseEndsTests] Compiling DateTitleReportTests.swift
+[LooseEndsTests] Compiling DayPartTitleTests.swift
+[LooseEndsTests] Compiling DetailBackTests.swift
+[LooseEndsTests] Compiling DetailFieldsTests.swift
+[LooseEndsTests] Compiling DetailLayoutTests.swift
+[LooseEndsTests] Compiling DeviceIdentityTests.swift
+[LooseEndsTests] Compiling DeviceRegistrationTests.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/ClaudeSyncTriggerTests.swift:269:13: initialization of immutable value 'trigger' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+267 |         let calls = Calls()
+268 |         let store = try TestStore()
+[LooseEndsTests] Compiling CatalogWithoutNewTests.swift
+[LooseEndsTests] Compiling ClaudeSyncTests.swift
+[LooseEndsTests] Compiling ClaudeSyncTriggerTests.swift
+[LooseEndsTests] Compiling ClaudeTitleTests.swift
+[LooseEndsTests] Compiling CloudKitSchemaInitializerTests.swift
+[LooseEndsTests] Compiling ContentsIndexTests.swift
+[LooseEndsTests] Compiling ContextWordForgettingTests.swift
+[LooseEndsTests] Compiling ContextWordLearningCoordinatorTests.swift
+[LooseEndsTests] Compiling ContextWordLearningReportTests.swift
+[LooseEndsTests] Compiling ContextWordLearningTests.swift
+[LooseEndsTests] Compiling ContextWordRuleTests.swift
+[LooseEndsTests] Compiling ConventionBaselineTests.swift
+[LooseEndsTests] Compiling RuleTriggerTests.swift
+[LooseEndsTests] Compiling RuleWordsInPacksTests.swift
+[LooseEndsTests] Compiling SavedPlacesStoreTests.swift
+[LooseEndsTests] Compiling SavedPlacesTests.swift
+[LooseEndsTests] Compiling ScanPDFTests.swift
+[LooseEndsTests] Compiling SelfConsistency.swift
+[LooseEndsTests] Compiling SelfConsistencyReportTests.swift
+[LooseEndsTests] Compiling SelfConsistencyTests.swift
+[LooseEndsTests] Compiling ServiceClientTests.swift
+[LooseEndsTests] Compiling SharedAttachmentFileTests.swift
+[LooseEndsTests] Compiling SharedAttachmentTests.swift
+[LooseEndsTests] Compiling SharedContentTests.swift
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/PlaceNotificationCenterTests.swift:65:39: '#require(_:_:)' is redundant because 'TaskPlace(name: name, latitude: 51.99563, longitude: 7.71357, event: event)' never equals 'nil' (from macro 'require')
+ 63 |             let task = TaskItem(rawText: raw)
+ 64 |             task.status = .active
+⚠️  /Users/hem/Developer/loose-ends/.claude/worktrees/fix-1051-sync-trigger-tests/LooseEndsTests/PlaceNotificationCenterTests.swift:144:37: '#require(_:_:)' is redundant because 'TaskPlace(name: "Büro", latitude: 52.0, longitude: 7.8, event: .arrive)' never equals 'nil' (from macro 'require')
+142 |         #expect(fixture.recorder.removed.isEmpty)
+143 | 
+[LooseEndsTests] Compiling PeopleRetiredTests.swift
+[LooseEndsTests] Compiling PhoneRuleTests.swift
+[LooseEndsTests] Compiling PlaceDeliveryTests.swift
+[LooseEndsTests] Compiling PlaceEditingTests.swift
+[LooseEndsTests] Compiling PlaceNotificationCenterTests.swift
+[LooseEndsTests] Compiling PlaceNotificationsTests.swift
+[LooseEndsTests] Compiling PlaceRemindersTests.swift
+[LooseEndsTests] Compiling PlaceWordRuleTests.swift
+[LooseEndsTests] Compiling PressureOrderTests.swift
+[LooseEndsTests] Compiling ProcessCacheTests.swift
+[LooseEndsTests] Compiling ProjectLinesTests.swift
+[LooseEndsTests] Compiling ProjectNameRuleTests.swift
+[LooseEndsTests] Compiling ThreadShapeTests.swift
+[LooseEndsTests] Compiling TimeExpressionParserTests.swift
+[LooseEndsTests] Compiling TitleFidelityPromptTests.swift
+[LooseEndsTests] Compiling TitleRuleTests.swift
+[LooseEndsTests] Compiling TranscriptCodecTests.swift
+[LooseEndsTests] Compiling ViewKindWithoutNewTests.swift
+[LooseEndsTests] Compiling WaitingOnTests.swift
+[LooseEndsTests] Compiling WaveformTests.swift
+[LooseEndsTests] Compiling WeightedReportTests.swift
+[LooseEndsTests] Compiling WidgetReloadTests.swift
+[LooseEndsTests] Compiling WithPacks.swift
+[LooseEndsTests] Compiling FieldOriginTests.swift
+[LooseEndsTests] Compiling GuardrailCorpusTests.swift
+[LooseEndsTests] Compiling GuardrailReport.swift
+[LooseEndsTests] Compiling GuardrailReportTests.swift
+[LooseEndsTests] Compiling ImportanceUrgencyRuleTests.swift
+[LooseEndsTests] Compiling InboxDrawerTests.swift
+[LooseEndsTests] Compiling IndexSettingsTests.swift
+[LooseEndsTests] Compiling IntentExecutionTests.swift
+[LooseEndsTests] Compiling KeyboardTitleTests.swift
+[LooseEndsTests] Compiling KeychainSessionStoreTests.swift
+[LooseEndsTests] Compiling KnaeuelTests.swift
+[LooseEndsTests] Compiling KnaeuelThreadTests.swift
+[LooseEndsTests] Compiling SideColumnTests.swift
+[LooseEndsTests] Compiling SiriCaptureTests.swift
+[LooseEndsTests] Compiling SiriFieldsTests.swift
+[LooseEndsTests] Compiling SiriRepeatMappingTests.swift
+[LooseEndsTests] Compiling SpeechAccessTests.swift
+[LooseEndsTests] Compiling SpeechDiagnosisTests.swift
+[LooseEndsTests] Compiling SpeechLatencyTests.swift
+[LooseEndsTests] Compiling SpeechReadinessTests.swift
+[LooseEndsTests] Compiling StartHeadlineTests.swift
+[LooseEndsTests] Compiling StartMetricsTests.swift
+[LooseEndsTests] Compiling StartViewsTests.swift
+[LooseEndsTests] Compiling SubtaskListsTests.swift
+[LooseEnds] Linking LooseEnds.debug.dylib
+note: Using stub executor library with Swift entry point. (in target 'LooseEnds' from project 'LooseEnds')
+[LooseEnds] Linking LooseEnds
+[LooseEnds] Copy LooseEndsShare.appex -> LooseEndsShare.appex
+[LooseEnds] Copy LooseEndsWidgets.appex -> LooseEndsWidgets.appex
+[LooseEnds] Copy LooseEndsWatch.app -> LooseEndsWatch.app
+[LooseEnds] Processing Info.plist
+[LooseEnds] Extract App Intents Metadata
+[LooseEnds] Validate Embedded Binary LooseEndsWatch.app
+[LooseEnds] Validate Embedded Binary LooseEndsWidgets.appex
+[LooseEnds] Validate Embedded Binary LooseEndsShare.appex
+[LooseEndsTests] Copying textform-run.json
+[LooseEndsTests] Processing empty-LooseEndsTests.plist
+[LooseEndsTests] Copying textform-corpus.json
+[LooseEndsTests] Copying speech-de.m4a
+[LooseEndsTests] Copying rule-golden.json
+[LooseEndsTests] Copying latency-corpus.json
+[LooseEndsTests] Copying lab-run.log
+[LooseEndsTests] Copying guardrail-corpus.json
+[LooseEndsTests] Copying date-title.json
+[LooseEndsTests] Copying date-title-corpus.json
+[LooseEndsTests] Copying convention-corpus.json
+[LooseEndsTests] Copy arm64-apple-ios-simulator.abi.json -> LooseEndsTests.abi.json
+[LooseEndsTests] Copy arm64-apple-ios-simulator.swiftdoc -> LooseEndsTests.swiftdoc
+[LooseEndsTests] Copy arm64-apple-ios-simulator.swiftmodule -> LooseEndsTests.swiftmodule
+[LooseEndsTests] Copy arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsTests.swiftsourceinfo
+[LooseEndsTests] Linking LooseEndsTests
+[LooseEndsTests] Extract App Intents Metadata
+[LooseEndsTests] RegisterExecutionPolicyException LooseEndsTests.xctest
+[LooseEndsTests] Touching LooseEndsTests.xctest
+[LooseEnds] RegisterExecutionPolicyException LooseEnds.app
+[LooseEnds] Validate LooseEnds.app
+[LooseEnds] Touching LooseEnds.app
+[LooseEndsUITests] Copying textform-corpus.json
+[LooseEndsUITests] Copying lab-run.log
+[LooseEndsUITests] Copying latency-corpus.json
+[LooseEndsUITests] Copying textform-run.json
+[LooseEndsUITests] Linking LooseEndsUITests
+[LooseEndsUITests] Copying guardrail-corpus.json
+[LooseEndsUITests] Copying date-title-corpus.json
+[LooseEndsUITests] Copying convention-corpus.json
+[LooseEndsUITests] Copying date-title.json
+[LooseEndsUITests] Processing empty-LooseEndsUITests.plist
+[LooseEndsUITests] Extract App Intents Metadata
+[LooseEndsUITests] Copy PkgInfo -> PkgInfo
+[LooseEndsUITests] Copying Info.plist
+[LooseEndsUITests] RegisterExecutionPolicyException LooseEndsUITests.xctest
+[LooseEndsUITests] Touching LooseEndsUITests.xctest
+Test Suite 'Selected tests' started at 2026-12-12 16:20:54.593.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-12 16:20:54.593.
+Test Suite 'ClaudeSyncTriggerTests' started at 2026-12-12 16:20:54.593.
+    ✔ testBecomingActiveSendsThenPulls (0.338 seconds)
+    ✔ testBecomingActiveSendsThenPulls (0.327 seconds)
+    ✔ testBecomingActiveSendsThenPulls (0.329 seconds)
+    ✔ testBecomingActiveSendsThenPulls (0.328 seconds)
+    ✔ testBecomingActiveSendsThenPulls (0.328 seconds)
+    ✔ testBecomingActiveSendsThenPulls (0.332 seconds)
+    ✔ testBecomingActiveSendsThenPulls (0.329 seconds)
+    ✔ testBecomingActiveSendsThenPulls (0.325 seconds)
+    ✔ testBecomingActiveSendsThenPulls (0.328 seconds)
+    ✖ testBecomingActiveSendsThenPulls, XCTAssertEqual failed: ("["send", "sent", "pull", "send", "sent", "pull", "send", "sent", "pull"]") is not equal to ("["send", "sent", "pull", "send", "sent", "pull"]")
+    ✔ testOnlyAFinishedImportSends (1.327 seconds)
+    ✔ testOnlyAFinishedImportSends (1.321 seconds)
+    ✔ testOnlyAFinishedImportSends (1.320 seconds)
+    ✔ testOnlyAFinishedImportSends (1.325 seconds)
+    ✔ testOnlyAFinishedImportSends (1.326 seconds)
+    ✔ testOnlyAFinishedImportSends (1.322 seconds)
+    ✔ testOnlyAFinishedImportSends (1.323 seconds)
+    ✔ testOnlyAFinishedImportSends (1.326 seconds)
+    ✔ testOnlyAFinishedImportSends (1.318 seconds)
+    ✔ testOnlyAFinishedImportSends (1.322 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (0.469 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (0.444 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (0.442 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (0.442 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (0.440 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (0.434 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (0.436 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (0.435 seconds)
+    ✔ testPullNeverFollowsSaveOrImport (./scripts/sim.sh: line 236: 60705 Terminated: 15          xcodebuild "$@" -derivedDataPath "$SESSION_DERIVED_DATA" "${sign[@]:-CODE_SIGNING_ALLOWED=NO}" 2>&1
+     60706                       | tee "$BUILD_LOG"
+     60707                       | xcbeautify
