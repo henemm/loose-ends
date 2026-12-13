@@ -259,25 +259,50 @@ struct TaskListView: View {
         let locked = Set(block.filter { actions.isPending($0) }.map(\.id))
         guard TaskActions.moveLooseByKey(block, selection: selectedID, direction: direction, locked: locked,
                                          textFocused: false) else { return .ignored }
-        let responder = NSApp.keyWindow?.firstResponder
+        let handover = Self.tablesBeforeSave()
         actions.save("reorder")
-        retakeFocus(from: responder)
+        Self.handFocusToNewTable(after: handover)
         return .handled
     }
 
-    /// After the save the Mac replaces the list's table view and the window keeps the focus, so the next key went
-    /// nowhere (probe run 49040462267: first responder `AppKitWindow`, the old view out of the window, `listFocused`
-    /// false). Once the old view has gone, at most half a second, the list takes the focus back.
-    private func retakeFocus(from old: NSResponder?) {
+    /// The tables in the key window before a key move, and the one that holds the focus, if one does.
+    private static func tablesBeforeSave() -> (ids: Set<ObjectIdentifier>, focused: NSTableView?) {
+        guard let window = NSApp.keyWindow, let root = window.contentView else { return ([], nil) }
+        let tables = tables(in: root)
+        let focused = tables.first { $0 === window.firstResponder }
+        return (Set(tables.map(ObjectIdentifier.init)), focused)
+    }
+
+    private static func tables(in view: NSView) -> [NSTableView] {
+        var found: [NSTableView] = []
+        var stack = [view]
+        while let next = stack.popLast() {
+            if let table = next as? NSTableView { found.append(table) }
+            stack.append(contentsOf: next.subviews)
+        }
+        return found
+    }
+
+    /// After the first key move the Mac rebuilds the list's table (probe run 49049407722; `onAppear` fires again, and
+    /// the trigger is the change itself, not the save); SwiftUI's `@FocusState` does not reach the new table, so AppKit
+    /// hands it the focus. Only when the list held the focus before and the window holds it now, so a text field or
+    /// anything else chosen meanwhile keeps it; with no rebuild (the old table keeps the focus) nothing happens.
+    private static func handFocusToNewTable(after before: (ids: Set<ObjectIdentifier>, focused: NSTableView?)) {
+        guard let old = before.focused else { return }
         Task { @MainActor in
-            for _ in 0..<20 where NSApp.keyWindow?.firstResponder === old {
+            for _ in 0..<40 {
                 do { try await Task.sleep(for: .milliseconds(25)) } catch { return }
+                guard let window = NSApp.keyWindow, let root = window.contentView else { continue }
+                if old.window != nil {
+                    if window.firstResponder === old { continue }
+                    return
+                }
+                guard let fresh = tables(in: root).first(where: { !before.ids.contains(ObjectIdentifier($0)) }) else {
+                    continue
+                }
+                if window.firstResponder === window { window.makeFirstResponder(fresh) }
+                return
             }
-            guard NSApp.keyWindow?.firstResponder !== old else { return }
-            // Off, then on: SwiftUI may still hold `true` from the old view, and the same value changes nothing.
-            listFocused = false
-            do { try await Task.sleep(for: .milliseconds(25)) } catch { return }
-            listFocused = true
         }
     }
 

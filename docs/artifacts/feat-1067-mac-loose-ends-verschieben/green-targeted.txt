@@ -12,26 +12,33 @@ Version: 3.2.1
 [[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
 [[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
 [[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mCompiling[0m TaskListView.swift
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEnds.swiftsourceinfo
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEnds.abi.json
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds.debug.dylib
+[36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEnds' from project 'LooseEnds')
+[[36mLooseEnds[0m] [1mLinking[0m LooseEnds
 [[36mLooseEnds[0m] [1mProcessing[0m Info.plist
+[[36mLooseEnds[0m] [1mExtract App Intents Metadata[0m
 [[36mLooseEndsTests[0m] [1mLinking[0m LooseEndsTests
 [[36mLooseEndsTests[0m] [1mExtract App Intents Metadata[0m
 [[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
 [[36mLooseEnds[0m] [1mValidate[0m LooseEnds.app
 [[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
-Test Suite 'Selected tests' started at 2026-12-13 00:45:27.101.
-Test Suite 'LooseEndsTests.xctest' started at 2026-12-13 00:45:27.101.
-Test Suite 'LooseEndsTests.xctest' passed at 2026-12-13 00:45:27.101.
+Test Suite 'Selected tests' started at 2026-12-13 02:26:13.287.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-13 02:26:13.288.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-13 02:26:13.288.
 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 [1mTest run started.[0m
 Suite "⌥-arrows in Loose ends (#1067)" started
     [32m✔[0m "⌥↓ moves the chosen row one place down, ⌥↑ back (AC-2)" (0.007 seconds)
     [32m✔[0m "⌥↑ on the top row and ⌥↓ on the last row move nothing (AC-3)" (0.002 seconds)
-    [32m✔[0m "No choice, a row outside the block, a locked row or a focused text field move nothing (AC-3, AC-5)" (0.003 seconds)
+    [32m✔[0m "No choice, a row outside the block, a locked row or a focused text field move nothing (AC-3, AC-5)" (0.002 seconds)
     [32m✔[0m "A row passes over a locked neighbour like over any row (AC-5)" (0.002 seconds)
     [32m✔[0m "A key move writes no revision (AC-6)" (0.015 seconds)
 Suite "⌥-arrows in Loose ends (#1067)" passed after 2.156 seconds
-[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-imperative-zooming-frog/Logs/Test/Test-LooseEnds-2026.12.13_00-45-22-+0100.xcresult
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-imperative-zooming-frog/Logs/Test/Test-LooseEnds-2026.12.13_02-26-05-+0100.xcresult
 [32;1mTest Succeeded[0m
 [36;1mTesting started[0m
 [0;32m[sim][0m Unit-Tests bestanden.

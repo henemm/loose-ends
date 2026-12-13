@@ -1,0 +1,493 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-13 01:17:12.732 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:17:12.876 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] APPEAR args=["--probe-appkit"]
+2026-12-13 01:17:12.879 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:17:14.916 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:17:14.935 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:17:15.226 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2074950234237716243<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:15.229 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:17:15.370 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2074950234237716243<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:15.373 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:17:15.516 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2074950234237716243<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:15.518 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:17:16.118 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#-2074950234237716243<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:16.128 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:17:16.130 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#-2074950234237716243<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=2887767889461017547,-2074950234237716243
+2026-12-13 01:17:16.138 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:17:16.149 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:17:16.203 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:17:16.205 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:17:16.235 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] APPEAR args=["--probe-appkit"]
+2026-12-13 01:17:16.244 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:17:16.287 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:17:16.543 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] APPKIT step=0 new=-1069192948568220043 makeFirstResponder=true fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:16.544 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:16.551 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:17:16.566 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:17:16.580 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=9 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:16.614 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=9 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:16.624 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 10 tasks=5
+2026-12-13 01:17:16.663 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] APPKIT +100ms focus=false fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:16.666 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=10 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:16.769 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=10 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:16.982 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=10 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:17.389 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=10 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:18.139 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=10 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:18.738 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:18.742 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] KP up mods=72
+2026-12-13 01:17:18.743 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=10 fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=2887767889461017547,-1069192948568220043
+2026-12-13 01:17:18.746 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=10 nosave=false
+2026-12-13 01:17:18.774 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 11 tasks=5
+2026-12-13 01:17:18.828 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=11 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:18.837 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 12 tasks=5
+2026-12-13 01:17:18.879 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=12 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:18.884 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 13 tasks=5
+2026-12-13 01:17:18.917 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=13 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:18.972 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=13 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:19.079 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=13 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:19.292 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=13 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:19.699 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=13 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:20.044 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] APPKIT no new outline within 1s
+2026-12-13 01:17:20.235 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:20.241 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] KP up mods=72
+2026-12-13 01:17:20.242 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=13 fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=2887767889461017547,-1069192948568220043
+2026-12-13 01:17:20.245 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=13 nosave=false
+2026-12-13 01:17:20.254 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 14 tasks=5
+2026-12-13 01:17:20.288 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=14 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:20.303 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 15 tasks=5
+2026-12-13 01:17:20.363 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=15 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:20.368 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] BODY 16 tasks=5
+2026-12-13 01:17:20.401 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=16 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:20.403 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+1500 focus=true tasks=5 body=16 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:20.455 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=16 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:20.563 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=16 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:20.764 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=16 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:21.179 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=16 outlines=2887767889461017547,-1069192948568220043 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-1069192948568220043<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:21.637 Df LooseEnds[10735:862e] [com.henning.looseends:probe1067] APPKIT no new outline within 1s
+2026-12-13 01:17:49.719 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:17:49.898 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] APPEAR args=["--probe-appkit"]
+2026-12-13 01:17:49.902 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:17:51.228 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:17:51.245 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:17:51.412 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#4688241790799150784<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:51.417 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:17:51.571 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#4688241790799150784<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:51.573 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:17:51.720 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#4688241790799150784<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:51.724 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:17:52.302 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#4688241790799150784<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:52.314 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:17:52.315 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#4688241790799150784<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=8170994257688930879,4688241790799150784
+2026-12-13 01:17:52.319 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:17:52.323 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:17:52.356 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:17:52.358 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:17:52.389 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] APPEAR args=["--probe-appkit"]
+2026-12-13 01:17:52.392 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:17:52.408 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:17:52.572 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] APPKIT step=0 new=-3624708079414922702 makeFirstResponder=true fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:52.572 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:52.581 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:17:52.601 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:17:52.613 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=9 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:52.639 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 10 tasks=5
+2026-12-13 01:17:52.667 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=10 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:52.685 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] APPKIT +100ms focus=false fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:52.719 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=10 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:52.823 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=10 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:53.037 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=10 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:53.461 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=10 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:54.201 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=10 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:54.685 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:54.688 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] KP up mods=72
+2026-12-13 01:17:54.689 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=10 fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=8170994257688930879,-3624708079414922702
+2026-12-13 01:17:54.691 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=10 nosave=false
+2026-12-13 01:17:54.705 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 11 tasks=5
+2026-12-13 01:17:54.750 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=11 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:54.768 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 12 tasks=5
+2026-12-13 01:17:54.815 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=12 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:54.820 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 13 tasks=5
+2026-12-13 01:17:54.845 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=13 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:54.901 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=13 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:55.007 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=13 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:55.210 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=13 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:55.623 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=13 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:55.907 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] APPKIT no new outline within 1s
+2026-12-13 01:17:56.218 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:56.223 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] KP up mods=72
+2026-12-13 01:17:56.224 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=13 fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=8170994257688930879,-3624708079414922702
+2026-12-13 01:17:56.226 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=13 nosave=false
+2026-12-13 01:17:56.253 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 14 tasks=5
+2026-12-13 01:17:56.288 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=14 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:56.310 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 15 tasks=5
+2026-12-13 01:17:56.361 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=15 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:56.369 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] BODY 16 tasks=5
+2026-12-13 01:17:56.403 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+1500 focus=true tasks=5 body=16 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:56.404 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=16 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:56.458 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=16 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:56.566 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=16 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:56.773 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=16 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:57.175 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=16 outlines=8170994257688930879,-3624708079414922702 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3624708079414922702<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:17:57.543 Df LooseEnds[11780:9357] [com.henning.looseends:probe1067] APPKIT no new outline within 1s
+2026-12-13 01:18:23.914 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:18:24.009 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] APPEAR args=["--probe-appkit"]
+2026-12-13 01:18:24.013 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:18:25.139 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:18:25.150 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:18:25.352 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#8554147498457645974<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:25.355 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:18:25.455 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#8554147498457645974<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:25.457 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:18:25.545 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#8554147498457645974<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:25.547 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:18:25.951 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#8554147498457645974<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:25.961 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:18:25.962 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#8554147498457645974<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-2355979782822126840,8554147498457645974
+2026-12-13 01:18:25.966 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:18:25.970 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:18:25.995 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:18:25.997 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:18:26.031 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] APPEAR args=["--probe-appkit"]
+2026-12-13 01:18:26.034 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:18:26.044 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:18:26.138 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] APPKIT step=0 new=8287189547890461293 makeFirstResponder=true fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:26.139 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:26.146 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:18:26.158 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:18:26.200 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=9 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:26.209 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 10 tasks=5
+2026-12-13 01:18:26.234 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=10 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:26.245 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] APPKIT +100ms focus=false fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:26.285 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=10 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:26.389 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=10 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:26.604 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=10 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:27.022 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=10 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:27.756 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=10 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:28.022 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:28.024 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] KP up mods=72
+2026-12-13 01:18:28.025 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=10 fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-2355979782822126840,8287189547890461293
+2026-12-13 01:18:28.027 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=10 nosave=false
+2026-12-13 01:18:28.036 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 11 tasks=5
+2026-12-13 01:18:28.064 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=11 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:28.075 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 12 tasks=5
+2026-12-13 01:18:28.104 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=12 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:28.109 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 13 tasks=5
+2026-12-13 01:18:28.131 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=13 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:28.187 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=13 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:28.292 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=13 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:28.511 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=13 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:28.916 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=13 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:29.299 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] APPKIT no new outline within 1s
+2026-12-13 01:18:29.385 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:29.387 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] KP up mods=72
+2026-12-13 01:18:29.388 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=13 fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-2355979782822126840,8287189547890461293
+2026-12-13 01:18:29.390 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=13 nosave=false
+2026-12-13 01:18:29.401 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 14 tasks=5
+2026-12-13 01:18:29.428 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=14 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:29.438 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 15 tasks=5
+2026-12-13 01:18:29.476 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=15 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:29.483 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] BODY 16 tasks=5
+2026-12-13 01:18:29.512 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=16 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:29.566 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=16 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:29.622 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+1500 focus=true tasks=5 body=16 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:29.668 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=16 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:29.886 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=16 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:30.308 Df LooseEnds[13345:a3eb] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=16 outlines=-2355979782822126840,8287189547890461293 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#8287189547890461293<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:57.429 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:18:57.567 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] APPEAR args=["--probe-late"]
+2026-12-13 01:18:57.576 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:18:59.078 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:18:59.105 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:18:59.327 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2833381125411060211<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:59.329 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:18:59.510 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2833381125411060211<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:59.513 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:18:59.668 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2833381125411060211<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:18:59.670 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:19:00.285 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#-2833381125411060211<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:19:00.304 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:19:00.306 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#-2833381125411060211<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=7694383389276479226,-2833381125411060211
+2026-12-13 01:19:00.316 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:19:00.320 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:19:00.356 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:19:00.359 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:19:00.415 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] APPEAR args=["--probe-late"]
+2026-12-13 01:19:00.422 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:19:00.434 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:19:00.617 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=7694383389276479226,8133286268459994698 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:00.650 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=8 outlines=7694383389276479226,8133286268459994698 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:00.660 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:19:00.701 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=9 outlines=7694383389276479226,8133286268459994698 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:00.756 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=9 outlines=7694383389276479226,8133286268459994698 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:00.864 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=9 outlines=7694383389276479226,8133286268459994698 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:01.019 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] LATE set false
+2026-12-13 01:19:01.068 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=9 outlines=7694383389276479226,8133286268459994698 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:01.073 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] LATE set true
+2026-12-13 01:19:01.471 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=9 outlines=7694383389276479226,8133286268459994698 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:02.211 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=9 outlines=7694383389276479226,8133286268459994698 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:02.635 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:19:04.068 Df LooseEnds[14313:af7a] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:19:31.538 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:19:31.633 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] APPEAR args=["--probe-late"]
+2026-12-13 01:19:31.636 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:19:32.657 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:19:32.676 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:19:32.914 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-7828280485822940657<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:19:32.917 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:19:33.025 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-7828280485822940657<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:19:33.027 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:19:33.118 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-7828280485822940657<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:19:33.120 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:19:33.468 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#-7828280485822940657<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:19:33.476 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:19:33.477 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#-7828280485822940657<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-9093184146959399287,-7828280485822940657
+2026-12-13 01:19:33.481 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:19:33.485 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:19:33.504 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:19:33.506 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:19:33.528 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] APPEAR args=["--probe-late"]
+2026-12-13 01:19:33.530 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:19:33.539 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:19:33.627 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=-9093184146959399287,-6530356147829342681 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:33.650 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:19:33.683 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=9 outlines=-9093184146959399287,-6530356147829342681 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:33.711 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=9 outlines=-9093184146959399287,-6530356147829342681 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:33.765 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=9 outlines=-9093184146959399287,-6530356147829342681 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:33.868 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=9 outlines=-9093184146959399287,-6530356147829342681 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:34.051 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] LATE set false
+2026-12-13 01:19:34.076 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=9 outlines=-9093184146959399287,-6530356147829342681 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:34.105 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] LATE set true
+2026-12-13 01:19:34.508 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=9 outlines=-9093184146959399287,-6530356147829342681 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:35.255 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=9 outlines=-9093184146959399287,-6530356147829342681 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:19:35.485 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:19:36.835 Df LooseEnds[15792:bf78] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:20:04.420 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:20:04.520 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] APPEAR args=["--probe-late"]
+2026-12-13 01:20:04.523 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:20:05.903 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:20:05.926 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:20:06.186 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#1875982888968410216<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:06.188 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:20:06.381 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#1875982888968410216<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:06.383 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:20:06.529 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#1875982888968410216<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:06.531 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:20:07.185 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#1875982888968410216<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:07.197 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:20:07.202 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#1875982888968410216<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-5038705184712596458,1875982888968410216
+2026-12-13 01:20:07.210 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:20:07.217 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:20:07.273 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:20:07.279 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:20:07.322 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] APPEAR args=["--probe-late"]
+2026-12-13 01:20:07.330 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:20:07.348 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:20:07.507 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=-5038705184712596458,-6790559524465369955 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:07.543 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=8 outlines=-5038705184712596458,-6790559524465369955 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:07.545 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:20:07.588 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=9 outlines=-5038705184712596458,-6790559524465369955 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:07.641 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=9 outlines=-5038705184712596458,-6790559524465369955 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:07.745 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=9 outlines=-5038705184712596458,-6790559524465369955 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:07.911 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] LATE set false
+2026-12-13 01:20:07.956 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=9 outlines=-5038705184712596458,-6790559524465369955 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:07.964 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] LATE set true
+2026-12-13 01:20:08.359 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=9 outlines=-5038705184712596458,-6790559524465369955 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:09.095 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=9 outlines=-5038705184712596458,-6790559524465369955 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:09.385 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:20:10.668 Df LooseEnds[16852:cb13] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:20:37.679 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:20:37.893 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] APPEAR args=["--probe-nosave"]
+2026-12-13 01:20:37.906 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:20:39.400 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:20:39.418 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:20:39.755 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-7825893216655811797<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:39.760 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:20:39.988 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-7825893216655811797<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:39.990 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:20:40.161 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-7825893216655811797<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:40.165 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:20:41.068 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#-7825893216655811797<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:41.097 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:20:41.099 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#-7825893216655811797<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-6376948557943535763,-7825893216655811797
+2026-12-13 01:20:41.099 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=true
+2026-12-13 01:20:41.110 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:20:41.153 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=4 outlines=-6376948557943535763,-7825893216655811797 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-7825893216655811797<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:41.159 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:20:41.191 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:20:41.209 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:20:41.231 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] APPEAR args=["--probe-nosave"]
+2026-12-13 01:20:41.232 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:20:41.384 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=8 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:20:41.395 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:20:41.421 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:20:41.434 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] RETAKE set true fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:41.436 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=9 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:41.491 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=9 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:41.596 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=9 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:41.811 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=9 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:42.237 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=9 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:43.073 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+1500 focus=true tasks=5 body=9 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:43.418 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:43.421 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] KP up mods=72
+2026-12-13 01:20:43.422 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=9 fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-6376948557943535763,-3827588211970236006
+2026-12-13 01:20:43.422 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=9 nosave=true
+2026-12-13 01:20:43.428 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 10 tasks=5
+2026-12-13 01:20:43.464 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=10 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:43.474 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 11 tasks=5
+2026-12-13 01:20:43.525 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=11 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:43.551 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=11 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:43.605 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=11 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:43.712 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=11 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:43.922 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=11 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:44.028 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] RETAKE unchanged, no set
+2026-12-13 01:20:44.346 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=11 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:44.985 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:44.987 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] KP up mods=72
+2026-12-13 01:20:44.990 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=11 fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-6376948557943535763,-3827588211970236006
+2026-12-13 01:20:44.990 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=11 nosave=true
+2026-12-13 01:20:45.004 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 12 tasks=5
+2026-12-13 01:20:45.042 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=12 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:45.061 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] BODY 13 tasks=5
+2026-12-13 01:20:45.119 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+1500 focus=true tasks=5 body=13 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:45.119 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=13 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:45.147 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=13 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:45.201 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=13 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:45.305 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=13 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:45.510 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=13 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:20:45.629 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] RETAKE unchanged, no set
+2026-12-13 01:20:45.925 Df LooseEnds[18336:daed] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=13 outlines=-6376948557943535763,-3827588211970236006 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#-3827588211970236006<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:21:46.553 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:21:46.704 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] APPEAR args=["--probe-nosave"]
+2026-12-13 01:21:46.708 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:21:48.071 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:21:48.089 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:21:48.264 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#165029136245759095<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:21:48.268 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:21:48.366 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#165029136245759095<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:21:48.368 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:21:48.468 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#165029136245759095<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:21:48.470 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:21:48.868 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#165029136245759095<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:21:48.877 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:21:48.878 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#165029136245759095<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=7240188647093828926,165029136245759095
+2026-12-13 01:21:48.878 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=true
+2026-12-13 01:21:48.883 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:21:48.909 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] T+0 focus=true tasks=5 body=4 outlines=7240188647093828926,165029136245759095 sameAsBefore=[true, true] fr=SwiftUIOutlineListView#165029136245759095<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:21:48.914 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:21:48.931 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:21:48.943 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:21:48.961 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] APPEAR args=["--probe-nosave"]
+2026-12-13 01:21:48.963 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:21:49.067 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:21:49.083 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:21:49.092 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] T+25 focus=true tasks=5 body=9 outlines=7240188647093828926,9082690879275028150 sameAsBefore=[true, false] fr=SwiftUIOutlineListView#9082690879275028150<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:21:49.097 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] BODY 10 tasks=5
+2026-12-13 01:21:49.112 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] FOCUS false
+2026-12-13 01:21:49.123 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] RETAKE set true fr=AppKitWindow
+2026-12-13 01:21:49.123 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] T+50 focus=true tasks=5 body=10 outlines=7240188647093828926,9082690879275028150 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:21:49.177 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] T+100 focus=true tasks=5 body=10 outlines=7240188647093828926,9082690879275028150 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:21:49.279 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] T+200 focus=true tasks=5 body=10 outlines=7240188647093828926,9082690879275028150 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:21:49.493 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] T+400 focus=true tasks=5 body=10 outlines=7240188647093828926,9082690879275028150 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:21:49.905 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] T+800 focus=true tasks=5 body=10 outlines=7240188647093828926,9082690879275028150 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:21:50.630 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] T+1500 focus=true tasks=5 body=10 outlines=7240188647093828926,9082690879275028150 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:21:50.985 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:21:52.301 Df LooseEnds[20858:f46d] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:22:19.431 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:22:19.545 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] APPEAR args=["--probe-timeline"]
+2026-12-13 01:22:19.549 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:22:20.645 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:22:20.660 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:22:20.873 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#205333042492979074<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:22:20.877 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:22:21.019 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#205333042492979074<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:22:21.022 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:22:21.143 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#205333042492979074<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:22:21.145 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:22:21.568 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#205333042492979074<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:22:21.580 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:22:21.582 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#205333042492979074<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=8222884671311831172,205333042492979074
+2026-12-13 01:22:21.585 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:22:21.589 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:22:21.614 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:22:21.616 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:22:21.641 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] APPEAR args=["--probe-timeline"]
+2026-12-13 01:22:21.643 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:22:21.655 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:22:21.764 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=8222884671311831172,-8254473279973778840 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:21.787 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:22:21.824 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] RETAKE set true fr=AppKitWindow
+2026-12-13 01:22:21.825 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=9 outlines=8222884671311831172,-8254473279973778840 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:21.852 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=9 outlines=8222884671311831172,-8254473279973778840 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:21.906 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=9 outlines=8222884671311831172,-8254473279973778840 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:22.014 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=9 outlines=8222884671311831172,-8254473279973778840 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:22.227 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=9 outlines=8222884671311831172,-8254473279973778840 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:22.647 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=9 outlines=8222884671311831172,-8254473279973778840 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:23.361 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=9 outlines=8222884671311831172,-8254473279973778840 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:23.785 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:22:25.102 Df LooseEnds[22173:10199] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:22:52.371 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:22:52.507 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] APPEAR args=["--probe-timeline"]
+2026-12-13 01:22:52.510 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:22:53.656 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:22:53.670 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:22:53.854 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-5380379434112121168<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:22:53.857 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:22:53.969 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-5380379434112121168<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:22:53.971 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:22:54.074 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-5380379434112121168<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:22:54.076 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:22:54.520 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#-5380379434112121168<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:22:54.531 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:22:54.533 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#-5380379434112121168<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=5595804674440794294,-5380379434112121168
+2026-12-13 01:22:54.537 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:22:54.542 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:22:54.571 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:22:54.573 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:22:54.601 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] APPEAR args=["--probe-timeline"]
+2026-12-13 01:22:54.604 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:22:54.616 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:22:54.730 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=5595804674440794294,4162690137161067472 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:54.757 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:22:54.793 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] RETAKE set true fr=AppKitWindow
+2026-12-13 01:22:54.794 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=9 outlines=5595804674440794294,4162690137161067472 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:54.821 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=9 outlines=5595804674440794294,4162690137161067472 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:54.876 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=9 outlines=5595804674440794294,4162690137161067472 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:54.983 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=9 outlines=5595804674440794294,4162690137161067472 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:55.190 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=9 outlines=5595804674440794294,4162690137161067472 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:55.618 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=9 outlines=5595804674440794294,4162690137161067472 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:56.403 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=9 outlines=5595804674440794294,4162690137161067472 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:22:56.701 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:22:58.002 Df LooseEnds[23506:10f6c] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:23:25.292 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 01:23:25.389 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] APPEAR args=["--probe-timeline"]
+2026-12-13 01:23:25.392 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 01:23:26.604 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 01:23:26.630 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] FOCUS true
+2026-12-13 01:23:26.911 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#4716605500335162118<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:23:26.914 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:23:27.047 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#4716605500335162118<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:23:27.050 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:23:27.185 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#4716605500335162118<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:23:27.188 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] KP down mods=64
+2026-12-13 01:23:27.718 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#4716605500335162118<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+2026-12-13 01:23:27.731 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] KP down mods=72
+2026-12-13 01:23:27.733 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] SAVE-BEGIN tasks=5 body=3 fr=SwiftUIOutlineListView#4716605500335162118<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>> outlines=-9465154501438229,4716605500335162118
+2026-12-13 01:23:27.737 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] SAVE-END tasks=5 body=3 nosave=false
+2026-12-13 01:23:27.742 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 01:23:27.777 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 01:23:27.781 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 01:23:27.813 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] APPEAR args=["--probe-timeline"]
+2026-12-13 01:23:27.817 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 01:23:27.832 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 01:23:27.981 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] T+0 focus=false tasks=5 body=8 outlines=-9465154501438229,766495539673692438 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:23:28.006 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 01:23:28.040 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] RETAKE set true fr=AppKitWindow
+2026-12-13 01:23:28.040 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] T+25 focus=false tasks=5 body=9 outlines=-9465154501438229,766495539673692438 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:23:28.067 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] T+50 focus=false tasks=5 body=9 outlines=-9465154501438229,766495539673692438 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:23:28.119 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] T+100 focus=false tasks=5 body=9 outlines=-9465154501438229,766495539673692438 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:23:28.224 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] T+200 focus=false tasks=5 body=9 outlines=-9465154501438229,766495539673692438 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:23:28.437 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] T+400 focus=false tasks=5 body=9 outlines=-9465154501438229,766495539673692438 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:23:28.868 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] T+800 focus=false tasks=5 body=9 outlines=-9465154501438229,766495539673692438 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:23:29.617 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] T+1500 focus=false tasks=5 body=9 outlines=-9465154501438229,766495539673692438 sameAsBefore=[true, false] fr=AppKitWindow
+2026-12-13 01:23:29.821 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
+2026-12-13 01:23:31.102 Df LooseEnds[24693:11c3b] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=AppKitWindow
