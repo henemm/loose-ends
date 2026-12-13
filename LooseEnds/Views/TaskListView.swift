@@ -166,6 +166,15 @@ struct TaskListView: View {
                 .onAppear { listFocused = true }
                 // Only the bare keys: ⌘⌫, ⇧Space or ⌥↓ mean something else.
                 .onKeyPress(keys: [.upArrow, .downArrow, .space, .delete]) { press in
+                    // ⌥↑/⌥↓ with the Option key alone move the chosen row of "no date" (#1067), as in "Now" (#1047).
+                    let modifiers = press.modifiers.intersection([.command, .shift, .option, .control])
+                    let arrow = press.key == .upArrow || press.key == .downArrow
+                    if kind == .open, project == nil, arrow, modifiers.contains(.option) {
+                        // Every Option arrow stays here, moved or not: an ignored ⌥↑ reached the NSTableView, which
+                        // chose its first row and opened that row's NavigationLink (probe run 49058769049).
+                        if modifiers == .option { _ = moveChosenLoose(press.key == .upArrow ? .up : .down) }
+                        return .handled
+                    }
                     guard press.modifiers.isDisjoint(with: [.command, .shift, .option, .control]) else { return .ignored }
                     switch press.key {
                     case .upArrow: return handle(.up)
@@ -177,6 +186,14 @@ struct TaskListView: View {
                 // Fallbacks should the list take the keys before `onKeyPress` (Apple forums 667366, 772806):
                 // a key that `onKeyPress` handled never turns into one of these commands.
                 .onMoveCommand { direction in
+                    if Self.optionOnly {
+                        switch direction {
+                        case .up: _ = moveChosenLoose(.up)
+                        case .down: _ = moveChosenLoose(.down)
+                        default: break
+                        }
+                        return
+                    }
                     guard Self.bareKey else { return }
                     switch direction {
                     case .up: _ = handle(.up)
@@ -229,6 +246,74 @@ struct TaskListView: View {
     /// The move and delete commands carry no key press; the modifiers come from the current event.
     private static var bareKey: Bool {
         NSEvent.modifierFlags.isDisjoint(with: [.command, .shift, .option, .control])
+    }
+
+    /// The Option key alone, for ⌥↑/⌥↓ should the list take them before `onKeyPress`. Arrow keys carry
+    /// `.function` and `.numericPad` in the device-independent flags, so only the four modifier keys count.
+    private static var optionOnly: Bool {
+        NSEvent.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            .intersection([.command, .shift, .option, .control]) == .option
+    }
+
+    /// Moves the chosen row of the block "no date" one place in "Loose ends" (#1067), as the drag does: `moveLoose`,
+    /// saved without a revision. Only there; the struck-through row in its Done window stays put. The choice stays.
+    private func moveChosenLoose(_ direction: NowKeyMove.Direction) -> KeyPress.Result {
+        guard kind == .open, project == nil else { return .ignored }
+        let block = looseUndatedBlock
+        let locked = Set(block.filter { actions.isPending($0) }.map(\.id))
+        guard TaskActions.moveLooseByKey(block, selection: selectedID, direction: direction, locked: locked,
+                                         textFocused: false) else { return .ignored }
+        let handover = Self.tablesBeforeSave()
+        actions.save("reorder")
+        Self.handFocusToNewTable(after: handover)
+        return .handled
+    }
+
+    /// The tables in the key window before a key move, and the one that holds the focus, if one does.
+    private static func tablesBeforeSave() -> (ids: Set<ObjectIdentifier>, focused: NSTableView?) {
+        guard let window = NSApp.keyWindow, let root = window.contentView else { return ([], nil) }
+        let tables = tables(in: root)
+        let focused = tables.first { $0 === window.firstResponder }
+        return (Set(tables.map(ObjectIdentifier.init)), focused)
+    }
+
+    private static func tables(in view: NSView) -> [NSTableView] {
+        var found: [NSTableView] = []
+        var stack = [view]
+        while let next = stack.popLast() {
+            if let table = next as? NSTableView { found.append(table) }
+            stack.append(contentsOf: next.subviews)
+        }
+        return found
+    }
+
+    /// After the first key move the Mac rebuilds the list's table (probe run 49049407722; `onAppear` fires again, and
+    /// the trigger is the change itself, not the save); SwiftUI's `@FocusState` does not reach the new table, so AppKit
+    /// hands it the focus. Only when the list held the focus before and the window holds it now, so a text field or
+    /// anything else chosen meanwhile keeps it; with no rebuild (the old table keeps the focus) nothing happens.
+    private static func handFocusToNewTable(after before: (ids: Set<ObjectIdentifier>, focused: NSTableView?)) {
+        guard let old = before.focused else { return }
+        Task { @MainActor in
+            for _ in 0..<40 {
+                do { try await Task.sleep(for: .milliseconds(25)) } catch { return }
+                guard let window = NSApp.keyWindow, let root = window.contentView else { continue }
+                if old.window != nil {
+                    if window.firstResponder === old { continue }
+                    return
+                }
+                guard let fresh = tables(in: root).first(where: { !before.ids.contains(ObjectIdentifier($0)) }) else {
+                    continue
+                }
+                if window.firstResponder === window { window.makeFirstResponder(fresh) }
+                return
+            }
+        }
+    }
+
+    /// The block "no date" of "Loose ends" exactly as `looseEndsSections` shows it, top to bottom.
+    private var looseUndatedBlock: [TaskItem] {
+        let left = Set(ViewRules.leftovers(in: tasks).map(\.id))
+        return shown.filter { !left.contains($0.id) && ViewRules.looseEndsStage($0) == .undated }
     }
 
     /// The rows as the sections below show them, top to bottom; subtask lines are no rows.
@@ -403,12 +488,8 @@ struct TaskListView: View {
         if !needsDate.isEmpty {
             needsDateSection(needsDate)
         }
-        // On iPhone and iPad the block "no date" is dragged (#1066); the Mac follows in #1067.
-        #if os(iOS)
+        // The block "no date" is dragged on iPhone and iPad (#1066) and with the mouse on the Mac (#1067).
         let move: (([TaskItem], IndexSet, Int) -> Void)? = { moveLoose($0, from: $1, to: $2) }
-        #else
-        let move: (([TaskItem], IndexSet, Int) -> Void)? = nil
-        #endif
         stagedSections(rest, stage: { ViewRules.looseEndsStage($0) }, extraBlocks: needsDate.isEmpty ? 0 : 1,
                        moveUndated: move) { task in
             row(task, dragsInBlock: move != nil && ViewRules.looseEndsStage(task) == .undated)
@@ -562,7 +643,7 @@ struct TaskListView: View {
         .wideListRow()
     }
 
-    /// `dragsInBlock`: a row of the block "no date" in "Loose ends" on iPhone and iPad (#1066), where the long press
+    /// `dragsInBlock`: a row of the block "no date" in "Loose ends" (#1066, Mac #1067); on iPhone and iPad the long press
     /// drags it: no menu there (the swipes and the detail's "…" keep every action), the struck-through row stays put.
     @ViewBuilder
     private func row(_ task: TaskItem, marginWords: String? = nil, dragsInBlock: Bool = false) -> some View {

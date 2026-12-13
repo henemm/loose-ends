@@ -1,0 +1,89 @@
+FOCUS true
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=524288 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=72 phase=1
+BEFORE-SAVE fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+MOVE down sel=Rad flicken -> handled focus=true
+AFTER focus=false sel=Rad flicken fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=0 fr=AppKitWindow
+EV key=125 mods=0 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+FOCUS true
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=524288 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=72 phase=1
+BEFORE-SAVE fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+MOVE down sel=Rad flicken -> handled focus=true
+AFTER focus=false sel=Rad flicken fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=0 fr=AppKitWindow
+EV key=125 mods=0 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+FOCUS true
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=524288 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=72 phase=1
+BEFORE-SAVE fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+MOVE down sel=Rad flicken -> handled focus=true
+AFTER focus=false sel=Rad flicken fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=0 fr=AppKitWindow
+EV key=125 mods=0 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+FOCUS true
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=524288 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=72 phase=1
+BEFORE-SAVE fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+MOVE down sel=Rad flicken -> handled focus=true
+RESTORE same=false inWindow=false
+RESTORED fr=AppKitWindow
+AFTER focus=false sel=Rad flicken fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=0 fr=AppKitWindow
+EV key=125 mods=0 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+FOCUS true
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=0 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=64 phase=1
+EV key=125 mods=524288 fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+KP down mods=72 phase=1
+BEFORE-SAVE fr=SwiftUIOutlineListView<ListCoreClipView<ListCoreScrollView<AppKitPlatformViewHost<OutlineListRepresentable<SelectionManagerBox<Never>>>
+MOVE down sel=Rad flicken -> handled focus=true
+RESTORE same=false inWindow=false
+RESTORED fr=AppKitWindow
+AFTER focus=false sel=Rad flicken fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow
+EV key=126 mods=0 fr=AppKitWindow
+EV key=125 mods=0 fr=AppKitWindow
+EV key=126 mods=524288 fr=AppKitWindow

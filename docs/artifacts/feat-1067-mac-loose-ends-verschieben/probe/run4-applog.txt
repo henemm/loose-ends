@@ -1,0 +1,103 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-13 03:02:52.439 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 03:02:52.617 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] APPEAR
+2026-12-13 03:02:52.624 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 03:02:55.028 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2082740030341599484
+2026-12-13 03:02:55.032 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:02:55.177 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2082740030341599484
+2026-12-13 03:02:55.179 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:02:55.330 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#-2082740030341599484
+2026-12-13 03:02:55.332 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:02:55.615 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#-2082740030341599484
+2026-12-13 03:02:55.619 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] KP down mods=72 phase=1
+2026-12-13 03:02:55.620 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] MOVE down sel=Rad flicken block=["Fenster putzen@1.0", "Rad flicken@2.0", "Keller räumen@-", "Buch zurückgeben@-"] resolved=1->3 -> handled
+2026-12-13 03:02:55.628 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 03:02:55.657 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 03:02:55.660 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 03:02:55.686 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] APPEAR
+2026-12-13 03:02:55.689 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 03:02:55.817 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 03:02:55.847 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] APPKIT handover windowHeld=true fr=SwiftUIOutlineListView#629582191735349051
+2026-12-13 03:02:56.699 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#629582191735349051
+2026-12-13 03:02:56.700 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:02:56.701 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Fenster putzen@1.0", "Keller räumen@2.0", "Rad flicken@3.0", "Buch zurückgeben@-"] resolved=2->1 -> handled
+2026-12-13 03:02:56.710 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 03:02:56.741 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 03:02:56.754 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 10 tasks=5
+2026-12-13 03:02:57.101 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#629582191735349051
+2026-12-13 03:02:57.103 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:02:57.104 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Fenster putzen@1.0", "Rad flicken@1.5", "Keller räumen@2.0", "Buch zurückgeben@-"] resolved=1->0 -> handled
+2026-12-13 03:02:57.112 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 11 tasks=5
+2026-12-13 03:02:57.141 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 12 tasks=5
+2026-12-13 03:02:57.162 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] BODY 13 tasks=5
+2026-12-13 03:02:58.832 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#629582191735349051
+2026-12-13 03:02:58.834 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:02:58.835 Df LooseEnds[13814:a436] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Rad flicken@0.0", "Fenster putzen@1.0", "Keller räumen@2.0", "Buch zurückgeben@-"] resolved=nil -> ignored
+2026-12-13 03:03:26.556 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 03:03:26.654 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] APPEAR
+2026-12-13 03:03:26.657 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 03:03:27.878 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#3972716606991163457
+2026-12-13 03:03:27.880 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:03:27.989 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#3972716606991163457
+2026-12-13 03:03:27.991 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:03:28.082 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#3972716606991163457
+2026-12-13 03:03:28.084 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:03:28.300 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#3972716606991163457
+2026-12-13 03:03:28.309 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] KP down mods=72 phase=1
+2026-12-13 03:03:28.309 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] MOVE down sel=Rad flicken block=["Fenster putzen@1.0", "Rad flicken@2.0", "Keller räumen@-", "Buch zurückgeben@-"] resolved=1->3 -> handled
+2026-12-13 03:03:28.315 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 03:03:28.339 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 03:03:28.341 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 03:03:28.364 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] APPEAR
+2026-12-13 03:03:28.367 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 03:03:28.458 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 03:03:28.481 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] APPKIT handover windowHeld=true fr=SwiftUIOutlineListView#6987581157304491884
+2026-12-13 03:03:29.282 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#6987581157304491884
+2026-12-13 03:03:29.284 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:03:29.285 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Fenster putzen@1.0", "Keller räumen@2.0", "Rad flicken@3.0", "Buch zurückgeben@-"] resolved=2->1 -> handled
+2026-12-13 03:03:29.297 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 03:03:29.347 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 03:03:29.367 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 10 tasks=5
+2026-12-13 03:03:29.765 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#6987581157304491884
+2026-12-13 03:03:29.768 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:03:29.768 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Fenster putzen@1.0", "Rad flicken@1.5", "Keller räumen@2.0", "Buch zurückgeben@-"] resolved=1->0 -> handled
+2026-12-13 03:03:29.785 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 11 tasks=5
+2026-12-13 03:03:29.822 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 12 tasks=5
+2026-12-13 03:03:29.844 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] BODY 13 tasks=5
+2026-12-13 03:03:31.499 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#6987581157304491884
+2026-12-13 03:03:31.501 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:03:31.501 Df LooseEnds[15227:b34e] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Rad flicken@0.0", "Fenster putzen@1.0", "Keller räumen@2.0", "Buch zurückgeben@-"] resolved=nil -> ignored
+2026-12-13 03:03:58.459 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 1 tasks=5
+2026-12-13 03:03:58.531 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] APPEAR
+2026-12-13 03:03:58.533 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 2 tasks=5
+2026-12-13 03:03:59.772 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#2845137455967469089
+2026-12-13 03:03:59.775 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:03:59.863 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#2845137455967469089
+2026-12-13 03:03:59.865 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:03:59.950 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] EV key=125 mods=0 fr=SwiftUIOutlineListView#2845137455967469089
+2026-12-13 03:03:59.952 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] KP down mods=64 phase=1
+2026-12-13 03:04:00.149 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] EV key=125 mods=524288 fr=SwiftUIOutlineListView#2845137455967469089
+2026-12-13 03:04:00.157 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] KP down mods=72 phase=1
+2026-12-13 03:04:00.158 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] MOVE down sel=Rad flicken block=["Fenster putzen@1.0", "Rad flicken@2.0", "Keller räumen@-", "Buch zurückgeben@-"] resolved=1->3 -> handled
+2026-12-13 03:04:00.163 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 3 tasks=5
+2026-12-13 03:04:00.181 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 4 tasks=5
+2026-12-13 03:04:00.183 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 5 tasks=5
+2026-12-13 03:04:00.200 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] APPEAR
+2026-12-13 03:04:00.203 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 6 tasks=5
+2026-12-13 03:04:00.292 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 7 tasks=5
+2026-12-13 03:04:00.317 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] APPKIT handover windowHeld=true fr=SwiftUIOutlineListView#-2420316367708940898
+2026-12-13 03:04:00.915 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-2420316367708940898
+2026-12-13 03:04:00.917 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:04:00.917 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Fenster putzen@1.0", "Keller räumen@2.0", "Rad flicken@3.0", "Buch zurückgeben@-"] resolved=2->1 -> handled
+2026-12-13 03:04:00.927 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 8 tasks=5
+2026-12-13 03:04:00.955 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 9 tasks=5
+2026-12-13 03:04:00.976 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 10 tasks=5
+2026-12-13 03:04:01.284 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-2420316367708940898
+2026-12-13 03:04:01.286 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:04:01.286 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Fenster putzen@1.0", "Rad flicken@1.5", "Keller räumen@2.0", "Buch zurückgeben@-"] resolved=1->0 -> handled
+2026-12-13 03:04:01.294 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 11 tasks=5
+2026-12-13 03:04:01.319 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 12 tasks=5
+2026-12-13 03:04:01.339 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] BODY 13 tasks=5
+2026-12-13 03:04:02.936 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] EV key=126 mods=524288 fr=SwiftUIOutlineListView#-2420316367708940898
+2026-12-13 03:04:02.938 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] KP up mods=72 phase=1
+2026-12-13 03:04:02.939 Df LooseEnds[16757:c314] [com.henning.looseends:probe1067] MOVE up sel=Rad flicken block=["Rad flicken@0.0", "Fenster putzen@1.0", "Keller räumen@2.0", "Buch zurückgeben@-"] resolved=nil -> ignored

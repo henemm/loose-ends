@@ -1,0 +1,22 @@
+# Simulator-Beleg
+erzeugt: 2026-12-13T05:55:52+0100
+befehl: scripts/sim.sh test-proof LooseOrderTests
+workflow: feat-1067-mac-loose-ends-verschieben
+head: 079240aa85d8fd9b7993302012214673f28e7e91
+basis: a231627f2fa5bf8f622b48bdc1eaa02e8822afa7 (merge-base origin/main HEAD)
+testklasse: LooseOrderTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 6 gesamt, 6 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1797137590.144  ende: 1797137751.493
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/feat-1067-mac-loose-ends-verschieben/simulator-run/summary.json  sha256:25b2156cd27c7d022b701e616cdc9d919ef058381d64e44e23c025326beaca00
+xcresult: docs/artifacts/feat-1067-mac-loose-ends-verschieben/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/feat-1067-mac-loose-ends-verschieben/simulator-run/*.png (6 Stück)
+
+## Geprüfte Dateien
+- sha256:61c4a1dd9c23843795e91c69adfce729b7ff8d7f177e728ebb6bbba2dbde97f9  LooseEnds/Views/TaskListView.swift
+- sha256:1a5a11c41dfdf655923e94e1d5a6f0738d25da29c428b16edf7aa86237672ff9  LooseEndsTests/LooseKeyMoveTests.swift
+- sha256:8b91e963dcd86a346899135dc5767bd0958efdfac2f37de8b7b5e469ab878b83  LooseEndsUITests/MacGalleryTests.swift
+- sha256:5cc5a37e2df6b4fa9332671ed8cc79a53203747d285f3bdb89863f6be065db86  LooseEndsUITests/MacKeyboardTests.swift
+- sha256:10152e4bae511957d8fdac3609608c724048925e1927a6b0e0e66d5ff289eda2  Shared/Services/TaskActions.swift
