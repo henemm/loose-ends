@@ -5,10 +5,10 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "AC4E21E0-7E6A-4AD7-8D03-304435317F77.png",
+        "exportedFileName" : "084C0823-5552-4695-9280-C1CD32CC9A52.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "loose-dated-menu_0_A5EE96B8-315A-43A4-9078-7D1C0E65D9C6.png",
-        "timestamp" : 1797101912.749
+        "suggestedHumanReadableName" : "loose-dated-menu_0_91C3CBE3-2E29-4B22-A68F-4AA0DE5E4A4A.png",
+        "timestamp" : 1797137608.592
       }
     ],
     "testIdentifier" : "LooseOrderTests/testDatedRowKeepsItsMenu()",
@@ -20,10 +20,10 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "E832CA3B-13CD-460B-92EC-7D011F3F9BA9.png",
+        "exportedFileName" : "74A22F5D-F908-4AE2-ACBD-F10FAC2AD68B.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "loose-bound-holds_0_10DB1613-FB8A-4EE9-829F-016CBCFEF591.png",
-        "timestamp" : 1797101933.689
+        "suggestedHumanReadableName" : "loose-bound-holds_0_5C4E9C2F-D16B-4807-A414-8A6B62D607BD.png",
+        "timestamp" : 1797137629.65
       }
     ],
     "testIdentifier" : "LooseOrderTests/testDragAcrossTheBlockBoundChangesNothing()",
@@ -35,19 +35,19 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "28821EB7-AEB5-4F89-AD14-4170D35D5F3E.png",
+        "exportedFileName" : "53554388-575F-4B79-B79B-438AD2D96E64.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "loose-dragged-rebuilt_0_63149B9A-5393-4599-BD71-7A7BDC2481C8.png",
-        "timestamp" : 1797101968.377
+        "suggestedHumanReadableName" : "loose-dragged-rebuilt_0_A4F971C8-3359-4B4C-A203-6AEBF99B787A.png",
+        "timestamp" : 1797137664.267
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "21347AC2-B02E-4B66-AAFD-FCA5CCA9D270.png",
+        "exportedFileName" : "5323CDB3-CBF3-48F5-982D-7D2ED61A4609.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "loose-dragged_0_132268F0-AF81-4A9E-9E92-5DB796C39A35.png",
-        "timestamp" : 1797101958.8
+        "suggestedHumanReadableName" : "loose-dragged_0_D5504A1D-DDEC-4EEE-B813-351D7FA40CEE.png",
+        "timestamp" : 1797137654.63
       }
     ],
     "testIdentifier" : "LooseOrderTests/testDraggedRowStaysWhereItWasDropped()",
@@ -59,10 +59,10 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "C3D3F993-6328-4ED8-BA5E-34A63E5FEA5D.png",
+        "exportedFileName" : "1080B1A6-B06A-4E52-8EB3-14A66B73DF1E.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "loose-hold-no-menu_0_FD480F63-263B-4ABD-8A37-074640E827F6.png",
-        "timestamp" : 1797101994.534
+        "suggestedHumanReadableName" : "loose-hold-no-menu_0_5897F15D-532F-4251-8CFD-B37C1D863E1F.png",
+        "timestamp" : 1797137690.124
       }
     ],
     "testIdentifier" : "LooseOrderTests/testLongPressUnderNoDateOpensNoMenu()",
@@ -74,10 +74,10 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D553352F-E7E6-4A9A-B1F5-190001E01113",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "94177F96-5ABB-4751-B23B-0131AF5B0ACF.png",
+        "exportedFileName" : "368DBA4F-2006-44F2-9D1C-A8CB03C2F889.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "loose-struck-through-no-menu_0_C708CF74-7C7C-4728-AAA6-AB1AFC5959CE.png",
-        "timestamp" : 1797102052.195
+        "suggestedHumanReadableName" : "loose-struck-through-no-menu_0_BF7C69CE-0EF6-4791-93EC-CCF04615FB37.png",
+        "timestamp" : 1797137748.141
       }
     ],
     "testIdentifier" : "LooseOrderTests/testStruckThroughRowUnderNoDateOpensNoMenu()",
