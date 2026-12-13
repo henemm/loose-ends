@@ -1,6 +1,6 @@
 Simulator prepared: keyboard hint off, calendar access granted for com.henning.looseends (D553352F-E7E6-4A9A-B1F5-190001E01113)
 [0;32m[sim][0m Simulator bereit (iPhone 17).
-[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseEndsTests/LooseKeyMoveTests
+[0;34m[sim][0m Unit-Tests (iOS-Simulator): LooseKeyMoveTests
 
 ----- xcbeautify -----
 Version: 3.2.1
@@ -9,36 +9,47 @@ Version: 3.2.1
 [36;1mnote: [0mBuilding targets in dependency order
 [36;1mnote: [0mTarget dependency graph (7 targets)
 [[36mLooseEndsWatchWidgets[0m] [1mProcessing[0m Info.plist
-[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
-[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
 [[36mLooseEndsShare[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWidgets[0m] [1mProcessing[0m Info.plist
+[[36mLooseEndsWatch[0m] [1mProcessing[0m Info.plist
 [[36mLooseEnds[0m] [1mCompiling[0m TaskListView.swift
+[[36mLooseEnds[0m] [1mCompiling[0m ClaudeSyncTrigger.swift
+[[36mLooseEnds[0m] [1mCompiling[0m PushWakeUp.swift
+[[36mLooseEnds[0m] [1mCompiling[0m LooseEndsApp.swift
 [[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEnds.swiftsourceinfo
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEnds.swiftdoc
 [[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEnds.abi.json
+[[36mLooseEnds[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEnds.swiftmodule
 [[36mLooseEnds[0m] [1mLinking[0m LooseEnds.debug.dylib
 [36;1mnote: [0mUsing stub executor library with Swift entry point. (in target 'LooseEnds' from project 'LooseEnds')
 [[36mLooseEnds[0m] [1mLinking[0m LooseEnds
 [[36mLooseEnds[0m] [1mProcessing[0m Info.plist
 [[36mLooseEnds[0m] [1mExtract App Intents Metadata[0m
+[[36mLooseEndsTests[0m] [1mCompiling[0m PushWakeUpTests.swift
+[[36mLooseEndsTests[0m] [1mCompiling[0m ClaudeSyncTriggerTests.swift
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftsourceinfo -> LooseEndsTests.swiftsourceinfo
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftdoc -> LooseEndsTests.swiftdoc
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.swiftmodule -> LooseEndsTests.swiftmodule
+[[36mLooseEndsTests[0m] [1mCopy[0m arm64-apple-ios-simulator.abi.json -> LooseEndsTests.abi.json
 [[36mLooseEndsTests[0m] [1mLinking[0m LooseEndsTests
 [[36mLooseEndsTests[0m] [1mExtract App Intents Metadata[0m
 [[36mLooseEndsTests[0m] [1mProcessing[0m empty-LooseEndsTests.plist
 [[36mLooseEnds[0m] [1mValidate[0m LooseEnds.app
 [[36mLooseEndsUITests[0m] [1mProcessing[0m empty-LooseEndsUITests.plist
-Test Suite 'Selected tests' started at 2026-12-13 02:26:13.287.
-Test Suite 'LooseEndsTests.xctest' started at 2026-12-13 02:26:13.288.
-Test Suite 'LooseEndsTests.xctest' passed at 2026-12-13 02:26:13.288.
+Test Suite 'Selected tests' started at 2026-12-13 04:07:21.438.
+Test Suite 'LooseEndsTests.xctest' started at 2026-12-13 04:07:21.438.
+Test Suite 'LooseEndsTests.xctest' passed at 2026-12-13 04:07:21.438.
 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 [1mTest run started.[0m
 Suite "⌥-arrows in Loose ends (#1067)" started
-    [32m✔[0m "⌥↓ moves the chosen row one place down, ⌥↑ back (AC-2)" (0.007 seconds)
+    [32m✔[0m "⌥↓ moves the chosen row one place down, ⌥↑ back (AC-2)" (0.011 seconds)
     [32m✔[0m "⌥↑ on the top row and ⌥↓ on the last row move nothing (AC-3)" (0.002 seconds)
     [32m✔[0m "No choice, a row outside the block, a locked row or a focused text field move nothing (AC-3, AC-5)" (0.002 seconds)
     [32m✔[0m "A row passes over a locked neighbour like over any row (AC-5)" (0.002 seconds)
     [32m✔[0m "A key move writes no revision (AC-6)" (0.015 seconds)
-Suite "⌥-arrows in Loose ends (#1067)" passed after 2.156 seconds
-[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-imperative-zooming-frog/Logs/Test/Test-LooseEnds-2026.12.13_02-26-05-+0100.xcresult
+Suite "⌥-arrows in Loose ends (#1067)" passed after 2.121 seconds
+[1mTest session results:[0m /Users/hem/Library/Developer/Xcode/DerivedData/LooseEnds-session-imperative-zooming-frog/Logs/Test/Test-LooseEnds-2026.12.13_04-07-09-+0100.xcresult
 [32;1mTest Succeeded[0m
 [36;1mTesting started[0m
 [0;32m[sim][0m Unit-Tests bestanden.

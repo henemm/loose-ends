@@ -167,9 +167,13 @@ struct TaskListView: View {
                 // Only the bare keys: ⌘⌫, ⇧Space or ⌥↓ mean something else.
                 .onKeyPress(keys: [.upArrow, .downArrow, .space, .delete]) { press in
                     // ⌥↑/⌥↓ with the Option key alone move the chosen row of "no date" (#1067), as in "Now" (#1047).
-                    if press.modifiers.intersection([.command, .shift, .option, .control]) == .option,
-                       press.key == .upArrow || press.key == .downArrow {
-                        return moveChosenLoose(press.key == .upArrow ? .up : .down)
+                    let modifiers = press.modifiers.intersection([.command, .shift, .option, .control])
+                    let arrow = press.key == .upArrow || press.key == .downArrow
+                    if kind == .open, project == nil, arrow, modifiers.contains(.option) {
+                        // Every Option arrow stays here, moved or not: an ignored ⌥↑ reached the NSTableView, which
+                        // chose its first row and opened that row's NavigationLink (probe run 49058769049).
+                        if modifiers == .option { _ = moveChosenLoose(press.key == .upArrow ? .up : .down) }
+                        return .handled
                     }
                     guard press.modifiers.isDisjoint(with: [.command, .shift, .option, .control]) else { return .ignored }
                     switch press.key {
