@@ -1,0 +1,45 @@
+# #1066 GREEN, UI-Belege (./scripts/sim.sh test-proof), iPhone 17, iOS 27.2
+# Reihenfolge: LooseOrderTests (Lauf 1), StartNumberTests, LooseOrderTests (Lauf 2, letzter Beleg in simulator-run.txt)
+
+== ui1
+[sim] UI-Test mit Beleg: LooseOrderTests → docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
+Test Succeeded
+[sim] UI-Test bestanden, Beleg: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
+
+== ui2
+[sim] UI-Test mit Beleg: StartNumberTests → docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
+Test Succeeded
+[sim] UI-Test bestanden, Beleg: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
+
+== ui3
+[sim] UI-Test mit Beleg: LooseOrderTests → docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
+Test Succeeded
+[sim] UI-Test bestanden, Beleg: docs/artifacts/feat-1066-loose-ends-ziehen/simulator-run.txt
+
+== Beleg StartNumberTests
+# Simulator-Beleg
+erzeugt: 2026-12-12T13:04:21+0100
+befehl: scripts/sim.sh test-proof StartNumberTests
+workflow: feat-1066-loose-ends-ziehen
+head: 6865b5dd8b10493d789ee9e482abda05516edb58
+basis: 3aba2417138c35b970f48ab840eb75a2f14b7098 (merge-base origin/main HEAD)
+testklasse: StartNumberTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 13 gesamt, 13 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1797076760.639  ende: 1797077060.631
+geraet: iPhone 17, iOS 27.2
+
+== Beleg LooseOrderTests (Lauf 2)
+# Simulator-Beleg
+erzeugt: 2026-12-12T13:07:32+0100
+befehl: scripts/sim.sh test-proof LooseOrderTests
+workflow: feat-1066-loose-ends-ziehen
+head: 6865b5dd8b10493d789ee9e482abda05516edb58
+basis: 3aba2417138c35b970f48ab840eb75a2f14b7098 (merge-base origin/main HEAD)
+testklasse: LooseOrderTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 6 gesamt, 6 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1797077091.591  ende: 1797077251.564
+geraet: iPhone 17, iOS 27.2

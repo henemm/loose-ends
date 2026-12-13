@@ -64,19 +64,11 @@ final class PaperGroundTests: XCTestCase {
         line.typeText(text + "\n")
     }
 
-    /// Holds the first task row until the menu shows `menuID`, then taps it.
+    /// The first task row: the only one, each test captures one task.
     @MainActor
-    private func holdFirstRow(until menuID: String, in app: XCUIApplication) {
-        let row = app.descendants(matching: .any)
+    private func firstRow(in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "taskRow_")).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 10), "No task row")
-        let entry = element(menuID, in: app)
-        for seconds in [1.0, 1.5, 2.0] where !entry.exists {
-            row.press(forDuration: seconds)
-            _ = entry.waitForExistence(timeout: 3)
-        }
-        XCTAssertTrue(entry.exists, "The long-press menu shows no \(menuID)")
-        entry.tap()
     }
 
     /// The start page: its header rows stand on the paper like the empty area under them.
@@ -104,8 +96,11 @@ final class PaperGroundTests: XCTestCase {
         let looseEnds = element("viewRow_open", in: app)
         XCTAssertTrue(looseEnds.waitForExistence(timeout: 5), "No Loose ends in the sidebar")
         looseEnds.tap()
-        holdFirstRow(until: "menuCounts", in: app)
-        holdFirstRow(until: "menuDone", in: app)
+        // #1066: an undated row of Loose ends has no long-press menu on the iPad; its menu is the detail's "…",
+        // and the wide detail holds Complete in its bar (#831).
+        let detail = DetailMenu(app: app)
+        detail.choose("menuCounts", on: firstRow(in: app))
+        detail.entry("menuDone", bar: "detailCompleteButton").tap()
         let doneRow = element("viewRow_done", in: app)
         XCTAssertTrue(doneRow.waitForExistence(timeout: 5), "No Completed in the sidebar")
         doneRow.tap()

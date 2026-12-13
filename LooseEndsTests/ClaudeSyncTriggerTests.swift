@@ -11,6 +11,8 @@ import AppKit
 /// The occasions for the pass for Claude (#795 S3b-1): start and becoming active send then pull, saves and finished
 /// imports only send, debounced, and a send never overlaps another. The actions are handed in and counted; the
 /// notifications are the system's own names, posted by hand. Only AC-11 builds a real `ClaudeSync`, without a session.
+/// Each trigger listens on its own `NotificationCenter` and debounces by hand (#1051): notifications of the rest of the
+/// process (the test host, parallel suites) never reach it, and no check rests on "not yet after X ms".
 @MainActor final class ClaudeSyncTriggerTests: XCTestCase {
     /// Every call of the handed-in actions in order: `send` when a send begins, `sent` when it ends, `pull` when a
     /// pull begins. A send is held open for `sendDelay`, a pull for `pullDelay`.
@@ -62,10 +64,68 @@ import AppKit
         }
     }
 
+    /// The debounce by hand (#1051): every waiting debounce stays until `fire()`; cancelling one throws
+    /// `CancellationError` like `Task.sleep`.
+    @MainActor final class ManualDebounce {
+        private var waiting: [Int: CheckedContinuation<Void, any Error>] = [:]
+        private var next = 0
+        /// Every debounce begun, and every one cancelled while it waited.
+        private(set) var started = 0
+        private(set) var cancelled = 0
+        var pending: Int { waiting.count }
+
+        func sleep(_ duration: Duration) async throws {
+            let id = next
+            next += 1
+            started += 1
+            try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { (waiter: CheckedContinuation<Void, any Error>) in
+                    if Task.isCancelled {
+                        cancelled += 1
+                        waiter.resume(throwing: CancellationError())
+                    } else {
+                        waiting[id] = waiter
+                    }
+                }
+            } onCancel: {
+                Task { @MainActor in self.cancel(id) }
+            }
+        }
+
+        /// Lets every waiting debounce run out.
+        func fire() {
+            let due = waiting
+            waiting = [:]
+            for waiter in due.values { waiter.resume() }
+        }
+
+        private func cancel(_ id: Int) {
+            guard let waiter = waiting.removeValue(forKey: id) else { return }
+            cancelled += 1
+            waiter.resume(throwing: CancellationError())
+        }
+    }
+
+    /// A trigger with its own center and its own debounce by hand.
+    @MainActor struct Rig {
+        let trigger: ClaudeSyncTrigger
+        let center: NotificationCenter
+        let debounce: ManualDebounce
+
+        func becomeActive() {
+            center.post(name: ClaudeSyncTriggerTests.becameActive, object: nil)
+        }
+
+        /// What a save of the app's store posts, only on this trigger's center.
+        func saved() {
+            center.post(name: ModelContext.didSave, object: nil)
+        }
+    }
+
     private static let debounce: Duration = .milliseconds(50)
     private static let startPass = ["send", "sent", "pull"]
 
-    private static var becameActive: Notification.Name {
+    fileprivate static var becameActive: Notification.Name {
         #if canImport(UIKit)
         UIApplication.didBecomeActiveNotification
         #else
@@ -73,15 +133,21 @@ import AppKit
         #endif
     }
 
-    private func make(_ calls: Calls) -> ClaudeSyncTrigger {
-        ClaudeSyncTrigger(send: { await calls.send() }, pull: { await calls.pull() }, debounce: Self.debounce)
+    private func rig(_ calls: Calls) -> Rig {
+        let center = NotificationCenter()
+        let debounce = ManualDebounce()
+        let trigger = ClaudeSyncTrigger(send: { await calls.send() }, pull: { await calls.pull() },
+                                        debounce: Self.debounce, center: center,
+                                        sleep: { try await debounce.sleep($0) })
+        return Rig(trigger: trigger, center: center, debounce: debounce)
     }
 
-    private func becomeActive() {
+    /// Only for the tests of the real wiring: the whole process posts here.
+    private func becomeActiveForTheProcess() {
         NotificationCenter.default.post(name: Self.becameActive, object: nil)
     }
 
-    /// A real save of an in-memory store posts `ModelContext.didSave` the way the app does.
+    /// A real save of an in-memory store posts `ModelContext.didSave` on the default center, the way the app does.
     private func save(_ store: TestStore, _ text: String = "Milch kaufen") throws {
         store.context.insert(TaskItem(rawText: text))
         try store.context.save()
@@ -92,7 +158,7 @@ import AppKit
     }
 
     /// Waits for a condition with a deadline, never a fixed long sleep.
-    private func waitUntil(_ what: String, timeout: Duration = .seconds(3),
+    private func waitUntil(_ what: String, timeout: Duration = .seconds(10),
                            _ condition: @MainActor () -> Bool) async throws {
         let clock = ContinuousClock()
         let deadline = clock.now + timeout
@@ -105,46 +171,53 @@ import AppKit
         }
     }
 
-    /// Long enough past the debounce that a call still to come would have come.
+    /// Gives a call that should not come the chance to come; only ever followed by a check that nothing more came.
     private func settle() async throws {
         try await Task.sleep(for: .milliseconds(300))
     }
 
-    private func started(_ calls: Calls) async throws -> ClaudeSyncTrigger {
-        let trigger = make(calls)
-        trigger.start()
+    /// Waits until exactly one debounce waits, after `started` were begun in all, then lets it run out.
+    private func fireDebounce(_ rig: Rig, started: Int) async throws {
+        try await waitUntil("one debounce waiting of \(started)") {
+            rig.debounce.started == started && rig.debounce.pending == 1
+        }
+        rig.debounce.fire()
+    }
+
+    private func started(_ calls: Calls) async throws -> Rig {
+        let rig = rig(calls)
+        rig.trigger.start()
         try await waitUntil("start pass") { calls.entries == Self.startPass }
-        return trigger
+        return rig
     }
 
     // MARK: AC-1 bis AC-3
 
     func testStartSendsThenPullsOnce() async throws {
         let calls = Calls()
-        let trigger = try await started(calls)
+        let rig = try await started(calls)
         try await settle()
         XCTAssertEqual(calls.entries, Self.startPass)
-        _ = trigger
+        _ = rig
     }
 
+    /// The order of the entries proves it: the pull begins only after the held-open send ended.
     func testPullWaitsForSendToFinish() async throws {
         let calls = Calls()
         calls.sendDelay = .milliseconds(200)
-        let trigger = make(calls)
-        trigger.start()
-        try await waitUntil("send began") { calls.entries == ["send"] }
-        try await Task.sleep(for: .milliseconds(100))
-        XCTAssertEqual(calls.entries, ["send"], "pull began while send was still running")
-        try await waitUntil("start pass") { calls.entries == Self.startPass }
+        let rig = rig(calls)
+        rig.trigger.start()
+        try await waitUntil("start pass") { calls.entries.count == 3 }
+        XCTAssertEqual(calls.entries, Self.startPass, "pull began while send was still running")
     }
 
     func testSecondStartChangesNothing() async throws {
         let calls = Calls()
-        let trigger = try await started(calls)
-        trigger.start()
+        let rig = try await started(calls)
+        rig.trigger.start()
         try await settle()
         XCTAssertEqual(calls.entries, Self.startPass)
-        becomeActive()
+        rig.becomeActive()
         try await waitUntil("one more pass") { calls.entries.count == 6 }
         try await settle()
         XCTAssertEqual(calls.entries, Self.startPass + Self.startPass)
@@ -154,45 +227,49 @@ import AppKit
 
     func testBecomingActiveSendsThenPulls() async throws {
         let calls = Calls()
-        let trigger = try await started(calls)
-        becomeActive()
+        let rig = try await started(calls)
+        rig.becomeActive()
         try await waitUntil("pass after becoming active") { calls.entries.count == 6 }
         try await settle()
         XCTAssertEqual(calls.entries, Self.startPass + Self.startPass)
-        _ = trigger
     }
 
     // MARK: AC-5, AC-6
 
     func testSavesAreDebouncedToOneSendAndNeverPull() async throws {
         let calls = Calls()
-        let store = try TestStore()
-        let trigger = try await started(calls)
-        for index in 1...5 { try save(store, "Aufgabe \(index)") }
+        let rig = try await started(calls)
+        for _ in 1...5 { rig.saved() }
+        try await waitUntil("five debounces, four cancelled") {
+            rig.debounce.started == 5 && rig.debounce.cancelled == 4 && rig.debounce.pending == 1
+        }
+        XCTAssertEqual(calls.sends, 1, "a save sent before its debounce ran out")
+        rig.debounce.fire()
         try await waitUntil("debounced send") { calls.sends == 2 }
         try await settle()
         XCTAssertEqual(calls.entries, Self.startPass + ["send", "sent"])
         XCTAssertEqual(calls.pulls, 1)
-        _ = trigger
     }
 
+    /// #1051 AC-2: a save sends only once its debounce runs out; a second save before that cancels the waiting
+    /// debounce and starts a new one. No real time is assumed.
     func testSaveSendsOnlyAfterTheDebounce() async throws {
         let calls = Calls()
-        let store = try TestStore()
-        let trigger = ClaudeSyncTrigger(send: { await calls.send() }, pull: { await calls.pull() },
-                                        debounce: .milliseconds(250))
-        trigger.start()
-        try await waitUntil("start pass") { calls.entries == Self.startPass }
-        try save(store)
-        try await Task.sleep(for: .milliseconds(150))
+        let rig = try await started(calls)
+        rig.saved()
+        try await waitUntil("debounce waiting") { rig.debounce.pending == 1 }
         XCTAssertEqual(calls.sends, 1, "the save sent before the debounce ran out")
-        try save(store, "Noch eine")
-        try await Task.sleep(for: .milliseconds(150))
+        rig.saved()
+        try await waitUntil("first debounce cancelled, a new one waiting") {
+            rig.debounce.started == 2 && rig.debounce.cancelled == 1 && rig.debounce.pending == 1
+        }
         XCTAssertEqual(calls.sends, 1, "a second save inside the debounce did not move the send")
+        rig.debounce.fire()
         try await waitUntil("debounced send") { calls.sends == 2 }
         try await settle()
         XCTAssertEqual(calls.sends, 2)
         XCTAssertEqual(calls.pulls, 1)
+        XCTAssertEqual(rig.debounce.started, 2)
     }
 
     // MARK: AC-7
@@ -205,15 +282,17 @@ import AppKit
         ]
         for (name, event) in silentEvents {
             let calls = Calls()
-            let trigger = try await started(calls)
-            trigger.handle(event)
+            let rig = try await started(calls)
+            rig.trigger.handle(event)
             try await settle()
+            XCTAssertEqual(rig.debounce.started, 0, "\(name) started a debounce")
             XCTAssertEqual(calls.entries, Self.startPass, "\(name) reached an action")
         }
 
         let calls = Calls()
-        let trigger = try await started(calls)
-        trigger.handle(importEvent(ended: Date()))
+        let rig = try await started(calls)
+        rig.trigger.handle(importEvent(ended: Date()))
+        try await fireDebounce(rig, started: 1)
         try await waitUntil("send after a finished import") { calls.sends == 2 }
         try await settle()
         XCTAssertEqual(calls.entries, Self.startPass + ["send", "sent"])
@@ -223,12 +302,12 @@ import AppKit
 
     func testWithoutStartNothingReacts() async throws {
         let calls = Calls()
-        let store = try TestStore()
-        let trigger = make(calls)
-        becomeActive()
-        try save(store)
-        trigger.handle(importEvent(ended: Date()))
+        let rig = rig(calls)
+        rig.becomeActive()
+        rig.saved()
+        rig.trigger.handle(importEvent(ended: Date()))
         try await settle()
+        XCTAssertEqual(rig.debounce.started, 0)
         XCTAssertEqual(calls.entries, [])
     }
 
@@ -236,13 +315,14 @@ import AppKit
 
     func testPullNeverFollowsSaveOrImport() async throws {
         let calls = Calls()
-        let store = try TestStore()
-        let trigger = try await started(calls)
-        try save(store)
-        trigger.handle(importEvent(ended: Date()))
-        try save(store, "Zweite")
+        let rig = try await started(calls)
+        rig.saved()
+        rig.trigger.handle(importEvent(ended: Date()))
+        rig.saved()
+        try await fireDebounce(rig, started: 3)
         try await waitUntil("debounced send") { calls.sends >= 2 }
-        trigger.handle(importEvent(ended: Date()))
+        rig.trigger.handle(importEvent(ended: Date()))
+        try await fireDebounce(rig, started: 4)
         try await waitUntil("send after the import") { calls.sends >= 3 }
         try await settle()
         XCTAssertEqual(calls.pulls, 1, "a pull followed a save or an import")
@@ -252,34 +332,75 @@ import AppKit
 
     func testWithoutClosuresItIsSilentUnderTests() async throws {
         XCTAssertTrue(ModelContainerFactory.isRunningTests)
-        let store = try TestStore()
-        let trigger = ClaudeSyncTrigger(debounce: Self.debounce)
+        let center = NotificationCenter()
+        let trigger = ClaudeSyncTrigger(debounce: Self.debounce, center: center)
         trigger.start()
-        becomeActive()
-        try save(store)
+        center.post(name: Self.becameActive, object: nil)
+        center.post(name: ModelContext.didSave, object: nil)
         trigger.handle(importEvent(ended: Date()))
         try await settle()
+    }
+
+    // MARK: #1051 AC-1
+
+    /// A trigger with its own center hears nothing posted on the default center (becoming active, the `didSave` of a
+    /// real save) and everything posted on its own.
+    func testOwnCenterHearsOnlyItsOwnNotifications() async throws {
+        let calls = Calls()
+        let store = try TestStore()
+        let rig = try await started(calls)
+        becomeActiveForTheProcess()
+        try save(store)
+        try await settle()
+        XCTAssertEqual(calls.entries, Self.startPass, "a notification of the default center reached the trigger")
+        XCTAssertEqual(rig.debounce.started, 0, "a save on the default center started a debounce")
+
+        rig.becomeActive()
+        try await waitUntil("pass after becoming active") { calls.entries.count == 6 }
+        rig.saved()
+        try await fireDebounce(rig, started: 1)
+        try await waitUntil("send after the save") { calls.sends == 3 }
+        try await settle()
+        XCTAssertEqual(calls.entries, Self.startPass + Self.startPass + ["send", "sent"])
+        _ = store
+    }
+
+    /// The app's wiring: a real `ModelContext.save()` reaches a trigger on the default center. Only checked in the
+    /// positive; other suites post on the same center, so "nothing more" is left to the isolated tests.
+    func testRealSaveReachesATriggerOnTheDefaultCenter() async throws {
+        let calls = Calls()
+        let store = try TestStore()
+        let trigger = ClaudeSyncTrigger(send: { await calls.send() }, pull: { await calls.pull() },
+                                        debounce: Self.debounce)
+        trigger.start()
+        try await waitUntil("start pass") { calls.pulls >= 1 }
+        let before = calls.sends
+        try save(store)
+        try await waitUntil("send after a real save") { calls.sends > before }
+        _ = trigger
     }
 
     // MARK: AC-14
 
     func testSaveDuringASendSendsOnceMoreAfterIt() async throws {
         let calls = Calls()
-        let store = try TestStore()
-        let trigger = try await started(calls)
+        let rig = try await started(calls)
         calls.sendDelay = .milliseconds(300)
-        try save(store)
+        rig.saved()
+        try await fireDebounce(rig, started: 1)
         try await waitUntil("slow send running") { calls.running == 1 }
-        for index in 1...3 { try save(store, "Während \(index)") }
+        for _ in 1...3 { rig.saved() }
+        try await fireDebounce(rig, started: 4)
         try await waitUntil("send queued after the running one") { calls.sends == 3 && calls.running == 0 }
         try await settle()
         XCTAssertFalse(calls.overlapped, "two sends ran at the same time")
         XCTAssertEqual(calls.entries, Self.startPass + ["send", "sent", "send", "sent"])
 
         let before = calls.entries.count
-        try save(store, "Noch einmal")
+        rig.saved()
+        try await fireDebounce(rig, started: 5)
         try await waitUntil("slow send running again") { calls.running == 1 }
-        becomeActive()
+        rig.becomeActive()
         try await waitUntil("pull after the queued send") { calls.pulls == 2 }
         try await settle()
         XCTAssertFalse(calls.overlapped, "two sends ran at the same time")
@@ -301,7 +422,7 @@ import AppKit
                 ClaudeSyncTrigger.forApp(account: account, container: store.container, silent: silent)
             )
             trigger.start()
-            becomeActive()
+            becomeActiveForTheProcess()
             try save(store, "Ohne Sitzung \(silent)")
             try await Task.sleep(for: .milliseconds(2_400))
             let requests = await wire.requests
@@ -351,8 +472,8 @@ import AppKit
     func testWakeReturnsAfterSendAndPull() async throws {
         let calls = Calls()
         calls.pullDelay = .milliseconds(150)
-        let trigger = make(calls)
-        wake(trigger, calls, "a")
+        let rig = rig(calls)
+        wake(rig.trigger, calls, "a")
         try await waitWoken(calls, ["a"])
         XCTAssertEqual(calls.trace, ["wake a", "send", "sent", "pull", "pulled", "woke a"])
         assertWokenAfterALaterPull(calls, ["a"])
@@ -362,15 +483,15 @@ import AppKit
 
     func testWakeDuringASendWaitsForTheFollowingPull() async throws {
         let calls = Calls()
-        let store = try TestStore()
-        let trigger = try await started(calls)
+        let rig = try await started(calls)
         calls.sendDelay = .milliseconds(200)
         calls.pullDelay = .milliseconds(50)
-        try save(store)
+        rig.saved()
+        try await fireDebounce(rig, started: 1)
         try await waitUntil("slow send running") { calls.running == 1 }
-        try save(store, "Während")
-        try await Task.sleep(for: .milliseconds(80))
-        wake(trigger, calls, "a")
+        rig.saved()
+        try await fireDebounce(rig, started: 2)
+        wake(rig.trigger, calls, "a")
         try await waitWoken(calls, ["a"])
         assertWokenAfterALaterPull(calls, ["a"])
         let woken = try XCTUnwrap(calls.trace.firstIndex(of: "woke a"))
@@ -381,9 +502,9 @@ import AppKit
         let cold = Calls()
         cold.sendDelay = .milliseconds(150)
         cold.pullDelay = .milliseconds(100)
-        let coldTrigger = make(cold)
-        coldTrigger.start()
-        wake(coldTrigger, cold, "cold")
+        let coldRig = self.rig(cold)
+        coldRig.trigger.start()
+        wake(coldRig.trigger, cold, "cold")
         try await waitWoken(cold, ["cold"])
         assertWokenAfterALaterPull(cold, ["cold"])
     }
@@ -393,10 +514,10 @@ import AppKit
     func testWakeDuringAPullWaitsForAnotherPull() async throws {
         let calls = Calls()
         calls.pullDelay = .milliseconds(300)
-        let trigger = make(calls)
-        trigger.start()
+        let rig = rig(calls)
+        rig.trigger.start()
         try await waitUntil("start pull running") { calls.pulling == 1 }
-        wake(trigger, calls, "a")
+        wake(rig.trigger, calls, "a")
         try await waitWoken(calls, ["a"])
         XCTAssertEqual(calls.pulls, 2)
         assertWokenAfterALaterPull(calls, ["a"])
@@ -408,7 +529,8 @@ import AppKit
         let calls = Calls()
         calls.sendDelay = .milliseconds(100)
         calls.pullDelay = .milliseconds(100)
-        let trigger = make(calls)
+        let rig = rig(calls)
+        let trigger = rig.trigger
         for name in ["a", "b", "c"] { wake(trigger, calls, name) }
         try await waitWoken(calls, ["a", "b", "c"])
         try await settle()
@@ -429,27 +551,28 @@ import AppKit
 
     func testWakeKeepsTheTriggerRules() async throws {
         let calls = Calls()
-        let store = try TestStore()
-        let trigger = try await started(calls)
+        let rig = try await started(calls)
         calls.pullDelay = .milliseconds(100)
-        wake(trigger, calls, "a")
-        try save(store)
+        wake(rig.trigger, calls, "a")
+        rig.saved()
         try await waitWoken(calls, ["a"])
+        try await fireDebounce(rig, started: 1)
         try await waitUntil("debounced send after the save") { calls.sends >= 3 }
         try await settle()
         XCTAssertEqual(calls.pulls, 2, "a pull followed the save")
         assertWokenAfterALaterPull(calls, ["a"])
 
         let unstarted = Calls()
-        let quiet = make(unstarted)
-        wake(quiet, unstarted, "b")
+        let quiet = self.rig(unstarted)
+        wake(quiet.trigger, unstarted, "b")
         try await waitWoken(unstarted, ["b"])
-        becomeActive()
-        try save(store, "Ohne Start")
+        quiet.becomeActive()
+        quiet.saved()
         try await settle()
         XCTAssertEqual(unstarted.entries, Self.startPass, "wake() left observers behind")
+        XCTAssertEqual(quiet.debounce.started, 0, "wake() left observers behind")
 
-        let empty = ClaudeSyncTrigger(debounce: Self.debounce)
+        let empty = ClaudeSyncTrigger(debounce: Self.debounce, center: NotificationCenter())
         let marks = Calls()
         wake(empty, marks, "empty")
         try await waitWoken(marks, ["empty"])
