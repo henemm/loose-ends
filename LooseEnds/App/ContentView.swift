@@ -26,9 +26,12 @@ struct ContentView: View {
     private static let logger = Logger(subsystem: "com.henning.looseends", category: "App")
 
     /// The Undo UI test asks for a long window: on the CI runner a single element lookup has taken
-    /// longer than the three seconds (#172). Every other run uses the real window.
+    /// longer than the three seconds (#172). The held window outlasts any test that holds the row (#1057).
+    /// Every other run uses the real window.
     private static var doneWindow: TimeInterval {
-        ProcessInfo.processInfo.arguments.contains("--ui-testing-long-done-window") ? 20 : PendingCompletions.defaultWindow
+        let arguments = ProcessInfo.processInfo.arguments
+        return arguments.contains("--ui-testing-held-done-window") ? 600
+            : arguments.contains("--ui-testing-long-done-window") ? 20 : PendingCompletions.defaultWindow
     }
 
     /// Nil only in previews; the app always passes its coordinator and notification center.

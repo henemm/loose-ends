@@ -1,0 +1,19 @@
+# Simulator-Beleg
+erzeugt: 2026-12-12T07:52:57+0100
+befehl: scripts/sim.sh test-proof StartNumberTests
+workflow: fix-1057-wackler-erledigt-fenster
+head: e286c722b1c7736dd1ac55c30508add679cf4639
+basis: c5c68eb7e39f5002062d27301feaab430fa00e13 (merge-base origin/main HEAD)
+testklasse: StartNumberTests
+ergebnis: Passed
+xcodebuild: ** TEST SUCCEEDED **
+tests: 13 gesamt, 13 bestanden, 0 fehlgeschlagen, 0 übersprungen
+start: 1797057993.163  ende: 1797058376.545
+geraet: iPhone 17, iOS 27.2
+summary: docs/artifacts/fix-1057-wackler-erledigt-fenster/simulator-run/summary.json  sha256:3abe8f0dfc54d1546e4644da657a4eec5cb545b3a0325b0236a23711f3c60150
+xcresult: docs/artifacts/fix-1057-wackler-erledigt-fenster/simulator-run/run.xcresult  (gitignored)
+screenshots: docs/artifacts/fix-1057-wackler-erledigt-fenster/simulator-run/*.png (16 Stück)
+
+## Geprüfte Dateien
+- sha256:4821426345fd884033895cbca02724be9d36c6a02e27f8998185b35a54e52afe  LooseEnds/App/ContentView.swift
+- sha256:9ec834c421b69928a7e08cdd141af40b1ad894582446f75d53968f994b555b75  LooseEndsUITests/StartNumberTests.swift

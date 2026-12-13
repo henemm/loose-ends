@@ -431,7 +431,8 @@ jobs:
     needs: [changes, languages]
     if: needs.changes.outputs.app == 'true'
     runs-on: xcode-27
-    timeout-minutes: 40
+    # #1057: Runner brauchte 25 min bis zum Teststart, 40 min schnitten einen grünen Lauf ab.
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
@@ -472,12 +473,14 @@ jobs:
           mkdir -p shots
           xcrun xcresulttool export attachments --path UITestResults.xcresult --output-path shots-raw
           python3 - "${{ matrix.lang }}" <<'PY'
-          import json, pathlib, shutil, sys
+          import json, pathlib, re, shutil, sys
           lang = sys.argv[1]
           raw, out = pathlib.Path("shots-raw"), pathlib.Path("shots")
           for test in json.loads((raw / "manifest.json").read_text()):
               for a in test.get("attachments", []):
-                  stem = a.get("suggestedHumanReadableName", "shot").split("_")[0]
+                  # #1057: a failure's own attachment is named like `Debug description for "nowCount"`; quotes,
+                  # colons and the like are not allowed in artifact paths and made the whole upload fail.
+                  stem = re.sub(r"[^A-Za-z0-9._ -]", "-", a.get("suggestedHumanReadableName", "shot").split("_")[0])
                   shutil.copy(raw / a["exportedFileName"], out / f"{stem}-{lang}.png")
           print("\n".join(sorted(p.name for p in out.iterdir())) or "no screenshots")
           PY
@@ -536,11 +539,12 @@ jobs:
           mkdir -p shots
           xcrun xcresulttool export attachments --path UITestResults.xcresult --output-path shots-raw
           python3 - <<'PY'
-          import json, pathlib, shutil
+          import json, pathlib, re, shutil
           raw, out = pathlib.Path("shots-raw"), pathlib.Path("shots")
           for test in json.loads((raw / "manifest.json").read_text()):
               for a in test.get("attachments", []):
-                  stem = a.get("suggestedHumanReadableName", "shot").split("_")[0]
+                  # #1057: no quotes or colons in artifact paths (see ui-smoke-lang).
+                  stem = re.sub(r"[^A-Za-z0-9._ -]", "-", a.get("suggestedHumanReadableName", "shot").split("_")[0])
                   shutil.copy(raw / a["exportedFileName"], out / f"{stem}.png")
           print("\n".join(sorted(p.name for p in out.iterdir())) or "no screenshots")
           PY
