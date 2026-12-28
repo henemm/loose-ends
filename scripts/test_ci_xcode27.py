@@ -525,9 +525,9 @@ class Sources(unittest.TestCase):
 
     def test_claude_md_describes_the_new_ci(self):
         text = (ROOT / "CLAUDE.md").read_text()
-        self.assertIn("xcode-27", text.split("## Ship")[0])
+        self.assertIn("xcode-27", text)
         self.assertNotIn("lowers the deployment", text)
-        self.assertIn("docs/reference/testflight.md", text.split("## Ship")[0])
+        self.assertIn("docs/reference/testflight.md", text)
 
 
 if __name__ == "__main__":

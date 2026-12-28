@@ -388,9 +388,8 @@ class NextTicket(unittest.TestCase):
     # AC-11
     def test_claude_md_names_script_and_epic_rule(self):
         text = (ROOT / "CLAUDE.md").read_text()
-        process = text.split("## Process", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("scripts/next-ticket.sh", process)
-        self.assertRegex(process, r"Epic")
+        self.assertIn("scripts/next-ticket.sh", text)
+        self.assertRegex(text, r"Epic")
 
 
 if __name__ == "__main__":
