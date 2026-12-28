@@ -59,4 +59,4 @@ Say it. Clear your head. Task capture with on-device Apple Intelligence for iPho
 - **Texte:** Der Einleitungssatz in `README.md` und dieser Datei folgt dem freigegebenen Kern „Say it. Clear your head.“ (Zeile 3; `scripts/test_claim_satz.py`). Die erste Einladung externer Tester wartet auf alles in der User Story (`docs/project/01-user-story.md`, Momentaufnahme, ohne Statusspalte).
 - **Nachschlagen statt hier:** Entscheidungen und Annahmen `docs/project/` (`00-entscheidungen.md`, `06-annahmen-und-experimente.md`), Zusammenarbeit `docs/reference/zusammenarbeit.md`, neue Sprache `docs/reference/neue-sprache.md`, Messungen `docs/reference/`. Wo Code liegt, zeigt der Code selbst.
 
-Mehr: `docs/reference/zusammenarbeit.md`, `docs/reference/abnahme-und-arbeitsweise.md`, `docs/reference/testflight.md`
+Mehr: `docs/reference/projektwissen.md` (Nachschlagewissen aus der früheren CLAUDE.md), `docs/reference/zusammenarbeit.md`, `docs/reference/abnahme-und-arbeitsweise.md`, `docs/reference/testflight.md`
