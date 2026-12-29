@@ -451,9 +451,8 @@ class AccountBuildMarkTests(unittest.TestCase):
         wording = mark()
         guide = (ROOT / "docs" / "reference" / "testflight.md").read_text(encoding="utf-8")
         claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-        ship = claude[claude.index("\n## Ship\n") + 1:]
-        ship = ship[: ship.index("\n## ")]
-        for text in (guide, ship):
+        # #1714: CLAUDE.md nennt diese Einzelheiten nicht mehr, nur testflight.md trägt sie
+        for text in (guide,):
             for needle in ("#625 S5b", "#625 S5c", "--account true", "asc_store_version.py"):
                 self.assertIn(needle, text)
         for text in (guide, claude):

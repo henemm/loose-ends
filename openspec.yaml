@@ -2,7 +2,7 @@
 # Docs: https://github.com/henemm/agent-os-openspec
 
 framework:
-  enabled: true
+  enabled: false
 
 workflow:
   # Henning gibt mit „Go" frei — das ist seine natürliche Formulierung und war bisher nur als
