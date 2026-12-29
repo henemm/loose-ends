@@ -176,14 +176,15 @@ jobs:
         run: brew install xcodegen
       - name: Generate project
         run: xcodegen generate
-      - name: Pick a simulator (iPhone 17, iOS 27.0 only)
+      - name: Pick a simulator (iPhone 17, iOS runtime by image, #1081)
         run: |
-          udid=$(xcrun simctl list devices available -j | python3 -c 'import json,sys
-          devs=json.load(sys.stdin).get("devices", {}).get("com.apple.CoreSimulator.SimRuntime.iOS-27-0", [])
+          RUNTIME=$(python3 scripts/ci_sim_runtime.py)
+          udid=$(xcrun simctl list devices available -j | RUNTIME="$RUNTIME" python3 -c 'import json,os,sys
+          devs=json.load(sys.stdin).get("devices", {}).get(os.environ["RUNTIME"], [])
           hit=next((d for d in devs if d["name"]=="iPhone 17"), None)
           print(hit["udid"] if hit else "")')
           if [ -z "$udid" ]; then
-            echo "::error::No iPhone 17 simulator with iOS 27.0 on this image. Available devices:"
+            echo "::error::No iPhone 17 simulator with $RUNTIME on this image. Available devices:"
             xcrun simctl list devices available
             exit 1
           fi
