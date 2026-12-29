@@ -80,7 +80,7 @@ def render(rows, markdown: bool) -> str:
         return "\n".join(lines)
     if not skipped:
         return f"[sim] Messstrecken: alle {len(rows)} liefen mit Daten."
-    lines = [f"[sim] Messstrecken: {len(skipped)} von {len(rows)} übersprungen (nicht gemessen, nicht bestanden):"]
+    lines = [f"[sim] Messstrecken: {len(skipped)} von {len(rows)} übersprungen (nicht gemessen, zählt nicht als bestanden):"]
     lines += [f"[sim]   {suite} – fehlt: {why}" for suite, ran, why in skipped]
     return "\n".join(lines)
 
@@ -143,7 +143,7 @@ def report_latency(path: pathlib.Path, markdown: bool, warning: bool) -> str:
         if warning:
             return f"::warning::Latenzschutz #274 nicht gemessen: kein Log ({path})"
         head = "### Latenzschutz (#274)\n\n" if markdown else "[sim] Latenzschutz (#274): "
-        return f"{head}kein Log ({path}) – nicht gemessen, nicht bestanden."
+        return f"{head}kein Log ({path}) – nicht gemessen, zählt nicht als bestanden."
     rows = latency_status(path.read_text(errors="replace"))
     return latency_warning(rows) if warning else render_latency(rows, markdown)
 

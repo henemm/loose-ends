@@ -190,5 +190,26 @@ class LatencyGuardTests(unittest.TestCase):
         self.assertIn("--latency-log", sim)
 
 
+# #1081 / agent-os-openspec#1700: the QA gate reads every line matching this pattern as red. A skipped measurement
+# is not a pass, but the wording must say so without tripping the gate; "nicht gemessen" stays.
+GATE_RED = re.compile(r"(?i)\bnicht[ \t]+(?:ok|bestanden|ausgef\w+)")
+
+
+class GateWordingTests(unittest.TestCase):
+    def test_skipped_and_missing_log_lines_do_not_read_as_red(self):
+        empty = pathlib.Path(tempfile.mkdtemp()) / ".claude" / "worktrees" / "frisch"
+        empty.mkdir(parents=True)
+        texts = {
+            "skipped": ms.render(ms.status(empty), markdown=False),
+            "skipped-md": ms.render(ms.status(empty), markdown=True),
+            "no-log": ms.report_latency(pathlib.Path("/nonexistent/unit-tests.log"), False, warning=False),
+            "no-log-md": ms.report_latency(pathlib.Path("/nonexistent/unit-tests.log"), True, warning=False),
+        }
+        for name, text in texts.items():
+            self.assertIn("nicht gemessen", text, name)
+            hits = [line for line in text.splitlines() if GATE_RED.search(line)]
+            self.assertEqual(hits, [], name)
+
+
 if __name__ == "__main__":
     unittest.main()
