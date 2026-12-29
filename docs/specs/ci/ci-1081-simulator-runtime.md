@@ -121,6 +121,11 @@ Stufe 1 (Skripttests) und der echte CI-Lauf; Belege A und B. „Kein Pfad der Ge
 
 Keine für den PO.
 
+## Klarstellungen
+
+- Der Wortlaut der Messstrecken-Zeilen in `scripts/measurement_status.py` wird umformuliert („nicht gemessen, zählt nicht als bestanden“ statt „nicht gemessen, nicht bestanden“), weil das QA-Gate jede Zeile mit „nicht bestanden“ als Rot liest (agent-os-openspec#1700). Keine Verhaltensänderung: übersprungen zählt weiter nicht als bestanden; `scripts/test_measurement_status.py` prüft den Wortlaut.
+
 ## Changelog
 
 - 2026-12-29: Initial spec created
+- 2026-12-29: Klarstellung Wortlaut der Messstrecken-Zeilen (QA-Gate, agent-os-openspec#1700)

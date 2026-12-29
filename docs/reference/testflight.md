@@ -431,6 +431,17 @@ Das Label `xcode-27` ist eine Vorschau. Fällt es weg oder wird es umbenannt, st
 `runs-on` in `testflight.yml` anpassen, Lauf neu starten. Hat `macos-26` oder ein Nachfolger
 Xcode 27.0 als Standard, wechselt das Label dorthin. Versionsprüfung und Nachweisschritt bleiben.
 
+## Simulator-Runtime der UI-Jobs nach Runner-Image (#1081)
+
+Die UI-Jobs (`prepare-ui-simulator`, `ui-smoke-shard`, `speech-stress`) wählen ihr Gerät unter der Runtime, die
+`scripts/ci_sim_runtime.py` aus der Runner-Variable `ImageVersion` bestimmt; Xcode bleibt 27.0. Regel: beginnt die
+Image-Version mit einem Präfix aus `BROKEN_IMAGES` (derzeit `20261216.0451`), gilt **iOS 27.2**
+(`com.apple.CoreSimulator.SimRuntime.iOS-27-2`), sonst iOS 27.0. Grund: auf diesem Image lasten gebootete
+iOS-27.0-Simulatoren den Runner aus, xcodebuild findet das Gerät nicht mehr oder der Runner verliert die Verbindung
+(actions/runner-images#15374 und #15553). Der Fix (runner-images PR #15580) kommt mit dem nächsten Image; dessen
+Version trägt ein anderes Präfix, die Jobs kehren damit von selbst zu iOS 27.0 zurück. Jeder Lauf schreibt
+`image=<Version> runtime=<Kennung>` ins Log. Ein weiteres kaputtes Image: Präfix in `BROKEN_IMAGES` ergänzen.
+
 ## Eigener Runner auf dem iMac (#839)
 
 Die drei macOS-Jobs von `testflight.yml` (`schema-check`, `upload`, `upload-mac`) laufen standardmäßig auf einem eigenen
