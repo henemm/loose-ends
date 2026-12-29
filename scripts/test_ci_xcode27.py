@@ -4,8 +4,10 @@ Aufruf: python3 scripts/test_ci_xcode27.py
 Die Schritte laufen gegen nachgebaute `xcodebuild`/`xcrun`; ob das Image sie wirklich so liefert,
 zeigt nur der echte CI-Lauf.
 """
+import importlib.util
 import json
 import os
+import random
 import shutil
 import stat
 import subprocess
@@ -31,6 +33,10 @@ ACTION_REF = "./.github/actions/select-xcode-27"
 NO_XCODE_JOBS = ("changes", "ui-smoke", "languages")
 RUNTIME_27 = "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
 RUNTIME_26 = "com.apple.CoreSimulator.SimRuntime.iOS-26-0"
+# #1081: runner images that break iOS 27.0 simulators pick iOS 27.2 instead (scripts/ci_sim_runtime.py).
+RUNTIME_27_2 = "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+PREPARE_ACTION = GITHUB / "actions" / "prepare-ui-simulator" / "action.yml"
+SIM_RUNTIME = ROOT / "scripts" / "ci_sim_runtime.py"
 # #767: the archive checks read MARKETING_VERSION from project.yml; these two lines only read, never write.
 READS_PROJECT_YML = (
     """MARKETING=$(sed -n 's/^ *MARKETING_VERSION: *"\\(.*\\)"$/\\1/p' project.yml)""",
@@ -462,8 +468,17 @@ cp "$FIXTURE"/* "$out"/
 
 
 class PickSimulator(unittest.TestCase):
-    def pick(self, workflow, key, devices):
-        script = step_named(load(workflow)["jobs"][key], "Pick a simulator")["run"]
+    """#1081: every pick step takes its runtime from scripts/ci_sim_runtime.py, which reads `ImageVersion`.
+
+    The three steps (composite action for iphone and ipad, `ui-smoke-shard`, `stress`) run against a faked
+    `xcrun`; the host's own `ImageVersion` never leaks in, so the tests hold on a broken runner image too.
+    """
+
+    STEPS = (("action", "iphone"), ("action", "ipad"), (CI, "ui-smoke-shard"), (STRESS, "stress"))
+
+    def pick(self, where, kind, devices, image):
+        script = step_named(load(PREPARE_ACTION)["runs"], "Pick a simulator")["run"] if where == "action" \
+            else step_named(load(where)["jobs"][kind], "Pick a simulator")["run"]
         with tempfile.TemporaryDirectory() as tmp:
             fakes = Path(tmp)
             (fakes / "devices.json").write_text(json.dumps({"devices": devices}))
@@ -475,27 +490,140 @@ else echo "unexpected xcrun $*" >&2; exit 2; fi
 """)
             env_file = fakes / "github_env"
             env_file.touch()
-            result = run_bash(script, fakes, {"FAKES": str(fakes), "GITHUB_ENV": str(env_file)})
+            env = {k: v for k, v in os.environ.items() if k != "ImageVersion"}
+            env.update({"PATH": f"{fakes}:{os.environ['PATH']}", "FAKES": str(fakes), "GITHUB_ENV": str(env_file),
+                        "DEVICE_KIND": kind if where == "action" else "iphone"})
+            if image is not None:
+                env["ImageVersion"] = image
+            result = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", script],
+                                    capture_output=True, text=True, env=env, cwd=ROOT)
             return result, env_file.read_text()
 
     @staticmethod
-    def iphone(name, udid):
-        return [{"name": name, "udid": udid, "state": "Shutdown", "isAvailable": True}]
+    def device(name, udid):
+        return {"name": name, "udid": udid, "state": "Shutdown", "isAvailable": True}
 
-    def test_picks_iphone_17_on_ios_27_0(self):
-        devices = {RUNTIME_26: self.iphone("iPhone 17", "OLD"), RUNTIME_27: self.iphone("iPhone 17", "NEW")}
-        for workflow, key in ((CI, "ui-smoke-shard"), (STRESS, "stress")):
-            result, env = self.pick(workflow, key, devices)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn("SIM_UDID=NEW", env, workflow.name)
+    def both_runtimes(self):
+        return {
+            RUNTIME_26: [self.device("iPhone 17", "OLD-PHONE"), self.device("iPad Pro 13-inch (M5)", "OLD-PAD")],
+            RUNTIME_27: [self.device("iPhone 17", "R270-PHONE"), self.device("iPad Pro 13-inch (M5)", "R270-PAD")],
+            RUNTIME_27_2: [self.device("iPhone 17", "R272-PHONE"), self.device("iPad Pro 13-inch (M5)", "R272-PAD")],
+        }
 
-    def test_fails_without_iphone_17_on_ios_27_0(self):
-        devices = {RUNTIME_26: self.iphone("iPhone 17", "OLD"), RUNTIME_27: self.iphone("iPhone 16e", "OTHER")}
-        for workflow, key in ((CI, "ui-smoke-shard"), (STRESS, "stress")):
-            result, env = self.pick(workflow, key, devices)
-            self.assertNotEqual(result.returncode, 0, workflow.name)
-            self.assertIn("::error::", result.stdout + result.stderr, workflow.name)
-            self.assertNotIn("SIM_UDID", env, workflow.name)
+    @staticmethod
+    def expected(where, kind, prefix):
+        return f"SIM_UDID={prefix}-{'PAD' if where == 'action' and kind == 'ipad' else 'PHONE'}"
+
+    def label(self, where, kind):
+        return f"{where if where == 'action' else where.name}/{kind}"
+
+    def test_broken_image_picks_ios_27_2(self):
+        for where, kind in self.STEPS:
+            result, env = self.pick(where, kind, self.both_runtimes(), "20261216.0451.1")
+            self.assertEqual(result.returncode, 0, self.label(where, kind) + result.stdout + result.stderr)
+            self.assertIn(self.expected(where, kind, "R272"), env, self.label(where, kind))
+            self.assertIn(f"runtime={RUNTIME_27_2}", result.stdout + result.stderr, self.label(where, kind))
+
+    def test_other_image_picks_ios_27_0(self):
+        for image in ("20261123.0387.2", "20270105.0010.1", "", None):
+            for where, kind in self.STEPS:
+                result, env = self.pick(where, kind, self.both_runtimes(), image)
+                tag = f"{self.label(where, kind)} image={image!r}"
+                self.assertEqual(result.returncode, 0, tag + result.stdout + result.stderr)
+                self.assertIn(self.expected(where, kind, "R270"), env, tag)
+
+    def test_missing_device_under_chosen_runtime_fails(self):
+        cases = (
+            ("20261216.0451.1", RUNTIME_27_2, {RUNTIME_27: self.both_runtimes()[RUNTIME_27],
+                                               RUNTIME_27_2: [self.device("iPhone 16e", "OTHER")]}),
+            ("20261123.0387.2", RUNTIME_27, {RUNTIME_27_2: self.both_runtimes()[RUNTIME_27_2],
+                                             RUNTIME_27: [self.device("iPhone 16e", "OTHER")]}),
+        )
+        for image, runtime, devices in cases:
+            for where, kind in self.STEPS:
+                result, env = self.pick(where, kind, devices, image)
+                tag = f"{self.label(where, kind)} image={image}"
+                self.assertNotEqual(result.returncode, 0, tag)
+                errors = [line for line in (result.stdout + result.stderr).splitlines() if "::error::" in line]
+                self.assertTrue(errors, tag)
+                self.assertIn(runtime, errors[0], tag + " – the error line must name the chosen runtime")
+                self.assertNotIn("SIM_UDID", env, tag)
+
+    def test_no_pick_step_names_a_fixed_runtime(self):
+        scripts = {"action": step_named(load(PREPARE_ACTION)["runs"], "Pick a simulator")["run"],
+                   "ci": step_named(load(CI)["jobs"]["ui-smoke-shard"], "Pick a simulator")["run"],
+                   "stress": step_named(load(STRESS)["jobs"]["stress"], "Pick a simulator")["run"]}
+        for name, script in scripts.items():
+            self.assertNotIn("SimRuntime.iOS-27", script, name)
+            self.assertIn("scripts/ci_sim_runtime.py", script, name)
+
+
+def load_sim_runtime():
+    spec = importlib.util.spec_from_file_location("ci_sim_runtime", SIM_RUNTIME)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class SimRuntimeRule(unittest.TestCase):
+    """#1081: iOS 27.2 exactly on the runner images known to break iOS 27.0 simulators, else iOS 27.0."""
+
+    @staticmethod
+    def random_versions(rng, broken, n=400):
+        versions = []
+        for _ in range(n):
+            roll = rng.random()
+            if roll < 0.3:
+                base = rng.choice(broken)
+                versions.append(base + rng.choice(["", f".{rng.randint(0, 30)}", str(rng.randint(0, 9))]))
+            elif roll < 0.6:
+                # near misses: one digit of a broken prefix changed
+                base = list(rng.choice(broken))
+                i = rng.choice([j for j, c in enumerate(base) if c.isdigit()])
+                base[i] = rng.choice([d for d in "0123456789" if d != base[i]])
+                versions.append("".join(base) + f".{rng.randint(0, 9)}")
+            else:
+                versions.append(f"{rng.randint(2025, 2028)}{rng.randint(1, 12):02d}{rng.randint(1, 28):02d}"
+                                f".{rng.randint(0, 9999):04d}.{rng.randint(0, 9)}")
+        return versions
+
+    def test_rule_holds_for_any_image_version(self):
+        module = load_sim_runtime()
+        broken = tuple(module.BROKEN_IMAGES)
+        self.assertIn("20261216.0451", broken)
+        rng = random.Random(1081)
+        versions = self.random_versions(rng, broken)
+        self.assertGreaterEqual(len(versions), 200)
+        hits = 0
+        for version in versions:
+            want = RUNTIME_27_2 if any(version.startswith(p) for p in broken) else RUNTIME_27
+            hits += want == RUNTIME_27_2
+            self.assertEqual(module.runtime_for(version), want, version)
+        self.assertTrue(0 < hits < len(versions), "the sample must hold both outcomes")
+
+    def test_empty_or_missing_image_is_ios_27_0(self):
+        module = load_sim_runtime()
+        self.assertEqual(module.runtime_for(None), RUNTIME_27)
+        self.assertEqual(module.runtime_for(""), RUNTIME_27)
+
+    def run_script(self, image):
+        env = {k: v for k, v in os.environ.items() if k != "ImageVersion"}
+        if image is not None:
+            env["ImageVersion"] = image
+        return subprocess.run(["python3", str(SIM_RUNTIME)], capture_output=True, text=True, env=env, cwd=ROOT)
+
+    def test_script_prints_the_runtime_and_logs_the_image(self):
+        for image, runtime in ((None, RUNTIME_27), ("", RUNTIME_27), ("20261123.0387.2", RUNTIME_27),
+                               ("20261216.0451.1", RUNTIME_27_2)):
+            result = self.run_script(image)
+            self.assertEqual(result.returncode, 0, f"{image!r}: {result.stderr}")
+            self.assertEqual(result.stdout.strip(), runtime, repr(image))
+            self.assertIn(f"image={image or ''} runtime={runtime}", result.stderr, repr(image))
+
+    def test_testflight_doc_names_the_rule(self):
+        text = (ROOT / "docs" / "reference" / "testflight.md").read_text()
+        for name in ("ci_sim_runtime.py", "BROKEN_IMAGES", "20261216.0451", "iOS 27.2"):
+            self.assertIn(name, text, name)
 
 
 class SpeechStressOnXcode27(unittest.TestCase):
